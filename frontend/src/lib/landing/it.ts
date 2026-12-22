@@ -77,7 +77,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
       "Scrivere e inviare una raccomandata online, senza ufficio postale. episto trasmette la Sua lettera alla Posta Svizzera, che la stampa e la recapita – con prova.",
     h1: "Spedire una raccomandata online – senza recarsi all'ufficio postale",
     quickAnswer:
-      "Spedire una raccomandata online significa: scrivere la lettera in formato digitale, che viene poi stampata e consegnata alla Posta come invio raccomandato. In questo modo si ottiene una prova di recapito senza doversi recare personalmente all'ufficio postale. Con episto è tutto fatto in pochi minuti.",
+      "Scriva la lettera online e controlli il testo e l’indirizzo nell’anteprima. Scelga «Raccomandata» e verifichi il prezzo totale prima di pagare. La lettera viene stampata e recapitata su carta. Può seguire la spedizione e ottenere la prova di recapito.",
     steps: [
       {
         title: "Creare la lettera in digitale",

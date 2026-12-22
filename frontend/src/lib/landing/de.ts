@@ -77,7 +77,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
       "Einschreiben online versenden, ohne Gang zur Poststelle. episto übermittelt Ihren Brief der Schweizer Post, die ihn druckt und zustellt – mit Nachweis.",
     h1: "Einschreiben online versenden – ohne Gang zur Poststelle",
     quickAnswer:
-      "Ein Einschreiben online zu versenden bedeutet: Sie schreiben den Brief digital, und er wird gedruckt und als eingeschriebene Sendung der Schweizer Post übergeben. So erhalten Sie einen Zustellnachweis, ohne selbst zur Poststelle zu gehen. Mit episto ist das in wenigen Minuten erledigt.",
+      "Sie verfassen den Brief online und prüfen Text und Adresse in der Vorschau. Wählen Sie «Einschreiben» und prüfen Sie den Gesamtpreis vor der Zahlung. Der Brief wird gedruckt und per Einschreiben zugestellt. Sie können die Sendung verfolgen und die Zustellung nachweisen.",
     steps: [
       {
         title: "Brief digital erstellen",
@@ -85,7 +85,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
       },
       {
         title: "Einschreiben wählen",
-        text: "Wählen Sie beim Versand die Option «Einschreiben». Sie sehen den genauen Total vor der Zahlung.",
+        text: "Wählen Sie beim Versand die Option «Einschreiben». Sie sehen den Gesamtpreis vor der Zahlung.",
       },
       {
         title: "Druck und Übergabe",
