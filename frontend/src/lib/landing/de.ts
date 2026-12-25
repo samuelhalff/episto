@@ -9,7 +9,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
       "Mietvertrag in der Schweiz korrekt kündigen: Frist, Termin und Form. episto schreibt Ihre Kündigung und versendet sie – auf Wunsch als Einschreiben.",
     h1: "Wohnung kündigen: Mietvertrag korrekt und fristgerecht beenden",
     quickAnswer:
-      "Um Ihre Wohnung in der Schweiz zu kündigen, senden Sie dem Vermieter eine schriftliche Kündigung, die spätestens am letzten Tag vor Fristbeginn eintrifft. Bei unbefristeten Mietverträgen gilt in der Regel eine Frist von drei Monaten auf den ortsüblichen Termin. Ein Einschreiben gilt als Nachweis.",
+      "Um Ihre Wohnung in der Schweiz zu kündigen, senden Sie dem Vermieter eine schriftliche Kündigung, die spätestens am letzten Tag vor Fristbeginn eintrifft. Ohne abweichende Vereinbarung gilt eine Frist von drei Monaten auf einen ortsüblichen Termin (Art. 266c OR). Mit einem Einschreiben erhalten Sie eine Sendungsnummer der Post.",
     steps: [
       {
         title: "Frist und Termin prüfen",
@@ -24,8 +24,8 @@ export const DE_LANDING_PAGES: LandingPage[] = [
         text: "Formulieren Sie ein klares Schreiben mit Betreff, Kündigungsdatum und Unterschrift. episto erstellt daraus in Minuten einen sauberen Brief.",
       },
       {
-        title: "Nachweisbar versenden",
-        text: "Versenden Sie die Kündigung als Einschreiben, damit Sie den fristgerechten Zugang belegen können. episto übermittelt Ihren Brief der Schweizer Post, die ihn druckt und zustellt.",
+        title: "Rechtzeitig versenden",
+        text: "Versenden Sie die Kündigung früh genug, am besten als Einschreiben: Die Sendungsverfolgung der Post zeigt dann den Zustellstatus. episto übermittelt den Brief an ePost, die ihn druckt und der Schweizerischen Post übergibt; das dauert mindestens einen Tag.",
       },
     ],
     checklist: [
@@ -37,12 +37,16 @@ export const DE_LANDING_PAGES: LandingPage[] = [
     ],
     notes: [
       {
-        title: "Familienwohnung: beide Partner unterschreiben",
-        body: "Bei einer gemeinsam genutzten Familienwohnung müssen beide Ehe- bzw. eingetragenen Partner die Kündigung unterschreiben – auch wenn nur eine Person im Vertrag steht.",
+        title: "Familienwohnung: Zustimmung des Partners",
+        body: "Dient die Wohnung als Familienwohnung, braucht die Kündigung die ausdrückliche Zustimmung des Ehe- bzw. eingetragenen Partners, auch wenn nur eine Person im Vertrag steht (Art. 266m OR). Am einfachsten unterschreiben beide.",
       },
       {
         title: "Fristgerechter Zugang zählt",
         body: "Massgebend ist nicht das Datum des Briefes, sondern wann die Kündigung beim Vermieter eintrifft. Planen Sie den Postweg ein und versenden Sie früh genug.",
+      },
+      {
+        title: "Schriftform: eigenhändige Unterschrift",
+        body: "Die Kündigung einer Wohnung muss schriftlich erfolgen (Art. 266l OR). Dafür verlangt das Gesetz grundsätzlich eine eigenhändige Unterschrift (Art. 14 OR); eine aufgedruckte getippte oder gezeichnete Unterschrift ist keine eigenhändige Unterschrift. Bevor Sie mit episto versenden, klären Sie, ob die Vermieterschaft die Kündigung in dieser Form akzeptiert, oder senden Sie eine von Hand unterschriebene Kündigung.",
       },
     ],
     faqs: [
@@ -54,7 +58,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
       {
         question: "Muss ich die Kündigung per Einschreiben senden?",
         answer:
-          "Gesetzlich ist keine bestimmte Versandart vorgeschrieben. Ein Einschreiben wird aber dringend empfohlen, weil Sie damit den fristgerechten Zugang beweisen können.",
+          "Gesetzlich ist keine bestimmte Versandart vorgeschrieben, wohl aber die Schriftform (Art. 266l OR). Ein Einschreiben wird empfohlen, weil Sie den Zugang damit besser belegen können.",
       },
       {
         question: "Kann ich vorzeitig aus dem Mietvertrag aussteigen?",
@@ -75,10 +79,10 @@ export const DE_LANDING_PAGES: LandingPage[] = [
     category: "Versand",
     metaTitle: "Einschreiben online versenden – ohne Poststelle",
     metaDescription:
-      "Einschreiben online versenden, ohne Gang zur Poststelle. episto übermittelt Ihren Brief der Schweizer Post, die ihn druckt und zustellt – mit Nachweis.",
+      "Einschreiben online versenden, ohne Gang zur Poststelle. episto übermittelt Ihren Brief an ePost; die Post stellt ihn zu, mit Sendungsnummer zur Verfolgung.",
     h1: "Einschreiben online versenden – ohne Gang zur Poststelle",
     quickAnswer:
-      "Sie verfassen den Brief online und prüfen Text und Adresse in der Vorschau. Wählen Sie «Einschreiben» und prüfen Sie den Gesamtpreis vor der Zahlung. Der Brief wird gedruckt und per Einschreiben zugestellt. Sie können die Sendung verfolgen und die Zustellung nachweisen.",
+      "Sie verfassen den Brief online und prüfen Text und Adresse in der Vorschau. Wählen Sie «Einschreiben» und prüfen Sie den Gesamtpreis vor der Zahlung. ePost druckt den Brief und übergibt ihn der Schweizerischen Post als Einschreiben. Sobald ePost die Sendungsnummer liefert, verfolgen Sie die Zustellung in der Sendungsverfolgung der Post.",
     steps: [
       {
         title: "Brief digital erstellen",
@@ -90,11 +94,11 @@ export const DE_LANDING_PAGES: LandingPage[] = [
       },
       {
         title: "Druck und Übergabe",
-        text: "episto übermittelt den Brief der Schweizer Post, die ihn als eingeschriebene Sendung druckt und zustellt.",
+        text: "episto übermittelt den Brief an ePost, die ihn druckt und als Einschreiben der Schweizerischen Post übergibt.",
       },
       {
-        title: "Zustellung nachverfolgen",
-        text: "Zu einem Einschreiben gehört ein Nachweis über die Aufgabe und Zustellung, sodass Sie den Versand belegen können.",
+        title: "Zustellung verfolgen",
+        text: "Sie erhalten die Sendungsnummer der Post, sobald ePost sie liefert, und den Versandnachweis von episto. Den Zustellstatus zeigt die Sendungsverfolgung der Post.",
       },
     ],
     checklist: [
@@ -118,17 +122,17 @@ export const DE_LANDING_PAGES: LandingPage[] = [
       {
         question: "Kann ich ein Einschreiben versenden, ohne zur Post zu gehen?",
         answer:
-          "Ja. Sie schreiben den Brief online, und episto übermittelt ihn der Schweizer Post, die ihn als Einschreiben druckt und zustellt. Ein Gang zur Poststelle ist nicht nötig.",
+          "Ja. Sie schreiben den Brief online, episto übermittelt ihn an ePost, die ihn druckt und als Einschreiben der Schweizerischen Post übergibt. Ein Gang zur Poststelle ist nicht nötig.",
       },
       {
-        question: "Erhalte ich einen Zustellnachweis?",
+        question: "Wie belege ich Versand und Zustellung?",
         answer:
-          "Ja. Ein Einschreiben umfasst einen Nachweis über Aufgabe und Zustellung, den Sie zur Sicherheit aufbewahren können.",
+          "Von episto erhalten Sie den Versandnachweis mit dem Übermittlungsdatum und die Sendungsnummer der Post. Ob und wann der Brief zugestellt wurde, zeigt die Sendungsverfolgung der Post; episto selbst bestätigt keine Zustellung.",
       },
       {
         question: "Brauche ich ein Konto?",
         answer:
-          "Nein. Sie können als Gast starten, den Brief prüfen und erst bei Versand bezahlen.",
+          "Nein. Sie können als Gast starten, den Brief prüfen und erst danach bezahlen.",
       },
       {
         question: "Was kostet ein Einschreiben?",
@@ -147,7 +151,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
       "Grundversicherung bis 30. November kündigen und die Kasse wechseln. episto schreibt und versendet Ihre Kündigung – auf Wunsch als Einschreiben.",
     h1: "Krankenkasse kündigen und wechseln – fristgerecht zum Jahresende",
     quickAnswer:
-      "Um Ihre Grundversicherung zu kündigen, senden Sie der Krankenkasse eine schriftliche Kündigung, die bis am 30. November bei ihr eintrifft; die Versicherung endet dann per 31. Dezember. Melden Sie sich gleichzeitig bei einer neuen Grundversicherung an – dort besteht Aufnahmepflicht. Ein Einschreiben sichert den Nachweis.",
+      "Nach der Mitteilung der neuen Prämie können Sie die Grundversicherung wechseln: Ihre schriftliche Kündigung muss bis am 30. November bei der Krankenkasse eintreffen, die Versicherung endet dann per 31. Dezember (Art. 7 Abs. 2 KVG). Melden Sie sich gleichzeitig bei einer neuen Grundversicherung an; sie muss Sie aufnehmen. Ein Einschreiben gibt Ihnen eine Sendungsnummer der Post.",
     steps: [
       {
         title: "Neue Kasse zeitgleich wählen",
@@ -176,7 +180,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
     notes: [
       {
         title: "Frist: 30. November",
-        body: "Die Kündigung der Grundversicherung muss bis am 30. November bei der Krankenkasse eingetroffen sein. Massgebend ist der Eingang, nicht der Poststempel – versenden Sie deshalb rechtzeitig, idealerweise bis Mitte November.",
+        body: "Nach der Mitteilung der neuen Prämie muss die Kündigung der Grundversicherung bis am 30. November bei der Krankenkasse eingetroffen sein (Art. 7 Abs. 2 KVG). Massgebend ist der Eingang, nicht der Poststempel; versenden Sie deshalb rechtzeitig, idealerweise bis Mitte November. Ohne Prämienänderung gilt eine Frist von drei Monaten auf Ende Juni oder Ende Dezember (Art. 7 Abs. 1 KVG).",
       },
       {
         title: "Gleichzeitig anmelden – nicht auf Bestätigung warten",
@@ -187,7 +191,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
       {
         question: "Bis wann muss ich die Krankenkasse kündigen?",
         answer:
-          "Die Kündigung muss bis am 30. November bei der Kasse eintreffen; die Versicherung endet dann per 31. Dezember. Massgebend ist der Eingang, nicht der Poststempel. Melden Sie sich gleichzeitig bei der neuen Kasse an.",
+          "Nach der Mitteilung der neuen Prämie muss die Kündigung bis am 30. November bei der Kasse eintreffen; die Versicherung endet dann per 31. Dezember (Art. 7 Abs. 2 KVG). Massgebend ist der Eingang, nicht der Poststempel. Melden Sie sich gleichzeitig bei der neuen Kasse an.",
       },
       {
         question: "Muss ich per Einschreiben kündigen?",
@@ -197,12 +201,12 @@ export const DE_LANDING_PAGES: LandingPage[] = [
       {
         question: "Kann ich unterjährig wechseln?",
         answer:
-          "Ein Wechsel der Grundversicherung ist in der Regel auf Ende Jahr möglich. Unter bestimmten Voraussetzungen, etwa bei einer Prämienerhöhung, bestehen zusätzliche Kündigungsmöglichkeiten.",
+          "Ohne Prämienänderung können Sie mit einer Frist von drei Monaten auf Ende Juni oder Ende Dezember wechseln (Art. 7 Abs. 1 KVG). Für besondere Versicherungsformen, etwa mit Wahlfranchise, können abweichende Regeln gelten; prüfen Sie Ihre Police.",
       },
       {
         question: "Schreibt episto die Kündigung für mich?",
         answer:
-          "Ja. Sie geben Ihre Angaben ein, episto formuliert die Kündigung und versendet sie – auf Wunsch als Einschreiben mit Zustellnachweis.",
+          "Ja. Sie geben Ihre Angaben ein, episto formuliert die Kündigung und versendet sie, auf Wunsch als Einschreiben mit Sendungsnummer der Post.",
       },
     ],
     related: ["versicherung-kuendigen", "abo-kuendigen", "einschreiben-online"],
@@ -323,12 +327,12 @@ export const DE_LANDING_PAGES: LandingPage[] = [
       {
         question: "Wie muss ich meinen Arbeitsvertrag kündigen?",
         answer:
-          "Kündigen Sie eindeutig und rechtzeitig auf den vertraglich zulässigen Termin. Eine schriftliche, unterschriebene Kündigung mit Zustellnachweis ist besonders sinnvoll, wenn der Vertrag Schriftform verlangt.",
+          "Kündigen Sie eindeutig und rechtzeitig auf den vertraglich zulässigen Termin. Verlangt der Vertrag Schriftform, ist eine eigenhändig unterschriebene Kündigung sinnvoll, deren Zugang Sie belegen können.",
       },
       {
         question: "Welche Kündigungsfrist gilt für meinen Job?",
         answer:
-          "Prüfen Sie zuerst Arbeitsvertrag, Personalreglement und GAV. Fehlt eine abweichende Regel, richtet sich die Frist in der Regel nach Probezeit und Dauer des Arbeitsverhältnisses.",
+          "Prüfen Sie zuerst Arbeitsvertrag, Personalreglement und GAV. Fehlt eine abweichende Regel, gilt nach der Probezeit im ersten Dienstjahr ein Monat, im zweiten bis neunten Dienstjahr zwei Monate und danach drei Monate, jeweils auf Ende eines Monats (Art. 335c OR).",
       },
       {
         question: "Muss ich meine Eigenkündigung begründen?",
@@ -351,7 +355,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
       "Zusatz-, Hausrat- oder Haftpflichtversicherung korrekt kündigen: Police, Frist und Versicherungsjahr prüfen. episto schreibt und versendet den Brief sicher.",
     h1: "Versicherung kündigen: Police fristgerecht beenden",
     quickAnswer:
-      "Wenn Sie eine Versicherung kündigen, prüfen Sie Police und Versicherungsbedingungen auf Laufzeit, Kündigungsfrist und Ende des Versicherungsjahres. Nennen Sie Policennummer und gewünschten Termin und lassen Sie sich die Auflösung bestätigen. Bei einem Wechsel sollte die neue Deckung vorher gesichert sein. episto formuliert Ihre Kündigung und versendet sie nachweisbar.",
+      "Wenn Sie eine Versicherung kündigen, prüfen Sie Police und Versicherungsbedingungen auf Laufzeit, Kündigungsfrist und Ende des Versicherungsjahres. Nennen Sie Policennummer und gewünschten Termin und lassen Sie sich die Auflösung bestätigen. Bei einem Wechsel sollte die neue Deckung vorher gesichert sein. episto formuliert Ihre Kündigung und versendet sie, auf Wunsch als Einschreiben.",
     steps: [
       {
         title: "Police und Bedingungen lesen",
@@ -380,7 +384,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
     notes: [
       {
         title: "Versicherungsjahr ist nicht immer Kalenderjahr",
-        body: "Das Vertragsende kann von Police zu Police variieren. Prüfen Sie deshalb das konkrete Versicherungsjahr und die Kündigungsfrist statt pauschal vom 31. Dezember auszugehen.",
+        body: "Das Vertragsende kann von Police zu Police variieren. Prüfen Sie deshalb das konkrete Versicherungsjahr und die Kündigungsfrist statt pauschal vom 31. Dezember auszugehen. Von Gesetzes wegen ist ein Vertrag in der Regel auf Ende des dritten oder jedes folgenden Jahres mit drei Monaten Frist kündbar; die Police kann eine frühere Kündigung erlauben (Art. 35a VVG).",
       },
       {
         title: "Zusatz- und Grundversicherung trennen",
@@ -487,7 +491,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
       "Fitnessabo korrekt kündigen: Laufzeit, Verlängerung, Frist und Sonderfälle prüfen. episto formuliert und versendet Ihre Kündigung sicher und bequem per Post.",
     h1: "Fitnessabo kündigen: Mitgliedschaft fristgerecht beenden",
     quickAnswer:
-      "Wenn Sie ein Fitnessabo kündigen, prüfen Sie Vertrag und AGB auf Mindestlaufzeit, automatische Verlängerung, Kündigungsfrist und verlangte Form. Nennen Sie Mitgliedsnummer und gewünschten Endtermin. Krankheit oder Umzug führen nicht automatisch zur Vertragsauflösung; oft gelten besondere Bedingungen. episto formuliert Ihre Kündigung und versendet sie nachweisbar.",
+      "Wenn Sie ein Fitnessabo kündigen, prüfen Sie Vertrag und AGB auf Mindestlaufzeit, automatische Verlängerung, Kündigungsfrist und verlangte Form. Nennen Sie Mitgliedsnummer und gewünschten Endtermin. Krankheit oder Umzug führen nicht automatisch zur Vertragsauflösung; oft gelten besondere Bedingungen. episto formuliert Ihre Kündigung und versendet sie, auf Wunsch als Einschreiben.",
     steps: [
       {
         title: "Laufzeit und Frist prüfen",
@@ -623,7 +627,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
       "Eine klare Mahnung mit Rechnungsbezug, offenem Betrag und neuer Zahlungsfrist schreiben. episto formuliert und versendet Ihren Brief – auch als Einschreiben.",
     h1: "Mahnung schreiben: offene Zahlung professionell einfordern",
     quickAnswer:
-      "Wenn Sie eine Mahnung schreiben, nennen Sie Rechnung, offenen Betrag, ursprüngliche Fälligkeit und eine neue angemessene Zahlungsfrist. Formulieren Sie sachlich, geben Sie die Zahlungsverbindung an und kündigen Sie weitere Schritte nur an, wenn Sie diese prüfen und umsetzen wollen. episto erstellt Ihre Mahnung und versendet sie nachweisbar.",
+      "Wenn Sie eine Mahnung schreiben, nennen Sie Rechnung, offenen Betrag, ursprüngliche Fälligkeit und eine neue angemessene Zahlungsfrist. Formulieren Sie sachlich, geben Sie die Zahlungsverbindung an und kündigen Sie weitere Schritte nur an, wenn Sie diese prüfen und umsetzen wollen. episto erstellt Ihre Mahnung und versendet sie, auf Wunsch als Einschreiben.",
     steps: [
       {
         title: "Forderung kontrollieren",
@@ -652,11 +656,11 @@ export const DE_LANDING_PAGES: LandingPage[] = [
     notes: [
       {
         title: "Verzug hängt von der Fälligkeit ab",
-        body: "Ob eine Mahnung nötig ist, um die zahlungspflichtige Person in Verzug zu setzen, hängt unter anderem davon ab, ob ein bestimmter Zahlungstermin vereinbart war. Prüfen Sie den Einzelfall.",
+        body: "Eine fällige Forderung setzt die Schuldnerin oder den Schuldner grundsätzlich erst mit der Mahnung in Verzug. War ein bestimmter Verfalltag vereinbart, tritt der Verzug bereits mit Ablauf dieses Tages ein (Art. 102 OR). Prüfen Sie den Einzelfall.",
       },
       {
         title: "Gebühren und Zinsen nicht pauschal erfinden",
-        body: "Mahngebühren sollten vertraglich vereinbart und angemessen sein. Verzugszins und weitere Kosten hängen von Vereinbarung und Rechtslage ab; führen Sie nur nachvollziehbare Beträge auf.",
+        body: "Mahngebühren sollten vertraglich vereinbart und angemessen sein. Bei Zahlungsverzug beträgt der gesetzliche Verzugszins 5 Prozent pro Jahr, sofern vertraglich nicht mehr vereinbart ist (Art. 104 OR). Führen Sie nur nachvollziehbare Beträge auf.",
       },
     ],
     faqs: [
@@ -792,7 +796,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
       },
       {
         title: "Antwort- und Schlichtungsfristen beachten",
-        body: "Die Vermieterschaft muss in der Regel innert 30 Tagen antworten. Bei Ablehnung oder ausbleibender Antwort gelten kurze Fristen für den Gang an die Schlichtungsbehörde; prüfen Sie diese umgehend.",
+        body: "Die Vermieterschaft muss innert 30 Tagen Stellung nehmen. Lehnt sie ganz oder teilweise ab oder antwortet sie nicht fristgemäss, können Sie innert 30 Tagen die Schlichtungsbehörde anrufen (Art. 270a Abs. 2 OR).",
       },
     ],
     faqs: [
@@ -915,7 +919,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
       },
       {
         title: "Druck und Versand übergeben",
-        text: "episto übermittelt Ihr Schreiben der Schweizer Post, die es druckt, kuvertiert und zustellt. Sie müssen weder drucken noch zur Poststelle gehen.",
+        text: "episto übermittelt Ihr Schreiben an ePost, die es druckt, kuvertiert und der Schweizerischen Post zur Zustellung übergibt. Sie müssen weder drucken noch zur Poststelle gehen.",
       },
     ],
     checklist: [
@@ -928,7 +932,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
     notes: [
       {
         title: "Einschreiben bei wichtigen Fristen",
-        body: "Für Kündigungen, Einsprachen oder andere wichtige Erklärungen ist ein Einschreiben häufig sinnvoll. Es dokumentiert Aufgabe und Zustellung besser als ein Standardbrief.",
+        body: "Für Kündigungen, Einsprachen oder andere wichtige Erklärungen ist ein Einschreiben häufig sinnvoll. Anders als beim Standardbrief erhalten Sie eine Sendungsnummer, mit der die Post den Zustellstatus zeigt.",
       },
       {
         title: "Adresse vor Freigabe prüfen",
@@ -939,17 +943,17 @@ export const DE_LANDING_PAGES: LandingPage[] = [
       {
         question: "Wie kann ich einen Brief online versenden?",
         answer:
-          "Sie geben Inhalt und Adresse digital ein, prüfen den fertigen Brief und wählen die Versandart. episto übernimmt Druck, Kuvertierung und Übergabe an die Schweizer Post.",
+          "Sie geben Inhalt und Adresse digital ein, prüfen den fertigen Brief und wählen die Versandart. ePost übernimmt im Auftrag von episto Druck, Kuvertierung und Übergabe an die Schweizerische Post.",
       },
       {
         question: "Brauche ich dafür einen Drucker oder Briefmarken?",
         answer:
-          "Nein. Sie erstellen und bezahlen den Brief online; episto kümmert sich um Papier, Druck, Couvert, Frankierung und Postaufgabe.",
+          "Nein. Sie erstellen und bezahlen den Brief online; ePost übernimmt im Auftrag von episto Papier, Druck, Couvert, Frankierung und Postaufgabe.",
       },
       {
         question: "Kann ich den Brief als Einschreiben senden?",
         answer:
-          "Ja. Wählen Sie vor der Zahlung die Option «Einschreiben», wenn Sie einen Nachweis über Aufgabe und Zustellung benötigen.",
+          "Ja. Wählen Sie vor der Zahlung die Option «Einschreiben», wenn Sie eine Sendungsnummer der Post möchten, mit der Sie die Zustellung verfolgen.",
       },
       {
         question: "Kann ich Beilagen mitversenden?",
@@ -996,11 +1000,11 @@ export const DE_LANDING_PAGES: LandingPage[] = [
     notes: [
       {
         title: "Nur vereinbarte Nebenkosten separat",
-        body: "Nebenkosten müssen im Mietvertrag grundsätzlich konkret vereinbart sein, damit sie zusätzlich zum Nettomietzins verlangt werden können. Allgemeine Sammelbegriffe können Fragen aufwerfen.",
+        body: "Nebenkosten müssen Sie nur bezahlen, wenn Sie dies mit der Vermieterschaft besonders vereinbart haben (Art. 257a Abs. 2 OR). Allgemeine Sammelbegriffe im Mietvertrag können Fragen aufwerfen.",
       },
       {
         title: "Belegeinsicht schafft Klarheit",
-        body: "Mietende können in der Regel Einsicht in die der Abrechnung zugrunde liegenden Belege verlangen. Stellen Sie die Anfrage zeitnah und nennen Sie die unklaren Positionen.",
+        body: "Die Vermieterschaft muss Ihnen auf Verlangen Einsicht in die Belege gewähren (Art. 257b Abs. 2 OR). Stellen Sie die Anfrage zeitnah und nennen Sie die unklaren Positionen.",
       },
     ],
     faqs: [
@@ -1012,7 +1016,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
       {
         question: "Darf ich Belege zur Nebenkostenabrechnung einsehen?",
         answer:
-          "Ja, Mietende können in der Regel Einsicht in die zugrunde liegenden Belege verlangen. Vereinbaren Sie mit Vermieterschaft oder Verwaltung, wie und wo die Einsicht erfolgt.",
+          "Ja. Die Vermieterschaft muss auf Verlangen Einsicht in die Belege gewähren (Art. 257b Abs. 2 OR). Vereinbaren Sie, wie und wo die Einsicht erfolgt.",
       },
       {
         question: "Welche Nebenkosten darf die Vermieterschaft verrechnen?",
@@ -1051,7 +1055,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
       },
       {
         title: "Fristgerecht einreichen",
-        text: "Versenden Sie den Rechtsvorschlag so, dass er das Betreibungsamt innert Frist erreicht – am besten als Einschreiben. Bewahren Sie den Versandbeleg auf.",
+        text: "Der Rechtsvorschlag muss spätestens am letzten Tag der Frist beim Betreibungsamt eingehen oder der Schweizerischen Post übergeben sein, am besten als Einschreiben. Über episto erfolgt die Übergabe an die Post frühestens einen Tag nach der Zahlung; bei knapper Frist erklären Sie den Rechtsvorschlag direkt beim Betreibungsamt.",
       },
     ],
     checklist: [
@@ -1080,7 +1084,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
       {
         question: "Wie lange habe ich Zeit?",
         answer:
-          "Die Frist beträgt 10 Tage ab Zustellung des Zahlungsbefehls. Massgebend ist der Eingang beim Betreibungsamt, nicht das Datum Ihres Briefs.",
+          "Die Frist beträgt 10 Tage ab Zustellung des Zahlungsbefehls (Art. 74 SchKG). Sie ist eingehalten, wenn Ihr Schreiben spätestens am letzten Tag beim Betreibungsamt eingeht oder der Schweizerischen Post übergeben wird (Art. 31 SchKG mit Art. 143 ZPO). Über episto ist die Übergabe an die Post frühestens einen Tag nach der Zahlung möglich.",
       },
       {
         question: "Muss ich den Rechtsvorschlag begründen?",
@@ -1200,7 +1204,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
     notes: [
       {
         title: "Anspruch auf ein wahres, wohlwollendes Zeugnis (Art. 330a OR)",
-        body: "Sie haben Anspruch auf ein Zeugnis über Art und Dauer des Arbeitsverhältnisses und auf Wunsch über Leistung und Verhalten. Es muss wahr und wohlwollend sein; unklare oder abwertende Codes sind unzulässig.",
+        body: "Sie können jederzeit ein Zeugnis über Art und Dauer des Arbeitsverhältnisses sowie über Leistung und Verhalten verlangen; auf Ihren Wunsch beschränkt es sich auf Art und Dauer (Art. 330a OR). Nach der Rechtsprechung muss es wahr und wohlwollend formuliert sein; versteckte Abwertungen sind unzulässig.",
       },
       {
         title: "Nicht zu lange warten",
@@ -1216,7 +1220,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
       {
         question: "Worauf habe ich Anspruch?",
         answer:
-          "Auf ein wahres und wohlwollendes Zeugnis über Art und Dauer der Anstellung sowie – auf Wunsch – über Leistung und Verhalten. Versteckte Abwertungen sind nicht zulässig.",
+          "Auf ein Zeugnis über Art und Dauer der Anstellung sowie über Leistung und Verhalten; auf Wunsch nur über Art und Dauer (Art. 330a OR). Es muss wahr und wohlwollend sein; versteckte Abwertungen sind nicht zulässig.",
       },
       {
         question: "Bis wann kann ich eine Korrektur verlangen?",

@@ -46,12 +46,6 @@
     "heroCta": "Rédiger votre courrier",
     "faqCta": "FAQ",
     "howItWorksTitle": "Comment cela fonctionne",
-    "step1Title": "Rédiger",
-    "step1Desc": "Expliquez votre situation. Nous la transformons en projet de courrier correctement structuré.",
-    "step2Title": "Relire",
-    "step2Desc": "Relisez la formulation et les détails. Vous pouvez tout modifier avant l’envoi.",
-    "step3Title": "Envoyer",
-    "step3Desc": "Payez en toute sécurité. Nous préparons le PDF final et soumettons votre commande au traitement postal.",
     "useCasesTitle": "Pour chaque courrier important",
     "useCaseCancel": "Résilier un abonnement",
     "useCaseLease": "Mettre fin à un bail",
@@ -87,7 +81,7 @@
       "hero": {
         "badge": "Pensé pour les courriers importants",
         "title": "Envoyez des lettres formelles sans passer à la poste",
-        "subtitle": "Vous écrivez en ligne — nous transmettons la lettre à la Poste suisse, qui l’imprime et la distribue. Sans imprimante, sans timbres.",
+        "subtitle": "Vous écrivez en ligne — nous transmettons la lettre à ePost, qui l’imprime et la remet à la Poste suisse pour distribution. Sans imprimante, sans timbres.",
         "primaryCta": "Rédiger votre courrier",
         "secondaryCta": "Voir comment cela fonctionne",
         "proof": {
@@ -100,7 +94,7 @@
           "review": "Relisez le projet",
           "send": "Envoyez quand tout vous convient"
         },
-        "priceReassurance": "envoi inclus, payez seulement à l’envoi"
+        "priceReassurance": "affranchissement inclus, total exact avant le paiement"
       },
       "trustStrip": {
         "postal": "Sans poste, imprimante ni timbres",
@@ -123,7 +117,7 @@
           },
           "send": {
             "title": "Envoyez quand tout vous convient",
-            "body": "Validez le montant, payez en toute sécurité, puis nous transmettons votre courrier à la Poste suisse."
+            "body": "Vérifiez le total et payez en toute sécurité. Nous transmettons votre courrier à ePost, qui l’imprime et le remet à la Poste suisse."
           }
         }
       },
@@ -166,49 +160,8 @@
           "title": "Écrire à une autorité",
           "description": "Préparez un courrier officiel, structuré, respectueux et complet dès la première version."
         }
-      },
-      "journey": {
-        "eyebrow": "Du brouillon à la boîte aux lettres",
-        "title": "Nous nous occupons de l’envoi",
-        "intro": "Après votre validation, nous transmettons la lettre à la Poste suisse. Elle l’imprime, la met sous pli et la distribue en Suisse.",
-        "steps": {
-          "draft": {
-            "title": "Vous validez",
-            "body": "Vérifiez le brouillon et validez-le."
-          },
-          "printed": {
-            "title": "Imprimé en Suisse",
-            "body": "La Poste suisse imprime votre lettre et la met sous pli."
-          },
-          "sent": {
-            "title": "Expédié par la Poste",
-            "body": "En courrier A ou recommandé avec suivi."
-          },
-          "delivered": {
-            "title": "Dans la boîte aux lettres",
-            "body": "Distribué au destinataire, sans passer à la poste."
-          }
-        }
       }
     }
-  },
-  "howItWorks": {
-    "title": "Comment fonctionne episto",
-    "subtitle": "Trois étapes claires pour préparer et envoyer un courrier professionnel.",
-    "stepLabel": "Étape {number}",
-    "step1Detail": "Indiquez le type de courrier dont vous avez besoin. Nous vous guidons dans la structure et préparons un courrier formel au format suisse approprié.",
-    "step2Detail": "Relisez chaque partie de votre courrier. Modifiez l’expéditeur, le destinataire, le texte et les pièces jointes. Ajoutez votre signature si nécessaire.",
-    "step3Detail": "Choisissez un envoi standard ou un pli recommandé. Payez en toute sécurité par carte ou TWINT. Nous préparons le PDF final pour la soumission postale. L’impression et la remise à La Poste demandent au minimum un jour, au plus tôt.",
-    "faqTitle": "Questions fréquentes",
-    "faq1q": "Combien de temps prend l’acheminement ?",
-    "faq1a": "Il faut compter au minimum un jour, au plus tôt, avant l’impression du PDF et sa remise à La Poste. Ensuite, le délai dépend de La Poste et du type d’envoi choisi.",
-    "faq2q": "Puis-je suivre mon courrier ?",
-    "faq2a": "Les plis recommandés incluent généralement un suivi de La Poste. Les envois standard n’en ont pas. Si un suivi est disponible, nous affichons le numéro après acceptation pour l’envoi, puis vous suivez l’acheminement auprès de La Poste.",
-    "faq3q": "Ai-je besoin d’un compte ?",
-    "faq3a": "Non. Vous pouvez rédiger et envoyer un courrier en tant qu’invité. Si vous quittez avant le paiement, nous vous donnons un lien sécurisé pour reprendre votre brouillon.",
-    "faq4q": "Quand mon paiement est-il réellement débité ?",
-    "faq4a": "Seulement après que le prestataire postal a accepté votre courrier pour l’envoi. Si le courrier est rejeté avant cela, vous n’êtes pas débité.",
-    "cta": "Rédiger votre courrier"
   },
   "pricing": {
     "title": "Des tarifs simples et honnêtes",
@@ -622,7 +575,7 @@
     "logisticsSubtitle": "Envoi et signature",
     "deliveryMethodLabel": "Mode d’envoi",
     "registeredMail": "Pli recommandé",
-    "registeredMailDesc": "Preuve postale de remise. Recommandé.",
+    "registeredMailDesc": "Avec numéro de suivi de la Poste. Conseillé en cas de délai.",
     "standardMail": "Envoi standard",
     "standardMailDesc": "Rapide, sans suivi.",
     "attachmentsLabel": "Pièces jointes",
@@ -1080,7 +1033,9 @@
       "whenRequired": {
         "title": "Quand vérifier avant l’envoi",
         "intro": "Certaines démarches peuvent avoir des exigences de forme fixées par la loi, un contrat ou le destinataire. episto ne détermine pas ces exigences à votre place.",
-        "disclaimer": "Pour les contrats, démarches officielles ou litiges soumis à délai, confirmez le format de signature requis auprès du destinataire ou d’un juriste avant l’envoi."
+        "disclaimer": "Pour les contrats, démarches officielles ou litiges soumis à délai, confirmez le format de signature requis auprès du destinataire ou d’un juriste avant l’envoi.",
+        "writtenForm": "Lorsque la loi ou un contrat exige la forme écrite, par exemple pour résilier le bail d’un logement (art. 266l CO), la signature doit en principe être écrite à la main (art. 14 CO). Une signature dactylographiée ou dessinée imprimée sur la lettre n’est pas une signature manuscrite. Dans ces cas, vérifiez avant l’envoi si le destinataire accepte le courrier sous cette forme, ou envoyez une lettre que vous signez vous-même à la main.",
+        "writtenFormSource": "Art. 14 CO sur Fedlex"
       },
       "contact": {
         "title": "Questions",
@@ -1256,17 +1211,9 @@
     "subtitle": "Réponses et contact",
     "faqTitle": "Questions fréquentes",
     "faq1q": "Comment rédiger un courrier ?",
-    "faq1a": "Cliquez sur « Rédiger votre courrier », décrivez votre situation, puis relisez le projet étape par étape avant le paiement. Vous pouvez modifier le texte jusqu’à ce que le courrier soit soumis à l’envoi.",
-    "faq2q": "Quand mon courrier est-il réellement envoyé ?",
-    "faq2a": "Après le paiement, nous préparons le PDF final et soumettons la commande dans le flux du prestataire. L’impression et la remise à La Poste demandent au minimum un jour, au plus tôt. L’acceptation pour l’envoi signifie la remise à La Poste, pas la distribution au destinataire.",
-    "faq3q": "Puis-je suivre mon courrier ?",
-    "faq3a": "Seulement si La Poste fournit un suivi pour cet envoi, ce qui est généralement le cas pour les plis recommandés. Si un suivi est disponible, nous l’affichons après acceptation pour l’envoi, puis vous suivez l’acheminement via La Poste.",
-    "faq4q": "Qui est responsable après l’acceptation par La Poste ?",
-    "faq4a": "Après la prise en charge par La Poste, celle-ci gère l’impression, le transport, le suivi et la distribution. Si un suivi est disponible, il faut vous référer au suivi de La Poste. Nous ne maîtrisons pas les retards ni les problèmes de distribution après la remise.",
-    "faq5q": "Quand mon paiement est-il réellement débité ?",
-    "faq5a": "Nous ne débitons le paiement qu’après que le prestataire postal a accepté votre courrier pour l’envoi. Si la soumission est rejetée avant cette acceptation, vous n’êtes pas débité.",
+    "faq1a": "Cliquez sur « Rédiger votre courrier », décrivez votre situation, puis relisez le projet étape par étape avant le paiement. Vous pouvez modifier le texte jusqu’au paiement.",
     "faq6q": "Puis-je obtenir un remboursement ?",
-    "faq6a": "Oui, si le problème provient de notre service avant ou pendant la soumission à l’envoi. Une fois que La Poste a accepté le courrier, il n’y a pas de remboursement pour un changement d’avis ni pour des problèmes postaux après la remise. Tout remboursement approuvé est retourné sur le moyen de paiement d’origine.",
+    "faq6a": "Si ePost n’accepte pas la lettre, le montant est remboursé automatiquement. Si notre service a causé un autre problème avant la remise, nous pouvons fournir à nouveau la prestation ou rembourser le montant. Une fois la lettre acceptée par ePost, il n’y a pas de remboursement pour un changement d’avis ni pour des problèmes postaux après la remise. Les remboursements sont versés sur le moyen de paiement d’origine.",
     "faq7q": "Que couvre le prix ?",
     "faq7a": "Le prix couvre un courrier : aide à la rédaction, création du PDF final, impression côté prestataire et frais d’envoi postal pour cette commande, traitement de la soumission à l’envoi et paiement. La tarification est par courrier et chaque commande est facturée séparément.",
     "faq8q": "Puis-je modifier ou annuler après le paiement ?",
@@ -1286,6 +1233,73 @@
     "contactDescription": "Si votre question ne trouve pas de réponse ci-dessus, contactez-nous.",
     "contactEmailLabel": "E-mail",
     "contactEmail": "contact@episto.ch",
-    "contactResponseTime": "Nous vous répondons en principe dans un délai d’un jour ouvrable."
+    "contactResponseTime": "Nous vous répondons en principe dans un délai d’un jour ouvrable.",
+    "signatureTitle": "Signature sur la lettre",
+    "signatureBody": "episto place une signature dactylographiée ou dessinée sur la lettre imprimée. La page sur les options de signature explique quand cela suffit et quand une signature manuscrite peut être exigée.",
+    "signatureLink": "Voir les options de signature"
+  },
+  "letterJourney": {
+    "eyebrow": "Du brouillon à la boîte aux lettres",
+    "title": "Comment votre lettre est envoyée",
+    "intro": "Ce qui se passe après la rédaction, étape par étape, et ce que vous recevez à chaque étape.",
+    "steps": {
+      "draft": {
+        "title": "Vous rédigez le projet",
+        "body": "Vous décrivez votre situation. episto propose une lettre que vous modifiez librement."
+      },
+      "review": {
+        "title": "Vous vérifiez la lettre",
+        "body": "Vous vérifiez le texte, les adresses et les annexes dans l’aperçu, puis choisissez une signature dactylographiée ou dessinée et une lettre standard ou un recommandé. Lorsque vous passez au paiement, episto fige cette version et en crée le PDF destiné à l’envoi ; le prix exact en découle."
+      },
+      "pay": {
+        "title": "Vous payez",
+        "body": "Vous voyez le prix total, affranchissement compris, et payez par carte, TWINT ou un wallet pris en charge. Le paiement est débité lors de la validation. Si ePost n’accepte pas la lettre, le montant est remboursé automatiquement."
+      },
+      "submit": {
+        "title": "Nous transmettons la lettre à ePost",
+        "body": "Après le paiement, episto transmet le PDF via l’interface d’ePost (KLARA). Vous recevez un e-mail dès que la lettre est transmise."
+      },
+      "accepted": {
+        "title": "ePost l’imprime et la dépose",
+        "body": "Dès qu’ePost accepte la lettre, vous recevez un e-mail avec la référence ePost et le justificatif d’envoi d’episto (PDF). ePost imprime la lettre, la met sous enveloppe et la remet à la Poste suisse. Il faut au moins un jour."
+      },
+      "delivery": {
+        "title": "La Poste la distribue",
+        "body": "La Poste suisse distribue la lettre en Suisse. episto ne reçoit aucune confirmation de distribution et ne promet ni date de distribution ni respect d’un délai."
+      }
+    },
+    "evidenceTitle": "Ce que vous recevez comme justificatif",
+    "evidence": {
+      "standard": {
+        "title": "Lettre standard",
+        "body": "Une référence ePost et le justificatif d’envoi d’episto avec la date de transmission. Les lettres standard n’ont pas de suivi."
+      },
+      "registered": {
+        "title": "Recommandé",
+        "body": "En plus, le numéro de suivi de la Poste dès qu’ePost le fournit, avec un lien vers le suivi des envois de la Poste."
+      },
+      "delivery": {
+        "title": "Distribution",
+        "body": "Seule la Poste indique si et quand la lettre a été distribuée, pour un recommandé dans son suivi des envois. Le justificatif d’envoi d’episto atteste la transmission et le contenu, pas la distribution."
+      }
+    },
+    "faq": {
+      "paymentTiming": {
+        "question": "Quand mon paiement est-il réellement débité ?",
+        "answer": "Lorsque vous validez le paiement au checkout. Si ePost n’accepte pas la lettre, le montant total est remboursé automatiquement sur le moyen de paiement utilisé."
+      },
+      "dispatchTiming": {
+        "question": "Quand mon courrier est-il réellement envoyé ?",
+        "answer": "Après le paiement, episto transmet la lettre à ePost. L’impression et la remise à la Poste suisse prennent au moins un jour ; la distribution dépend ensuite de la Poste et du mode d’envoi. L’acceptation par ePost signifie que la lettre a été prise en charge pour l’impression et l’envoi, pas qu’elle a été distribuée."
+      },
+      "tracking": {
+        "question": "Puis-je suivre mon courrier ?",
+        "answer": "Uniquement pour un recommandé : vous recevez le numéro de suivi de la Poste par e-mail dès qu’ePost le fournit, et vous suivez la distribution dans le suivi des envois de la Poste. Les lettres standard ont une référence ePost, mais pas de suivi."
+      },
+      "postHandoff": {
+        "question": "Qui imprime, envoie et distribue ma lettre ?",
+        "answer": "ePost (KLARA) imprime la lettre, la met sous enveloppe et la remet à la Poste suisse, qui la distribue. episto n’exploite ni imprimerie ni distribution propres. Après la remise, les retards, retours et problèmes de distribution relèvent de la Poste."
+      }
+    }
   }
 }

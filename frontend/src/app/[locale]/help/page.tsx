@@ -2,7 +2,9 @@ import { getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
 import { ChevronDown } from "lucide-react";
 import { JsonLd } from "@/components/marketing/JsonLd";
+import { Link } from "@/i18n/navigation";
 import { HelpPageCta } from "@/components/marketing/HelpPageCta";
+import { LetterJourney } from "@/components/marketing/LetterJourney";
 import { MarketingLayout } from "@/components/marketing/MarketingLayout";
 import { buildHelpFaqs } from "@/components/marketing/faq-content";
 import { MarketingSection } from "@/components/marketing/primitives";
@@ -37,8 +39,9 @@ export default async function HelpPage({
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "help" });
   const tm = await getTranslations({ locale, namespace: "marketing" });
+  const tRoot = await getTranslations({ locale });
 
-  const faqs = buildHelpFaqs(t);
+  const faqs = buildHelpFaqs((key) => tRoot(key));
 
   return (
     <>
@@ -86,6 +89,27 @@ export default async function HelpPage({
                 </details>
               ))}
             </div>
+          </div>
+        </MarketingSection>
+
+        <LetterJourney muted />
+
+        <MarketingSection spacing="compact">
+          <div className="hairline max-w-2xl border-t pt-8">
+            <MarketingHeading
+              as="h2"
+              className="text-lg font-semibold tracking-[-0.02em] sm:text-xl"
+            >
+              {t("signatureTitle")}
+            </MarketingHeading>
+            <MarketingBody tone="muted" className="mt-2 text-sm leading-relaxed">
+              {t("signatureBody")}
+            </MarketingBody>
+            <p className="mt-3 text-sm">
+              <Link href="/signature-requirements" className="underline underline-offset-4">
+                {t("signatureLink")}
+              </Link>
+            </p>
           </div>
         </MarketingSection>
 

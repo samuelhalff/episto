@@ -16,7 +16,8 @@ export function PricingBreakdownSection({
   initialPricing?: PublicPricingResponse | null | undefined;
 }) {
   const t = useTranslations("pricing");
-  const helpT = useTranslations("help");
+  // Root translator: journey FAQs live in the shared `letterJourney` namespace.
+  const faqT = useTranslations();
   const pricing = usePricing({ initialData: initialPricing });
   const standard = pricing.data?.standard ?? null;
   const registered = pricing.data?.registered ?? null;
@@ -25,7 +26,7 @@ export function PricingBreakdownSection({
   const showPriceSections = pricing.isLoading || hasPricingData;
   const showMissingPricingNotice =
     pricing.isError && !pricing.isLoading && !hasPricingData;
-  const pricingFaqs = useMemo(() => buildPricingFaqs(helpT), [helpT]);
+  const pricingFaqs = useMemo(() => buildPricingFaqs((key) => faqT(key)), [faqT]);
 
   return (
     <>

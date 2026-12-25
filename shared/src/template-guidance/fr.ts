@@ -38,7 +38,7 @@ export const templateGuidance: Record<string, TemplateGuidanceEntry> = {
       "Délai raisonnable, date et signature",
     ],
     considerations: [
-      "Droit à un certificat vrai et bienveillant (art. 330a CO): Vous avez droit à un certificat portant sur la nature et la durée des rapports de travail et, à votre demande, sur la qualité du travail et le comportement. Il doit être vrai et bienveillant; les codes dévalorisants ne sont pas admis.",
+      "Droit à un certificat vrai et bienveillant (art. 330a CO): Vous pouvez demander en tout temps un certificat portant sur la nature et la durée des rapports de travail ainsi que sur la qualité du travail et la conduite ; à votre demande, il se limite à la nature et à la durée (art. 330a CO). Selon la jurisprudence, il doit être véridique et bienveillant ; les dévalorisations cachées ne sont pas admises.",
       "Ne pas trop attendre: Demandez la correction rapidement. Les prétentions découlant des rapports de travail peuvent se prescrire, et une réclamation tardive est plus difficile à faire valoir.",
     ],
   },
@@ -116,7 +116,7 @@ export const templateGuidance: Record<string, TemplateGuidanceEntry> = {
       "Signature",
     ],
     considerations: [
-      "Délai : 30 novembre: La résiliation de l’assurance de base doit parvenir à la caisse-maladie au plus tard le 30 novembre. C’est la réception qui fait foi, pas le cachet postal – envoyez donc à temps, idéalement d’ici mi-novembre.",
+      "Délai : 30 novembre: Après la communication de la nouvelle prime, la résiliation de l’assurance de base doit parvenir à la caisse-maladie au plus tard le 30 novembre (art. 7, al. 2, LAMal). C’est la réception qui fait foi, pas le cachet postal ; envoyez donc à temps, idéalement d’ici mi-novembre. Sans changement de prime, le délai est de trois mois pour la fin juin ou la fin décembre (art. 7, al. 1, LAMal).",
       "S’inscrire simultanément – ne pas attendre de confirmation: Résiliez dans les délais et inscrivez-vous en même temps auprès de la nouvelle caisse. N’attendez pas de confirmation, sinon vous risquez de manquer le délai. L’ancienne assurance prend fin dès que la couverture sans interruption par la nouvelle assurance de base est notifiée.",
       "Comparer les primes avant d’écrire: Avant de rédiger la résiliation, comparez les primes de votre canton selon votre franchise et votre modèle d’assurance. Vous savez ainsi vers quelle caisse partir, et l’inscription comme la résiliation peuvent être envoyées le même jour.",
     ],
@@ -130,8 +130,8 @@ export const templateGuidance: Record<string, TemplateGuidanceEntry> = {
       "IBAN ou autres indications de paiement claires",
     ],
     considerations: [
-      "La demeure dépend de l’échéance: La nécessité d’un rappel pour constituer le débiteur en demeure dépend notamment de l’existence d’un terme de paiement convenu. Examinez le cas particulier.",
-      "Ne pas inventer des frais et intérêts sans base: Les frais de rappel doivent être convenus contractuellement et être raisonnables. Les intérêts moratoires et autres frais dépendent de la convention et de la situation juridique ; n’indiquez que des montants compréhensibles.",
+      "La demeure dépend de l’échéance: Pour une créance exigible, le débiteur n’est en principe mis en demeure que par l’interpellation du créancier. Si un jour déterminé a été convenu pour l’exécution, la demeure intervient dès l’expiration de ce jour (art. 102 CO). Examinez le cas concret.",
+      "Ne pas inventer des frais et intérêts sans base: Les frais de rappel devraient être convenus contractuellement et raisonnables. En cas de demeure, l’intérêt moratoire légal est de 5 % l’an, sauf si un taux plus élevé a été convenu (art. 104 CO). N’indiquez que des montants justifiables.",
     ],
   },
   "mietmangel-melden": {
@@ -157,7 +157,7 @@ export const templateGuidance: Record<string, TemplateGuidanceEntry> = {
     ],
     considerations: [
       "Le taux d’intérêt de référence est déterminant: Pour les baux en cours, c’est le taux d’intérêt de référence hypothécaire qui compte, et non directement le taux directeur de la Banque nationale. Le point de départ est généralement le taux en vigueur lors de la conclusion du bail ou de la dernière adaptation.",
-      "Respecter les délais de réponse et de conciliation: Le bailleur doit en principe répondre dans les 30 jours. En cas de refus ou d’absence de réponse, des délais brefs s’appliquent pour saisir l’autorité de conciliation ; vérifiez-les sans tarder.",
+      "Respecter les délais de réponse et de conciliation: Le bailleur doit se prononcer dans les 30 jours. S’il refuse totalement ou partiellement ou ne répond pas dans le délai, vous pouvez saisir l’autorité de conciliation dans les 30 jours (art. 270a, al. 2, CO).",
     ],
   },
   "nebenkostenabrechnung-pruefen": {
@@ -169,8 +169,8 @@ export const templateGuidance: Record<string, TemplateGuidanceEntry> = {
       "Demande de consultation des justificatifs, d’explication et de décompte corrigé",
     ],
     considerations: [
-      "Seuls les frais accessoires convenus sont facturés séparément: Les frais accessoires doivent en principe être convenus concrètement dans le bail pour pouvoir être exigés en plus du loyer net. Les termes collectifs généraux peuvent soulever des questions.",
-      "La consultation des justificatifs apporte de la clarté: Les locataires peuvent en principe demander la consultation des justificatifs sur lesquels repose le décompte. Faites la demande rapidement et mentionnez les postes peu clairs.",
+      "Seuls les frais accessoires convenus sont facturés séparément: Vous ne devez payer les frais accessoires que si vous en êtes spécialement convenu avec le bailleur (art. 257a, al. 2, CO). Des termes généraux dans le bail peuvent soulever des questions.",
+      "La consultation des justificatifs apporte de la clarté: Le bailleur doit vous permettre, sur demande, de consulter les pièces justificatives (art. 257b, al. 2, CO). Faites la demande rapidement et indiquez les postes peu clairs.",
     ],
   },
   "rechtsvorschlag-erheben": {
@@ -195,7 +195,7 @@ export const templateGuidance: Record<string, TemplateGuidanceEntry> = {
       "Demande de confirmation écrite",
     ],
     considerations: [
-      "L’année d’assurance n’est pas toujours l’année civile: La fin du contrat peut varier d’une police à l’autre. Vérifiez donc l’année d’assurance concrète et le délai de résiliation plutôt que de partir systématiquement du 31 décembre.",
+      "L’année d’assurance n’est pas toujours l’année civile: La fin du contrat peut varier d’une police à l’autre. Vérifiez donc l’année d’assurance concrète et le délai de résiliation au lieu de partir du principe du 31 décembre. Selon la loi, un contrat peut en règle générale être résilié pour la fin de la troisième année ou de chacune des années suivantes moyennant un préavis de trois mois ; la police peut permettre une résiliation plus tôt (art. 35a LCA).",
       "Distinguer assurance complémentaire et assurance de base: Les assurances complémentaires maladie sont soumises à des règles différentes de celles de l’assurance de base obligatoire. Ne résiliez une assurance complémentaire que lorsqu’une nouvelle couverture souhaitée est confirmée.",
     ],
   },
@@ -208,8 +208,9 @@ export const templateGuidance: Record<string, TemplateGuidanceEntry> = {
       "Demande de confirmation écrite",
     ],
     considerations: [
-      "Logement familial : signature des deux partenaires: Pour un logement familial occupé en commun, les deux conjoints ou partenaires enregistrés doivent signer la résiliation – même si une seule personne figure au bail.",
+      "Logement de la famille : accord du conjoint: Si l’appartement sert de logement de la famille, la résiliation requiert le consentement exprès du conjoint ou du partenaire enregistré, même si une seule personne figure dans le bail (art. 266m CO). Le plus simple est que les deux signent.",
       "C’est la réception dans les délais qui compte: Ce n’est pas la date de la lettre qui fait foi, mais celle à laquelle la résiliation parvient au bailleur. Tenez compte du délai postal et envoyez suffisamment tôt.",
+      "Forme écrite : signature manuscrite: La résiliation d’un logement doit être faite par écrit (art. 266l CO). La loi exige en principe une signature écrite à la main (art. 14 CO) ; une signature dactylographiée ou dessinée imprimée sur la lettre n’est pas une signature manuscrite. Avant d’envoyer avec episto, vérifiez si le bailleur accepte la résiliation sous cette forme, ou envoyez une résiliation signée à la main.",
     ],
   },
 };

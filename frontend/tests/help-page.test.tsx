@@ -7,6 +7,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 
 import enCH from "../src/messages/en-CH.json";
+import { NextIntlClientProvider } from "next-intl";
+
 import { buildHelpFaqs } from "../src/components/marketing/faq-content";
 
 vi.mock("next-intl/server", async () => {
@@ -148,10 +150,14 @@ describe("help page FAQ and CTA contract", () => {
   it("renders the full shared FAQ set and wires the wide CTA source", async () => {
     const helpMessages = enCH.help as Record<string, unknown>;
     const marketingMessages = enCH.marketing as Record<string, unknown>;
-    const faqs = buildHelpFaqs(createTranslator(helpMessages));
+    const faqs = buildHelpFaqs(createTranslator(enCH as Record<string, unknown>));
     const { default: HelpPage } = await import("../src/app/[locale]/help/page");
     const page = await HelpPage({ params: Promise.resolve({ locale: "en-CH" }) });
-    const markup = renderToStaticMarkup(page);
+    const markup = renderToStaticMarkup(
+      <NextIntlClientProvider locale="en-CH" messages={enCH} timeZone="Europe/Zurich">
+        {page}
+      </NextIntlClientProvider>,
+    );
     const faqJsonLd = parseJsonLd(markup);
 
     for (const faq of faqs) {

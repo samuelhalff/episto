@@ -11,19 +11,34 @@ import { formatChf, type PricingFacts } from "./pricing-facts";
 
 const LLMS_TEMPLATE = `# episto
 
-> episto is a Swiss service for writing and sending formal letters. You describe your situation, episto drafts a clear, formal letter with the correct Swiss form and deadlines, you review and approve it, and episto submits it to Swiss Post via the ePost interface. Swiss Post then prints, envelopes and delivers the letter (standard or registered mail) anywhere in Switzerland. No account, printer, stamps or trip to the post office is needed. Pricing is per letter with postage included, shown in full before payment.
+> episto is a Swiss service for writing and sending formal letters. You describe your situation, episto drafts a formal letter that you review and edit, and episto submits it through ePost (KLARA), which prints it and hands it to Swiss Post for delivery (standard or registered mail) anywhere in Switzerland. No account, printer, stamps or trip to the post office is needed. episto is not a law firm: it does not check legal form, deadlines or outcomes for you. Pricing is per letter with postage included, shown in full before payment.
 
 ## Key facts
 - Coverage: recipient addresses in Switzerland; interface in German, French, Italian and English (de-CH, fr-CH, it-CH, en-CH).
-- Fulfilment: episto prepares the letter and submits it to Swiss Post via ePost; Swiss Post prints and physically delivers it. episto does not run its own print or delivery network.
+- Fulfilment: episto prepares the letter and submits it through ePost (KLARA); ePost prints and posts it, Swiss Post delivers it. episto does not run its own print or delivery network.
 - Common uses: cancelling a subscription, insurance, gym, phone contract or lease; filing a complaint; raising an objection (Einsprache); sending a payment reminder (Mahnung); writing to an authority; sending registered mail online.
-- Proof: registered mail returns a submission/delivery record; episto issues a dated proof-of-sending document.
+- Records: every letter gets an ePost reference and episto's dispatch statement (submission date and content); registered mail adds the Swiss Post tracking number when ePost provides it. Delivery status is shown only by Swiss Post tracking; episto confirms no delivery and guarantees no deadline.
 {{PRICING}}
 - Payment: card, TWINT and supported wallets (Apple Pay, Google Pay); VAT (8.1%) included, receipt issued by email.
 - Operator: West Bay SA, Genthod (Geneva), Switzerland — UID/VAT CHE-107.892.984 MWST.
 
+## How your letter is sent
+What happens after you write your letter, step by step, and what you receive at each stage.
+
+1. You write the draft: Describe your situation. episto proposes a letter that you can edit freely.
+2. You check the letter: Check the text, addresses and attachments in the preview, then choose a typed or drawn signature and standard or registered mail. When you continue to payment, episto fixes this version and creates the PDF that will be sent; the exact price follows from it.
+3. You pay: You see the full price including postage and pay by card, TWINT or a supported wallet. The payment is taken at checkout. If ePost does not accept the letter, the amount is refunded automatically.
+4. We submit the letter to ePost: After payment, episto submits the PDF through the ePost (KLARA) interface. You get an email once the letter has been submitted.
+5. ePost prints and posts it: Once ePost accepts the letter, you get an email with the ePost reference and episto's dispatch statement (PDF). ePost prints and envelopes the letter and hands it to Swiss Post. This takes at least one day.
+6. Swiss Post delivers it: Swiss Post delivers the letter within Switzerland. episto receives no delivery confirmation and does not promise a delivery date or that a deadline will be met.
+
+### What you receive as a record
+- Standard letter: An ePost reference and episto's dispatch statement showing the submission date. Standard letters have no tracking.
+- Registered letter: In addition, the Swiss Post tracking number as soon as ePost provides it, with a link to Swiss Post tracking.
+- Delivery: Only Swiss Post shows whether and when the letter was delivered, for registered mail in its tracking. episto's dispatch statement records submission and content, not delivery.
+
 ## Guides and templates
-Letter guides with legal context, deadlines and a prefilled draft. Hubs:
+Letter guides with general legal context (with links to the statutes on Fedlex where they cite the law), checklists and a prefilled draft. They are general information, not legal advice. Hubs:
 - [Vorlagen & Ratgeber (DE)](https://episto.ch/de-CH/vorlagen)
 - [Modèles & guides (FR)](https://episto.ch/fr-CH/vorlagen)
 - [Modelli e guide (IT)](https://episto.ch/it-CH/vorlagen)

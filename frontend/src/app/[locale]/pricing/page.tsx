@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
 import { JsonLd } from "@/components/marketing/JsonLd";
 import { MarketingHero } from "@/components/marketing/MarketingHero";
+import { LetterJourney } from "@/components/marketing/LetterJourney";
 import { MarketingLayout } from "@/components/marketing/MarketingLayout";
 import { PricingBreakdownSection } from "@/components/marketing/PricingPageClient";
 import { buildMarketingMetadata, buildServiceJsonLd } from "@/lib/marketing-seo";
@@ -57,6 +58,7 @@ export default async function PricingPage({
           secondaryAction={{ href: "/help", label: tm("nav.help") }}
         />
         <PricingBreakdownSection initialPricing={pricing} />
+        <LetterJourney muted />
       </MarketingLayout>
     </>
   );
