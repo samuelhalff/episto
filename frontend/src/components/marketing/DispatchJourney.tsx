@@ -1,5 +1,7 @@
 import { useTranslations } from "next-intl";
-import { EditorialHeader, MarketingSection } from "./primitives";
+import { ArrowRight } from "lucide-react";
+import { getDraftingHref } from "../../lib/drafting-url";
+import { EditorialHeader, MarketingActionLink, MarketingSection } from "./primitives";
 import { MarketingBody, MarketingHeading } from "./typography";
 
 // The mailing is the moat: anyone can draft a letter; episto submits it to Swiss
@@ -38,6 +40,17 @@ export function DispatchJourney() {
           </li>
         ))}
       </ol>
+
+      {/* Act on it while the process is fresh, not only at the page end. */}
+      <div className="mt-12">
+        <MarketingActionLink
+          href={getDraftingHref()}
+          className="w-full sm:w-auto sm:px-7"
+        >
+          {t("homepage.hero.primaryCta")}
+          <ArrowRight className="h-4 w-4" />
+        </MarketingActionLink>
+      </div>
     </MarketingSection>
   );
 }

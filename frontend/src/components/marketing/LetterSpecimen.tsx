@@ -3,7 +3,8 @@ import type { Locale } from "../../i18n/routing";
 /**
  * Homepage hero visual: an actual Episto letter produced by the real PDF render
  * pipeline (registered / EINSCHREIBEN sample), shown per UI language and cropped
- * to A4 content. Rendered offline into /public/hero/letter-<locale>.png via
+ * to A4 content, with its text as the image alternative and a link to the
+ * full-resolution file. Rendered offline into /public/hero/letter-<locale>.png via
  * tmp/render-hero-letters-all.mjs. The caption identifies the letter type and
  * makes clear that it is an example.
  *
@@ -24,21 +25,64 @@ const HERO_CAPTION: Record<Locale, string> = {
   "en-CH": "Registered letter · cancellation example",
 };
 
-export function LetterSpecimen({ locale }: { locale: Locale }) {
-  const caption = HERO_CAPTION[locale] ?? HERO_CAPTION["de-CH"];
+// Text equivalent of each specimen (WCAG 1.1.1): what the letter says, not
+// just that there is one. Keep in sync with /public/hero/letter-<locale>.png.
+const HERO_ALT: Record<Locale, string> = {
+  "de-CH":
+    "Beispielbrief als Einschreiben von Martin Keller, Zürich, 24. Juli 2026, an eine Versicherung in St. Gallen. Betreff: Kündigung Zusatzversicherung, Police-Nr. 84-229-100. Er kündigt die Zusatzversicherung ordentlich und fristgerecht auf den nächstmöglichen Termin, spätestens per 31. Dezember 2026, und bittet um schriftliche Bestätigung der Kündigung und des genauen Vertragsendes. Mit Unterschrift.",
+  "fr-CH":
+    "Exemple de lettre recommandée de Martin Rochat, Genève, 24 juillet 2026, à une assurance à Saint-Gall. Objet : résiliation assurance complémentaire, police n° 84-229-100. Il résilie l’assurance complémentaire dans les délais ordinaires pour la prochaine échéance possible, au plus tard le 31 décembre 2026, et demande une confirmation écrite de la résiliation et de la date exacte de fin du contrat. Avec signature.",
+  "it-CH":
+    "Esempio di raccomandata di Martin Bernasconi, Lugano, 24 luglio 2026, a un’assicurazione a San Gallo. Oggetto: disdetta assicurazione complementare, polizza n. 84-229-100. Disdice l’assicurazione complementare nei termini ordinari per la prima scadenza utile, al più tardi entro il 31 dicembre 2026, e chiede conferma scritta della disdetta e della data esatta di fine contratto. Con firma.",
+  "en-CH":
+    "Example registered letter from Martin Keller, Zurich, 24 July 2026, to an insurer in St. Gallen. Subject: cancellation of supplementary insurance, policy no. 84-229-100. It cancels the supplementary insurance with ordinary notice, effective at the next possible date and no later than 31 December 2026, and asks for written confirmation of the cancellation and the exact end date of the contract. Signed.",
+};
 
+const HERO_ENLARGE: Record<Locale, string> = {
+  "de-CH": "Brief vergrössern",
+  "fr-CH": "Agrandir la lettre",
+  "it-CH": "Ingrandire la lettera",
+  "en-CH": "Enlarge letter",
+};
+
+// Intrinsic sizes of the rendered PNGs, so the hero reserves its space.
+const HERO_SIZE: Record<Locale, { width: number; height: number }> = {
+  "de-CH": { width: 1452, height: 1728 },
+  "fr-CH": { width: 1454, height: 1770 },
+  "it-CH": { width: 1486, height: 1728 },
+  "en-CH": { width: 1452, height: 1728 },
+};
+
+export function LetterSpecimen({ locale }: { locale: Locale }) {
+  const key: Locale = locale in HERO_CAPTION ? locale : "de-CH";
+  const src = `/hero/letter-${key}.png`;
+
+  // The full-resolution sample opens on its own (pinch-zoomable on phones);
+  // the link names the action, the image carries the letter's text.
   return (
-    <div className="mx-auto w-full max-w-[26rem]">
-      {/* Decorative: the letter reads as an image; screen readers skip it. */}
-      <img
-        src={`/hero/letter-${locale}.png`}
-        alt=""
-        aria-hidden="true"
-        className="w-full rounded-sm border border-[var(--app-border)] bg-white shadow-[0_10px_30px_rgba(22,22,22,0.10)]"
-      />
-      <p className="mt-3 font-mono text-[11px] tracking-normal text-[var(--app-muted)]">
-        {caption}
-      </p>
-    </div>
+    <figure className="mx-auto w-full max-w-[26rem]">
+      <a
+        href={src}
+        target="_blank"
+        rel="noopener"
+        className="group block rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/60 focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--app-bg)]"
+      >
+        <img
+          src={src}
+          alt={HERO_ALT[key]}
+          width={HERO_SIZE[key].width}
+          height={HERO_SIZE[key].height}
+          className="h-auto w-full cursor-zoom-in rounded-sm border border-[var(--app-border)] bg-white shadow-[0_10px_30px_rgba(22,22,22,0.10)] transition-shadow group-hover:shadow-[0_14px_36px_rgba(22,22,22,0.16)]"
+        />
+        <span className="mt-3 flex items-baseline justify-between gap-4 text-[11px]">
+          <span className="font-mono tracking-normal text-[var(--app-muted)]">
+            {HERO_CAPTION[key]}
+          </span>
+          <span className="shrink-0 font-semibold text-[var(--app-muted-strong)] underline underline-offset-4 group-hover:text-[var(--app-fg)]">
+            {HERO_ENLARGE[key]}
+          </span>
+        </span>
+      </a>
+    </figure>
   );
 }

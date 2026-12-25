@@ -6,8 +6,15 @@ import type * as React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { PricingTiersSection } from "../src/components/marketing/PricingTiers";
-import type { PricingProvider, PricingTier } from "../src/components/marketing/pricing-types";
-import { collectClientGraph, MARKETING_ENTRIES, srcRoot } from "../test/helpers/marketing-graph";
+import type {
+  PricingProvider,
+  PricingTier,
+} from "../src/components/marketing/pricing-types";
+import {
+  collectClientGraph,
+  MARKETING_ENTRIES,
+  srcRoot,
+} from "../test/helpers/marketing-graph";
 
 vi.mock("next-intl", () => ({
   useLocale: () => "de-CH",
@@ -30,7 +37,8 @@ vi.mock("../src/i18n/navigation", () => ({
 // Light-mode text in these greys falls under 4.5:1 on the paper backgrounds
 // (#71717a on #efe9dd is 3.99:1). Body text uses the --app-muted token.
 // `dark:` / `placeholder:` / `hover:` variants are not matched.
-const LOW_CONTRAST_TEXT = /(?:^|[\s"'`{(])text-(?:zinc|neutral|stone|gray)-(?:300|400|500)(?:\/\d+)?(?=[\s"'`)}]|$)/;
+const LOW_CONTRAST_TEXT =
+  /(?:^|[\s"'`{(])text-(?:zinc|neutral|stone|gray)-(?:300|400|500)(?:\/\d+)?(?=[\s"'`)}]|$)/;
 
 describe("marketing accessibility", () => {
   it("uses no light-mode grey text below 4.5:1 on paper in marketing modules", () => {
@@ -78,7 +86,10 @@ describe("marketing accessibility", () => {
         expect(["DIV", "DT", "DD"]).toContain(group.tagName);
         if (group.tagName !== "DIV") continue;
         const tags = [...group.children].map((child) => child.tagName);
-        expect(tags.every((tag) => tag === "DT" || tag === "DD"), tags.join(",")).toBe(true);
+        expect(
+          tags.every((tag) => tag === "DT" || tag === "DD"),
+          tags.join(","),
+        ).toBe(true);
         expect(tags).toContain("DT");
         expect(tags).toContain("DD");
       }

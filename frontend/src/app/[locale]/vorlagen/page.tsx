@@ -116,7 +116,10 @@ export default async function VorlagenHubPage({
             <ul className="flex flex-wrap gap-2">
               {categories.map((category) => (
                 <li key={category}>
-                  <a href={`#${getCategoryAnchor(category)}`} className={HUB_SHORTCUT_CLASS}>
+                  <a
+                    href={`#${getCategoryAnchor(category)}`}
+                    className={HUB_SHORTCUT_CLASS}
+                  >
                     {category}
                   </a>
                 </li>
@@ -167,7 +170,10 @@ export default async function VorlagenHubPage({
                             >
                               {page.h1}
                             </MarketingHeading>
-                            <MarketingBody tone="muted" className="mt-1 text-sm leading-6">
+                            <MarketingBody
+                              tone="muted"
+                              className="mt-1 text-sm leading-6"
+                            >
                               {page.metaDescription}
                             </MarketingBody>
                           </span>
@@ -200,7 +206,10 @@ export default async function VorlagenHubPage({
                       >
                         {page.h1}
                       </MarketingHeading>
-                      <MarketingBody tone="muted" className="mt-1.5 max-w-2xl text-sm leading-6">
+                      <MarketingBody
+                        tone="muted"
+                        className="mt-1.5 max-w-2xl text-sm leading-6"
+                      >
                         {page.metaDescription}
                       </MarketingBody>
                     </Link>

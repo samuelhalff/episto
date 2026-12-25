@@ -23,8 +23,13 @@ function MenuTriggerIcon() {
 }
 
 export const MenuTriggerButton = forwardRef<HTMLButtonElement, MenuTriggerButtonProps>(
-  ({ isOpen = false, compact = false, label, className = "", type = "button", ...props }, ref) => {
-    const sizeClassName = compact ? "h-11 w-11 rounded-2xl p-0" : "min-h-11 rounded-2xl px-4 py-0";
+  (
+    { isOpen = false, compact = false, label, className = "", type = "button", ...props },
+    ref,
+  ) => {
+    const sizeClassName = compact
+      ? "h-11 w-11 rounded-2xl p-0"
+      : "min-h-11 rounded-2xl px-4 py-0";
 
     return (
       <button
@@ -34,14 +39,20 @@ export const MenuTriggerButton = forwardRef<HTMLButtonElement, MenuTriggerButton
         className={getAppButtonClassName({
           variant: "secondary",
           size: compact ? "icon" : "md",
-          className: ["menu-trigger-button app-toolbar-button shrink-0 gap-3 shadow-none", sizeClassName, className]
+          className: [
+            "menu-trigger-button app-toolbar-button shrink-0 gap-3 shadow-none",
+            sizeClassName,
+            className,
+          ]
             .filter(Boolean)
             .join(" "),
         })}
         {...props}
       >
         <MenuTriggerIcon />
-        {!compact && label ? <span className="text-sm font-semibold">{label}</span> : null}
+        {!compact && label ? (
+          <span className="text-sm font-semibold">{label}</span>
+        ) : null}
       </button>
     );
   },

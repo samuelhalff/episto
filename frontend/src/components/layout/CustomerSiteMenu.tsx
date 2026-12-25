@@ -48,7 +48,9 @@ export function CustomerSiteMenu({
             <h2 className="text-base font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
               {title}
             </h2>
-            <p className="mt-1 text-sm text-[var(--app-muted)] dark:text-zinc-400">{description}</p>
+            <p className="mt-1 text-sm text-[var(--app-muted)] dark:text-zinc-400">
+              {description}
+            </p>
           </div>
           <div className="border-t border-zinc-200/80 px-6 pb-6 pt-5 dark:border-zinc-800">
             <SiteMenuPanel onNavigate={() => setOpen(false)} />

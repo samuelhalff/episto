@@ -21,7 +21,9 @@ export function getDraftingHref(templateSlug?: string | null): string {
  * Template slug of a locale-less pathname such as `/vorlagen/wohnung-kuendigen`
  * (what next-intl's usePathname returns), or null on any other page.
  */
-export function getTemplateSlugFromPathname(pathname: string | null | undefined): string | null {
+export function getTemplateSlugFromPathname(
+  pathname: string | null | undefined,
+): string | null {
   const match = /^\/vorlagen\/([a-z0-9-]+)\/?$/.exec(pathname ?? "");
   return match?.[1] ?? null;
 }

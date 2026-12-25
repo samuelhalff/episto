@@ -72,7 +72,7 @@ export function Footer() {
             </FeedbackTrigger>
           </MarketingMeta>
 
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center md:shrink-0">
             <ThemeToggle className="w-full justify-between sm:w-auto" />
             <Suspense
               fallback={
@@ -88,7 +88,7 @@ export function Footer() {
         </div>
 
         <MarketingMeta className="flex flex-col items-center gap-2 text-center text-sm md:flex-row md:justify-between md:text-left">
-          <span>{t("footer.copyright")}</span>
+          <span>{t("footer.copyright", { year: new Date().getFullYear() })}</span>
           <a
             href={HOULE_URL[locale] ?? "https://houle.ai/en/"}
             className="inline-flex items-center gap-1.5 text-xs transition-colors hover:text-zinc-950 dark:hover:text-white"

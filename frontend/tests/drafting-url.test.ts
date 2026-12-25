@@ -20,8 +20,11 @@ function listSources(dir: string): string[] {
 describe("template-aware drafting URL", () => {
   it("seeds drafting templates and leaves service guides and other pages blank", () => {
     expect(getDraftingHref()).toBe("/draft/new");
-    expect(getDraftingHref("wohnung-kuendigen")).toBe("/draft/new?template=wohnung-kuendigen");
-    for (const slug of SERVICE_GUIDE_SLUGS) expect(getDraftingHref(slug)).toBe("/draft/new");
+    expect(getDraftingHref("wohnung-kuendigen")).toBe(
+      "/draft/new?template=wohnung-kuendigen",
+    );
+    for (const slug of SERVICE_GUIDE_SLUGS)
+      expect(getDraftingHref(slug)).toBe("/draft/new");
     expect(getDraftingHref("not-a-template")).toBe("/draft/new");
     for (const slug of LANDING_SLUGS) {
       const isGuide = (SERVICE_GUIDE_SLUGS as readonly string[]).includes(slug);
@@ -37,7 +40,9 @@ describe("template-aware drafting URL", () => {
     expect(getDraftingHrefForPathname("/vorlagen/abo-kuendigen")).toBe(
       "/draft/new?template=abo-kuendigen",
     );
-    expect(getDraftingHrefForPathname("/vorlagen/einschreiben-online")).toBe("/draft/new");
+    expect(getDraftingHrefForPathname("/vorlagen/einschreiben-online")).toBe(
+      "/draft/new",
+    );
   });
 
   it("is the only place that builds a seeded drafting URL", () => {

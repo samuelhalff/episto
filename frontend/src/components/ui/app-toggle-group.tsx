@@ -79,9 +79,7 @@ export function AppToggleGroup<V extends string>({
               )}
             >
               {option.icon ? <span className="shrink-0">{option.icon}</span> : null}
-              <span className={compact ? "whitespace-nowrap" : "min-w-0 truncate"}>
-                {option.label}
-              </span>
+              <span className="whitespace-nowrap">{option.label}</span>
             </ToggleGroupItem>
           );
         })}

@@ -485,17 +485,16 @@ describe("marketing homepage shared visual primitives", () => {
           "marketing.homepage.hero.title",
           "marketing.homepage.hero.subtitle",
           "marketing.homepage.hero.secondaryCta",
-          "marketing.homepage.hero.proof.noAccount",
-          "marketing.homepage.hero.proof.exactTotal",
-          "marketing.homepage.hero.proof.privacy",
         ],
       },
       {
+        // The single reassurance group of the homepage.
         Component: TrustStrip,
         keys: [
-          "marketing.homepage.trustStrip.postal",
-          "marketing.homepage.trustStrip.privacy",
           "marketing.homepage.trustStrip.noAccount",
+          "marketing.homepage.hero.proof.exactTotal",
+          "marketing.homepage.trustStrip.privacy",
+          "marketing.homepage.trustStrip.encryption",
         ],
       },
       {
@@ -541,7 +540,7 @@ describe("marketing homepage shared visual primitives", () => {
     const markup = await renderHomePageWithMessages("en-CH", messages);
     const orderedCopy = [
       "marketing.homepage.hero.title",
-      "marketing.homepage.trustStrip.postal",
+      "marketing.homepage.trustStrip.encryption",
       "marketing.homepage.howItWorks.title",
       "marketing.homepage.confidence.title",
       "marketing.homepage.useCases.title",

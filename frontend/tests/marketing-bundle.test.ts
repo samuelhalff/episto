@@ -85,7 +85,10 @@ describe("marketing client bundle (static import graph)", () => {
 
   it("gives every application route group the full dictionary and providers", () => {
     for (const group of ["draft", "resume", "admin"]) {
-      const layout = readFileSync(path.join(srcRoot, `app/[locale]/${group}/layout.tsx`), "utf8");
+      const layout = readFileSync(
+        path.join(srcRoot, `app/[locale]/${group}/layout.tsx`),
+        "utf8",
+      );
       expect(layout, group).toContain("<ApplicationShell>");
     }
   });
