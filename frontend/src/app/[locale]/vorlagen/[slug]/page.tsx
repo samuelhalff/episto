@@ -42,7 +42,7 @@ import {
   type LandingPage,
   type LandingUi,
 } from "@/lib/landing-content";
-import { isServiceGuideSlug } from "@/lib/landing-routes";
+import { isSelfSendSlug, isServiceGuideSlug } from "@/lib/landing-routes";
 import {
   formatCheckedOn,
   getGuideLegalSources,
@@ -50,6 +50,9 @@ import {
   mentionsSignature,
 } from "@/lib/landing/legal-sources";
 import { getDraftingHref } from "@/lib/drafting-url";
+
+/** Where self-send guides point instead of the send flow. */
+const SIGNATURE_HREF = "/signature-requirements";
 
 // Only the pre-generated locale/slug pairs are valid pages. Unknown slugs get a
 // genuine 404 from the middleware guard in proxy.ts (which rewrites them before
@@ -99,6 +102,10 @@ export default async function LandingPageRoute({
   // the topic; service guides just open a blank draft (nothing to seed).
   const isServiceGuide = isServiceGuideSlug(slug);
   const draftHref = getDraftingHref(slug);
+  // Self-send guides (residential lease): the letter must be signed by the
+  // user, so the page leads to how to sign validly, shows no send price and
+  // no episto dispatch journey.
+  const selfSend = isSelfSendSlug(slug);
   // One tariff snapshot feeds the visible price block, the cost-FAQ answers
   // (visible and FAQPage JSON-LD) and the Service offers.
   const pricing = await getPricingFacts();
@@ -149,7 +156,7 @@ export default async function LandingPageRoute({
         <LandingSteps page={page} ui={ui} />
         <LandingChecklistAndNotes page={page} ui={ui} locale={locale} />
         <LandingFaq faqs={faqs} ui={ui} />
-        <LetterJourney muted />
+        {selfSend ? null : <LetterJourney muted />}
         <LandingRelated page={page} ui={ui} locale={locale} />
         <MarketingSection spacing="compact" trimTop>
           <MarketingMeta className="max-w-3xl text-xs leading-5">
@@ -157,11 +164,19 @@ export default async function LandingPageRoute({
           </MarketingMeta>
         </MarketingSection>
         <MarketingSection>
-          <FinalCTABand
-            title={ui.ctaBandTitle}
-            body={ui.ctaBandBody}
-            primaryAction={{ href: draftHref, label: ui.ctaLabel }}
-          />
+          {selfSend ? (
+            <FinalCTABand
+              title={ui.selfSendBandTitle}
+              body={ui.selfSendBandBody}
+              primaryAction={{ href: SIGNATURE_HREF, label: ui.selfSendCtaLabel }}
+            />
+          ) : (
+            <FinalCTABand
+              title={ui.ctaBandTitle}
+              body={ui.ctaBandBody}
+              primaryAction={{ href: draftHref, label: ui.ctaLabel }}
+            />
+          )}
         </MarketingSection>
       </MarketingLayout>
     </>
@@ -182,9 +197,10 @@ function LandingHero({
   breadcrumbs: LandingBreadcrumb[];
 }) {
   const draftHref = getDraftingHref(page.slug);
+  const selfSend = isSelfSendSlug(page.slug);
   return (
     <MarketingSection spacing="compact">
-      <nav aria-label="Breadcrumb">
+      <nav aria-label={ui.breadcrumbLabel}>
         <MarketingMeta as="ol" className="flex flex-wrap items-center gap-2 text-xs">
           {breadcrumbs.map((crumb, index) => {
             const isCurrent = index === breadcrumbs.length - 1;
@@ -225,15 +241,23 @@ function LandingHero({
         </div>
 
         <div className="mt-7">
-          <Link href={draftHref} className="btn-primary">
-            {ui.ctaLabel}
-          </Link>
-          <PriceFactsBlock
-            className="mt-5 max-w-xl"
-            locale={locale}
-            facts={pricing}
-            kinds={getLandingPriceBlockKinds(page.slug)}
-          />
+          {selfSend ? (
+            <Link href={SIGNATURE_HREF} className="btn-primary">
+              {ui.selfSendCtaLabel}
+            </Link>
+          ) : (
+            <>
+              <Link href={draftHref} className="btn-primary">
+                {ui.ctaLabel}
+              </Link>
+              <PriceFactsBlock
+                className="mt-5 max-w-xl"
+                locale={locale}
+                facts={pricing}
+                kinds={getLandingPriceBlockKinds(page.slug)}
+              />
+            </>
+          )}
         </div>
       </div>
     </MarketingSection>

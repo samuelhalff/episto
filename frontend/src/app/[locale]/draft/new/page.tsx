@@ -129,11 +129,6 @@ export default function NewDraftPage() {
         prompt: td("intakeQuickActionCancelPrompt"),
       },
       {
-        slug: "lease-cancellation",
-        aliases: [],
-        prompt: td("intakeQuickActionLeasePrompt"),
-      },
-      {
         slug: "formal-complaint",
         aliases: [],
         prompt: td("intakeQuickActionComplaintPrompt"),

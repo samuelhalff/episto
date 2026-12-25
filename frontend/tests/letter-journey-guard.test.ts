@@ -523,9 +523,9 @@ describe("signature requirements page", () => {
 // llms.txt.
 describe("registered mail tracking is always conditional", () => {
   const TERM: Record<string, RegExp> = {
-    "de-CH": /Sendungsnummer/,
-    "fr-CH": /numéro de suivi/,
-    "it-CH": /numero d'invio/,
+    "de-CH": /Sendungsnummer/i,
+    "fr-CH": /num[ée]ro de suivi/i,
+    "it-CH": /numero d['’]invio/i,
     "en-CH": /tracking number/i,
   };
   // Allowed: a negation ("no tracking number"), posting it yourself at the
@@ -552,11 +552,16 @@ describe("registered mail tracking is always conditional", () => {
     must(NEGATION[locale]).test(s) ||
     must(COUNTER[locale]).test(s) ||
     (/ePost/.test(s) && must(CONDITION[locale]).test(s));
+  // Clauses: lines (markdown bullets), sentences and semicolon clauses, so a
+  // condition or negation elsewhere in the text cannot cover the promise.
   const sentences = (text: string) =>
-    text.split(/(?<=[.!?])\s+(?=[A-ZÄÖÜÀÉÈ«])/u).filter((s) => s.split(/\s+/).length >= 3);
+    text
+      .split(/\n+|(?<=[.!?])\s+(?=[A-ZÄÖÜÀÉÈ«])|\s*;\s*/u)
+      .filter((s) => s.split(/\s+/).length >= 3);
 
   function unconditional(locale: string, items: { key: string; text: string }[]) {
-    return items.flatMap(({ key, text }) =>
+    // UI labels ("Tracking number") name the field; they promise nothing.
+    return items.filter(({ key }) => !/Label$/.test(key)).flatMap(({ key, text }) =>
       sentences(text)
         .filter((s) => must(TERM[locale]).test(s) && !allowed(locale, s))
         .map((s) => `${key}: ${s}`),
@@ -606,5 +611,83 @@ describe("residential lease termination is not promoted as a common use", () => 
     const leaseLine = llms.split("\n").find((line) => line.includes("/wohnung-kuendigen"));
     expect(leaseLine).toMatch(/void/);
     expect(leaseLine).toMatch(/266o/);
+  });
+});
+
+// Review 5: the confirmation email carries the number only if ePost reports
+// it with the acceptance (dispatch-reconciliation.service.ts stores the
+// acceptance status and queues the email with it; an earlier number is
+// overwritten). And no lead time is promised: nothing in code or config
+// sets one (the terms keep their own wording, owner decision).
+describe("tracking and timing wording matches what the backend does", () => {
+  const STALE_TRACKING =
+    /bis dahin geliefert|bereits geliefert|bis zur Annahme des Briefes (geliefert|liefert)|already provided|provided it by|by the time it accepts|d’ici là|déjà fourni|d’ici l’acceptation|au moment où il accepte|entro quel momento|già fornito|entro l'accettazione|al momento dell’accettazione/;
+  const LEAD_TIME =
+    /frühestens ein(en)? Tag|mindestens einen Tag|at least one day|au moins un jour|au plus tôt un jour|almeno un giorno|al più presto un giorno/;
+  const surfaces = () => [
+    ...LANDING_LOCALES.flatMap((locale) =>
+      getLandingPages(locale).flatMap((page) => strings(page, `${locale}/${page.slug}`)),
+    ),
+    ...Object.entries(MESSAGES).flatMap(([locale, messages]) =>
+      strings(messages, locale).filter(({ key }) => !key.includes(".legal.terms.")),
+    ),
+    { key: "llms.txt", text: buildLlmsTxt(null) },
+  ];
+
+  it("ties the tracking number to the acceptance report", () => {
+    const hits = surfaces().filter(({ text }) => STALE_TRACKING.test(text)).map(({ key }) => key);
+    expect(hits).toEqual([]);
+  });
+
+  // Conservative default: "receipt counts, not the postmark" had no source.
+  it("states no unsourced receipt-versus-postmark rule", () => {
+    const POSTMARK = /Poststempel|cachet postal|timbro postale|postmark/i;
+    const guidance = ["de", "fr", "it"].map((language) => ({
+      key: `shared/template-guidance/${language}`,
+      text: readFileSync(
+        path.join(frontendRoot, "..", "shared", "src", "template-guidance", `${language}.ts`),
+        "utf8",
+      ),
+    }));
+    const hits = [...surfaces(), ...guidance]
+      .filter(({ text }) => POSTMARK.test(text))
+      .map(({ key }) => key);
+    expect(hits).toEqual([]);
+  });
+
+  it("promises no printing or handover lead time", () => {
+    const hits = surfaces().filter(({ text }) => LEAD_TIME.test(text)).map(({ key }) => key);
+    expect(hits).toEqual([]);
+  });
+});
+
+// Conservative default (owner asleep, 25.12.2026): the residential lease guide
+// leads to how to sign validly, not into the episto send flow, and the
+// composer offers no "end a lease" shortcut.
+describe("residential lease guide does not open the send flow", () => {
+  const route = read("src/app/[locale]/vorlagen/[slug]/page.tsx");
+  it("swaps the CTAs, the price block and the dispatch journey for self-send guides", () => {
+    expect(route).toMatch(/selfSend \? \(\s*<Link href=\{SIGNATURE_HREF\}/);
+    expect(route).toMatch(/\{selfSend \? null : <LetterJourney muted \/>\}/);
+    expect(route).toMatch(/primaryAction=\{\{ href: SIGNATURE_HREF, label: ui\.selfSendCtaLabel \}\}/);
+  });
+  it("has no lease shortcut in the composer", () => {
+    expect(read("src/components/product/draft-flow/intake-shortcuts.ts")).not.toMatch(/lease/i);
+    expect(read("src/app/[locale]/draft/new/page.tsx")).not.toMatch(/lease-cancellation|LeasePrompt/);
+    for (const [locale, messages] of Object.entries(MESSAGES)) {
+      expect(JSON.stringify(messages), locale).not.toMatch(/intakeQuickActionLease/);
+    }
+  });
+});
+
+describe("withdrawal right is qualified (OR 40a-40c)", () => {
+  it.each(["de", "fr", "it"])("%s abo guide states the CHF 100 threshold and 40a–40c", (loc) => {
+    const src = readFileSync(
+      path.join(path.dirname(fileURLToPath(import.meta.url)), `../src/lib/landing/${loc}.ts`),
+      "utf8",
+    );
+    expect(src).toMatch(/40a\s*(–|à)\s*40c/);
+    expect(src).toMatch(/100/);
+    expect(src).not.toMatch(/\(Art\. 40b OR\)|\(art\. 40b CO\)/);
   });
 });

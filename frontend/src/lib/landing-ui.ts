@@ -40,6 +40,16 @@ export interface LandingUi {
   hubJumpLabel: string;
   popularEyebrow: string;
   popularTitle: string;
+  /** Accessible name of the breadcrumb navigation. */
+  breadcrumbLabel: string;
+  /**
+   * Guides whose letter the user must sign and send themselves (see
+   * SELF_SEND_SLUGS): the CTA explains how to sign validly instead of opening
+   * the episto send flow.
+   */
+  selfSendCtaLabel: string;
+  selfSendBandTitle: string;
+  selfSendBandBody: string;
 }
 
 export const LANDING_UI: Record<LandingLocale, LandingUi> = {
@@ -73,6 +83,11 @@ export const LANDING_UI: Record<LandingLocale, LandingUi> = {
     hubJumpLabel: "Nach Thema",
     popularEyebrow: "Beliebt",
     popularTitle: "Beliebte Vorlagen",
+    breadcrumbLabel: "Navigationspfad",
+    selfSendCtaLabel: "So unterschreiben Sie gültig",
+    selfSendBandTitle: "Diese Kündigung senden Sie selbst",
+    selfSendBandBody:
+      "Eine Wohnungskündigung braucht Ihre eigenhändige Unterschrift auf Papier oder eine qualifizierte elektronische Signatur mit qualifiziertem Zeitstempel. Die Seite zu den Unterschriften erklärt, wann welche Form gilt.",
   },
   "fr-CH": {
     breadcrumbHome: "Accueil",
@@ -104,6 +119,11 @@ export const LANDING_UI: Record<LandingLocale, LandingUi> = {
     hubJumpLabel: "Par thème",
     popularEyebrow: "Populaire",
     popularTitle: "Modèles populaires",
+    breadcrumbLabel: "Fil d’Ariane",
+    selfSendCtaLabel: "Comment signer valablement",
+    selfSendBandTitle: "Cette résiliation, vous l’envoyez vous-même",
+    selfSendBandBody:
+      "Une résiliation de logement exige votre signature manuscrite sur papier ou une signature électronique qualifiée avec horodatage qualifié. La page sur les signatures explique quelle forme s’applique et quand.",
   },
   "it-CH": {
     breadcrumbHome: "Home",
@@ -135,5 +155,10 @@ export const LANDING_UI: Record<LandingLocale, LandingUi> = {
     hubJumpLabel: "Per tema",
     popularEyebrow: "Popolari",
     popularTitle: "Modelli popolari",
+    breadcrumbLabel: "Percorso di navigazione",
+    selfSendCtaLabel: "Come firmare validamente",
+    selfSendBandTitle: "Questa disdetta la invia Lei stesso",
+    selfSendBandBody:
+      "La disdetta di un'abitazione richiede la Sua firma autografa su carta o una firma elettronica qualificata con marca temporale qualificata. La pagina sulle firme spiega quale forma vale e quando.",
   },
 };

@@ -66,13 +66,12 @@ export const DE_LANDING_PAGES: LandingPage[] = [
           "Ja. Sie können ausserterminlich kündigen, wenn Sie einen zumutbaren Nachmieter vorschlagen, der bereit und zahlungsfähig ist und den Vertrag zu den bestehenden Bedingungen übernimmt.",
       },
       {
-        question: "Was kostet der Versand mit episto?",
-        priceFacts: ["standard", "registered"],
+        question: "Kann episto die Kündigung für mich versenden?",
         answer:
-          "Sie sehen den genauen Preis vor der Zahlung. Er setzt sich aus dem Porto und einer transparenten Servicepauschale zusammen; ein Einschreiben kostet etwas mehr als ein Standardbrief.",
+          "Für eine Wohnung nicht gültig: Die Unterschrift, die episto auf den Brief druckt, erfüllt die Schriftform nicht, und eine so versandte Kündigung ist nichtig (Art. 266l und 266o OR). Unterschreiben Sie die Kündigung auf Papier von Hand oder mit einer qualifizierten elektronischen Signatur mit qualifiziertem Zeitstempel und senden Sie sie selbst.",
       },
     ],
-    related: ["abo-kuendigen", "einschreiben-online", "mietzins-senken"],
+    related: ["abo-kuendigen", "mietmangel-melden", "mietzins-senken"],
   },
   {
     slug: "einschreiben-online",
@@ -82,7 +81,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
       "Einschreiben online versenden, ohne Gang zur Poststelle. episto übermittelt Ihren Brief an ePost; die Sendungsnummer erhalten Sie, falls ePost sie liefert.",
     h1: "Einschreiben online versenden – ohne Gang zur Poststelle",
     quickAnswer:
-      "Sie verfassen den Brief online und prüfen Text und Adresse in der Vorschau. Wählen Sie «Einschreiben» und prüfen Sie den Gesamtpreis vor der Zahlung. ePost druckt den Brief und übergibt ihn der Schweizerischen Post als Einschreiben. Falls ePost die Sendungsnummer bis zur Annahme des Briefes liefert, steht sie mit Link in der Versandbestätigung per E-Mail, und Sie verfolgen die Zustellung in der Sendungsverfolgung der Post.",
+      "Sie verfassen den Brief online und prüfen Text und Adresse in der Vorschau. Wählen Sie «Einschreiben» und prüfen Sie den Gesamtpreis vor der Zahlung. ePost druckt den Brief und übergibt ihn der Schweizerischen Post als Einschreiben. Falls ePost die Sendungsnummer mit der Annahme des Briefes meldet, steht sie mit Link in der Versandbestätigung per E-Mail, und Sie verfolgen die Zustellung in der Sendungsverfolgung der Post.",
     steps: [
       {
         title: "Brief digital erstellen",
@@ -98,7 +97,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
       },
       {
         title: "Zustellung verfolgen",
-        text: "In der Versandbestätigung per E-Mail erhalten Sie den Versandnachweis von episto und die Sendungsnummer der Post, falls ePost sie bis dahin geliefert hat. Den Zustellstatus zeigt die Sendungsverfolgung der Post.",
+        text: "In der Versandbestätigung per E-Mail erhalten Sie den Versandnachweis von episto und die Sendungsnummer der Post, falls ePost sie mit der Annahme des Briefes meldet. Den Zustellstatus zeigt die Sendungsverfolgung der Post.",
       },
     ],
     checklist: [
@@ -138,7 +137,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
         question: "Was kostet ein Einschreiben?",
         priceFacts: ["registered"],
         answer:
-          "Der Preis setzt sich aus dem Einschreiben-Porto und einer transparenten Servicepauschale zusammen. Den genauen Total sehen Sie vor der Zahlung.",
+          "Der Preis setzt sich aus dem Einschreiben-Porto und einer transparenten Servicepauschale zusammen. Den genauen Gesamtpreis sehen Sie vor der Zahlung.",
       },
     ],
     related: ["wohnung-kuendigen", "brief-online-versenden", "beschwerde-schreiben"],
@@ -180,7 +179,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
     notes: [
       {
         title: "Frist: 30. November",
-        body: "Die Kasse muss die neue Prämie mindestens zwei Monate vor deren Gültigkeit mitteilen, für den 1. Januar also spätestens Ende Oktober. Nach dieser Mitteilung muss die Kündigung der Grundversicherung bis am 30. November bei der Krankenkasse eingetroffen sein (Art. 7 Abs. 2 KVG). Massgebend ist der Eingang, nicht der Poststempel; versenden Sie deshalb rechtzeitig, idealerweise bis Mitte November. Daneben können Sie mit einer Frist von drei Monaten auf Ende Juni oder Ende Dezember wechseln (Art. 7 Abs. 1 KVG); auf Ende Juni allerdings nur in der ordentlichen Versicherung mit ordentlicher Franchise, also nicht mit Wahlfranchise, nicht in der Bonusversicherung und nicht aus einem Modell mit eingeschränkter Wahl der Leistungserbringer (Art. 94 Abs. 2 KVV, Art. 97 Abs. 2 KVV, Art. 100 Abs. 3 KVV).",
+        body: "Die Kasse muss die neue Prämie mindestens zwei Monate vor deren Gültigkeit mitteilen, für den 1. Januar also spätestens Ende Oktober. Nach dieser Mitteilung muss die Kündigung der Grundversicherung bis am 30. November bei der Krankenkasse eingetroffen sein (Art. 7 Abs. 2 KVG). Versenden Sie deshalb rechtzeitig, idealerweise bis Mitte November. Daneben können Sie mit einer Frist von drei Monaten auf Ende Juni oder Ende Dezember wechseln (Art. 7 Abs. 1 KVG); auf Ende Juni allerdings nur in der ordentlichen Versicherung mit ordentlicher Franchise, also nicht mit Wahlfranchise, nicht in der Bonusversicherung und nicht aus einem Modell mit eingeschränkter Wahl der Leistungserbringer (Art. 94 Abs. 2 KVV, Art. 97 Abs. 2 KVV, Art. 100 Abs. 3 KVV).",
       },
       {
         title: "Gleichzeitig anmelden – nicht auf Bestätigung warten",
@@ -191,7 +190,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
       {
         question: "Bis wann muss ich die Krankenkasse kündigen?",
         answer:
-          "Nach der Mitteilung der neuen Prämie muss die Kündigung bis am 30. November bei der Kasse eintreffen; die Versicherung endet dann per 31. Dezember (Art. 7 Abs. 2 KVG). Massgebend ist der Eingang, nicht der Poststempel. Melden Sie sich gleichzeitig bei der neuen Kasse an.",
+          "Nach der Mitteilung der neuen Prämie muss die Kündigung bis am 30. November bei der Kasse eintreffen; die Versicherung endet dann per 31. Dezember (Art. 7 Abs. 2 KVG). Melden Sie sich gleichzeitig bei der neuen Kasse an.",
       },
       {
         question: "Muss ich per Einschreiben kündigen?",
@@ -219,7 +218,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
       "Streaming-, Magazin- oder Mitglieder-Abo korrekt kündigen: Frist, Laufzeit und Nachweis prüfen. episto schreibt und versendet Ihre Kündigung – sicher per Post.",
     h1: "Abo kündigen: Vertrag rechtzeitig und nachweisbar beenden",
     quickAnswer:
-      "Wenn Sie ein Abo kündigen, prüfen Sie zuerst Laufzeit, Kündigungsfrist und die verlangte Form in Vertrag oder AGB. Nennen Sie Kundennummer und gewünschtes Enddatum und verlangen Sie eine Bestätigung. In der Schweiz besteht bei Online-Abschlüssen kein allgemeines Widerrufsrecht. episto formuliert Ihre Kündigung und versendet sie für Sie.",
+      "Wenn Sie ein Abo kündigen, prüfen Sie zuerst Laufzeit, Kündigungsfrist und die verlangte Form in Vertrag oder AGB. Nennen Sie Kundennummer und gewünschtes Enddatum und verlangen Sie eine Bestätigung. In der Schweiz besteht bei Online-Abschlüssen kein allgemeines Widerrufsrecht. Das gesetzliche Widerrufsrecht gilt nur in bestimmten Fällen, etwa bei einem Angebot an der Haustür oder am Telefon, wenn die Leistung mehr als 100 Franken kostet und Sie die Vertragsverhandlungen nicht ausdrücklich gewünscht haben (Art. 40a–40c OR). episto formuliert Ihre Kündigung und versendet sie für Sie.",
     steps: [
       {
         title: "Vertrag und AGB prüfen",
@@ -692,7 +691,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
     category: "Fristbrief",
     metaTitle: "Einsprache erheben – Frist & Brief für die Schweiz",
     metaDescription:
-      "Einsprache gegen Rechnung, Entscheid oder Verfügung erheben: Frist, zuständige Stelle, Begründung und Belege prüfen. episto erstellt den Brief korrekt.",
+      "Einsprache gegen Rechnung, Entscheid oder Verfügung erheben: Frist, zuständige Stelle, Begründung und Belege prüfen. episto hilft beim Formulieren.",
     h1: "Einsprache erheben: fristgerecht und nachvollziehbar reagieren",
     quickAnswer:
       "Wenn Sie Einsprache erheben, prüfen Sie zuerst, welches Rechtsmittel zulässig ist, welche Stelle zuständig ist und wann die Frist endet. Bezeichnen Sie den angefochtenen Entscheid genau, stellen Sie einen klaren Antrag und begründen Sie ihn mit Belegen. Bei Rechnungen genügt häufig ein schriftlicher Einwand. episto formuliert und versendet Ihr Schreiben.",
@@ -932,7 +931,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
     notes: [
       {
         title: "Einschreiben bei wichtigen Fristen",
-        body: "Für Kündigungen, Einsprachen oder andere wichtige Erklärungen ist ein Einschreiben häufig sinnvoll. Anders als der Standardbrief hat ein Einschreiben eine Sendungsnummer der Post; Sie erhalten sie, falls ePost sie liefert, und sehen damit den Zustellstatus in der Sendungsverfolgung der Post.",
+        body: "Für Kündigungen, Einsprachen oder andere wichtige Erklärungen ist ein Einschreiben häufig sinnvoll. Anders als beim Standardbrief erhalten Sie bei einem Einschreiben die Sendungsnummer der Post, falls ePost sie liefert, und sehen damit den Zustellstatus in der Sendungsverfolgung der Post.",
       },
       {
         title: "Adresse vor Freigabe prüfen",
@@ -1055,7 +1054,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
       },
       {
         title: "Fristgerecht einreichen",
-        text: "Der Rechtsvorschlag muss spätestens am letzten Tag der Frist beim Betreibungsamt eingehen oder der Schweizerischen Post übergeben sein, am besten als Einschreiben. Über episto erfolgt die Übergabe an die Post frühestens einen Tag nach der Zahlung; bei knapper Frist erklären Sie den Rechtsvorschlag direkt beim Betreibungsamt.",
+        text: "Der Rechtsvorschlag muss spätestens am letzten Tag der Frist beim Betreibungsamt eingehen oder der Schweizerischen Post übergeben sein, am besten als Einschreiben. Über episto bestimmt ePost, wann der Brief der Post übergeben wird; episto garantiert keinen Termin. Bei knapper Frist erklären Sie den Rechtsvorschlag direkt beim Betreibungsamt.",
       },
     ],
     checklist: [
@@ -1084,7 +1083,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
       {
         question: "Wie lange habe ich Zeit?",
         answer:
-          "Die Frist beträgt 10 Tage ab Zustellung des Zahlungsbefehls (Art. 74 SchKG). Sie ist eingehalten, wenn Ihr Schreiben spätestens am letzten Tag beim Betreibungsamt eingeht oder der Schweizerischen Post übergeben wird (Art. 31 SchKG mit Art. 143 ZPO). Über episto ist die Übergabe an die Post frühestens einen Tag nach der Zahlung möglich.",
+          "Die Frist beträgt 10 Tage ab Zustellung des Zahlungsbefehls (Art. 74 SchKG). Sie ist eingehalten, wenn Ihr Schreiben spätestens am letzten Tag beim Betreibungsamt eingeht oder der Schweizerischen Post übergeben wird (Art. 31 SchKG mit Art. 143 ZPO). Über episto bestimmt ePost, wann der Brief der Post übergeben wird; episto garantiert keinen Termin.",
       },
       {
         question: "Muss ich den Rechtsvorschlag begründen?",

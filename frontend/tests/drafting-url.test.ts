@@ -6,7 +6,7 @@ import {
   getDraftingHrefForPathname,
   getTemplateSlugFromPathname,
 } from "../src/lib/drafting-url";
-import { LANDING_SLUGS, SERVICE_GUIDE_SLUGS } from "../src/lib/landing-routes";
+import { LANDING_SLUGS, SELF_SEND_SLUGS, SERVICE_GUIDE_SLUGS } from "../src/lib/landing-routes";
 import { srcRoot } from "../test/helpers/marketing-graph";
 
 function listSources(dir: string): string[] {
@@ -20,15 +20,16 @@ function listSources(dir: string): string[] {
 describe("template-aware drafting URL", () => {
   it("seeds drafting templates and leaves service guides and other pages blank", () => {
     expect(getDraftingHref()).toBe("/draft/new");
-    expect(getDraftingHref("wohnung-kuendigen")).toBe(
-      "/draft/new?template=wohnung-kuendigen",
-    );
+    expect(getDraftingHref("abo-kuendigen")).toBe("/draft/new?template=abo-kuendigen");
+    // A residential lease termination sent through episto is void: its guide
+    // never seeds the send flow (OR 266l/266o).
+    expect(getDraftingHref("wohnung-kuendigen")).toBe("/draft/new");
     for (const slug of SERVICE_GUIDE_SLUGS)
       expect(getDraftingHref(slug)).toBe("/draft/new");
     expect(getDraftingHref("not-a-template")).toBe("/draft/new");
     for (const slug of LANDING_SLUGS) {
-      const isGuide = (SERVICE_GUIDE_SLUGS as readonly string[]).includes(slug);
-      expect(getDraftingHref(slug).includes(`template=${slug}`)).toBe(!isGuide);
+      const unseeded = [...SERVICE_GUIDE_SLUGS, ...SELF_SEND_SLUGS] as readonly string[];
+      expect(getDraftingHref(slug).includes(`template=${slug}`)).toBe(!unseeded.includes(slug));
     }
   });
 

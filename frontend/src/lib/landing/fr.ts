@@ -66,13 +66,12 @@ export const FR_LANDING_PAGES: LandingPage[] = [
           "Oui. Vous pouvez résilier hors terme si vous proposez un locataire de remplacement solvable et disposé à reprendre le bail aux conditions existantes.",
       },
       {
-        question: "Combien coûte l’envoi avec episto ?",
-        priceFacts: ["standard", "registered"],
+        question: "episto peut-il envoyer la résiliation à ma place ?",
         answer:
-          "Vous voyez le prix exact avant de payer. Il se compose de l’affranchissement et d’un forfait de service transparent ; un envoi recommandé coûte un peu plus qu’une lettre standard.",
+          "Pas valablement pour un logement : la signature qu’episto imprime sur la lettre ne remplit pas la forme écrite, et une résiliation envoyée ainsi est nulle (art. 266l et 266o CO). Signez la résiliation à la main sur papier ou avec une signature électronique qualifiée avec horodatage qualifié, et envoyez-la vous-même.",
       },
     ],
-    related: ["abo-kuendigen", "einschreiben-online", "mietzins-senken"],
+    related: ["abo-kuendigen", "mietmangel-melden", "mietzins-senken"],
   },
   {
     slug: "einschreiben-online",
@@ -82,7 +81,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
       "Envoyez un recommandé en ligne, sans passer au guichet. episto transmet votre lettre à ePost ; vous recevez le numéro de suivi si ePost le fournit.",
     h1: "Envoyer un recommandé en ligne – sans passer par le bureau de poste",
     quickAnswer:
-      "Vous rédigez la lettre en ligne et vérifiez le texte et l’adresse dans l’aperçu. Choisissez « Recommandé » et vérifiez le prix total avant de payer. ePost imprime la lettre et la remet à la Poste suisse en recommandé. Si ePost fournit le numéro de suivi d’ici l’acceptation de la lettre, il figure avec son lien dans la confirmation d’envoi par e-mail et vous suivez la distribution dans le suivi des envois de la Poste.",
+      "Vous rédigez la lettre en ligne et vérifiez le texte et l’adresse dans l’aperçu. Choisissez « Recommandé » et vérifiez le prix total avant de payer. ePost imprime la lettre et la remet à la Poste suisse en recommandé. Si ePost communique le numéro de suivi avec l’acceptation de la lettre, il figure avec son lien dans la confirmation d’envoi par e-mail et vous suivez la distribution dans le suivi des envois de la Poste.",
     steps: [
       {
         title: "Créer la lettre en ligne",
@@ -98,7 +97,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
       },
       {
         title: "Suivre la distribution",
-        text: "Dans la confirmation d’envoi par e-mail, vous recevez le justificatif d’envoi d’episto et le numéro de suivi de la Poste si ePost l’a fourni d’ici là. L’état de la distribution figure dans le suivi des envois de la Poste.",
+        text: "Dans la confirmation d’envoi par e-mail, vous recevez le justificatif d’envoi d’episto et le numéro de suivi de la Poste si ePost le communique avec l’acceptation de la lettre. L’état de la distribution figure dans le suivi des envois de la Poste.",
       },
     ],
     checklist: [
@@ -180,7 +179,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
     notes: [
       {
         title: "Délai : 30 novembre",
-        body: "La caisse doit communiquer la nouvelle prime au moins deux mois avant son entrée en vigueur, soit fin octobre au plus tard pour le 1er janvier. Après cette communication, la résiliation de l’assurance de base doit parvenir à la caisse-maladie au plus tard le 30 novembre (art. 7, al. 2, LAMal). C’est la réception qui fait foi, pas le cachet postal ; envoyez donc à temps, idéalement d’ici mi-novembre. Vous pouvez en outre changer de caisse moyennant un préavis de trois mois pour la fin juin ou la fin décembre (art. 7, al. 1, LAMal) ; pour la fin juin, seulement dans l’assurance ordinaire avec franchise ordinaire, donc ni avec une franchise à option, ni dans l’assurance avec bonus, ni depuis un modèle limitant le choix des fournisseurs de prestations (art. 94, al. 2, OAMal, art. 97, al. 2, OAMal, art. 100, al. 3, OAMal).",
+        body: "La caisse doit communiquer la nouvelle prime au moins deux mois avant son entrée en vigueur, soit fin octobre au plus tard pour le 1er janvier. Après cette communication, la résiliation de l’assurance de base doit parvenir à la caisse-maladie au plus tard le 30 novembre (art. 7, al. 2, LAMal). Envoyez donc à temps, idéalement d’ici mi-novembre. Vous pouvez en outre changer de caisse moyennant un préavis de trois mois pour la fin juin ou la fin décembre (art. 7, al. 1, LAMal) ; pour la fin juin, seulement dans l’assurance ordinaire avec franchise ordinaire, donc ni avec une franchise à option, ni dans l’assurance avec bonus, ni depuis un modèle limitant le choix des fournisseurs de prestations (art. 94, al. 2, OAMal, art. 97, al. 2, OAMal, art. 100, al. 3, OAMal).",
       },
       {
         title: "S’inscrire simultanément – ne pas attendre de confirmation",
@@ -199,7 +198,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
       {
         question: "Jusqu’à quand dois-je résilier ma caisse-maladie ?",
         answer:
-          "Après la communication de la nouvelle prime, la résiliation doit parvenir à la caisse au plus tard le 30 novembre ; l’assurance prend alors fin le 31 décembre (art. 7, al. 2, LAMal). C’est la réception, et non le cachet postal, qui fait foi. Inscrivez-vous simultanément auprès de la nouvelle caisse.",
+          "Après la communication de la nouvelle prime, la résiliation doit parvenir à la caisse au plus tard le 30 novembre ; l’assurance prend alors fin le 31 décembre (art. 7, al. 2, LAMal). Inscrivez-vous simultanément auprès de la nouvelle caisse.",
       },
       {
         question: "Dois-je résilier par envoi recommandé ?",
@@ -227,7 +226,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
       "Résilier un abonnement de streaming, à un magazine ou à une association : vérifiez délai, durée et preuve. episto rédige et envoie votre résiliation.",
     h1: "Résilier un abonnement : mettre fin au contrat à temps et de manière traçable",
     quickAnswer:
-      "Pour résilier un abonnement, vérifiez d’abord la durée, le délai de résiliation et la forme exigée dans le contrat ou les CG. Indiquez votre numéro de client et la date de fin souhaitée et demandez une confirmation. En Suisse, il n’existe pas de droit général de rétractation pour les contrats conclus en ligne. episto formule votre résiliation et l’envoie pour vous.",
+      "Pour résilier un abonnement, vérifiez d’abord la durée, le délai de résiliation et la forme exigée dans le contrat ou les CG. Indiquez votre numéro de client et la date de fin souhaitée et demandez une confirmation. En Suisse, il n’existe pas de droit général de rétractation pour les contrats conclus en ligne. Le droit de révocation légal ne vaut que dans certains cas, par exemple pour une offre faite à domicile ou par téléphone, si la prestation dépasse 100 CHF et que vous n’avez pas expressément demandé les négociations (art. 40a à 40c CO). episto formule votre résiliation et l’envoie pour vous.",
     steps: [
       {
         title: "Vérifier le contrat et les CG",
@@ -941,7 +940,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
     notes: [
       {
         title: "Recommandé pour les délais importants",
-        body: "Pour les résiliations, les oppositions ou d’autres déclarations importantes, un recommandé est souvent utile. Contrairement à la lettre standard, un recommandé a un numéro de suivi de la Poste ; vous le recevez si ePost le fournit et voyez alors l’état de la distribution dans le suivi des envois.",
+        body: "Pour les résiliations, les oppositions ou d’autres déclarations importantes, un recommandé est souvent utile. Contrairement à la lettre standard, vous recevez pour un recommandé le numéro de suivi de la Poste si ePost le fournit, et voyez alors l’état de la distribution dans le suivi des envois.",
       },
       {
         title: "Vérifier l’adresse avant validation",
@@ -1064,7 +1063,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
       },
       {
         title: "Déposer dans le délai",
-        text: "L’opposition doit parvenir à l’office des poursuites ou être remise à la Poste suisse au plus tard le dernier jour du délai, de préférence en recommandé. Avec episto, la remise à la Poste a lieu au plus tôt un jour après le paiement ; si le délai est serré, déclarez l’opposition directement à l’office des poursuites.",
+        text: "L’opposition doit parvenir à l’office des poursuites ou être remise à la Poste suisse au plus tard le dernier jour du délai, de préférence en recommandé. Avec episto, c’est ePost qui détermine quand la lettre est remise à la Poste ; episto ne garantit aucune date. Si le délai est serré, déclarez l’opposition directement à l’office des poursuites.",
       },
     ],
     checklist: [
@@ -1093,7 +1092,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
       {
         question: "De combien de temps est-ce que je dispose ?",
         answer:
-          "Le délai est de 10 jours dès la notification du commandement de payer (art. 74 LP). Il est respecté si votre courrier parvient à l’office ou est remis à la Poste suisse au plus tard le dernier jour (art. 31 LP avec art. 143 CPC). Avec episto, la remise à la Poste n’est possible qu’au plus tôt un jour après le paiement.",
+          "Le délai est de 10 jours dès la notification du commandement de payer (art. 74 LP). Il est respecté si votre courrier parvient à l’office ou est remis à la Poste suisse au plus tard le dernier jour (art. 31 LP avec art. 143 CPC). Avec episto, c’est ePost qui détermine quand la lettre est remise à la Poste ; episto ne garantit aucune date.",
       },
       {
         question: "Dois-je motiver l’opposition ?",

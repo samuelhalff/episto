@@ -4,6 +4,7 @@ import {
   LegalEyebrow,
   LegalCallout,
   LegalList,
+  LegalMailLink,
   LegalMutedText,
   LegalPageStack,
   LegalParagraph,
@@ -11,8 +12,8 @@ import {
   LegalSection,
 } from "@/components/marketing/LegalContent";
 import { LegalPageHeader, LegalPageLayout } from "@/components/marketing/LegalPageLayout";
-import { LEGAL_SERVICE_NAME } from "@/lib/legal-config";
-import { fedlexUrl } from "@/lib/landing/legal-sources";
+import { LEGAL_OPERATOR, LEGAL_SERVICE_NAME } from "@/lib/legal-config";
+import { fedlexUrl, legalReferenceLabel } from "@/lib/landing/legal-sources";
 import { buildMarketingMetadata } from "@/lib/marketing-seo";
 
 export async function generateMetadata({
@@ -38,6 +39,7 @@ export default async function SignatureRequirementsPage({
 }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "signatureRequirements" });
+  const fedlexLanguage = locale === "en-CH" ? "en" : (locale.slice(0, 2) as "de" | "fr" | "it");
   const isEnglishReference = locale === "en-CH";
 
   return (
@@ -85,21 +87,31 @@ export default async function SignatureRequirementsPage({
           <LegalParagraph>{t("sections.whenRequired.writtenForm")}</LegalParagraph>
           <LegalParagraph>
             <a
-              href={fedlexUrl(
-                { law: "OR", article: "14" },
-                locale === "en-CH" ? "en" : (locale.slice(0, 2) as "de" | "fr" | "it"),
-              )}
+              href={fedlexUrl({ law: "OR", article: "14" }, fedlexLanguage)}
               className="underline underline-offset-4"
             >
               {t("sections.whenRequired.writtenFormSource")}
             </a>
+            {/* Every article the paragraph cites links to its Fedlex text. */}
+            {(["266l", "266o"] as const).map((article) => (
+              <span key={article}>
+                {" · "}
+                <a
+                  href={fedlexUrl({ law: "OR", article }, fedlexLanguage)}
+                  className="underline underline-offset-4"
+                >
+                  {legalReferenceLabel({ law: "OR", article }, fedlexLanguage)}
+                </a>
+              </span>
+            ))}
           </LegalParagraph>
           <LegalMutedText>{t("sections.whenRequired.disclaimer")}</LegalMutedText>
         </LegalSection>
 
         <LegalSection title={t("sections.contact.title")}>
           <LegalParagraph>
-            {t("sections.contact.body", { service: LEGAL_SERVICE_NAME })}
+            {t("sections.contact.body", { service: LEGAL_SERVICE_NAME })}{" "}
+            <LegalMailLink email={LEGAL_OPERATOR.supportEmail} />
           </LegalParagraph>
         </LegalSection>
       </LegalPageStack>

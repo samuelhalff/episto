@@ -24,11 +24,6 @@ const PRIMARY_INTAKE_SHORTCUTS = [
 
 const OVERFLOW_INTAKE_SHORTCUTS = [
   {
-    id: "end-lease",
-    labelKey: "intakeQuickActionLease",
-    promptKey: "intakeQuickActionLeasePrompt",
-  },
-  {
     id: "payment-reminder",
     labelKey: "intakeQuickActionReminder",
     promptKey: "intakeQuickActionReminderPrompt",

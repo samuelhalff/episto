@@ -7,12 +7,13 @@
  * so a visitor reading a template guide gets the same seeded draft whichever
  * button they press. Paths are locale-less, for the i18n <Link>.
  */
-import { isDraftTemplateSlug } from "./landing-routes";
+import { isDraftTemplateSlug, isSelfSendSlug } from "./landing-routes";
 
 export const NEW_DRAFT_PATH = "/draft/new";
 
 export function getDraftingHref(templateSlug?: string | null): string {
-  return templateSlug && isDraftTemplateSlug(templateSlug)
+  // Self-send guides (residential lease) never seed the send flow.
+  return templateSlug && isDraftTemplateSlug(templateSlug) && !isSelfSendSlug(templateSlug)
     ? `${NEW_DRAFT_PATH}?template=${encodeURIComponent(templateSlug)}`
     : NEW_DRAFT_PATH;
 }
