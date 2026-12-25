@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "../../i18n/navigation";
-import { isLandingLocale, LANDING_UI } from "../../lib/landing-content";
+import { isLandingLocale, LANDING_UI } from "../../lib/landing-ui";
 import { openFeedback } from "../feedback/AppFeedbackLauncher";
 import { LanguageSwitcher } from "../marketing/LanguageSwitcher";
 import { ThemeToggle } from "../marketing/ThemeToggle";

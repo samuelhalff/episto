@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { usePricing } from "../../hooks/use-pricing";
+import { usePublicPricing } from "../../hooks/use-public-pricing";
 import { MarketingBody } from "./typography";
 
 // Live "from" price for the hero. Prices are never hardcoded — this reads the
@@ -9,7 +9,7 @@ import { MarketingBody } from "./typography";
 // price-free reassurance line while the data loads or if it is unavailable.
 export function HeroPrice({ initialPrice }: { initialPrice?: string | undefined }) {
   const t = useTranslations("marketing");
-  const pricing = usePricing();
+  const pricing = usePublicPricing();
   const standard = pricing.data?.standard ?? null;
   const label = standard
     ? t("pricingFrom", { price: standard.displayPrice })

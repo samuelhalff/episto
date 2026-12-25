@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "../../i18n/navigation";
-import { isLandingLocale, LANDING_UI } from "../../lib/landing-content";
+import { isLandingLocale, LANDING_UI } from "../../lib/landing-ui";
 import { Logo } from "../branding/Logo";
 import { MenuTriggerButton } from "../layout/MenuTriggerButton";
 import { HeaderLanguageMenu } from "../layout/HeaderLanguageMenu";

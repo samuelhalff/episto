@@ -1,5 +1,5 @@
-"use client";
-
+// Server component: the template suggestions are rendered on the server, so
+// the guide registry they read never ships to the browser.
 import { useLocale, useTranslations } from "next-intl";
 import { RecoveryScreen } from "@/components/product/RecoveryScreen";
 import { NotFoundTemplateSuggestions } from "@/components/marketing/NotFoundTemplateSuggestions";

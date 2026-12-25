@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { usePricing } from "../../hooks/use-pricing";
+import { usePublicPricing } from "../../hooks/use-public-pricing";
 import { MarketingBody, MarketingHeading } from "./typography";
 
 export function PricingFromText({
@@ -14,7 +14,7 @@ export function PricingFromText({
   noteClassName: string;
 }) {
   const t = useTranslations("marketing");
-  const pricing = usePricing();
+  const pricing = usePublicPricing();
   const standard = pricing.data?.standard ?? null;
   const provider = pricing.data?.providerBreakdown ?? null;
   const standardReferenceExample = provider?.pageCountExamples.standard[0] ?? null;

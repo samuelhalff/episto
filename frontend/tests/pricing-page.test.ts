@@ -6,7 +6,6 @@ import { fileURLToPath } from "node:url";
 import * as React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import type * as PricingHooks from "../src/hooks/use-pricing";
 
 import enCH from "../src/messages/en-CH.json";
 
@@ -63,14 +62,10 @@ vi.mock("next-intl", () => {
   };
 });
 
-vi.mock("../src/hooks/use-pricing", async (importOriginal) => {
-  const actual = await importOriginal<typeof PricingHooks>();
-
-  return {
-    ...actual,
-    usePricing: () => pricingState.value,
-  };
-});
+// Marketing pages read pricing through the React-Query-free hook.
+vi.mock("../src/hooks/use-public-pricing", () => ({
+  usePublicPricing: () => pricingState.value,
+}));
 
 vi.mock("../src/i18n/navigation", async () => {
   const React = await import("react");

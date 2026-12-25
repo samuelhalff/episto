@@ -1,5 +1,5 @@
 import type { PricingExample } from "./pricing-types";
-import { formatCentsAsCHF } from "@/hooks/use-pricing";
+import { formatCentsAsCHF } from "@/lib/format-chf";
 
 export function getExampleForPageCount(
   examples: PricingExample[],

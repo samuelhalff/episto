@@ -28,6 +28,9 @@ const mono = IBM_Plex_Mono({
   weight: ["400", "500", "600"],
   variable: "--font-mono",
   display: "swap",
+  // Reserved for postal metadata, never the first-paint text: no preload, so
+  // it does not compete with the body and heading faces.
+  preload: false,
 });
 
 export const metadata: Metadata = {

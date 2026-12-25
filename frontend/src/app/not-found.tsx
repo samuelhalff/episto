@@ -5,7 +5,18 @@ import { usePathname } from "next/navigation";
 import { AlertCircle } from "lucide-react";
 import { routing } from "../i18n/routing";
 import { BRAND_NAME } from "../lib/brand";
-import { NotFoundTemplateSuggestions } from "../components/marketing/NotFoundTemplateSuggestions";
+import dynamic from "next/dynamic";
+
+// The suggestions read the guide registry (all locales). This boundary is part
+// of every page's first-load JS, so the registry is loaded only when a 404 is
+// actually rendered.
+const NotFoundTemplateSuggestions = dynamic(
+  () =>
+    import("../components/marketing/NotFoundTemplateSuggestions").then(
+      (module) => module.NotFoundTemplateSuggestions,
+    ),
+  { ssr: false },
+);
 
 type SupportedLocale = (typeof routing.locales)[number];
 

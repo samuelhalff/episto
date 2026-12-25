@@ -2,7 +2,7 @@
 
 import { useMemo } from "react";
 import { useTranslations } from "next-intl";
-import { usePricing } from "@/hooks/use-pricing";
+import { usePublicPricing } from "@/hooks/use-public-pricing";
 import { buildPricingFaqs } from "./faq-content";
 import { PricingCtaSection } from "./PricingCta";
 import { PricingFaqSection } from "./PricingFaq";
@@ -12,7 +12,7 @@ import { PricingTiersSection } from "./PricingTiers";
 export function PricingBreakdownSection() {
   const t = useTranslations("pricing");
   const helpT = useTranslations("help");
-  const pricing = usePricing();
+  const pricing = usePublicPricing();
   const standard = pricing.data?.standard ?? null;
   const registered = pricing.data?.registered ?? null;
   const provider = pricing.data?.providerBreakdown ?? null;

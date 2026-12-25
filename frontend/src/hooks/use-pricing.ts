@@ -28,12 +28,4 @@ export function usePricing() {
   });
 }
 
-/**
- * Format an amount in cents as a CHF display string.
- * Used as a fallback when the backend display string is unavailable.
- */
-export function formatCentsAsCHF(cents: number): string {
-  const whole = Math.floor(cents / 100);
-  const frac = cents % 100;
-  return `CHF ${whole}.${frac.toString().padStart(2, "0")}`;
-}
+export { formatCentsAsCHF } from "../lib/format-chf";

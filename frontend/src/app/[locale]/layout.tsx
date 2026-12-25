@@ -3,6 +3,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "../../i18n/routing";
+import { pickMarketingMessages } from "../../i18n/marketing-messages";
 import { PrivacyNoticeStrip } from "../../components/product/PrivacyNoticeStrip";
 import { AppFeedbackLauncher } from "../../components/feedback/AppFeedbackLauncher";
 
@@ -23,7 +24,9 @@ export default async function LocaleLayout({
     notFound();
   }
 
-  const messages = await getMessages();
+  // Only the namespaces client components on marketing pages read; the
+  // application layouts re-provide the full dictionary (ApplicationShell).
+  const messages = pickMarketingMessages(await getMessages());
   const t = await getTranslations("common");
 
   return (
