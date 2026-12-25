@@ -1,0 +1,134 @@
+// @vitest-environment jsdom
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { GoogleAnalytics } from "../src/components/analytics/GoogleAnalytics";
+import { PrivacyNoticeStrip } from "../src/components/product/PrivacyNoticeStrip";
+import { setAnalyticsConsent } from "../src/lib/consent";
+
+vi.hoisted(() => vi.stubEnv("NEXT_PUBLIC_GA_MEASUREMENT_ID", "G-TEST"));
+vi.mock("next-intl", () => ({ useLocale: () => "de-CH" }));
+
+const scripts = () =>
+  document.querySelectorAll<HTMLScriptElement>('script[src*="googletagmanager.com"]');
+const disabled = "ga-disable-G-TEST";
+
+describe("Google Analytics opt-in", () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+
+  afterEach(() => {
+    cleanup();
+    vi.useRealTimers();
+    localStorage.clear();
+    scripts().forEach((script) => script.remove());
+    delete window.dataLayer;
+    delete window.gtag;
+    delete window[disabled];
+  });
+
+  it("never loads on the refusal press, after the timeout or on a later visit", () => {
+    const page = render(
+      <>
+        <PrivacyNoticeStrip />
+        <GoogleAnalytics />
+      </>,
+    );
+    const refuse = screen.getByRole("button", { name: "Ablehnen" });
+    fireEvent.pointerDown(refuse);
+    expect(scripts()).toHaveLength(0);
+    fireEvent.click(refuse);
+    expect(localStorage.getItem("analytics_consent")).toBe("denied");
+    expect(window[disabled]).toBe(true);
+    vi.advanceTimersByTime(6000);
+    expect(scripts()).toHaveLength(0);
+    page.unmount();
+    delete window[disabled];
+
+    render(<GoogleAnalytics />);
+    fireEvent.scroll(window);
+    vi.advanceTimersByTime(6000);
+    expect(scripts()).toHaveLength(0);
+    expect(window[disabled]).toBe(true);
+    expect(window.dataLayer).toBeUndefined();
+    expect(window.gtag).toBeUndefined();
+  });
+
+  it("cancels a saved grant withdrawn before the deferred load", () => {
+    setAnalyticsConsent("granted");
+    render(<GoogleAnalytics />);
+    setAnalyticsConsent("denied");
+    fireEvent.keyDown(window);
+    vi.advanceTimersByTime(6000);
+    expect(scripts()).toHaveLength(0);
+    expect(window[disabled]).toBe(true);
+  });
+
+  it("waits for an explicit grant even after the delay, then configures GA once", () => {
+    render(<GoogleAnalytics nonce="example" />);
+    vi.advanceTimersByTime(6000);
+    expect(scripts()).toHaveLength(0);
+    setAnalyticsConsent("granted");
+    fireEvent.keyDown(window);
+    expect(scripts()).toHaveLength(1);
+    expect(scripts()[0]?.nonce).toBe("example");
+    expect(scripts()[0]?.src).toBe("https://www.googletagmanager.com/gtag/js?id=G-TEST");
+    expect(window.dataLayer?.map((args) => Array.from(args as IArguments))).toEqual([
+      ["js", expect.any(Date)],
+      [
+        "consent",
+        "default",
+        {
+          analytics_storage: "granted",
+          ad_storage: "denied",
+          ad_user_data: "denied",
+          ad_personalization: "denied",
+        },
+      ],
+      ["config", "G-TEST"],
+    ]);
+  });
+
+  it("defers a saved grant and cuts off both entry points synchronously on withdrawal", () => {
+    setAnalyticsConsent("granted");
+    render(<GoogleAnalytics />);
+    expect(scripts()).toHaveLength(0);
+    fireEvent.pointerDown(window);
+    expect(scripts()).toHaveLength(1);
+    const layer = window.dataLayer as unknown[];
+    const send = vi.fn(() => 0);
+    layer.push = send;
+    const gtag = window.gtag;
+    setAnalyticsConsent("denied");
+    expect(window[disabled]).toBe(true);
+    gtag?.("event", "cached");
+    window.gtag?.("event", "direct");
+    layer.push({ event: "direct" });
+    vi.advanceTimersByTime(6000);
+    expect(send).not.toHaveBeenCalled();
+    expect(layer).toHaveLength(0);
+
+    setAnalyticsConsent("granted");
+    expect(window[disabled]).toBe(false);
+    window.gtag?.("event", "resumed");
+    expect(send).toHaveBeenLastCalledWith(expect.objectContaining({ 1: "resumed" }));
+    expect(scripts()).toHaveLength(1);
+  });
+
+  it("discards queued commands and blocks a late tag after consent is cleared in another tab", () => {
+    setAnalyticsConsent("granted");
+    render(<GoogleAnalytics />);
+    vi.advanceTimersByTime(5000);
+    const layer = window.dataLayer as unknown[];
+    expect(layer.length).toBeGreaterThan(0);
+    localStorage.clear();
+    window.dispatchEvent(new StorageEvent("storage"));
+    expect(layer).toHaveLength(0);
+    const send = vi.fn(() => 0);
+    layer.push = send;
+    fireEvent.load(scripts()[0] as HTMLScriptElement);
+    layer.push({ event: "after-load" });
+    expect(window[disabled]).toBe(true);
+    expect(send).not.toHaveBeenCalled();
+  });
+});

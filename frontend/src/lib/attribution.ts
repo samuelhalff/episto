@@ -8,8 +8,8 @@
  * and CAC per channel — the number the whole paid-acquisition question turns on
  * — cannot be computed at all.
  *
- * Consent is the hard constraint. GA runs in Consent Mode v2 with
- * analytics_storage denied by default, so before opt-in there is no `_ga`
+ * Consent is the hard constraint. GA loads only after opt-in, so a
+ * first-time visitor who has yet to consent has no `_ga`
  * cookie and no GA4 client id to read; and writing a Google click id into the
  * visitor's storage is itself the kind of non-essential processing consent
  * exists to authorise. So nothing is written to storage and nothing is sent to
