@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { ArrowRight, Check } from "lucide-react";
+import { Check } from "lucide-react";
 import type { Locale } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
 import { JsonLd } from "@/components/marketing/JsonLd";
@@ -50,6 +50,7 @@ import {
   mentionsSignature,
 } from "@/lib/landing/legal-sources";
 import { getDraftingHref } from "@/lib/drafting-url";
+import { LandingFaq, LandingRelated } from "./landing-sections";
 
 /** Where self-send guides point instead of the send flow. */
 const SIGNATURE_HREF = "/signature-requirements";
@@ -396,7 +397,10 @@ function LandingChecklistAndNotes({
           </div>
           {sources.length > 0 ? (
             <div className="hairline mt-8 border-t pt-6">
-              <MarketingHeading as="h3" className="text-base font-semibold tracking-[-0.01em]">
+              <MarketingHeading
+                as="h3"
+                className="text-base font-semibold tracking-[-0.01em]"
+              >
                 {references.sourcesTitle}
               </MarketingHeading>
               <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
@@ -415,107 +419,6 @@ function LandingChecklistAndNotes({
           ) : null}
         </div>
       </div>
-    </MarketingSection>
-  );
-}
-
-function LandingFaq({
-  faqs,
-  ui,
-}: {
-  faqs: Array<{ question: string; answer: string }>;
-  ui: LandingUi;
-}) {
-  return (
-    <MarketingSection contentClassName="max-w-6xl" spacing="tight">
-      <div className="grid gap-10 lg:grid-cols-[minmax(0,20rem)_1fr] lg:gap-16">
-        <div className="lg:sticky lg:top-28 lg:self-start">
-          <MarketingHeading
-            as="h2"
-            className="text-2xl font-semibold tracking-[-0.04em] sm:text-3xl"
-          >
-            {ui.faqTitle}
-          </MarketingHeading>
-        </div>
-        <div>
-          {faqs.map((faq) => (
-            <details
-              key={faq.question}
-              className="hairline group border-t py-4 first:border-t-0 first:pt-0"
-            >
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/60">
-                <MarketingBody
-                  as="span"
-                  tone="emphasis"
-                  className="text-base font-semibold tracking-[-0.01em]"
-                >
-                  {faq.question}
-                </MarketingBody>
-                <span
-                  aria-hidden="true"
-                  className="text-[var(--app-muted)] transition-transform duration-200 group-open:rotate-45"
-                >
-                  +
-                </span>
-              </summary>
-              <MarketingBody className="mt-3 max-w-2xl text-sm leading-7">
-                {faq.answer}
-              </MarketingBody>
-            </details>
-          ))}
-        </div>
-      </div>
-    </MarketingSection>
-  );
-}
-
-function LandingRelated({
-  page,
-  ui,
-  locale,
-}: {
-  page: LandingPage;
-  ui: LandingUi;
-  locale: Locale;
-}) {
-  const related = page.related
-    .map((slug) => getLandingPage(locale, slug))
-    .filter((entry): entry is LandingPage => Boolean(entry));
-
-  if (related.length === 0) return null;
-
-  return (
-    <MarketingSection contentClassName="max-w-6xl" muted spacing="tight">
-      <p className="section-label">{ui.relatedEyebrow}</p>
-      <MarketingHeading
-        as="h2"
-        className="mt-3 text-2xl font-semibold tracking-[-0.04em] sm:text-3xl"
-      >
-        {ui.relatedTitle}
-      </MarketingHeading>
-      <ul className="mt-8 grid gap-x-12 sm:grid-cols-2">
-        {related.map((entry) => (
-          <li key={entry.slug} className="hairline border-t">
-            <Link href={`/vorlagen/${entry.slug}`} className="group block py-5">
-              <MarketingMeta as="span" className="block text-xs tracking-normal">
-                {entry.category}
-              </MarketingMeta>
-              <span className="mt-2 flex items-baseline justify-between gap-4">
-                <MarketingHeading
-                  as="span"
-                  className="text-base font-semibold tracking-[-0.01em] group-hover:underline"
-                >
-                  {entry.h1}
-                </MarketingHeading>
-                <ArrowRight
-                  aria-hidden="true"
-                  className="h-4 w-4 shrink-0 translate-y-0.5 text-[var(--app-muted)] transition-transform group-hover:translate-x-0.5"
-                />
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
     </MarketingSection>
   );
 }
