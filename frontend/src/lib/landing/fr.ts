@@ -180,7 +180,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
     notes: [
       {
         title: "Délai : 30 novembre",
-        body: "La caisse doit communiquer la nouvelle prime au moins deux mois avant son entrée en vigueur, soit fin octobre au plus tard pour le 1er janvier. Après cette communication, la résiliation de l’assurance de base doit parvenir à la caisse-maladie au plus tard le 30 novembre (art. 7, al. 2, LAMal). C’est la réception qui fait foi, pas le cachet postal ; envoyez donc à temps, idéalement d’ici mi-novembre. Vous pouvez en outre changer de caisse moyennant un préavis de trois mois pour la fin juin ou la fin décembre (art. 7, al. 1, LAMal) ; pour la fin juin, seulement sans franchise à option et hors d’un modèle limitant le choix des fournisseurs de prestations (art. 94, al. 2, OAMal, art. 100, al. 3, OAMal).",
+        body: "La caisse doit communiquer la nouvelle prime au moins deux mois avant son entrée en vigueur, soit fin octobre au plus tard pour le 1er janvier. Après cette communication, la résiliation de l’assurance de base doit parvenir à la caisse-maladie au plus tard le 30 novembre (art. 7, al. 2, LAMal). C’est la réception qui fait foi, pas le cachet postal ; envoyez donc à temps, idéalement d’ici mi-novembre. Vous pouvez en outre changer de caisse moyennant un préavis de trois mois pour la fin juin ou la fin décembre (art. 7, al. 1, LAMal) ; pour la fin juin, seulement dans l’assurance ordinaire avec franchise ordinaire, donc ni avec une franchise à option, ni dans l’assurance avec bonus, ni depuis un modèle limitant le choix des fournisseurs de prestations (art. 94, al. 2, OAMal, art. 97, al. 2, OAMal, art. 100, al. 3, OAMal).",
       },
       {
         title: "S’inscrire simultanément – ne pas attendre de confirmation",
@@ -209,7 +209,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
       {
         question: "Puis-je changer de caisse en cours d’année ?",
         answer:
-          "Oui, pour la fin juin, si la résiliation parvient à la caisse moyennant un préavis de trois mois, soit au plus tard le 31 mars (art. 7, al. 1, LAMal). Cela ne vaut que pour l’assurance de base avec franchise ordinaire : avec une franchise à option ou dans un modèle limitant le choix des fournisseurs de prestations (par exemple médecin de famille ou HMO), le changement n’est possible que pour la fin de l’année (art. 94, al. 2, OAMal, art. 100, al. 3, OAMal).",
+          "Oui, pour la fin juin, si la résiliation parvient à la caisse moyennant un préavis de trois mois, soit au plus tard le 31 mars (art. 7, al. 1, LAMal). Cela ne vaut que pour l’assurance ordinaire avec franchise ordinaire : avec une franchise à option, dans l’assurance avec bonus ou dans un modèle limitant le choix des fournisseurs de prestations (par exemple médecin de famille ou HMO), le changement n’est possible que pour la fin de l’année (art. 94, al. 2, OAMal, art. 97, al. 2, OAMal, art. 100, al. 3, OAMal).",
       },
       {
         question: "episto rédige-t-il la résiliation pour moi ?",

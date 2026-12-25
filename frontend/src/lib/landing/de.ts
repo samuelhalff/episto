@@ -180,7 +180,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
     notes: [
       {
         title: "Frist: 30. November",
-        body: "Die Kasse muss die neue Prämie mindestens zwei Monate vor deren Gültigkeit mitteilen, für den 1. Januar also spätestens Ende Oktober. Nach dieser Mitteilung muss die Kündigung der Grundversicherung bis am 30. November bei der Krankenkasse eingetroffen sein (Art. 7 Abs. 2 KVG). Massgebend ist der Eingang, nicht der Poststempel; versenden Sie deshalb rechtzeitig, idealerweise bis Mitte November. Daneben können Sie mit einer Frist von drei Monaten auf Ende Juni oder Ende Dezember wechseln (Art. 7 Abs. 1 KVG); auf Ende Juni allerdings nur ohne Wahlfranchise und nicht aus einem Modell mit eingeschränkter Wahl der Leistungserbringer (Art. 94 Abs. 2 KVV, Art. 100 Abs. 3 KVV).",
+        body: "Die Kasse muss die neue Prämie mindestens zwei Monate vor deren Gültigkeit mitteilen, für den 1. Januar also spätestens Ende Oktober. Nach dieser Mitteilung muss die Kündigung der Grundversicherung bis am 30. November bei der Krankenkasse eingetroffen sein (Art. 7 Abs. 2 KVG). Massgebend ist der Eingang, nicht der Poststempel; versenden Sie deshalb rechtzeitig, idealerweise bis Mitte November. Daneben können Sie mit einer Frist von drei Monaten auf Ende Juni oder Ende Dezember wechseln (Art. 7 Abs. 1 KVG); auf Ende Juni allerdings nur in der ordentlichen Versicherung mit ordentlicher Franchise, also nicht mit Wahlfranchise, nicht in der Bonusversicherung und nicht aus einem Modell mit eingeschränkter Wahl der Leistungserbringer (Art. 94 Abs. 2 KVV, Art. 97 Abs. 2 KVV, Art. 100 Abs. 3 KVV).",
       },
       {
         title: "Gleichzeitig anmelden – nicht auf Bestätigung warten",
@@ -201,7 +201,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
       {
         question: "Kann ich unterjährig wechseln?",
         answer:
-          "Ja, auf Ende Juni, wenn die Kündigung mit einer Frist von drei Monaten, also bis am 31. März, bei der Kasse eintrifft (Art. 7 Abs. 1 KVG). Das gilt nur in der Grundversicherung mit ordentlicher Franchise: Mit einer Wahlfranchise oder in einem Modell mit eingeschränkter Wahl der Leistungserbringer (etwa Hausarzt- oder HMO-Modell) ist der Wechsel nur auf Ende Jahr möglich (Art. 94 Abs. 2 KVV, Art. 100 Abs. 3 KVV).",
+          "Ja, auf Ende Juni, wenn die Kündigung mit einer Frist von drei Monaten, also bis am 31. März, bei der Kasse eintrifft (Art. 7 Abs. 1 KVG). Das gilt nur in der ordentlichen Versicherung mit ordentlicher Franchise: Mit einer Wahlfranchise, in der Bonusversicherung oder in einem Modell mit eingeschränkter Wahl der Leistungserbringer (etwa Hausarzt- oder HMO-Modell) ist der Wechsel nur auf Ende Jahr möglich (Art. 94 Abs. 2 KVV, Art. 97 Abs. 2 KVV, Art. 100 Abs. 3 KVV).",
       },
       {
         question: "Schreibt episto die Kündigung für mich?",

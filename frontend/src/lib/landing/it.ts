@@ -179,7 +179,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
     notes: [
       {
         title: "Termine: 30 novembre",
-        body: "La cassa deve comunicare il nuovo premio almeno due mesi prima della sua entrata in vigore, quindi al più tardi a fine ottobre per il 1° gennaio. Dopo questa comunicazione, la disdetta dell'assicurazione di base deve pervenire alla cassa malati entro il 30 novembre (art. 7 cpv. 2 LAMal). Determinante è il ricevimento, non il timbro postale; invii pertanto per tempo, idealmente entro metà novembre. Inoltre può cambiare cassa con un preavviso di tre mesi per la fine di giugno o di dicembre (art. 7 cpv. 1 LAMal); per la fine di giugno solo senza franchigia opzionale e non da un modello con scelta limitata dei fornitori di prestazioni (art. 94 cpv. 2 OAMal, art. 100 cpv. 3 OAMal).",
+        body: "La cassa deve comunicare il nuovo premio almeno due mesi prima della sua entrata in vigore, quindi al più tardi a fine ottobre per il 1° gennaio. Dopo questa comunicazione, la disdetta dell'assicurazione di base deve pervenire alla cassa malati entro il 30 novembre (art. 7 cpv. 2 LAMal). Determinante è il ricevimento, non il timbro postale; invii pertanto per tempo, idealmente entro metà novembre. Inoltre può cambiare cassa con un preavviso di tre mesi per la fine di giugno o di dicembre (art. 7 cpv. 1 LAMal); per la fine di giugno solo nell'assicurazione ordinaria con franchigia ordinaria, quindi non con una franchigia opzionale, non nell'assicurazione con bonus e non da un modello con scelta limitata dei fornitori di prestazioni (art. 94 cpv. 2 OAMal, art. 97 cpv. 2 OAMal, art. 100 cpv. 3 OAMal).",
       },
       {
         title: "Iscriversi contemporaneamente – non attendere la conferma",
@@ -200,7 +200,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
       {
         question: "Posso cambiare durante l'anno?",
         answer:
-          "Sì, per la fine di giugno, se la disdetta perviene alla cassa con un preavviso di tre mesi, quindi entro il 31 marzo (art. 7 cpv. 1 LAMal). Vale solo per l'assicurazione di base con franchigia ordinaria: con una franchigia opzionale o in un modello con scelta limitata dei fornitori di prestazioni (ad esempio medico di famiglia o HMO), il cambiamento è possibile solo per la fine dell'anno (art. 94 cpv. 2 OAMal, art. 100 cpv. 3 OAMal).",
+          "Sì, per la fine di giugno, se la disdetta perviene alla cassa con un preavviso di tre mesi, quindi entro il 31 marzo (art. 7 cpv. 1 LAMal). Vale solo per l'assicurazione ordinaria con franchigia ordinaria: con una franchigia opzionale, nell'assicurazione con bonus o in un modello con scelta limitata dei fornitori di prestazioni (ad esempio medico di famiglia o HMO), il cambiamento è possibile solo per la fine dell'anno (art. 94 cpv. 2 OAMal, art. 97 cpv. 2 OAMal, art. 100 cpv. 3 OAMal).",
       },
       {
         question: "episto scrive la disdetta per me?",

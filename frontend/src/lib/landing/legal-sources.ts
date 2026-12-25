@@ -79,6 +79,7 @@ export const GUIDE_LEGAL_SOURCES: Readonly<Record<string, readonly LegalReferenc
   "krankenkasse-kuendigen": [
     { law: "KVG", article: "7" },
     { law: "KVV", article: "94" },
+    { law: "KVV", article: "97" },
     { law: "KVV", article: "100" },
     { law: "KVAG", article: "5" },
   ],

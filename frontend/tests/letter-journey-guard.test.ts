@@ -347,9 +347,16 @@ describe("health insurance and lease guidance (review 25.12.2026)", () => {
     "it-CH": /almeno due mesi prima della sua entrata in vigore/,
   };
   const KVV: Record<string, RegExp[]> = {
-    "de-CH": [/Art\. 94 Abs\. 2 KVV/, /Art\. 100 Abs\. 3 KVV/],
-    "fr-CH": [/art\. 94, al\. 2, OAMal/, /art\. 100, al\. 3, OAMal/],
-    "it-CH": [/art\. 94 cpv\. 2 OAMal/, /art\. 100 cpv\. 3 OAMal/],
+    "de-CH": [/Art\. 94 Abs\. 2 KVV/, /Art\. 97 Abs\. 2 KVV/, /Art\. 100 Abs\. 3 KVV/],
+    "fr-CH": [/art\. 94, al\. 2, OAMal/, /art\. 97, al\. 2, OAMal/, /art\. 100, al\. 3, OAMal/],
+    "it-CH": [/art\. 94 cpv\. 2 OAMal/, /art\. 97 cpv\. 2 OAMal/, /art\. 100 cpv\. 3 OAMal/],
+  };
+  // End of June: ordinary insurance only; bonus insurance is excluded too
+  // (KVV 97 al. 2), in the note and in the FAQ answer.
+  const BONUS: Record<string, RegExp> = {
+    "de-CH": /nicht in der Bonusversicherung[\s\S]*in der Bonusversicherung oder/,
+    "fr-CH": /ni dans l’assurance avec bonus[\s\S]*dans l’assurance avec bonus ou/,
+    "it-CH": /non nell'assicurazione con bonus[\s\S]*nell'assicurazione con bonus o/,
   };
 
   it.each([...LANDING_LOCALES])(
@@ -358,6 +365,7 @@ describe("health insurance and lease guidance (review 25.12.2026)", () => {
       const text = page(locale, "krankenkasse-kuendigen");
       expect(text).toMatch(must(NOTICE[locale]));
       for (const pattern of must(KVV[locale])) expect(text).toMatch(pattern);
+      expect(text).toMatch(must(BONUS[locale]));
     },
   );
 
