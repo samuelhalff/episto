@@ -1,11 +1,13 @@
 /**
  * llms.txt, generated so the AI profile states the same tariff as the pages.
  *
- * The profile text lives here (formerly public/llms.txt); only the pricing
- * bullet is generated, from the same derived facts as the visible price
+ * The profile text lives here (formerly public/llms.txt); the letter journey
+ * comes from the English messages and the pricing bullet is generated, from the same derived facts as the visible price
  * blocks and JSON-LD offers. Without trustworthy facts it falls back to the
  * amount-free sentence. Served by app/llms.txt/route.ts.
  */
+import enCH from "../messages/en-CH.json";
+import { buildLetterJourney, renderLetterJourneyMarkdown } from "./letter-journey";
 import { describeDeliveryPrice } from "./pricing-copy";
 import { formatChf, type PricingFacts } from "./pricing-facts";
 
@@ -22,20 +24,7 @@ const LLMS_TEMPLATE = `# episto
 - Payment: card, TWINT and supported wallets (Apple Pay, Google Pay); VAT (8.1%) included, receipt issued by email.
 - Operator: West Bay SA, Genthod (Geneva), Switzerland — UID/VAT CHE-107.892.984 MWST.
 
-## How your letter is sent
-What happens after you write your letter, step by step, and what you receive at each stage.
-
-1. You write the draft: Describe your situation. episto proposes a letter that you can edit freely.
-2. You check the letter: Check the text, addresses and attachments in the preview, then choose a typed or drawn signature and standard or registered mail. When you continue to payment, episto fixes this version and creates the PDF that will be sent; the exact price follows from it.
-3. You pay: You see the full price including postage and pay by card, TWINT or a supported wallet. The payment is taken at checkout. If ePost does not accept the letter, the amount is refunded automatically.
-4. We submit the letter to ePost: After payment, episto submits the PDF through the ePost (KLARA) interface. You get an email once the letter has been submitted.
-5. ePost prints and posts it: Once ePost accepts the letter, you get an email with the ePost reference and episto's dispatch statement (PDF). ePost prints and envelopes the letter and hands it to Swiss Post. This takes at least one day.
-6. Swiss Post delivers it: Swiss Post delivers the letter within Switzerland. episto receives no delivery confirmation and does not promise a delivery date or that a deadline will be met.
-
-### What you receive as a record
-- Standard letter: An ePost reference and episto's dispatch statement showing the submission date. Standard letters have no tracking.
-- Registered letter: In addition, the Swiss Post tracking number as soon as ePost provides it, with a link to Swiss Post tracking.
-- Delivery: Only Swiss Post shows whether and when the letter was delivered, for registered mail in its tracking. episto's dispatch statement records submission and content, not delivery.
+{{JOURNEY}}
 
 ## Guides and templates
 Letter guides with general legal context (with links to the statutes on Fedlex where they cite the law), checklists and a prefilled draft. They are general information, not legal advice. Hubs:
@@ -100,6 +89,29 @@ export function buildLlmsPricingSection(facts: PricingFacts | null): string {
   ].join("\n");
 }
 
+/**
+ * The letter journey, rendered from the English `letterJourney` messages: the
+ * same text the pages show, never a second copy that could drift.
+ */
+export function buildLlmsJourneySection(): string {
+  const messages = enCH.letterJourney as unknown as Record<string, unknown>;
+  const lookup = (key: string): string => {
+    const value = key
+      .split(".")
+      .reduce<unknown>(
+        (node, segment) =>
+          node && typeof node === "object" ? (node as Record<string, unknown>)[segment] : undefined,
+        messages,
+      );
+    if (typeof value !== "string") throw new Error(`Missing letterJourney message: ${key}`);
+    return value;
+  };
+  return renderLetterJourneyMarkdown(buildLetterJourney(lookup));
+}
+
 export function buildLlmsTxt(facts: PricingFacts | null): string {
-  return LLMS_TEMPLATE.replace("{{PRICING}}", buildLlmsPricingSection(facts));
+  return LLMS_TEMPLATE.replace("{{PRICING}}", buildLlmsPricingSection(facts)).replace(
+    "{{JOURNEY}}",
+    buildLlmsJourneySection(),
+  );
 }

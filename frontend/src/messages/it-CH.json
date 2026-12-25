@@ -1253,15 +1253,15 @@
       },
       "pay": {
         "title": "Lei paga",
-        "body": "Vede il prezzo totale, affrancatura inclusa, e paga con carta, TWINT o un wallet supportato. Il pagamento viene addebitato alla conclusione. Se ePost non accetta la lettera, l’importo viene rimborsato automaticamente."
+        "body": "Vede il prezzo totale, affrancatura inclusa, e paga con carta, TWINT o un wallet supportato. Il pagamento viene addebitato alla conclusione e riceve una ricevuta di pagamento per e-mail. Se ePost non accetta la lettera, l’importo viene rimborsato automaticamente."
       },
       "submit": {
         "title": "Trasmettiamo la lettera a ePost",
-        "body": "Dopo il pagamento, episto trasmette il PDF tramite l’interfaccia di ePost (KLARA). Riceve un’e-mail non appena la lettera è stata trasmessa."
+        "body": "Dopo il pagamento, episto trasmette il PDF tramite l’interfaccia di ePost (KLARA). In questa fase non viene inviata alcuna e-mail; la successiva arriva quando ePost accetta la lettera."
       },
       "accepted": {
         "title": "ePost la stampa e la imposta",
-        "body": "Non appena ePost accetta la lettera, riceve un’e-mail con il riferimento ePost e l’attestazione di spedizione di episto (PDF). ePost stampa la lettera, la imbusta e la consegna alla Posta svizzera. Serve almeno un giorno."
+        "body": "Non appena ePost accetta la lettera, riceve un’unica conferma di spedizione per e-mail: il riferimento ePost, per la raccomandata il numero d’invio della Posta con il link se ePost lo ha già fornito, e un link a tempo limitato per scaricare l’attestazione di spedizione di episto con la Sua lettera (PDF). Il PDF è anche allegato se è abbastanza leggero per l’e-mail. ePost stampa la lettera, la imbusta e la consegna alla Posta svizzera. Serve almeno un giorno."
       },
       "delivery": {
         "title": "La Posta la recapita",
@@ -1272,11 +1272,11 @@
     "evidence": {
       "standard": {
         "title": "Lettera standard",
-        "body": "Un riferimento ePost e l’attestazione di spedizione di episto con la data di trasmissione. Le lettere standard non hanno tracciamento."
+        "body": "Un riferimento ePost e l’attestazione di spedizione di episto con la data di trasmissione, dalla conferma di spedizione per e-mail (download a tempo limitato, allegata se abbastanza leggera). Le lettere standard non hanno tracciamento."
       },
       "registered": {
         "title": "Raccomandata",
-        "body": "In più, il numero d’invio della Posta non appena ePost lo fornisce, con un link al tracciamento della Posta."
+        "body": "In più, il numero d’invio della Posta con un link al tracciamento della Posta, nella conferma di spedizione se ePost lo ha fornito entro quel momento."
       },
       "delivery": {
         "title": "Recapito",
@@ -1294,7 +1294,7 @@
       },
       "tracking": {
         "question": "Posso tracciare la mia lettera?",
-        "answer": "Solo per la raccomandata: riceve il numero d’invio della Posta per e-mail non appena ePost lo fornisce e segue il recapito nel tracciamento della Posta. Le lettere standard hanno un riferimento ePost, ma nessun tracciamento."
+        "answer": "Solo per la raccomandata: la conferma di spedizione per e-mail contiene il numero d’invio della Posta e un link al tracciamento se ePost lo ha fornito al momento dell’accettazione della lettera; segue poi il recapito nel tracciamento della Posta. Le lettere standard hanno un riferimento ePost, ma nessun tracciamento."
       },
       "postHandoff": {
         "question": "Chi stampa, spedisce e recapita la mia lettera?",

@@ -141,6 +141,41 @@ describe("letter journey module", () => {
     }
   });
 
+  it("describes the emails that are actually sent, in every locale", () => {
+    const RECEIPT: Record<string, RegExp> = {
+      "en-CH": /payment receipt by email/,
+      "de-CH": /Zahlungsquittung per E-Mail/,
+      "fr-CH": /reçu de paiement par e-mail/,
+      "it-CH": /ricevuta di pagamento per e-mail/,
+    };
+    const ONE_CONFIRMATION: Record<string, RegExp> = {
+      "en-CH": /one dispatch confirmation by email/,
+      "de-CH": /eine einzige Versandbestätigung per E-Mail/,
+      "fr-CH": /une seule confirmation d’envoi par e-mail/,
+      "it-CH": /un’unica conferma di spedizione per e-mail/,
+    };
+    const ATTACHMENT_QUALIFIED: Record<string, RegExp> = {
+      "en-CH": /attached when it is small enough/,
+      "de-CH": /Ist das PDF klein genug für den E-Mail-Versand/,
+      "fr-CH": /joint lorsqu’il est assez léger/,
+      "it-CH": /allegato se è abbastanza leggero/,
+    };
+    for (const [locale, messages] of Object.entries(MESSAGES)) {
+      const t = rootTranslator(messages);
+      expect(t("letterJourney.steps.pay.body"), locale).toMatch(must(RECEIPT[locale]));
+      expect(t("letterJourney.steps.accepted.body"), locale).toMatch(
+        must(ONE_CONFIRMATION[locale]),
+      );
+      expect(t("letterJourney.steps.accepted.body"), locale).toMatch(
+        must(ATTACHMENT_QUALIFIED[locale]),
+      );
+    }
+  });
+
+  it("leaves no unfilled placeholder in llms.txt", () => {
+    expect(buildLlmsTxt(null)).not.toContain("{{");
+  });
+
   it("is copied verbatim into llms.txt", () => {
     const journey = buildLetterJourney((key) =>
       rootTranslator(enCH)(`letterJourney.${key}`),
@@ -173,6 +208,16 @@ const BANNED: RegExp[] = [
   /si le bailleur accepte la résiliation sous cette forme|si le destinataire accepte le courrier sous cette forme/i,
   /se il locatore accetta la disdetta in questa forma|se il destinatario accetta la lettera in questa forma/i,
   /whether the recipient accepts the letter in this form/i,
+  // Emails (docs/04-product/email-flows.md, LOCKED 2026-08-21): no email at
+  // submission; one dispatch confirmation at acceptance, whose PDF attachment
+  // is best-effort (oversized or failed renders are sent without it).
+  /You get an email once the letter has been submitted|Sie erhalten eine E-Mail, sobald der Brief übermittelt ist|Vous recevez un e-mail dès que la lettre est transmise|Riceve un[’']e-mail non appena la lettera è stata trasmessa/i,
+  /an email with the ePost reference and episto's dispatch statement \(PDF\)|eine E-Mail mit der ePost-Referenz und dem Versandnachweis von episto \(PDF\)|un e-mail avec la référence ePost et le justificatif d’envoi d’episto \(PDF\)|un[’']e-mail con il riferimento ePost e l[’']attestazione di spedizione di episto \(PDF\)/i,
+  // The tracking number is in that single email only if ePost has provided it
+  // by acceptance; no later email delivers it.
+  /tracking number,? (by email,? )?as soon as ePost provides it|Sendungsnummer der Post,? (per E-Mail,? )?sobald ePost sie liefert|Sobald ePost die Sendungsnummer liefert/i,
+  /numéro de suivi de la Poste,? (par e-mail,? )?dès qu’ePost le fournit|Dès qu’ePost fournit le numéro de suivi/i,
+  /numero d[’']invio della Posta,? (per e-mail,? )?non appena ePost lo fornisce|Non appena ePost fornisce il numero d[’']invio/i,
   // KVG 7: the 30 November route follows the premium notice every insurer
   // must send; it is not the exception to an "unchanged premium" rule.
   /Ohne Prämienänderung|Sans changement de prime|Senza modifica del premio/i,

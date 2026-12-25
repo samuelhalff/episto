@@ -1254,15 +1254,15 @@
       },
       "pay": {
         "title": "You pay",
-        "body": "You see the full price including postage and pay by card, TWINT or a supported wallet. The payment is taken at checkout. If ePost does not accept the letter, the amount is refunded automatically."
+        "body": "You see the full price including postage and pay by card, TWINT or a supported wallet. The payment is taken at checkout and you receive a payment receipt by email. If ePost does not accept the letter, the amount is refunded automatically."
       },
       "submit": {
         "title": "We submit the letter to ePost",
-        "body": "After payment, episto submits the PDF through the ePost (KLARA) interface. You get an email once the letter has been submitted."
+        "body": "After payment, episto submits the PDF through the ePost (KLARA) interface. No email is sent at this stage; the next one follows when ePost accepts the letter."
       },
       "accepted": {
         "title": "ePost prints and posts it",
-        "body": "Once ePost accepts the letter, you get an email with the ePost reference and episto's dispatch statement (PDF). ePost prints and envelopes the letter and hands it to Swiss Post. This takes at least one day."
+        "body": "Once ePost accepts the letter, you get one dispatch confirmation by email: the ePost reference, for registered mail the Swiss Post tracking number and link if ePost has already provided it, and a time-limited link to download episto's dispatch statement with your letter (PDF). The PDF is also attached when it is small enough to send by email. ePost prints and envelopes the letter and hands it to Swiss Post. This takes at least one day."
       },
       "delivery": {
         "title": "Swiss Post delivers it",
@@ -1273,11 +1273,11 @@
     "evidence": {
       "standard": {
         "title": "Standard letter",
-        "body": "An ePost reference and episto's dispatch statement showing the submission date. Standard letters have no tracking."
+        "body": "An ePost reference and episto's dispatch statement showing the submission date, from the dispatch confirmation email (time-limited download, attached when small enough). Standard letters have no tracking."
       },
       "registered": {
         "title": "Registered letter",
-        "body": "In addition, the Swiss Post tracking number as soon as ePost provides it, with a link to Swiss Post tracking."
+        "body": "In addition, the Swiss Post tracking number with a link to Swiss Post tracking, in the dispatch confirmation email if ePost has provided it by then."
       },
       "delivery": {
         "title": "Delivery",
@@ -1295,7 +1295,7 @@
       },
       "tracking": {
         "question": "Can I track my letter?",
-        "answer": "Only for registered mail: you receive the Swiss Post tracking number by email as soon as ePost provides it, and you follow delivery in Swiss Post tracking. Standard letters have an ePost reference but no tracking."
+        "answer": "Only for registered mail: the dispatch confirmation email contains the Swiss Post tracking number and a link to Swiss Post tracking if ePost has provided it by the time it accepts the letter; you then follow delivery in Swiss Post tracking. Standard letters have an ePost reference but no tracking."
       },
       "postHandoff": {
         "question": "Who prints, posts and delivers my letter?",

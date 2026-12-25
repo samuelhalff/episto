@@ -82,7 +82,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
       "Invii una raccomandata online, senza andare allo sportello. episto trasmette la lettera a ePost; la Posta la recapita, con numero d'invio per il tracciamento.",
     h1: "Spedire una raccomandata online – senza recarsi all'ufficio postale",
     quickAnswer:
-      "Scrive la lettera online e controlla testo e indirizzo nell’anteprima. Scelga «Raccomandata» e verifichi il prezzo totale prima di pagare. ePost stampa la lettera e la consegna alla Posta svizzera come raccomandata. Non appena ePost fornisce il numero d'invio, segue il recapito nel tracciamento della Posta.",
+      "Scrive la lettera online e controlla testo e indirizzo nell’anteprima. Scelga «Raccomandata» e verifichi il prezzo totale prima di pagare. ePost stampa la lettera e la consegna alla Posta svizzera come raccomandata. Se ePost fornisce il numero d'invio entro l'accettazione della lettera, figura con il link nella conferma di spedizione per e-mail e segue il recapito nel tracciamento della Posta.",
     steps: [
       {
         title: "Creare la lettera in digitale",
@@ -98,7 +98,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
       },
       {
         title: "Seguire il recapito",
-        text: "Riceve il numero d'invio della Posta non appena ePost lo fornisce e l'attestazione di spedizione di episto. Lo stato del recapito è indicato nel tracciamento della Posta.",
+        text: "Nella conferma di spedizione per e-mail riceve l'attestazione di spedizione di episto e il numero d'invio della Posta, se ePost lo ha fornito entro quel momento. Lo stato del recapito è indicato nel tracciamento della Posta.",
       },
     ],
     checklist: [

@@ -1253,15 +1253,15 @@
       },
       "pay": {
         "title": "Sie bezahlen",
-        "body": "Sie sehen den Gesamtpreis inklusive Porto und bezahlen mit Karte, TWINT oder einer unterstützten Wallet. Die Zahlung wird beim Abschluss belastet. Nimmt ePost den Brief nicht an, erstatten wir den Betrag automatisch."
+        "body": "Sie sehen den Gesamtpreis inklusive Porto und bezahlen mit Karte, TWINT oder einer unterstützten Wallet. Die Zahlung wird beim Abschluss belastet, und Sie erhalten eine Zahlungsquittung per E-Mail. Nimmt ePost den Brief nicht an, erstatten wir den Betrag automatisch."
       },
       "submit": {
         "title": "Wir übermitteln den Brief an ePost",
-        "body": "Nach der Zahlung übermittelt episto das PDF über die Schnittstelle von ePost (KLARA). Sie erhalten eine E-Mail, sobald der Brief übermittelt ist."
+        "body": "Nach der Zahlung übermittelt episto das PDF über die Schnittstelle von ePost (KLARA). In diesem Schritt erhalten Sie keine E-Mail; die nächste folgt, wenn ePost den Brief annimmt."
       },
       "accepted": {
         "title": "ePost druckt und gibt ihn auf",
-        "body": "Sobald ePost den Brief annimmt, erhalten Sie eine E-Mail mit der ePost-Referenz und dem Versandnachweis von episto (PDF). ePost druckt und kuvertiert den Brief und übergibt ihn der Schweizerischen Post. Dafür ist frühestens ein Tag nötig."
+        "body": "Sobald ePost den Brief annimmt, erhalten Sie eine einzige Versandbestätigung per E-Mail: die ePost-Referenz, bei Einschreiben die Sendungsnummer der Post mit Link, falls ePost sie bereits geliefert hat, und einen befristeten Link zum Herunterladen des Versandnachweises von episto mit Ihrem Brief (PDF). Ist das PDF klein genug für den E-Mail-Versand, liegt es zusätzlich bei. ePost druckt und kuvertiert den Brief und übergibt ihn der Schweizerischen Post. Dafür ist frühestens ein Tag nötig."
       },
       "delivery": {
         "title": "Die Post stellt ihn zu",
@@ -1272,11 +1272,11 @@
     "evidence": {
       "standard": {
         "title": "Standardbrief",
-        "body": "Eine ePost-Referenz und den Versandnachweis von episto mit dem Übermittlungsdatum. Für Standardbriefe gibt es keine Sendungsverfolgung."
+        "body": "Eine ePost-Referenz und den Versandnachweis von episto mit dem Übermittlungsdatum, aus der Versandbestätigung per E-Mail (befristeter Download, als Anhang, wenn klein genug). Für Standardbriefe gibt es keine Sendungsverfolgung."
       },
       "registered": {
         "title": "Einschreiben",
-        "body": "Zusätzlich die Sendungsnummer der Post, sobald ePost sie liefert, mit Link zur Sendungsverfolgung der Post."
+        "body": "Zusätzlich die Sendungsnummer der Post mit Link zur Sendungsverfolgung der Post, in der Versandbestätigung, falls ePost sie bis dahin geliefert hat."
       },
       "delivery": {
         "title": "Zustellung",
@@ -1294,7 +1294,7 @@
       },
       "tracking": {
         "question": "Kann ich meinen Brief verfolgen?",
-        "answer": "Nur bei Einschreiben: Sie erhalten die Sendungsnummer der Post per E-Mail, sobald ePost sie liefert, und verfolgen die Zustellung in der Sendungsverfolgung der Post. Standardbriefe haben eine ePost-Referenz, aber keine Sendungsverfolgung."
+        "answer": "Nur bei Einschreiben: Die Versandbestätigung per E-Mail enthält die Sendungsnummer der Post und einen Link zur Sendungsverfolgung, falls ePost sie bis zur Annahme des Briefes geliefert hat; die Zustellung verfolgen Sie dann in der Sendungsverfolgung der Post. Standardbriefe haben eine ePost-Referenz, aber keine Sendungsverfolgung."
       },
       "postHandoff": {
         "question": "Wer druckt, versendet und stellt meinen Brief zu?",

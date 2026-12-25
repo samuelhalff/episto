@@ -82,7 +82,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
       "Envoyez un recommandé en ligne, sans passer au guichet. episto transmet votre lettre à ePost ; la Poste la distribue, avec un numéro de suivi des envois.",
     h1: "Envoyer un recommandé en ligne – sans passer par le bureau de poste",
     quickAnswer:
-      "Vous rédigez la lettre en ligne et vérifiez le texte et l’adresse dans l’aperçu. Choisissez « Recommandé » et vérifiez le prix total avant de payer. ePost imprime la lettre et la remet à la Poste suisse en recommandé. Dès qu’ePost fournit le numéro de suivi, vous suivez la distribution dans le suivi des envois de la Poste.",
+      "Vous rédigez la lettre en ligne et vérifiez le texte et l’adresse dans l’aperçu. Choisissez « Recommandé » et vérifiez le prix total avant de payer. ePost imprime la lettre et la remet à la Poste suisse en recommandé. Si ePost fournit le numéro de suivi d’ici l’acceptation de la lettre, il figure avec son lien dans la confirmation d’envoi par e-mail et vous suivez la distribution dans le suivi des envois de la Poste.",
     steps: [
       {
         title: "Créer la lettre en ligne",
@@ -98,7 +98,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
       },
       {
         title: "Suivre la distribution",
-        text: "Vous recevez le numéro de suivi de la Poste dès qu’ePost le fournit, ainsi que le justificatif d’envoi d’episto. L’état de la distribution figure dans le suivi des envois de la Poste.",
+        text: "Dans la confirmation d’envoi par e-mail, vous recevez le justificatif d’envoi d’episto et le numéro de suivi de la Poste si ePost l’a fourni d’ici là. L’état de la distribution figure dans le suivi des envois de la Poste.",
       },
     ],
     checklist: [

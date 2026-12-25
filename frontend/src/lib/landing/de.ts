@@ -82,7 +82,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
       "Einschreiben online versenden, ohne Gang zur Poststelle. episto übermittelt Ihren Brief an ePost; die Post stellt ihn zu, mit Sendungsnummer zur Verfolgung.",
     h1: "Einschreiben online versenden – ohne Gang zur Poststelle",
     quickAnswer:
-      "Sie verfassen den Brief online und prüfen Text und Adresse in der Vorschau. Wählen Sie «Einschreiben» und prüfen Sie den Gesamtpreis vor der Zahlung. ePost druckt den Brief und übergibt ihn der Schweizerischen Post als Einschreiben. Sobald ePost die Sendungsnummer liefert, verfolgen Sie die Zustellung in der Sendungsverfolgung der Post.",
+      "Sie verfassen den Brief online und prüfen Text und Adresse in der Vorschau. Wählen Sie «Einschreiben» und prüfen Sie den Gesamtpreis vor der Zahlung. ePost druckt den Brief und übergibt ihn der Schweizerischen Post als Einschreiben. Liefert ePost die Sendungsnummer bis zur Annahme des Briefes, steht sie mit Link in der Versandbestätigung per E-Mail, und Sie verfolgen die Zustellung in der Sendungsverfolgung der Post.",
     steps: [
       {
         title: "Brief digital erstellen",
@@ -98,7 +98,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
       },
       {
         title: "Zustellung verfolgen",
-        text: "Sie erhalten die Sendungsnummer der Post, sobald ePost sie liefert, und den Versandnachweis von episto. Den Zustellstatus zeigt die Sendungsverfolgung der Post.",
+        text: "In der Versandbestätigung per E-Mail erhalten Sie den Versandnachweis von episto und die Sendungsnummer der Post, falls ePost sie bis dahin geliefert hat. Den Zustellstatus zeigt die Sendungsverfolgung der Post.",
       },
     ],
     checklist: [

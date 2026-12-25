@@ -1253,15 +1253,15 @@
       },
       "pay": {
         "title": "Vous payez",
-        "body": "Vous voyez le prix total, affranchissement compris, et payez par carte, TWINT ou un wallet pris en charge. Le paiement est débité lors de la validation. Si ePost n’accepte pas la lettre, le montant est remboursé automatiquement."
+        "body": "Vous voyez le prix total, affranchissement compris, et payez par carte, TWINT ou un wallet pris en charge. Le paiement est débité lors de la validation et vous recevez un reçu de paiement par e-mail. Si ePost n’accepte pas la lettre, le montant est remboursé automatiquement."
       },
       "submit": {
         "title": "Nous transmettons la lettre à ePost",
-        "body": "Après le paiement, episto transmet le PDF via l’interface d’ePost (KLARA). Vous recevez un e-mail dès que la lettre est transmise."
+        "body": "Après le paiement, episto transmet le PDF via l’interface d’ePost (KLARA). Aucun e-mail n’est envoyé à cette étape ; le suivant part lorsqu’ePost accepte la lettre."
       },
       "accepted": {
         "title": "ePost l’imprime et la dépose",
-        "body": "Dès qu’ePost accepte la lettre, vous recevez un e-mail avec la référence ePost et le justificatif d’envoi d’episto (PDF). ePost imprime la lettre, la met sous enveloppe et la remet à la Poste suisse. Il faut au moins un jour."
+        "body": "Dès qu’ePost accepte la lettre, vous recevez une seule confirmation d’envoi par e-mail : la référence ePost, pour un recommandé le numéro de suivi de la Poste et son lien si ePost l’a déjà fourni, et un lien à durée limitée pour télécharger le justificatif d’envoi d’episto avec votre lettre (PDF). Le PDF est aussi joint lorsqu’il est assez léger pour l’e-mail. ePost imprime la lettre, la met sous enveloppe et la remet à la Poste suisse. Il faut au moins un jour."
       },
       "delivery": {
         "title": "La Poste la distribue",
@@ -1272,11 +1272,11 @@
     "evidence": {
       "standard": {
         "title": "Lettre standard",
-        "body": "Une référence ePost et le justificatif d’envoi d’episto avec la date de transmission. Les lettres standard n’ont pas de suivi."
+        "body": "Une référence ePost et le justificatif d’envoi d’episto avec la date de transmission, depuis la confirmation d’envoi par e-mail (téléchargement à durée limitée, en pièce jointe s’il est assez léger). Les lettres standard n’ont pas de suivi."
       },
       "registered": {
         "title": "Recommandé",
-        "body": "En plus, le numéro de suivi de la Poste dès qu’ePost le fournit, avec un lien vers le suivi des envois de la Poste."
+        "body": "En plus, le numéro de suivi de la Poste avec un lien vers le suivi des envois de la Poste, dans la confirmation d’envoi si ePost l’a fourni d’ici là."
       },
       "delivery": {
         "title": "Distribution",
@@ -1294,7 +1294,7 @@
       },
       "tracking": {
         "question": "Puis-je suivre mon courrier ?",
-        "answer": "Uniquement pour un recommandé : vous recevez le numéro de suivi de la Poste par e-mail dès qu’ePost le fournit, et vous suivez la distribution dans le suivi des envois de la Poste. Les lettres standard ont une référence ePost, mais pas de suivi."
+        "answer": "Uniquement pour un recommandé : la confirmation d’envoi par e-mail contient le numéro de suivi de la Poste et un lien vers le suivi des envois si ePost l’a fourni au moment où il accepte la lettre ; vous suivez ensuite la distribution dans le suivi des envois de la Poste. Les lettres standard ont une référence ePost, mais pas de suivi."
       },
       "postHandoff": {
         "question": "Qui imprime, envoie et distribue ma lettre ?",
