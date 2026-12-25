@@ -76,7 +76,11 @@ export const GUIDE_LEGAL_SOURCES: Readonly<Record<string, readonly LegalReferenc
     { law: "OR", article: "264" },
     { law: "OR", article: "14" },
   ],
-  "abo-kuendigen": [{ law: "OR", article: "40b" }],
+  "abo-kuendigen": [
+    { law: "OR", article: "40a" },
+    { law: "OR", article: "40b" },
+    { law: "OR", article: "40c" },
+  ],
   "krankenkasse-kuendigen": [
     { law: "KVG", article: "7" },
     { law: "KVV", article: "94" },

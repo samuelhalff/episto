@@ -679,3 +679,15 @@ describe("residential lease guide does not open the send flow", () => {
     }
   });
 });
+
+describe("withdrawal right is qualified (OR 40a-40c)", () => {
+  it.each(["de", "fr", "it"])("%s abo guide states the CHF 100 threshold and 40a–40c", (loc) => {
+    const src = readFileSync(
+      path.join(path.dirname(fileURLToPath(import.meta.url)), `../src/lib/landing/${loc}.ts`),
+      "utf8",
+    );
+    expect(src).toMatch(/40a\s*(–|à)\s*40c/);
+    expect(src).toMatch(/100/);
+    expect(src).not.toMatch(/\(Art\. 40b OR\)|\(art\. 40b CO\)/);
+  });
+});

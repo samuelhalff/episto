@@ -218,7 +218,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
       "Streaming-, Magazin- oder Mitglieder-Abo korrekt kündigen: Frist, Laufzeit und Nachweis prüfen. episto schreibt und versendet Ihre Kündigung – sicher per Post.",
     h1: "Abo kündigen: Vertrag rechtzeitig und nachweisbar beenden",
     quickAnswer:
-      "Wenn Sie ein Abo kündigen, prüfen Sie zuerst Laufzeit, Kündigungsfrist und die verlangte Form in Vertrag oder AGB. Nennen Sie Kundennummer und gewünschtes Enddatum und verlangen Sie eine Bestätigung. In der Schweiz besteht bei Online-Abschlüssen kein allgemeines Widerrufsrecht. Das gesetzliche Widerrufsrecht gilt nur in bestimmten Fällen, etwa wenn Ihnen das Angebot an der Haustür oder am Telefon gemacht wurde (Art. 40b OR). episto formuliert Ihre Kündigung und versendet sie für Sie.",
+      "Wenn Sie ein Abo kündigen, prüfen Sie zuerst Laufzeit, Kündigungsfrist und die verlangte Form in Vertrag oder AGB. Nennen Sie Kundennummer und gewünschtes Enddatum und verlangen Sie eine Bestätigung. In der Schweiz besteht bei Online-Abschlüssen kein allgemeines Widerrufsrecht. Das gesetzliche Widerrufsrecht gilt nur in bestimmten Fällen, etwa bei einem Angebot an der Haustür oder am Telefon, wenn die Leistung mehr als 100 Franken kostet und Sie die Vertragsverhandlungen nicht ausdrücklich gewünscht haben (Art. 40a–40c OR). episto formuliert Ihre Kündigung und versendet sie für Sie.",
     steps: [
       {
         title: "Vertrag und AGB prüfen",

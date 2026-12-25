@@ -226,7 +226,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
       "Résilier un abonnement de streaming, à un magazine ou à une association : vérifiez délai, durée et preuve. episto rédige et envoie votre résiliation.",
     h1: "Résilier un abonnement : mettre fin au contrat à temps et de manière traçable",
     quickAnswer:
-      "Pour résilier un abonnement, vérifiez d’abord la durée, le délai de résiliation et la forme exigée dans le contrat ou les CG. Indiquez votre numéro de client et la date de fin souhaitée et demandez une confirmation. En Suisse, il n’existe pas de droit général de rétractation pour les contrats conclus en ligne. Le droit de révocation légal ne vaut que dans certains cas, par exemple si l’offre vous a été faite à domicile ou par téléphone (art. 40b CO). episto formule votre résiliation et l’envoie pour vous.",
+      "Pour résilier un abonnement, vérifiez d’abord la durée, le délai de résiliation et la forme exigée dans le contrat ou les CG. Indiquez votre numéro de client et la date de fin souhaitée et demandez une confirmation. En Suisse, il n’existe pas de droit général de rétractation pour les contrats conclus en ligne. Le droit de révocation légal ne vaut que dans certains cas, par exemple pour une offre faite à domicile ou par téléphone, si la prestation dépasse 100 CHF et que vous n’avez pas expressément demandé les négociations (art. 40a à 40c CO). episto formule votre résiliation et l’envoie pour vous.",
     steps: [
       {
         title: "Vérifier le contrat et les CG",

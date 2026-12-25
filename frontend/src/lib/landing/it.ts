@@ -217,7 +217,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
       "Disdire un abbonamento streaming, a una rivista o associazione: verificare termine, durata e prova. episto redige e invia la disdetta in modo sicuro.",
     h1: "Disdire un abbonamento: terminare il contratto per tempo e con prova",
     quickAnswer:
-      "Per disdire un abbonamento, verifichi innanzitutto durata, termine di disdetta e forma richiesta nel contratto o nelle CGC. Indichi il numero cliente e la data di fine desiderata e chieda una conferma. In Svizzera non esiste un diritto generale di revoca per i contratti conclusi online. Il diritto di revoca legale vale solo in determinati casi, ad esempio se l'offerta Le è stata fatta a domicilio o per telefono (art. 40b CO). episto formula la Sua disdetta e La invia per Lei.",
+      "Per disdire un abbonamento, verifichi innanzitutto durata, termine di disdetta e forma richiesta nel contratto o nelle CGC. Indichi il numero cliente e la data di fine desiderata e chieda una conferma. In Svizzera non esiste un diritto generale di revoca per i contratti conclusi online. Il diritto di revoca legale vale solo in determinati casi, ad esempio per un'offerta fatta a domicilio o per telefono, se la prestazione supera 100 franchi e Lei non ha chiesto espressamente le trattative (art. 40a–40c CO). episto formula la Sua disdetta e La invia per Lei.",
     steps: [
       {
         title: "Verificare contratto e CGC",
