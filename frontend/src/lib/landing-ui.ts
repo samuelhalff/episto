@@ -36,6 +36,8 @@ export interface LandingUi {
   hubMetaTitle: string;
   hubMetaDescription: string;
   hubGuidesTitle: string;
+  /** Accessible name of the hub's topic shortcuts. */
+  hubJumpLabel: string;
   popularEyebrow: string;
   popularTitle: string;
 }
@@ -68,6 +70,7 @@ export const LANDING_UI: Record<LandingLocale, LandingUi> = {
     hubMetaDescription:
       "Anleitungen für Kündigungen, Beschwerden, Einsprachen und mehr – mit Schweizer Fristen und Formvorschriften. Brief schreiben lassen und versenden mit episto.",
     hubGuidesTitle: "So funktioniert der Versand",
+    hubJumpLabel: "Nach Thema",
     popularEyebrow: "Beliebt",
     popularTitle: "Beliebte Vorlagen",
   },
@@ -98,6 +101,7 @@ export const LANDING_UI: Record<LandingLocale, LandingUi> = {
     hubMetaDescription:
       "Guides pour résiliations, réclamations, oppositions et plus – avec les délais et formes suisses. Faites rédiger et envoyer votre lettre avec episto.",
     hubGuidesTitle: "Comment fonctionne l’envoi",
+    hubJumpLabel: "Par thème",
     popularEyebrow: "Populaire",
     popularTitle: "Modèles populaires",
   },
@@ -128,6 +132,7 @@ export const LANDING_UI: Record<LandingLocale, LandingUi> = {
     hubMetaDescription:
       "Guide per disdette, reclami, opposizioni e altro – con termini e forme svizzere. Faccia scrivere e inviare la Sua lettera con episto.",
     hubGuidesTitle: "Come funziona la spedizione",
+    hubJumpLabel: "Per tema",
     popularEyebrow: "Popolari",
     popularTitle: "Modelli popolari",
   },

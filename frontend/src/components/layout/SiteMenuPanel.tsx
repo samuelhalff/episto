@@ -12,7 +12,8 @@ import {
   PenSquare,
 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { Link } from "../../i18n/navigation";
+import { Link, usePathname } from "../../i18n/navigation";
+import { getDraftingHrefForPathname } from "../../lib/drafting-url";
 import { isLandingLocale, LANDING_UI } from "../../lib/landing-ui";
 import { openFeedback } from "../feedback/AppFeedbackLauncher";
 import { LanguageSwitcher } from "../marketing/LanguageSwitcher";
@@ -31,6 +32,8 @@ export function SiteMenuPanel({
   const t = useTranslations("marketing");
   const tc = useTranslations("common");
   const locale = useLocale();
+  // On a template guide the CTA opens a draft seeded with that template.
+  const draftHref = getDraftingHrefForPathname(usePathname());
 
   const navItems = [
     { href: "/", label: tc("appName"), icon: Home },
@@ -51,7 +54,7 @@ export function SiteMenuPanel({
   return (
     <div className="space-y-4">
       <Link
-        href="/draft/new"
+        href={draftHref}
         className={getAppButtonClassName({
           variant: "primary",
           fullWidth: true,
