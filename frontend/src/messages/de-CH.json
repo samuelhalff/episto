@@ -1034,7 +1034,7 @@
         "title": "Wann Sie vorher klären sollten",
         "intro": "Bei manchen Anliegen ergeben sich Formerfordernisse aus Gesetz, Vertrag oder Vorgaben des Empfängers. episto entscheidet diese Anforderungen nicht für Sie.",
         "disclaimer": "Klären Sie bei Verträgen, amtlichen Eingaben oder fristkritischen Streitigkeiten vor dem Versand mit dem Empfänger oder einer Fachperson, welche Unterschriftsform verlangt wird.",
-        "writtenForm": "Verlangen Gesetz oder Vertrag die Schriftform, etwa bei der Kündigung einer Wohnung (Art. 266l OR), muss die Unterschrift grundsätzlich eigenhändig geschrieben sein (Art. 14 OR). Eine aufgedruckte getippte oder gezeichnete Unterschrift ist keine eigenhändige Unterschrift. Klären Sie in solchen Fällen vor dem Versand, ob der Empfänger den Brief in dieser Form akzeptiert, oder senden Sie einen Brief, den Sie selbst von Hand unterschreiben.",
+        "writtenForm": "Verlangt das Gesetz die Schriftform, etwa für die Kündigung einer Wohnung durch die Mieterschaft (Art. 266l OR), muss die Unterschrift grundsätzlich eigenhändig geschrieben sein (Art. 14 OR). Die getippte oder gezeichnete Unterschrift, die episto auf den Brief druckt, erfüllt diese Form nicht: Eine so versandte Kündigung einer Wohnung ist nichtig (Art. 266o OR). Senden Sie solche Briefe auf Papier und unterschreiben Sie sie selbst von Hand. Verlangt nur ein Vertrag die Schriftform, prüfen Sie, was der Vertrag zulässt.",
         "writtenFormSource": "Art. 14 OR auf Fedlex"
       },
       "contact": {

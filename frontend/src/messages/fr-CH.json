@@ -1034,7 +1034,7 @@
         "title": "Quand vérifier avant l’envoi",
         "intro": "Certaines démarches peuvent avoir des exigences de forme fixées par la loi, un contrat ou le destinataire. episto ne détermine pas ces exigences à votre place.",
         "disclaimer": "Pour les contrats, démarches officielles ou litiges soumis à délai, confirmez le format de signature requis auprès du destinataire ou d’un juriste avant l’envoi.",
-        "writtenForm": "Lorsque la loi ou un contrat exige la forme écrite, par exemple pour résilier le bail d’un logement (art. 266l CO), la signature doit en principe être écrite à la main (art. 14 CO). Une signature dactylographiée ou dessinée imprimée sur la lettre n’est pas une signature manuscrite. Dans ces cas, vérifiez avant l’envoi si le destinataire accepte le courrier sous cette forme, ou envoyez une lettre que vous signez vous-même à la main.",
+        "writtenForm": "Lorsque la loi exige la forme écrite, par exemple pour la résiliation du bail d’un logement par le locataire (art. 266l CO), la signature doit en principe être écrite à la main (art. 14 CO). La signature dactylographiée ou dessinée qu’episto imprime sur la lettre ne remplit pas cette exigence : une résiliation de bail d’habitation envoyée ainsi est nulle (art. 266o CO). Pour ces courriers, envoyez une lettre papier que vous signez vous-même à la main. Lorsque seul un contrat exige la forme écrite, vérifiez ce que le contrat admet.",
         "writtenFormSource": "Art. 14 CO sur Fedlex"
       },
       "contact": {

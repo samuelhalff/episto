@@ -51,6 +51,11 @@ function get(source: unknown, key: string): unknown {
   }, source);
 }
 
+function must<T>(value: T | null | undefined): T {
+  if (value === null || value === undefined) throw new Error("expected a value");
+  return value;
+}
+
 function rootTranslator(messages: unknown) {
   return (key: string) => {
     const value = get(messages, key);
@@ -162,6 +167,15 @@ const BANNED: RegExp[] = [
   /pagare solo al momento dell['’]invio/i,
   /C['’]est la réception par l['’]office qui compte|Conta la ricezione da parte dell['’]ufficio|Massgebend ist der Eingang beim Betreibungsamt/i,
   /(Swiss Post|Schweizer(ischen)? Post|Poste suisse|Posta svizzera|alla Posta)\s*,\s*(which|die|qui|che)\s+(prints|ihn druckt|es druckt|l['’]imprime|la stampa)/i,
+  // A printed signature never satisfies statutory written form (OR 14,
+  // 266l/266o): no "check whether the recipient accepts it" way out.
+  /ob die Vermieterschaft die Kündigung in dieser Form akzeptiert|ob der Empfänger den Brief in dieser Form akzeptiert/i,
+  /si le bailleur accepte la résiliation sous cette forme|si le destinataire accepte le courrier sous cette forme/i,
+  /se il locatore accetta la disdetta in questa forma|se il destinatario accetta la lettera in questa forma/i,
+  /whether the recipient accepts the letter in this form/i,
+  // KVG 7: the 30 November route follows the premium notice every insurer
+  // must send; it is not the exception to an "unchanged premium" rule.
+  /Ohne Prämienänderung|Sans changement de prime|Senza modifica del premio/i,
 ];
 
 const EXCLUDED_MESSAGE_PREFIXES = ["legal.", "pricing.excludedGuaranteedOutcome"];
@@ -209,6 +223,8 @@ const CITED_LAWS: Record<string, LawId> = {
   CPC: "ZPO",
   KVG: "KVG",
   LAMal: "KVG",
+  KVV: "KVV",
+  OAMal: "KVV",
   KVAG: "KVAG",
   LSAMal: "KVAG",
   LVAMal: "KVAG",
@@ -217,7 +233,7 @@ const CITED_LAWS: Record<string, LawId> = {
 };
 
 const CITATION =
-  /\b[Aa]rt\.\s*(\d+[a-z]?)(?:,?\s*(?:Abs\.|al\.|cpv\.)\s*\d+)?(?:,?\s*lit\.\s*[a-z])?,?\s+(OR|CO|SchKG|LP|LEF|ZPO|CPC|KVG|LAMal|KVAG|LSAMal|LVAMal|VVG|LCA)\b/g;
+  /\b[Aa]rt\.\s*(\d+[a-z]?)(?:,?\s*(?:Abs\.|al\.|cpv\.)\s*\d+)?(?:,?\s*lit\.\s*[a-z])?,?\s+(OR|CO|SchKG|LP|LEF|ZPO|CPC|KVG|LAMal|KVV|OAMal|KVAG|LSAMal|LVAMal|VVG|LCA)\b/g;
 
 describe("verifiable guidance", () => {
   it("lists a Fedlex source for every article a guide cites", () => {
@@ -274,6 +290,46 @@ describe("verifiable guidance", () => {
     );
     // OR 266l + OR 14: written form and what a printed signature is.
     expect(JSON.stringify(de["wohnung-kuendigen"])).toMatch(/Art\. 14 OR/);
+  });
+});
+
+describe("health insurance and lease guidance (review 25.12.2026)", () => {
+  const page = (locale: (typeof LANDING_LOCALES)[number], slug: string) =>
+    JSON.stringify(getLandingPages(locale).find((candidate) => candidate.slug === slug));
+  const NOTICE: Record<string, RegExp> = {
+    "de-CH": /mindestens zwei Monate vor deren Gültigkeit mitteilen/,
+    "fr-CH": /au moins deux mois avant son entrée en vigueur/,
+    "it-CH": /almeno due mesi prima della sua entrata in vigore/,
+  };
+  const KVV: Record<string, RegExp[]> = {
+    "de-CH": [/Art\. 94 Abs\. 2 KVV/, /Art\. 100 Abs\. 3 KVV/],
+    "fr-CH": [/art\. 94, al\. 2, OAMal/, /art\. 100, al\. 3, OAMal/],
+    "it-CH": [/art\. 94 cpv\. 2 OAMal/, /art\. 100 cpv\. 3 OAMal/],
+  };
+
+  it.each([...LANDING_LOCALES])(
+    "%s: the November route follows the two-month premium notice; June is restricted",
+    (locale) => {
+      const text = page(locale, "krankenkasse-kuendigen");
+      expect(text).toMatch(must(NOTICE[locale]));
+      for (const pattern of must(KVV[locale])) expect(text).toMatch(pattern);
+    },
+  );
+
+  it.each([...LANDING_LOCALES])(
+    "%s: a printed signature voids a residential lease termination (OR 266o)",
+    (locale) => {
+      expect(page(locale, "wohnung-kuendigen")).toMatch(/266o (OR|CO)/);
+    },
+  );
+
+  it("says the same on the signature page in every locale", () => {
+    for (const [locale, messages] of Object.entries(MESSAGES)) {
+      const t = rootTranslator(messages);
+      expect(t("signatureRequirements.sections.whenRequired.writtenForm"), locale).toMatch(
+        /266o (OR|CO)/,
+      );
+    }
   });
 });
 

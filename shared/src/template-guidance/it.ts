@@ -116,7 +116,7 @@ export const templateGuidance: Record<string, TemplateGuidanceEntry> = {
       "Firma",
     ],
     considerations: [
-      "Termine: 30 novembre: Dopo la comunicazione del nuovo premio, la disdetta dell'assicurazione di base deve pervenire alla cassa malati entro il 30 novembre (art. 7 cpv. 2 LAMal). Determinante è il ricevimento, non il timbro postale; invii pertanto per tempo, idealmente entro metà novembre. Senza modifica del premio vale un termine di tre mesi per la fine di giugno o di dicembre (art. 7 cpv. 1 LAMal).",
+      "Termine: 30 novembre: La cassa deve comunicare il nuovo premio almeno due mesi prima della sua entrata in vigore, quindi al più tardi a fine ottobre per il 1° gennaio. Dopo questa comunicazione, la disdetta dell'assicurazione di base deve pervenire alla cassa malati entro il 30 novembre (art. 7 cpv. 2 LAMal). Determinante è il ricevimento, non il timbro postale; invii pertanto per tempo, idealmente entro metà novembre. Inoltre può cambiare cassa con un preavviso di tre mesi per la fine di giugno o di dicembre (art. 7 cpv. 1 LAMal); per la fine di giugno solo senza franchigia opzionale e non da un modello con scelta limitata dei fornitori di prestazioni (art. 94 cpv. 2 OAMal, art. 100 cpv. 3 OAMal).",
       "Iscriversi contemporaneamente – non attendere la conferma: Disdica entro i termini e si iscriva contemporaneamente presso la nuova cassa. Non attenda una conferma, altrimenti rischia di superare il termine. La vecchia assicurazione termina non appena è notificata la copertura ininterrotta da parte della nuova assicurazione di base.",
     ],
   },
@@ -209,7 +209,7 @@ export const templateGuidance: Record<string, TemplateGuidanceEntry> = {
     considerations: [
       "Abitazione familiare: consenso del coniuge: Se l'appartamento serve da abitazione familiare, la disdetta richiede il consenso espresso del coniuge o del partner registrato, anche se nel contratto figura una sola persona (art. 266m CO). La soluzione più semplice è che firmino entrambi.",
       "Fa stato il ricevimento entro i termini: Determinante non è la data della lettera, bensì il momento in cui la disdetta perviene al locatore. Consideri i tempi postali e invii con sufficiente anticipo.",
-      "Forma scritta: firma autografa: La disdetta di un'abitazione deve essere data per iscritto (art. 266l CO). La legge esige di principio una firma scritta a mano (art. 14 CO); una firma digitata o disegnata stampata sulla lettera non è una firma autografa. Prima di inviare con episto verifichi se il locatore accetta la disdetta in questa forma, oppure invii una disdetta firmata a mano.",
+      "Forma scritta: firma autografa: La disdetta di un'abitazione deve essere data per iscritto (art. 266l CO) e la forma scritta esige di principio una firma scritta a mano (art. 14 CO). La firma digitata o disegnata che episto stampa sulla lettera non soddisfa questa forma: una disdetta dell'abitazione inviata così è nulla (art. 266o CO). Non conti sul fatto che il locatore la accetti comunque. Invii quindi Lei stesso la disdetta su carta, firmata a mano da tutti i conduttori, idealmente per raccomandata.",
     ],
   },
 };

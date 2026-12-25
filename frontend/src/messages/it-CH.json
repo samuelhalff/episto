@@ -1034,7 +1034,7 @@
         "title": "Quando verificare prima",
         "intro": "Alcune pratiche possono avere requisiti di forma stabiliti dalla legge, da un contratto o dal destinatario. episto non decide questi requisiti al posto tuo.",
         "disclaimer": "Per contratti, pratiche ufficiali o controversie con scadenze, conferma il formato di firma richiesto con il destinatario o un professionista legale prima dell’invio.",
-        "writtenForm": "Se la legge o un contratto esigono la forma scritta, ad esempio per disdire la locazione di un’abitazione (art. 266l CO), la firma deve di principio essere scritta a mano (art. 14 CO). Una firma digitata o disegnata stampata sulla lettera non è una firma autografa. In questi casi verifichi prima dell’invio se il destinatario accetta la lettera in questa forma, oppure invii una lettera firmata da Lei a mano.",
+        "writtenForm": "Se la legge esige la forma scritta, ad esempio per la disdetta della locazione di un’abitazione da parte del conduttore (art. 266l CO), la firma deve di principio essere scritta a mano (art. 14 CO). La firma digitata o disegnata che episto stampa sulla lettera non soddisfa questo requisito: una disdetta di un’abitazione inviata così è nulla (art. 266o CO). Per queste lettere invii una lettera cartacea firmata da Lei a mano. Se solo un contratto esige la forma scritta, verifichi cosa ammette il contratto.",
         "writtenFormSource": "Art. 14 CO su Fedlex"
       },
       "contact": {

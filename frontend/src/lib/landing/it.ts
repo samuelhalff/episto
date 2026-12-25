@@ -46,7 +46,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
       },
       {
         title: "Forma scritta: firma autografa",
-        body: "La disdetta di un'abitazione deve essere data per iscritto (art. 266l CO). La legge esige di principio una firma scritta a mano (art. 14 CO); una firma digitata o disegnata stampata sulla lettera non è una firma autografa. Prima di inviare con episto verifichi se il locatore accetta la disdetta in questa forma, oppure invii una disdetta firmata a mano.",
+        body: "La disdetta di un'abitazione deve essere data per iscritto (art. 266l CO) e la forma scritta esige di principio una firma scritta a mano (art. 14 CO). La firma digitata o disegnata che episto stampa sulla lettera non soddisfa questa forma: una disdetta dell'abitazione inviata così è nulla (art. 266o CO). Non conti sul fatto che il locatore la accetti comunque. Invii quindi Lei stesso la disdetta su carta, firmata a mano da tutti i conduttori, idealmente per raccomandata.",
       },
     ],
     faqs: [
@@ -150,7 +150,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
       "Disdire l'assicurazione di base entro il 30 novembre e cambiare cassa. episto redige e invia per posta la Sua disdetta – se desiderato come raccomandata.",
     h1: "Disdire e cambiare la cassa malati – entro i termini per fine anno",
     quickAnswer:
-      "Dopo la comunicazione del nuovo premio può cambiare assicurazione di base: la Sua disdetta scritta deve pervenire alla cassa malati entro il 30 novembre e l'assicurazione termina al 31 dicembre (art. 7 cpv. 2 LAMal). Si iscriva contemporaneamente presso una nuova assicurazione di base, che è tenuta ad ammetterLa. Una raccomandata Le dà un numero d'invio della Posta.",
+      "La cassa deve comunicarLe il nuovo premio approvato dall'UFSP almeno due mesi prima della sua entrata in vigore, quindi al più tardi a fine ottobre per il 1° gennaio. Dopo questa comunicazione può cambiare assicurazione di base con un preavviso di un mese: la Sua disdetta scritta deve pervenire alla cassa malati entro il 30 novembre e l'assicurazione termina al 31 dicembre (art. 7 cpv. 2 LAMal). Si iscriva contemporaneamente presso una nuova assicurazione di base, che è tenuta ad ammetterLa. Una raccomandata Le dà un numero d'invio della Posta.",
     steps: [
       {
         title: "Scegliere contemporaneamente la nuova cassa",
@@ -179,7 +179,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
     notes: [
       {
         title: "Termine: 30 novembre",
-        body: "Dopo la comunicazione del nuovo premio, la disdetta dell'assicurazione di base deve pervenire alla cassa malati entro il 30 novembre (art. 7 cpv. 2 LAMal). Determinante è il ricevimento, non il timbro postale; invii pertanto per tempo, idealmente entro metà novembre. Senza modifica del premio vale un termine di tre mesi per la fine di giugno o di dicembre (art. 7 cpv. 1 LAMal).",
+        body: "La cassa deve comunicare il nuovo premio almeno due mesi prima della sua entrata in vigore, quindi al più tardi a fine ottobre per il 1° gennaio. Dopo questa comunicazione, la disdetta dell'assicurazione di base deve pervenire alla cassa malati entro il 30 novembre (art. 7 cpv. 2 LAMal). Determinante è il ricevimento, non il timbro postale; invii pertanto per tempo, idealmente entro metà novembre. Inoltre può cambiare cassa con un preavviso di tre mesi per la fine di giugno o di dicembre (art. 7 cpv. 1 LAMal); per la fine di giugno solo senza franchigia opzionale e non da un modello con scelta limitata dei fornitori di prestazioni (art. 94 cpv. 2 OAMal, art. 100 cpv. 3 OAMal).",
       },
       {
         title: "Iscriversi contemporaneamente – non attendere la conferma",
@@ -200,7 +200,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
       {
         question: "Posso cambiare durante l'anno?",
         answer:
-          "Senza modifica del premio può cambiare cassa con un termine di tre mesi per la fine di giugno o di dicembre (art. 7 cpv. 1 LAMal). Per forme particolari di assicurazione, ad esempio con franchigia opzionale, possono valere regole diverse; verifichi la Sua polizza.",
+          "Sì, per la fine di giugno, se la disdetta perviene alla cassa con un preavviso di tre mesi, quindi entro il 31 marzo (art. 7 cpv. 1 LAMal). Vale solo per l'assicurazione di base con franchigia ordinaria: con una franchigia opzionale o in un modello con scelta limitata dei fornitori di prestazioni (ad esempio medico di famiglia o HMO), il cambiamento è possibile solo per la fine dell'anno (art. 94 cpv. 2 OAMal, art. 100 cpv. 3 OAMal).",
       },
       {
         question: "episto scrive la disdetta per me?",

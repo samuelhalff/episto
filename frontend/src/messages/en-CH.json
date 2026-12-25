@@ -1035,7 +1035,7 @@
         "title": "When to check first",
         "intro": "Some matters have formal signing requirements set by law, by contract, or by the recipient. episto does not decide those requirements for you.",
         "disclaimer": "For contracts, official filings, or time-sensitive disputes, confirm the required signature format with the recipient or a lawyer before sending.",
-        "writtenForm": "Where the law or a contract requires written form, for example to terminate a residential lease (Art. 266l CO), the signature must in principle be handwritten (Art. 14 CO). A printed typed or drawn signature is not a handwritten signature. In such cases, check before sending whether the recipient accepts the letter in this form, or send a letter that you sign by hand yourself.",
+        "writtenForm": "Where the law requires written form, for example for a tenant's termination of a residential lease (Art. 266l CO), the signature must in principle be handwritten (Art. 14 CO). The typed or drawn signature that episto prints on the letter does not meet this requirement: a residential lease termination sent this way is void (Art. 266o CO). For such letters, send a paper letter that you sign by hand yourself. Where only a contract requires written form, check what the contract allows.",
         "writtenFormSource": "Art. 14 CO on Fedlex"
       },
       "contact": {

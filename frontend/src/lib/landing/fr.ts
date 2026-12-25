@@ -46,7 +46,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
       },
       {
         title: "Forme écrite : signature manuscrite",
-        body: "La résiliation d’un logement doit être faite par écrit (art. 266l CO). La loi exige en principe une signature écrite à la main (art. 14 CO) ; une signature dactylographiée ou dessinée imprimée sur la lettre n’est pas une signature manuscrite. Avant d’envoyer avec episto, vérifiez si le bailleur accepte la résiliation sous cette forme, ou envoyez une résiliation signée à la main.",
+        body: "La résiliation d’un logement doit être faite par écrit (art. 266l CO), et la forme écrite exige en principe une signature écrite à la main (art. 14 CO). La signature dactylographiée ou dessinée qu’episto imprime sur la lettre ne remplit pas cette forme : une résiliation du logement envoyée ainsi est nulle (art. 266o CO). Ne comptez pas sur le fait que le bailleur l’accepte malgré tout. Envoyez donc vous-même la résiliation sur papier, signée à la main par tous les locataires, idéalement en recommandé.",
       },
     ],
     faqs: [
@@ -151,7 +151,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
       "Résilier l’assurance de base avant le 30 novembre et changer de caisse. episto rédige et envoie votre résiliation – en recommandé si vous le souhaitez.",
     h1: "Résilier et changer de caisse-maladie – dans les délais pour la fin d’année",
     quickAnswer:
-      "Après la communication de la nouvelle prime, vous pouvez changer d’assurance de base : votre résiliation écrite doit parvenir à la caisse-maladie au plus tard le 30 novembre, l’assurance prend alors fin le 31 décembre (art. 7, al. 2, LAMal). Inscrivez-vous simultanément auprès d’une nouvelle assurance de base ; elle est tenue de vous accepter. Un recommandé vous donne un numéro de suivi de la Poste.",
+      "La caisse doit vous communiquer la nouvelle prime approuvée par l’OFSP au moins deux mois avant son entrée en vigueur, soit fin octobre au plus tard pour le 1er janvier. Après cette communication, vous pouvez changer d’assurance de base moyennant un préavis d’un mois : votre résiliation écrite doit parvenir à la caisse-maladie au plus tard le 30 novembre, l’assurance prend alors fin le 31 décembre (art. 7, al. 2, LAMal). Inscrivez-vous simultanément auprès d’une nouvelle assurance de base ; elle est tenue de vous accepter. Un recommandé vous donne un numéro de suivi de la Poste.",
     steps: [
       {
         title: "Choisir une nouvelle caisse en même temps",
@@ -180,7 +180,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
     notes: [
       {
         title: "Délai : 30 novembre",
-        body: "Après la communication de la nouvelle prime, la résiliation de l’assurance de base doit parvenir à la caisse-maladie au plus tard le 30 novembre (art. 7, al. 2, LAMal). C’est la réception qui fait foi, pas le cachet postal ; envoyez donc à temps, idéalement d’ici mi-novembre. Sans changement de prime, le délai est de trois mois pour la fin juin ou la fin décembre (art. 7, al. 1, LAMal).",
+        body: "La caisse doit communiquer la nouvelle prime au moins deux mois avant son entrée en vigueur, soit fin octobre au plus tard pour le 1er janvier. Après cette communication, la résiliation de l’assurance de base doit parvenir à la caisse-maladie au plus tard le 30 novembre (art. 7, al. 2, LAMal). C’est la réception qui fait foi, pas le cachet postal ; envoyez donc à temps, idéalement d’ici mi-novembre. Vous pouvez en outre changer de caisse moyennant un préavis de trois mois pour la fin juin ou la fin décembre (art. 7, al. 1, LAMal) ; pour la fin juin, seulement sans franchise à option et hors d’un modèle limitant le choix des fournisseurs de prestations (art. 94, al. 2, OAMal, art. 100, al. 3, OAMal).",
       },
       {
         title: "S’inscrire simultanément – ne pas attendre de confirmation",
@@ -209,7 +209,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
       {
         question: "Puis-je changer de caisse en cours d’année ?",
         answer:
-          "Sans changement de prime, vous pouvez changer de caisse moyennant un préavis de trois mois pour la fin juin ou la fin décembre (art. 7, al. 1, LAMal). Des règles différentes peuvent s’appliquer aux formes particulières d’assurance, par exemple avec franchise à option ; vérifiez votre police.",
+          "Oui, pour la fin juin, si la résiliation parvient à la caisse moyennant un préavis de trois mois, soit au plus tard le 31 mars (art. 7, al. 1, LAMal). Cela ne vaut que pour l’assurance de base avec franchise ordinaire : avec une franchise à option ou dans un modèle limitant le choix des fournisseurs de prestations (par exemple médecin de famille ou HMO), le changement n’est possible que pour la fin de l’année (art. 94, al. 2, OAMal, art. 100, al. 3, OAMal).",
       },
       {
         question: "episto rédige-t-il la résiliation pour moi ?",

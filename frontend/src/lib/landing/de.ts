@@ -46,7 +46,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
       },
       {
         title: "Schriftform: eigenhändige Unterschrift",
-        body: "Die Kündigung einer Wohnung muss schriftlich erfolgen (Art. 266l OR). Dafür verlangt das Gesetz grundsätzlich eine eigenhändige Unterschrift (Art. 14 OR); eine aufgedruckte getippte oder gezeichnete Unterschrift ist keine eigenhändige Unterschrift. Bevor Sie mit episto versenden, klären Sie, ob die Vermieterschaft die Kündigung in dieser Form akzeptiert, oder senden Sie eine von Hand unterschriebene Kündigung.",
+        body: "Die Kündigung einer Wohnung muss schriftlich erfolgen (Art. 266l OR), und die Schriftform verlangt grundsätzlich eine eigenhändige Unterschrift (Art. 14 OR). Die getippte oder gezeichnete Unterschrift, die episto auf den Brief druckt, erfüllt diese Form nicht: Eine so versandte Kündigung der Wohnung ist nichtig (Art. 266o OR). Verlassen Sie sich nicht darauf, dass die Vermieterschaft sie trotzdem akzeptiert. Senden Sie die Kündigung deshalb selbst auf Papier, von allen Mietparteien von Hand unterschrieben, idealerweise als Einschreiben.",
       },
     ],
     faqs: [
@@ -151,7 +151,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
       "Grundversicherung bis 30. November kündigen und die Kasse wechseln. episto schreibt und versendet Ihre Kündigung – auf Wunsch als Einschreiben.",
     h1: "Krankenkasse kündigen und wechseln – fristgerecht zum Jahresende",
     quickAnswer:
-      "Nach der Mitteilung der neuen Prämie können Sie die Grundversicherung wechseln: Ihre schriftliche Kündigung muss bis am 30. November bei der Krankenkasse eintreffen, die Versicherung endet dann per 31. Dezember (Art. 7 Abs. 2 KVG). Melden Sie sich gleichzeitig bei einer neuen Grundversicherung an; sie muss Sie aufnehmen. Ein Einschreiben gibt Ihnen eine Sendungsnummer der Post.",
+      "Die Krankenkasse muss Ihnen die neue, vom BAG genehmigte Prämie mindestens zwei Monate vor deren Gültigkeit mitteilen, für den 1. Januar also spätestens Ende Oktober. Nach dieser Mitteilung können Sie die Grundversicherung mit einer Frist von einem Monat wechseln: Ihre schriftliche Kündigung muss bis am 30. November bei der Krankenkasse eintreffen, die Versicherung endet dann per 31. Dezember (Art. 7 Abs. 2 KVG). Melden Sie sich gleichzeitig bei einer neuen Grundversicherung an; sie muss Sie aufnehmen. Ein Einschreiben gibt Ihnen eine Sendungsnummer der Post.",
     steps: [
       {
         title: "Neue Kasse zeitgleich wählen",
@@ -180,7 +180,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
     notes: [
       {
         title: "Frist: 30. November",
-        body: "Nach der Mitteilung der neuen Prämie muss die Kündigung der Grundversicherung bis am 30. November bei der Krankenkasse eingetroffen sein (Art. 7 Abs. 2 KVG). Massgebend ist der Eingang, nicht der Poststempel; versenden Sie deshalb rechtzeitig, idealerweise bis Mitte November. Ohne Prämienänderung gilt eine Frist von drei Monaten auf Ende Juni oder Ende Dezember (Art. 7 Abs. 1 KVG).",
+        body: "Die Kasse muss die neue Prämie mindestens zwei Monate vor deren Gültigkeit mitteilen, für den 1. Januar also spätestens Ende Oktober. Nach dieser Mitteilung muss die Kündigung der Grundversicherung bis am 30. November bei der Krankenkasse eingetroffen sein (Art. 7 Abs. 2 KVG). Massgebend ist der Eingang, nicht der Poststempel; versenden Sie deshalb rechtzeitig, idealerweise bis Mitte November. Daneben können Sie mit einer Frist von drei Monaten auf Ende Juni oder Ende Dezember wechseln (Art. 7 Abs. 1 KVG); auf Ende Juni allerdings nur ohne Wahlfranchise und nicht aus einem Modell mit eingeschränkter Wahl der Leistungserbringer (Art. 94 Abs. 2 KVV, Art. 100 Abs. 3 KVV).",
       },
       {
         title: "Gleichzeitig anmelden – nicht auf Bestätigung warten",
@@ -201,7 +201,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
       {
         question: "Kann ich unterjährig wechseln?",
         answer:
-          "Ohne Prämienänderung können Sie mit einer Frist von drei Monaten auf Ende Juni oder Ende Dezember wechseln (Art. 7 Abs. 1 KVG). Für besondere Versicherungsformen, etwa mit Wahlfranchise, können abweichende Regeln gelten; prüfen Sie Ihre Police.",
+          "Ja, auf Ende Juni, wenn die Kündigung mit einer Frist von drei Monaten, also bis am 31. März, bei der Kasse eintrifft (Art. 7 Abs. 1 KVG). Das gilt nur in der Grundversicherung mit ordentlicher Franchise: Mit einer Wahlfranchise oder in einem Modell mit eingeschränkter Wahl der Leistungserbringer (etwa Hausarzt- oder HMO-Modell) ist der Wechsel nur auf Ende Jahr möglich (Art. 94 Abs. 2 KVV, Art. 100 Abs. 3 KVV).",
       },
       {
         question: "Schreibt episto die Kündigung für mich?",

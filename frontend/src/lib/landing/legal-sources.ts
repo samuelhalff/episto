@@ -3,7 +3,7 @@
  *
  * Every reference below was compared with the consolidated Fedlex text on
  * LEGAL_SOURCES_CHECKED_ON (OR edition of 1.10.2026, SchKG 1.1.2026, ZPO and
- * KVG 1.7.2026, VVG 1.1.2024, KVAG current). The date is the day the wording
+ * KVG 1.7.2026, KVV 22.10.2026, VVG 1.1.2024, KVAG current). The date is the day the wording
  * of the guides was checked against those articles; it is not a legal review
  * or an approval by a lawyer, and the guides must not say so.
  */
@@ -21,6 +21,10 @@ const LAWS = {
   KVG: {
     eli: "cc/1995/1328_1328_1328",
     abbr: { de: "KVG", fr: "LAMal", it: "LAMal", en: "HIA" },
+  },
+  KVV: {
+    eli: "cc/1995/3867_3867_3867",
+    abbr: { de: "KVV", fr: "OAMal", it: "OAMal", en: "HIO" },
   },
   KVAG: {
     eli: "cc/2015/839",
@@ -67,12 +71,15 @@ export const GUIDE_LEGAL_SOURCES: Readonly<Record<string, readonly LegalReferenc
   "wohnung-kuendigen": [
     { law: "OR", article: "266c" },
     { law: "OR", article: "266l" },
+    { law: "OR", article: "266o" },
     { law: "OR", article: "266m" },
     { law: "OR", article: "264" },
     { law: "OR", article: "14" },
   ],
   "krankenkasse-kuendigen": [
     { law: "KVG", article: "7" },
+    { law: "KVV", article: "94" },
+    { law: "KVV", article: "100" },
     { law: "KVAG", article: "5" },
   ],
   "arbeitsvertrag-kuendigen": [

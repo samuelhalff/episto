@@ -116,7 +116,7 @@ export const templateGuidance: Record<string, TemplateGuidanceEntry> = {
       "Unterschrift",
     ],
     considerations: [
-      "Frist: 30. November: Nach der Mitteilung der neuen Prämie muss die Kündigung der Grundversicherung bis am 30. November bei der Krankenkasse eingetroffen sein (Art. 7 Abs. 2 KVG). Massgebend ist der Eingang, nicht der Poststempel; versenden Sie deshalb rechtzeitig, idealerweise bis Mitte November. Ohne Prämienänderung gilt eine Frist von drei Monaten auf Ende Juni oder Ende Dezember (Art. 7 Abs. 1 KVG).",
+      "Frist: 30. November: Die Kasse muss die neue Prämie mindestens zwei Monate vor deren Gültigkeit mitteilen, für den 1. Januar also spätestens Ende Oktober. Nach dieser Mitteilung muss die Kündigung der Grundversicherung bis am 30. November bei der Krankenkasse eingetroffen sein (Art. 7 Abs. 2 KVG). Massgebend ist der Eingang, nicht der Poststempel; versenden Sie deshalb rechtzeitig, idealerweise bis Mitte November. Daneben können Sie mit einer Frist von drei Monaten auf Ende Juni oder Ende Dezember wechseln (Art. 7 Abs. 1 KVG); auf Ende Juni allerdings nur ohne Wahlfranchise und nicht aus einem Modell mit eingeschränkter Wahl der Leistungserbringer (Art. 94 Abs. 2 KVV, Art. 100 Abs. 3 KVV).",
       "Gleichzeitig anmelden – nicht auf Bestätigung warten: Kündigen Sie fristgerecht und melden Sie sich gleichzeitig bei der neuen Kasse an. Warten Sie nicht auf eine Bestätigung, sonst verpassen Sie die Frist. Die alte Versicherung endet, sobald die lückenlose Deckung durch die neue Grundversicherung gemeldet ist.",
     ],
   },
@@ -209,7 +209,7 @@ export const templateGuidance: Record<string, TemplateGuidanceEntry> = {
     considerations: [
       "Familienwohnung: Zustimmung des Partners: Dient die Wohnung als Familienwohnung, braucht die Kündigung die ausdrückliche Zustimmung des Ehe- bzw. eingetragenen Partners, auch wenn nur eine Person im Vertrag steht (Art. 266m OR). Am einfachsten unterschreiben beide.",
       "Fristgerechter Zugang zählt: Massgebend ist nicht das Datum des Briefes, sondern wann die Kündigung beim Vermieter eintrifft. Planen Sie den Postweg ein und versenden Sie früh genug.",
-      "Schriftform: eigenhändige Unterschrift: Die Kündigung einer Wohnung muss schriftlich erfolgen (Art. 266l OR). Dafür verlangt das Gesetz grundsätzlich eine eigenhändige Unterschrift (Art. 14 OR); eine aufgedruckte getippte oder gezeichnete Unterschrift ist keine eigenhändige Unterschrift. Bevor Sie mit episto versenden, klären Sie, ob die Vermieterschaft die Kündigung in dieser Form akzeptiert, oder senden Sie eine von Hand unterschriebene Kündigung.",
+      "Schriftform: eigenhändige Unterschrift: Die Kündigung einer Wohnung muss schriftlich erfolgen (Art. 266l OR), und die Schriftform verlangt grundsätzlich eine eigenhändige Unterschrift (Art. 14 OR). Die getippte oder gezeichnete Unterschrift, die episto auf den Brief druckt, erfüllt diese Form nicht: Eine so versandte Kündigung der Wohnung ist nichtig (Art. 266o OR). Verlassen Sie sich nicht darauf, dass die Vermieterschaft sie trotzdem akzeptiert. Senden Sie die Kündigung deshalb selbst auf Papier, von allen Mietparteien von Hand unterschrieben, idealerweise als Einschreiben.",
     ],
   },
 };

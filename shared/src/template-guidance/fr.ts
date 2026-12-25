@@ -116,7 +116,7 @@ export const templateGuidance: Record<string, TemplateGuidanceEntry> = {
       "Signature",
     ],
     considerations: [
-      "Délai : 30 novembre: Après la communication de la nouvelle prime, la résiliation de l’assurance de base doit parvenir à la caisse-maladie au plus tard le 30 novembre (art. 7, al. 2, LAMal). C’est la réception qui fait foi, pas le cachet postal ; envoyez donc à temps, idéalement d’ici mi-novembre. Sans changement de prime, le délai est de trois mois pour la fin juin ou la fin décembre (art. 7, al. 1, LAMal).",
+      "Délai : 30 novembre: La caisse doit communiquer la nouvelle prime au moins deux mois avant son entrée en vigueur, soit fin octobre au plus tard pour le 1er janvier. Après cette communication, la résiliation de l’assurance de base doit parvenir à la caisse-maladie au plus tard le 30 novembre (art. 7, al. 2, LAMal). C’est la réception qui fait foi, pas le cachet postal ; envoyez donc à temps, idéalement d’ici mi-novembre. Vous pouvez en outre changer de caisse moyennant un préavis de trois mois pour la fin juin ou la fin décembre (art. 7, al. 1, LAMal) ; pour la fin juin, seulement sans franchise à option et hors d’un modèle limitant le choix des fournisseurs de prestations (art. 94, al. 2, OAMal, art. 100, al. 3, OAMal).",
       "S’inscrire simultanément – ne pas attendre de confirmation: Résiliez dans les délais et inscrivez-vous en même temps auprès de la nouvelle caisse. N’attendez pas de confirmation, sinon vous risquez de manquer le délai. L’ancienne assurance prend fin dès que la couverture sans interruption par la nouvelle assurance de base est notifiée.",
       "Comparer les primes avant d’écrire: Avant de rédiger la résiliation, comparez les primes de votre canton selon votre franchise et votre modèle d’assurance. Vous savez ainsi vers quelle caisse partir, et l’inscription comme la résiliation peuvent être envoyées le même jour.",
     ],
@@ -210,7 +210,7 @@ export const templateGuidance: Record<string, TemplateGuidanceEntry> = {
     considerations: [
       "Logement de la famille : accord du conjoint: Si l’appartement sert de logement de la famille, la résiliation requiert le consentement exprès du conjoint ou du partenaire enregistré, même si une seule personne figure dans le bail (art. 266m CO). Le plus simple est que les deux signent.",
       "C’est la réception dans les délais qui compte: Ce n’est pas la date de la lettre qui fait foi, mais celle à laquelle la résiliation parvient au bailleur. Tenez compte du délai postal et envoyez suffisamment tôt.",
-      "Forme écrite : signature manuscrite: La résiliation d’un logement doit être faite par écrit (art. 266l CO). La loi exige en principe une signature écrite à la main (art. 14 CO) ; une signature dactylographiée ou dessinée imprimée sur la lettre n’est pas une signature manuscrite. Avant d’envoyer avec episto, vérifiez si le bailleur accepte la résiliation sous cette forme, ou envoyez une résiliation signée à la main.",
+      "Forme écrite : signature manuscrite: La résiliation d’un logement doit être faite par écrit (art. 266l CO), et la forme écrite exige en principe une signature écrite à la main (art. 14 CO). La signature dactylographiée ou dessinée qu’episto imprime sur la lettre ne remplit pas cette forme : une résiliation du logement envoyée ainsi est nulle (art. 266o CO). Ne comptez pas sur le fait que le bailleur l’accepte malgré tout. Envoyez donc vous-même la résiliation sur papier, signée à la main par tous les locataires, idéalement en recommandé.",
     ],
   },
 };
