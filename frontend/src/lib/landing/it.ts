@@ -63,6 +63,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
       },
       {
         question: "Quanto costa l'invio con episto?",
+        priceFacts: ["standard", "registered"],
         answer:
           "Il prezzo esatto è visibile prima del pagamento. È composto dall'affrancatura e da una tariffa di servizio trasparente; un invio raccomandato costa leggermente più di una lettera standard.",
       },
@@ -131,6 +132,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
       },
       {
         question: "Quanto costa una raccomandata?",
+        priceFacts: ["registered"],
         answer:
           "Il prezzo è composto dall'affrancatura per raccomandata e da una tariffa di servizio trasparente. Il totale esatto è visibile prima del pagamento.",
       },

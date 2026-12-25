@@ -16,13 +16,19 @@ import { apiFetch } from "../lib/api";
  * The query stays warm for 5 minutes because pricing is served from stored
  * synced data rather than recalculated from the provider on every page view.
  */
-export function usePricing() {
+export function usePricing(
+  options: { initialData?: PublicPricingResponse | null | undefined } = {},
+) {
+  // Server-rendered marketing pages hand over the snapshot they rendered with,
+  // so the first client render matches the HTML instead of showing loaders.
+  const initialData = options.initialData ?? undefined;
   return useQuery<PublicPricingResponse>({
     queryKey: queryKeys.pricing(),
     queryFn: async () => {
       const response = await apiFetch<PublicPricingResponse>("/v1/pricing");
       return PublicPricingResponseSchema.parse(response);
     },
+    ...(initialData ? { initialData } : {}),
     staleTime: 5 * 60 * 1000,
     refetchOnWindowFocus: false,
   });

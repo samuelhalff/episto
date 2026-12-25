@@ -63,6 +63,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
       },
       {
         question: "Combien coûte l’envoi avec episto ?",
+        priceFacts: ["standard", "registered"],
         answer:
           "Vous voyez le prix exact avant de payer. Il se compose de l’affranchissement et d’un forfait de service transparent ; un envoi recommandé coûte un peu plus qu’une lettre standard.",
       },
@@ -131,6 +132,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
       },
       {
         question: "Combien coûte un recommandé ?",
+        priceFacts: ["registered"],
         answer:
           "Le prix se compose de l’affranchissement recommandé et d’un forfait de service transparent. Vous voyez le total exact avant de payer.",
       },

@@ -1,4 +1,15 @@
-# episto
+/**
+ * llms.txt, generated so the AI profile states the same tariff as the pages.
+ *
+ * The profile text lives here (formerly public/llms.txt); only the pricing
+ * bullet is generated, from the same derived facts as the visible price
+ * blocks and JSON-LD offers. Without trustworthy facts it falls back to the
+ * amount-free sentence. Served by app/llms.txt/route.ts.
+ */
+import { describeDeliveryPrice } from "./pricing-copy";
+import { formatChf, type PricingFacts } from "./pricing-facts";
+
+const LLMS_TEMPLATE = `# episto
 
 > episto is a Swiss service for writing and sending formal letters. You describe your situation, episto drafts a clear, formal letter with the correct Swiss form and deadlines, you review and approve it, and episto submits it to Swiss Post via the ePost interface. Swiss Post then prints, envelopes and delivers the letter (standard or registered mail) anywhere in Switzerland. No account, printer, stamps or trip to the post office is needed. Pricing is per letter with postage included, shown in full before payment.
 
@@ -7,7 +18,7 @@
 - Fulfilment: episto prepares the letter and submits it to Swiss Post via ePost; Swiss Post prints and physically delivers it. episto does not run its own print or delivery network.
 - Common uses: cancelling a subscription, insurance, gym, phone contract or lease; filing a complaint; raising an objection (Einsprache); sending a payment reminder (Mahnung); writing to an authority; sending registered mail online.
 - Proof: registered mail returns a submission/delivery record; episto issues a dated proof-of-sending document.
-- Pricing: a single per-letter price that already includes drafting, printing and Swiss Post postage (standard or registered). The exact amount depends on page count and delivery type and is always shown before payment — current prices at https://episto.ch/en-CH/pricing
+{{PRICING}}
 - Payment: card, TWINT and supported wallets (Apple Pay, Google Pay); VAT (8.1%) included, receipt issued by email.
 - Operator: West Bay SA, Genthod (Geneva), Switzerland — UID/VAT CHE-107.892.984 MWST.
 
@@ -50,3 +61,30 @@ Popular guides (German URLs; French and Italian versions exist under the same sl
 
 ## Sitemap
 - [XML sitemap](https://episto.ch/sitemap.xml)
+`;
+
+const PRICING_FALLBACK =
+  "- Pricing: a single per-letter price that already includes drafting, printing and Swiss Post postage (standard or registered). The exact amount depends on page count and delivery type and is always shown before payment — current prices at https://episto.ch/en-CH/pricing";
+
+export function buildLlmsPricingSection(facts: PricingFacts | null): string {
+  if (!facts) return PRICING_FALLBACK;
+  const includes = facts.vatIncluded
+    ? "drafting, printing, Swiss Post postage and VAT"
+    : "drafting, printing and Swiss Post postage (VAT excluded)";
+  const row = (label: string, kind: "standard" | "registered") => {
+    const delivery = facts[kind];
+    return `  - ${label}: ${describeDeliveryPrice("en-CH", delivery)} (${formatChf(
+      delivery.maxPagesCents,
+    )} for ${delivery.maxPages} pages).`;
+  };
+  return [
+    `- Pricing: a single per-letter price that already includes ${includes}. Current tariff, from the provider rate matrix synced on ${facts.syncedOn}:`,
+    row("Standard letter", "standard"),
+    row("Registered letter", "registered"),
+    "  The exact amount for a given letter is always shown before payment — https://episto.ch/en-CH/pricing",
+  ].join("\n");
+}
+
+export function buildLlmsTxt(facts: PricingFacts | null): string {
+  return LLMS_TEMPLATE.replace("{{PRICING}}", buildLlmsPricingSection(facts));
+}

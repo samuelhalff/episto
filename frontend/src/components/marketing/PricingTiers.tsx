@@ -147,6 +147,15 @@ export function PricingTiersSection({
 
             {provider ? (
               <PricingSimulator loading={loading} provider={provider} t={t} />
+            ) : loading ? (
+              // Only reached when the server had no snapshot and the client is
+              // still fetching: hold the simulator's space so it cannot shift
+              // the page when it appears.
+              <div
+                aria-hidden="true"
+                data-simulator-placeholder
+                className="hairline min-h-[23rem] rounded-[1.5rem] border sm:min-h-[17rem]"
+              />
             ) : null}
           </>
         ) : null}

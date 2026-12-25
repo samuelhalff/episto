@@ -18,15 +18,26 @@ import {
   buildHowToJsonLd,
   buildMarketingMetadata,
   buildServiceJsonLd,
-  getSiteUrl,
 } from "@/lib/marketing-seo";
-import { getServicePriceBand } from "@/lib/server-pricing";
+import { getPricingFacts } from "@/lib/server-pricing";
+import { PriceFactsBlock } from "@/components/marketing/PriceFactsBlock";
+import {
+  getLandingOfferKinds,
+  getLandingPriceBlockKinds,
+  resolveLandingFaqs,
+} from "@/lib/landing-pricing";
+import type { PricingFacts } from "@/lib/pricing-facts";
+import {
+  buildLandingBreadcrumbs,
+  type LandingBreadcrumb,
+} from "@/lib/landing-breadcrumbs";
 import {
   getLandingPage,
   isLandingLocale,
   LANDING_LOCALES,
   LANDING_SLUGS,
   LANDING_UI,
+  type LandingLocale,
   type LandingPage,
   type LandingUi,
 } from "@/lib/landing-content";
@@ -76,24 +87,27 @@ export default async function LandingPageRoute({
   }
 
   const ui = LANDING_UI[locale];
-  const site = getSiteUrl();
-  const pageUrl = `${site}/${locale}/vorlagen/${slug}`;
   // Drafting templates carry their slug into the draft so it starts seeded with
   // the topic; service guides just open a blank draft (nothing to seed).
   const isServiceGuide = isServiceGuideSlug(slug);
   const draftHref = isServiceGuide ? "/draft/new" : `/draft/new?template=${slug}`;
-  // Service schema (with the postage-inclusive price band) belongs only on the
-  // service guides, which describe the actual paid sending service. Drafting
-  // templates are editorial content and get Article schema instead, so we never
+  // One tariff snapshot feeds the visible price block, the cost-FAQ answers
+  // (visible and FAQPage JSON-LD) and the Service offers.
+  const pricing = await getPricingFacts();
+  const faqs = resolveLandingFaqs(locale, page.faqs, pricing);
+  const breadcrumbs = buildLandingBreadcrumbs(locale, page, ui);
+  // Service schema (with delivery-specific offers) belongs only on the service
+  // guides, which describe the actual paid sending service. Drafting templates
+  // are editorial content and get Article schema instead, so we never
   // advertise a priced product on a how-to page.
-  const priceBand = isServiceGuide ? await getServicePriceBand() : null;
   const primarySchema = isServiceGuide
     ? buildServiceJsonLd({
         locale,
         title: page.metaTitle,
         description: page.metaDescription,
         pathname: `/vorlagen/${slug}`,
-        priceBand,
+        pricing,
+        deliveryKinds: getLandingOfferKinds(slug),
       })
     : buildArticleJsonLd({
         locale,
@@ -112,19 +126,21 @@ export default async function LandingPageRoute({
             description: page.quickAnswer,
             steps: page.steps,
           }),
-          buildFaqJsonLd(page.faqs),
-          buildBreadcrumbJsonLd([
-            { name: ui.breadcrumbHome, url: `${site}/${locale}` },
-            { name: ui.breadcrumbHub, url: `${site}/${locale}/vorlagen` },
-            { name: page.h1, url: pageUrl },
-          ]),
+          buildFaqJsonLd(faqs),
+          buildBreadcrumbJsonLd(breadcrumbs),
         ]}
       />
       <MarketingLayout>
-        <LandingHero page={page} ui={ui} />
+        <LandingHero
+          page={page}
+          ui={ui}
+          locale={locale}
+          pricing={pricing}
+          breadcrumbs={breadcrumbs}
+        />
         <LandingSteps page={page} ui={ui} />
         <LandingChecklistAndNotes page={page} ui={ui} />
-        <LandingFaq page={page} ui={ui} />
+        <LandingFaq faqs={faqs} ui={ui} />
         <LandingRelated page={page} ui={ui} locale={locale} />
         <MarketingSection spacing="compact" trimTop>
           <MarketingMeta className="max-w-3xl text-xs leading-5">
@@ -143,7 +159,19 @@ export default async function LandingPageRoute({
   );
 }
 
-function LandingHero({ page, ui }: { page: LandingPage; ui: LandingUi }) {
+function LandingHero({
+  page,
+  ui,
+  locale,
+  pricing,
+  breadcrumbs,
+}: {
+  page: LandingPage;
+  ui: LandingUi;
+  locale: LandingLocale;
+  pricing: PricingFacts | null;
+  breadcrumbs: LandingBreadcrumb[];
+}) {
   const draftHref = isServiceGuideSlug(page.slug)
     ? "/draft/new"
     : `/draft/new?template=${page.slug}`;
@@ -151,19 +179,23 @@ function LandingHero({ page, ui }: { page: LandingPage; ui: LandingUi }) {
     <MarketingSection spacing="compact">
       <nav aria-label="Breadcrumb">
         <MarketingMeta as="ol" className="flex flex-wrap items-center gap-2 text-xs">
-          <li>
-            <Link href="/" className="hover:underline">
-              {ui.breadcrumbHome}
-            </Link>
-          </li>
-          <li aria-hidden="true">/</li>
-          <li>
-            <Link href="/vorlagen" className="hover:underline">
-              {ui.breadcrumbHub}
-            </Link>
-          </li>
-          <li aria-hidden="true">/</li>
-          <li className="text-[var(--app-fg)]">{page.category}</li>
+          {breadcrumbs.map((crumb, index) => {
+            const isCurrent = index === breadcrumbs.length - 1;
+            return (
+              <li key={crumb.url} className="flex items-center gap-2">
+                {index > 0 ? <span aria-hidden="true">/</span> : null}
+                {isCurrent ? (
+                  <span aria-current="page" className="text-[var(--app-fg)]">
+                    {crumb.name}
+                  </span>
+                ) : (
+                  <Link href={crumb.href} className="hover:underline">
+                    {crumb.name}
+                  </Link>
+                )}
+              </li>
+            );
+          })}
         </MarketingMeta>
       </nav>
 
@@ -189,6 +221,12 @@ function LandingHero({ page, ui }: { page: LandingPage; ui: LandingUi }) {
           <Link href={draftHref} className="btn-primary">
             {ui.ctaLabel}
           </Link>
+          <PriceFactsBlock
+            className="mt-5 max-w-xl"
+            locale={locale}
+            facts={pricing}
+            kinds={getLandingPriceBlockKinds(page.slug)}
+          />
         </div>
       </div>
     </MarketingSection>
@@ -308,7 +346,13 @@ function LandingChecklistAndNotes({ page, ui }: { page: LandingPage; ui: Landing
   );
 }
 
-function LandingFaq({ page, ui }: { page: LandingPage; ui: LandingUi }) {
+function LandingFaq({
+  faqs,
+  ui,
+}: {
+  faqs: Array<{ question: string; answer: string }>;
+  ui: LandingUi;
+}) {
   return (
     <MarketingSection contentClassName="max-w-6xl" spacing="tight">
       <div className="grid gap-10 lg:grid-cols-[minmax(0,20rem)_1fr] lg:gap-16">
@@ -321,7 +365,7 @@ function LandingFaq({ page, ui }: { page: LandingPage; ui: LandingUi }) {
           </MarketingHeading>
         </div>
         <div>
-          {page.faqs.map((faq) => (
+          {faqs.map((faq) => (
             <details
               key={faq.question}
               className="hairline group border-t py-4 first:border-t-0 first:pt-0"

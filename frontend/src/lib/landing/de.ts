@@ -63,6 +63,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
       },
       {
         question: "Was kostet der Versand mit episto?",
+        priceFacts: ["standard", "registered"],
         answer:
           "Sie sehen den genauen Preis vor der Zahlung. Er setzt sich aus dem Porto und einer transparenten Servicepauschale zusammen; ein Einschreiben kostet etwas mehr als ein Standardbrief.",
       },
@@ -131,6 +132,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
       },
       {
         question: "Was kostet ein Einschreiben?",
+        priceFacts: ["registered"],
         answer:
           "Der Preis setzt sich aus dem Einschreiben-Porto und einer transparenten Servicepauschale zusammen. Den genauen Total sehen Sie vor der Zahlung.",
       },

@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
+import type { PublicPricingResponse } from "@episto/shared";
 import { useTranslations } from "next-intl";
 import { usePricing } from "@/hooks/use-pricing";
 import { buildPricingFaqs } from "./faq-content";
@@ -9,10 +10,14 @@ import { PricingFaqSection } from "./PricingFaq";
 export { PricingHeroPanel } from "./PricingHero";
 import { PricingTiersSection } from "./PricingTiers";
 
-export function PricingBreakdownSection() {
+export function PricingBreakdownSection({
+  initialPricing,
+}: {
+  initialPricing?: PublicPricingResponse | null | undefined;
+}) {
   const t = useTranslations("pricing");
   const helpT = useTranslations("help");
-  const pricing = usePricing();
+  const pricing = usePricing({ initialData: initialPricing });
   const standard = pricing.data?.standard ?? null;
   const registered = pricing.data?.registered ?? null;
   const provider = pricing.data?.providerBreakdown ?? null;

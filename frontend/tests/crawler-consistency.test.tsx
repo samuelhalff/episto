@@ -1,0 +1,222 @@
+/**
+ * Crawler consistency over every sitemap URL (unit-level crawl: the routes'
+ * own generateMetadata, without a backend).
+ *
+ * - each sitemap URL is its page's canonical;
+ * - hreflang alternates point only at sitemap URLs, reciprocally, with an
+ *   x-default;
+ * - the sitemap carries no shared or build-time lastmod;
+ * - Help metadata stays descriptive in every locale;
+ * - template-page breadcrumbs say the same thing visibly and in JSON-LD.
+ */
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+import * as React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { afterEach, describe, expect, it, vi } from "vitest";
+
+import liveFixture from "./fixtures/public-pricing-live.json";
+
+vi.mock("next-intl/server", async () => {
+  const { readFileSync } = await import("node:fs");
+  const { join, sep } = await import("node:path");
+  const frontendRoot = process.cwd().endsWith(`${sep}frontend`)
+    ? process.cwd()
+    : join(process.cwd(), "frontend");
+  const load = (locale: string) =>
+    JSON.parse(
+      readFileSync(join(frontendRoot, "src", "messages", `${locale}.json`), "utf8"),
+    ) as Record<string, unknown>;
+  const lookup = (source: unknown, keyPath: string) =>
+    keyPath.split(".").reduce<unknown>((value, segment) => {
+      if (!value || typeof value !== "object") return undefined;
+      return (value as Record<string, unknown>)[segment];
+    }, source);
+
+  return {
+    async getTranslations({ locale, namespace }: { locale: string; namespace?: string }) {
+      const messages = load(locale);
+      const base = namespace ? lookup(messages, namespace) : messages;
+      return (key: string) => {
+        const value = lookup(base, key);
+        if (typeof value !== "string") throw new Error(`Missing translation: ${key}`);
+        return value;
+      };
+    },
+  };
+});
+
+vi.mock("../src/i18n/navigation", async () => {
+  const React = await import("react");
+  return {
+    Link: ({ href, children, ...props }: Record<string, unknown>) =>
+      React.createElement(
+        "a",
+        { href: typeof href === "string" ? href : String(href ?? "#"), ...props },
+        children as React.ReactNode,
+      ),
+  };
+});
+
+vi.mock("../src/components/marketing/MarketingLayout", async () => {
+  const React = await import("react");
+  return {
+    MarketingLayout: ({ children }: { children: React.ReactNode }) =>
+      React.createElement("main", null, children),
+  };
+});
+
+vi.mock("../src/components/marketing/JsonLd", async () => {
+  const React = await import("react");
+  return {
+    JsonLd: ({ data }: { data: unknown }) =>
+      React.createElement("script", {
+        type: "application/ld+json",
+        dangerouslySetInnerHTML: { __html: JSON.stringify(data) },
+      }),
+  };
+});
+
+import sitemap from "../src/app/sitemap";
+import { routing } from "../src/i18n/routing";
+import { LANDING_LOCALES, LANDING_SLUGS } from "../src/lib/landing-content";
+
+globalThis.React = React;
+
+const SITE = "https://example.test";
+const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
+
+function must<T>(value: T | null | undefined): T {
+  if (value === null || value === undefined) throw new Error("expected a value");
+  return value;
+}
+
+type Metadata = {
+  alternates?: { canonical?: string; languages?: Record<string, string> };
+  description?: string;
+  title?: string;
+};
+type Params = { params: Promise<Record<string, string>> };
+type PageModule = { generateMetadata: (input: Params) => Promise<Metadata> };
+
+const STATIC_PAGES: Record<string, () => Promise<PageModule>> = {
+  "": () => import("../src/app/[locale]/page"),
+  "/pricing": () => import("../src/app/[locale]/pricing/page"),
+  "/help": () => import("../src/app/[locale]/help/page"),
+  "/privacy": () => import("../src/app/[locale]/privacy/page"),
+  "/terms": () => import("../src/app/[locale]/terms/page"),
+  "/imprint": () => import("../src/app/[locale]/imprint/page"),
+  "/signature-requirements": () => import("../src/app/[locale]/signature-requirements/page"),
+  "/vorlagen": () => import("../src/app/[locale]/vorlagen/page"),
+};
+
+async function metadataFor(url: string): Promise<Metadata> {
+  const match = new URL(url).pathname.match(/^\/([a-z]{2}-CH)(\/.*)?$/);
+  if (!match) throw new Error(`Unexpected sitemap URL ${url}`);
+  const locale = must(match[1]);
+  const rest = match[2] ?? "";
+  const slugMatch = rest.match(/^\/vorlagen\/([a-z0-9-]+)$/);
+  const page = slugMatch
+    ? await import("../src/app/[locale]/vorlagen/[slug]/page")
+    : await STATIC_PAGES[rest]?.();
+  if (!page) throw new Error(`No route module for ${url}`);
+  const params = slugMatch ? { locale, slug: must(slugMatch[1]) } : { locale };
+  return page.generateMetadata({ params: Promise.resolve(params) });
+}
+
+describe("sitemap crawl", () => {
+  const entries = sitemap();
+  const urls = new Set(entries.map((entry) => entry.url));
+
+  it("lists every marketing route once", () => {
+    const expected =
+      Object.keys(STATIC_PAGES).filter((route) => route !== "/vorlagen").length *
+        routing.locales.length +
+      LANDING_LOCALES.length * (1 + LANDING_SLUGS.length);
+    expect(entries).toHaveLength(expected);
+    expect(urls.size).toBe(entries.length);
+  });
+
+  it("advertises no shared or build-time lastmod", () => {
+    // No per-page revision source exists; a date may only come from one.
+    expect(entries.filter((entry) => entry.lastModified !== undefined)).toEqual([]);
+  });
+
+  it("gives every URL a self canonical and reciprocal, in-sitemap hreflang", async () => {
+    const problems: string[] = [];
+    const metadata = new Map<string, Metadata>();
+    for (const url of urls) metadata.set(url, await metadataFor(url));
+
+    for (const [url, meta] of metadata) {
+      if (meta.alternates?.canonical !== url) problems.push(`${url}: canonical ${meta.alternates?.canonical}`);
+      const languages = meta.alternates?.languages ?? {};
+      if (!languages["x-default"]) problems.push(`${url}: no x-default`);
+      for (const [hreflang, target] of Object.entries(languages)) {
+        if (!urls.has(target)) {
+          problems.push(`${url}: ${hreflang} -> ${target} not in sitemap`);
+          continue;
+        }
+        if (hreflang === "x-default") continue;
+        const back = Object.values(metadata.get(target)?.alternates?.languages ?? {});
+        if (!back.includes(url)) problems.push(`${url}: ${target} does not link back`);
+      }
+      if (!meta.title || !meta.description) problems.push(`${url}: missing title/description`);
+    }
+    expect(problems).toEqual([]);
+  });
+});
+
+describe("Help metadata", () => {
+  it.each([...routing.locales])("%s describes the questions the page answers", (locale) => {
+    const messages = JSON.parse(
+      readFileSync(path.join(repoRoot, "frontend/src/messages", `${locale}.json`), "utf8"),
+    ) as { seo: { help: { title: string; description: string } } };
+    const { title, description } = messages.seo.help;
+    expect(title.length).toBeLessThanOrEqual(60);
+    expect(description.length).toBeGreaterThanOrEqual(120);
+    expect(description.length).toBeLessThanOrEqual(160);
+  });
+});
+
+describe("template-page breadcrumbs", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it.each(LANDING_LOCALES.flatMap((locale) => LANDING_SLUGS.map((slug) => [locale, slug])))(
+    "%s/%s: visible trail equals BreadcrumbList",
+    async (locale, slug) => {
+      vi.stubGlobal(
+        "fetch",
+        vi.fn().mockResolvedValue({ ok: true, json: async () => liveFixture }),
+      );
+      const { default: LandingPageRoute } = await import(
+        "../src/app/[locale]/vorlagen/[slug]/page"
+      );
+      const element = await LandingPageRoute({
+        params: Promise.resolve({ locale: locale as never, slug }),
+      });
+      const markup = renderToStaticMarkup(element);
+
+      const nav = markup.match(/<nav aria-label="Breadcrumb">([\s\S]*?)<\/nav>/)?.[1] ?? "";
+      const visible = [...nav.matchAll(/<(?:a|span)[^>]*>([^<]+)<\/(?:a|span)>/g)]
+        .map((match) => must(match[1]).trim())
+        .filter((name) => name !== "/");
+
+      const scripts = [
+        ...markup.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g),
+      ].flatMap((match) => [JSON.parse(must(match[1]))].flat());
+      const list = scripts.find(
+        (node: { "@type"?: string }) => node["@type"] === "BreadcrumbList",
+      ) as { itemListElement: Array<{ name: string; item: string }> };
+      const decode = (value: string) =>
+        value.replace(/&amp;/g, "&").replace(/&#x27;/g, "'").replace(/&quot;/g, '"');
+
+      expect(visible.map(decode)).toEqual(list.itemListElement.map((item) => item.name));
+      expect(must(list.itemListElement.at(-1)).item).toBe(`${SITE}/${locale}/vorlagen/${slug}`);
+      expect(nav).toContain('aria-current="page"');
+    },
+  );
+});

@@ -15,11 +15,11 @@ const STATIC_ROUTES = [
   "/signature-requirements",
 ] as const;
 
-// Stable content-revision dates (not `new Date()`, which would advertise every
-// URL as "just changed" on every crawl and erode lastmod trust). Bump these
-// when the corresponding content is meaningfully updated.
-const MARKETING_LAST_MODIFIED = new Date("2026-07-22");
-const LANDING_LAST_MODIFIED = new Date("2026-07-22");
+// No `lastModified`: the site keeps no per-page revision record, and one shared
+// date on every URL is an unverifiable freshness claim (and `new Date()` would
+// advertise every URL as "just changed" on every crawl). Add a date here only
+// from a genuine per-page revision source; crawler-consistency.test.ts fails
+// on any shared or build-time date.
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = getSiteUrl();
@@ -29,7 +29,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     for (const locale of LOCALES) {
       entries.push({
         url: `${baseUrl}/${locale}${route}`,
-        lastModified: MARKETING_LAST_MODIFIED,
         changeFrequency: route === "" ? "weekly" : "monthly",
         priority: route === "" ? 1.0 : 0.7,
       });
@@ -40,14 +39,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const landingLocale of LANDING_LOCALES) {
     entries.push({
       url: `${baseUrl}/${landingLocale}/vorlagen`,
-      lastModified: LANDING_LAST_MODIFIED,
       changeFrequency: "weekly",
       priority: 0.8,
     });
     for (const slug of LANDING_SLUGS) {
       entries.push({
         url: `${baseUrl}/${landingLocale}/vorlagen/${slug}`,
-        lastModified: LANDING_LAST_MODIFIED,
         changeFrequency: "monthly",
         priority: 0.8,
       });

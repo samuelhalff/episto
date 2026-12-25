@@ -1,96 +1,47 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { getServicePriceBand } from "../src/lib/server-pricing";
+import {
+  getPricingFacts,
+  getPublicPricing,
+  getServicePriceBand,
+} from "../src/lib/server-pricing";
+import liveFixture from "./fixtures/public-pricing-live.json";
 
-const validPayload = {
-  standard: {
-    totalCents: 755,
-    displayPrice: "CHF 7.55",
-    currency: "CHF",
-    providerQuotedCents: 165,
-    providerQuotedDisplayPrice: "CHF 1.65",
-    swissMailMarkupCents: 590,
-    swissMailMarkupDisplayPrice: "CHF 5.90",
-  },
-  registered: {
-    totalCents: 1715,
-    displayPrice: "CHF 17.15",
-    currency: "CHF",
-    providerQuotedCents: 625,
-    providerQuotedDisplayPrice: "CHF 6.25",
-    swissMailMarkupCents: 1090,
-    swissMailMarkupDisplayPrice: "CHF 10.90",
-  },
-  registeredSurchargeCents: 960,
-  registeredSurchargeDisplayPrice: "CHF 9.60",
-  sync: {
-    sourceLabel: "ePost active rate matrix",
-    lastSyncedAt: "2026-07-23T12:55:07.674Z",
-    freshness: "fresh",
-  },
-  providerBreakdown: {
-    providerName: "ePost",
-    note: "Public pricing examples come from the active stored provider rate matrix.",
-    sourceUrl: "https://api.epost.ch/epost/preview/delivery-prices",
-    verifiedDate: "2026-07-23",
-    pricesExcludeVat: true,
-    currency: "CHF",
-    referenceScenario: {
-      shippingCountry: "CH",
-      envelopeSize: "C5",
-      windowLocation: "RIGHT",
-      duplex: false,
-      attachmentMode: "none",
-      standardPostage: "A_POST",
-      registeredPostage: "REGISTERED",
-    },
-    pageCountExamples: {
-      standard: [
-        {
-          pageCount: 1,
-          providerQuotedCents: 165,
-          providerQuotedDisplayPrice: "CHF 1.65",
-          totalCents: 755,
-          displayPrice: "CHF 7.55",
-          currency: "CHF",
-        },
-      ],
-      registered: [
-        {
-          pageCount: 1,
-          providerQuotedCents: 625,
-          providerQuotedDisplayPrice: "CHF 6.25",
-          totalCents: 1715,
-          displayPrice: "CHF 17.15",
-          currency: "CHF",
-        },
-      ],
-    },
-  },
-};
+function stubResponse(payload: unknown, ok = true) {
+  vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok, json: async () => payload }));
+}
 
-describe("getServicePriceBand", () => {
+describe("server pricing snapshot", () => {
   afterEach(() => {
+    vi.unstubAllGlobals();
     vi.restoreAllMocks();
   });
 
-  it("returns the postage-inclusive totals from the cached snapshot", async () => {
-    vi.stubGlobal(
-      "fetch",
-      vi.fn().mockResolvedValue({
-        ok: true,
-        json: async () => validPayload,
-      }),
-    );
+  it("returns the validated snapshot and the one-page totals derived from it", async () => {
+    stubResponse(liveFixture);
 
-    const band = await getServicePriceBand();
-    expect(band).toEqual({ lowPrice: "7.55", highPrice: "17.15", currency: "CHF" });
+    expect(await getPublicPricing()).toEqual(liveFixture);
+    expect(await getServicePriceBand()).toEqual({
+      lowPrice: "4.55",
+      highPrice: "9.15",
+      currency: "CHF",
+    });
+    expect((await getPricingFacts())?.registered).toMatchObject({
+      firstPageCents: 915,
+      perPageCents: 15,
+      maxPages: 5,
+      maxPagesCents: 975,
+    });
+  });
+
+  it("advertises nothing from a stale snapshot", async () => {
+    stubResponse({ ...liveFixture, sync: { ...liveFixture.sync, freshness: "stale" } });
+    expect(await getServicePriceBand()).toBeNull();
+    expect(await getPricingFacts()).toBeNull();
   });
 
   it("returns null on a non-ok response (never advertises a wrong price)", async () => {
-    vi.stubGlobal(
-      "fetch",
-      vi.fn().mockResolvedValue({ ok: false, json: async () => ({}) }),
-    );
+    stubResponse({}, false);
+    expect(await getPublicPricing()).toBeNull();
     expect(await getServicePriceBand()).toBeNull();
   });
 
@@ -100,10 +51,7 @@ describe("getServicePriceBand", () => {
   });
 
   it("returns null on a schema-invalid payload", async () => {
-    vi.stubGlobal(
-      "fetch",
-      vi.fn().mockResolvedValue({ ok: true, json: async () => ({ nope: true }) }),
-    );
-    expect(await getServicePriceBand()).toBeNull();
+    stubResponse({ nope: true });
+    expect(await getPublicPricing()).toBeNull();
   });
 });

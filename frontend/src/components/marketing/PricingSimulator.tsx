@@ -18,6 +18,7 @@ import {
   MarketingMeta,
 } from "./typography";
 import { Input } from "../ui/input";
+import { LETTER_MAX_PAGES } from "@/lib/pricing-facts";
 
 type TranslationValues = Record<string, string | number | Date>;
 
@@ -28,8 +29,6 @@ function cx(...classNames: Array<string | false | null | undefined>) {
 function clamp(value: number, min: number, max: number) {
   return Math.min(Math.max(value, min), max);
 }
-
-const LETTER_MAX_PAGE_COUNT = 5;
 
 function StepperButton({
   ariaLabel,
@@ -223,7 +222,7 @@ export function PricingSimulator({
             </StepperButton>
           </div>
           <MarketingMeta tone="muted" className="mt-2 text-xs leading-5">
-            {t("pageLimitNote", { maxPages: LETTER_MAX_PAGE_COUNT })}
+            {t("pageLimitNote", { maxPages: LETTER_MAX_PAGES })}
           </MarketingMeta>
         </div>
       </div>
