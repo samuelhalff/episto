@@ -50,13 +50,7 @@ describe("marketing FAQ locale contract", () => {
 
   it("builds non-empty FAQ entries for every locale", () => {
     for (const messages of localeMessages) {
-      const helpMessages = getNestedValue(messages, "help");
-
-      if (!helpMessages || typeof helpMessages !== "object") {
-        throw new Error("Missing help messages");
-      }
-
-      const t = createTranslator(helpMessages as Record<string, unknown>);
+      const t = createTranslator(messages as Record<string, unknown>);
 
       for (const faq of buildHelpFaqs(t)) {
         expect(faq.question.trim().length).toBeGreaterThan(0);

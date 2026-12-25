@@ -465,8 +465,8 @@ describe("pricing page presentation", () => {
   it("renders pricing FAQs from the shared help namespace and links to the full help page", () => {
     const markup = renderPricingSections();
 
-    expect(markup).toContain(enCH.help.faq5q);
-    expect(markup).toContain(enCH.help.faq5a);
+    expect(markup).toContain(enCH.letterJourney.faq.paymentTiming.question);
+    expect(markup).toContain(enCH.letterJourney.faq.paymentTiming.answer);
     expect(markup).toContain(enCH.help.faq7q);
     expect(markup).toContain(enCH.help.faq8q);
     expect(markup).toContain(enCH.pricing.faqMoreTitle);
@@ -507,7 +507,7 @@ describe("pricing page source contract", () => {
     expect(pricingSimulatorSource).not.toContain(
       'className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-4"',
     );
-    expect(pricingPageClientSource).toContain('useTranslations("help")');
+    expect(pricingPageClientSource).toContain("useTranslations()");
     expect(pricingPageClientSource).toContain("buildPricingFaqs");
     expect(pricingPageClientSource).not.toContain('t("faq1q")');
     expect(pricingPageClientSource).not.toContain('t("faq2q")');

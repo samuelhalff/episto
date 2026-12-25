@@ -37,21 +37,15 @@
   },
   "home": {
     "title": "Invii lettere formali senza andare alla posta",
-    "subtitle": "Lei scrive online — trasmettiamo la lettera alla Posta svizzera, che la stampa e la recapita. Senza stampante, senza francobolli."
+    "subtitle": "Lei scrive online — trasmettiamo la lettera a ePost, che la stampa e la consegna alla Posta svizzera per il recapito. Senza stampante, senza francobolli."
   },
   "marketing": {
     "heroTitle": "Invii lettere formali senza andare alla posta",
-    "heroSubtitle": "Lei scrive online — trasmettiamo la lettera alla Posta svizzera, che la stampa e la recapita. Senza stampante, senza francobolli.",
+    "heroSubtitle": "Lei scrive online — trasmettiamo la lettera a ePost, che la stampa e la consegna alla Posta svizzera per il recapito. Senza stampante, senza francobolli.",
     "heroPanelBadge": "Pronta in pochi minuti",
     "heroCta": "Scrivere la lettera",
     "faqCta": "FAQ",
     "howItWorksTitle": "Come funziona",
-    "step1Title": "Scrivere",
-    "step1Desc": "Descriva la Sua situazione. La trasformiamo in una bozza ben strutturata.",
-    "step2Title": "Verificare",
-    "step2Desc": "Verifichi testo e dettagli. Può modificare tutto prima della spedizione.",
-    "step3Title": "Spedire",
-    "step3Desc": "Paghi in modo sicuro. Prepariamo il PDF finale e inoltriamo l'ordine per l'elaborazione postale.",
     "useCasesTitle": "Per ogni lettera importante",
     "useCaseCancel": "Disdire un abbonamento",
     "useCaseLease": "Disdire una locazione",
@@ -87,7 +81,7 @@
       "hero": {
         "badge": "Pensato per lettere importanti",
         "title": "Invii lettere formali senza andare alla posta",
-        "subtitle": "Lei scrive online — trasmettiamo la lettera alla Posta svizzera, che la stampa e la recapita. Senza stampante, senza francobolli.",
+        "subtitle": "Lei scrive online — trasmettiamo la lettera a ePost, che la stampa e la consegna alla Posta svizzera per il recapito. Senza stampante, senza francobolli.",
         "primaryCta": "Scrivere la lettera",
         "secondaryCta": "Vedere come funziona",
         "proof": {
@@ -100,7 +94,7 @@
           "review": "Verificare la bozza",
           "send": "Spedire quando è pronta"
         },
-        "priceReassurance": "spedizione inclusa, paghi solo all’invio"
+        "priceReassurance": "affrancatura inclusa, totale esatto prima del pagamento"
       },
       "trustStrip": {
         "postal": "Senza posta, stampante o francobolli",
@@ -123,7 +117,7 @@
           },
           "send": {
             "title": "Spedire quando è pronta",
-            "body": "Confermi il totale, paghi in modo sicuro e trasmettiamo la Sua lettera alla Posta svizzera."
+            "body": "Verifichi il totale e paghi in modo sicuro. Trasmettiamo la lettera a ePost, che la stampa e la consegna alla Posta svizzera."
           }
         }
       },
@@ -166,49 +160,8 @@
           "title": "Scrivere a un'autorità",
           "description": "Prepari una lettera ufficiale ordinata, rispettosa e completa fin dall'inizio."
         }
-      },
-      "journey": {
-        "eyebrow": "Dalla bozza alla cassetta",
-        "title": "Alla spedizione pensiamo noi",
-        "intro": "Dopo la Sua approvazione, trasmettiamo la lettera alla Posta svizzera. La stampa, la imbusta e la recapita in Svizzera.",
-        "steps": {
-          "draft": {
-            "title": "Lei approva",
-            "body": "Controlli la bozza e la approvi."
-          },
-          "printed": {
-            "title": "Stampata in Svizzera",
-            "body": "La Posta svizzera stampa e imbusta la Sua lettera."
-          },
-          "sent": {
-            "title": "Spedita dalla Posta",
-            "body": "Come posta A o raccomandata con tracciabilità."
-          },
-          "delivered": {
-            "title": "Nella cassetta",
-            "body": "Recapitata al destinatario, senza andare alla posta."
-          }
-        }
       }
     }
-  },
-  "howItWorks": {
-    "title": "Come funziona episto",
-    "subtitle": "Tre passaggi chiari per preparare e spedire una lettera professionale.",
-    "stepLabel": "Passo {number}",
-    "step1Detail": "Indichi che tipo di lettera Le serve. La guidiamo nella struttura e prepariamo una lettera formale nel corretto formato svizzero.",
-    "step2Detail": "Verifichi ogni sezione della Sua lettera. Può modificare mittente, destinatario, contenuto e allegati. Aggiunga la firma se necessario.",
-    "step3Detail": "Scelga la spedizione standard o raccomandata. Paghi in modo sicuro con carta o TWINT. Prepariamo il PDF finale per l'inoltro postale. La stampa e la consegna a La Posta richiedono almeno un giorno, nel caso più rapido.",
-    "faqTitle": "Domande frequenti",
-    "faq1q": "Quanto tempo richiede la consegna?",
-    "faq1a": "Prima che il PDF venga stampato e consegnato a La Posta è necessario almeno un giorno, nel caso più rapido. Dopo la presa in carico da parte di La Posta, i tempi dipendono da La Posta e dal tipo di spedizione scelto.",
-    "faq2q": "Posso tracciare la mia lettera?",
-    "faq2a": "Le lettere raccomandate includono di norma il tracciamento di La Posta. Le lettere standard no. Se il tracciamento è disponibile, mostriamo il numero dopo l'accettazione per la spedizione; da quel momento segue l'invio tramite La Posta.",
-    "faq3q": "Ho bisogno di un account?",
-    "faq3a": "No. Può redigere e spedire una lettera come ospite. Se lascia il processo prima del pagamento, Le forniamo un link sicuro per riprendere la bozza.",
-    "faq4q": "Quando viene addebitato davvero il pagamento?",
-    "faq4a": "Solo dopo che il fornitore postale ha accettato la Sua lettera per la spedizione. Se la lettera viene rifiutata prima di quel momento, non viene addebitato nulla.",
-    "cta": "Scrivere la lettera"
   },
   "pricing": {
     "title": "Prezzi semplici e trasparenti",
@@ -622,7 +575,7 @@
     "logisticsSubtitle": "Scegliere spedizione e firma",
     "deliveryMethodLabel": "Tipo di spedizione",
     "registeredMail": "Raccomandata",
-    "registeredMailDesc": "Prova legale di recapito. Consigliata.",
+    "registeredMailDesc": "Con numero d'invio della Posta. Consigliata in caso di termini.",
     "standardMail": "Standard",
     "standardMailDesc": "Recapito rapido, senza tracciamento.",
     "attachmentsLabel": "Allegati",
@@ -1080,7 +1033,9 @@
       "whenRequired": {
         "title": "Quando verificare prima",
         "intro": "Alcune pratiche possono avere requisiti di forma stabiliti dalla legge, da un contratto o dal destinatario. episto non decide questi requisiti al posto tuo.",
-        "disclaimer": "Per contratti, pratiche ufficiali o controversie con scadenze, conferma il formato di firma richiesto con il destinatario o un professionista legale prima dell’invio."
+        "disclaimer": "Per contratti, pratiche ufficiali o controversie con scadenze, conferma il formato di firma richiesto con il destinatario o un professionista legale prima dell’invio.",
+        "writtenForm": "Se la legge o un contratto esigono la forma scritta, ad esempio per disdire la locazione di un’abitazione (art. 266l CO), la firma deve di principio essere scritta a mano (art. 14 CO). Una firma digitata o disegnata stampata sulla lettera non è una firma autografa. In questi casi verifichi prima dell’invio se il destinatario accetta la lettera in questa forma, oppure invii una lettera firmata da Lei a mano.",
+        "writtenFormSource": "Art. 14 CO su Fedlex"
       },
       "contact": {
         "title": "Domande",
@@ -1256,17 +1211,9 @@
     "subtitle": "Risposte e contatti",
     "faqTitle": "Domande frequenti",
     "faq1q": "Come posso scrivere una lettera?",
-    "faq1a": "Clicchi su «Scrivere la lettera», descriva la Sua situazione e verifichi la bozza sezione per sezione prima del pagamento. Può modificare il testo fino a quando la lettera non viene inviata per la spedizione.",
-    "faq2q": "Quando la mia lettera viene davvero spedita?",
-    "faq2a": "Dopo il pagamento, prepariamo il PDF finale e inoltriamo l'ordine nel flusso del fornitore. La stampa e la consegna a La Posta richiedono almeno un giorno, nel caso più rapido. L'accettazione per la spedizione significa presa in carico da parte di La Posta, non recapito al destinatario.",
-    "faq3q": "Posso tracciare la mia lettera?",
-    "faq3a": "Solo se La Posta fornisce il tracciamento per quell'invio, come avviene di norma per le raccomandate. Se il tracciamento è disponibile, lo mostriamo dopo l'accettazione per la spedizione; da quel momento farà riferimento al tracciamento di La Posta.",
-    "faq4q": "Chi è responsabile dopo che La Posta ha accettato la lettera?",
-    "faq4a": "Dopo la presa in carico da parte di La Posta, La Posta gestisce stampa, trasporto, tracciamento e recapito. Se il tracciamento è disponibile, faccia riferimento al tracciamento di La Posta. Non controlliamo ritardi o problemi di recapito dopo la consegna.",
-    "faq5q": "Quando viene addebitato davvero il pagamento?",
-    "faq5a": "Addebitiamo il pagamento solo dopo che il fornitore postale ha accettato la Sua lettera per la spedizione. Se l'invio viene rifiutato prima di quel momento, non viene addebitato nulla.",
+    "faq1a": "Clicchi su «Scrivere la lettera», descriva la Sua situazione e verifichi la bozza sezione per sezione prima del pagamento. Può modificare il testo fino al pagamento.",
     "faq6q": "Posso ottenere un rimborso?",
-    "faq6a": "Sì, se il problema dipende dal nostro servizio prima o durante l'inoltro per la spedizione. Una volta che La Posta ha accettato la lettera, non è previsto alcun rimborso per un cambio di idea o per problemi postali dopo la presa in carico. Ogni rimborso approvato viene restituito sul metodo di pagamento originale.",
+    "faq6a": "Se ePost non accetta la lettera, l’importo viene rimborsato automaticamente. Se il nostro servizio ha causato un altro problema prima della consegna, possiamo fornire nuovamente la prestazione o rimborsare l’importo. Una volta che ePost ha accettato la lettera, non è previsto alcun rimborso per un cambio di idea o per problemi postali dopo la consegna. I rimborsi vengono restituiti sul mezzo di pagamento originale.",
     "faq7q": "Che cosa copre il prezzo?",
     "faq7a": "Il prezzo copre una lettera: supporto alla redazione, creazione del PDF finale, costi di stampa lato fornitore e costi di spedizione postale per quell'ordine, gestione dell'inoltro per la spedizione e pagamento. Il prezzo è per lettera e ogni ordine viene addebitato separatamente.",
     "faq8q": "Posso modificare o annullare dopo il pagamento?",
@@ -1286,6 +1233,73 @@
     "contactDescription": "Se non trova la risposta qui sopra, ci contatti.",
     "contactEmailLabel": "E-mail",
     "contactEmail": "contact@episto.ch",
-    "contactResponseTime": "Rispondiamo di norma entro un giorno lavorativo."
+    "contactResponseTime": "Rispondiamo di norma entro un giorno lavorativo.",
+    "signatureTitle": "Firma sulla lettera",
+    "signatureBody": "episto appone una firma digitata o disegnata sulla lettera stampata. La pagina sulle opzioni di firma spiega quando è sufficiente e quando può essere richiesta una firma autografa.",
+    "signatureLink": "Vedere le opzioni di firma"
+  },
+  "letterJourney": {
+    "eyebrow": "Dalla bozza alla cassetta",
+    "title": "Come viene spedita la Sua lettera",
+    "intro": "Che cosa succede dopo la redazione, passo dopo passo, e che cosa riceve in ogni fase.",
+    "steps": {
+      "draft": {
+        "title": "Lei crea la bozza",
+        "body": "Descrive la Sua situazione. episto propone una lettera che Lei modifica liberamente."
+      },
+      "review": {
+        "title": "Lei verifica la lettera",
+        "body": "Verifica testo, indirizzi e allegati nell’anteprima e sceglie una firma digitata o disegnata e lettera standard o raccomandata. Quando passa al pagamento, episto fissa questa versione e ne crea il PDF per la spedizione; da questo risulta il prezzo esatto."
+      },
+      "pay": {
+        "title": "Lei paga",
+        "body": "Vede il prezzo totale, affrancatura inclusa, e paga con carta, TWINT o un wallet supportato. Il pagamento viene addebitato alla conclusione. Se ePost non accetta la lettera, l’importo viene rimborsato automaticamente."
+      },
+      "submit": {
+        "title": "Trasmettiamo la lettera a ePost",
+        "body": "Dopo il pagamento, episto trasmette il PDF tramite l’interfaccia di ePost (KLARA). Riceve un’e-mail non appena la lettera è stata trasmessa."
+      },
+      "accepted": {
+        "title": "ePost la stampa e la imposta",
+        "body": "Non appena ePost accetta la lettera, riceve un’e-mail con il riferimento ePost e l’attestazione di spedizione di episto (PDF). ePost stampa la lettera, la imbusta e la consegna alla Posta svizzera. Serve almeno un giorno."
+      },
+      "delivery": {
+        "title": "La Posta la recapita",
+        "body": "La Posta svizzera recapita la lettera in Svizzera. episto non riceve alcuna conferma di recapito e non promette né una data di recapito né il rispetto di un termine."
+      }
+    },
+    "evidenceTitle": "Che cosa riceve come giustificativo",
+    "evidence": {
+      "standard": {
+        "title": "Lettera standard",
+        "body": "Un riferimento ePost e l’attestazione di spedizione di episto con la data di trasmissione. Le lettere standard non hanno tracciamento."
+      },
+      "registered": {
+        "title": "Raccomandata",
+        "body": "In più, il numero d’invio della Posta non appena ePost lo fornisce, con un link al tracciamento della Posta."
+      },
+      "delivery": {
+        "title": "Recapito",
+        "body": "Solo la Posta indica se e quando la lettera è stata recapitata, per la raccomandata nel suo tracciamento. L’attestazione di spedizione di episto documenta trasmissione e contenuto, non il recapito."
+      }
+    },
+    "faq": {
+      "paymentTiming": {
+        "question": "Quando viene addebitato davvero il pagamento?",
+        "answer": "Alla conclusione del pagamento nel checkout. Se ePost non accetta la lettera, l’importo intero viene rimborsato automaticamente sul mezzo di pagamento utilizzato."
+      },
+      "dispatchTiming": {
+        "question": "Quando la mia lettera viene davvero spedita?",
+        "answer": "Dopo il pagamento, episto trasmette la lettera a ePost. Per la stampa e la consegna alla Posta svizzera serve almeno un giorno; il recapito dipende poi dalla Posta e dal tipo di invio. L’accettazione da parte di ePost significa che la lettera è stata presa in carico per stampa e spedizione, non che è stata recapitata."
+      },
+      "tracking": {
+        "question": "Posso tracciare la mia lettera?",
+        "answer": "Solo per la raccomandata: riceve il numero d’invio della Posta per e-mail non appena ePost lo fornisce e segue il recapito nel tracciamento della Posta. Le lettere standard hanno un riferimento ePost, ma nessun tracciamento."
+      },
+      "postHandoff": {
+        "question": "Chi stampa, spedisce e recapita la mia lettera?",
+        "answer": "ePost (KLARA) stampa la lettera, la imbusta e la consegna alla Posta svizzera, che la recapita. episto non gestisce né una propria stampa né un proprio recapito. Dopo la consegna, ritardi, rinvii e problemi di recapito sono di competenza della Posta."
+      }
+    }
   }
 }

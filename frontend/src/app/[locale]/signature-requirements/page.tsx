@@ -12,6 +12,7 @@ import {
 } from "@/components/marketing/LegalContent";
 import { LegalPageHeader, LegalPageLayout } from "@/components/marketing/LegalPageLayout";
 import { LEGAL_SERVICE_NAME } from "@/lib/legal-config";
+import { fedlexUrl } from "@/lib/landing/legal-sources";
 import { buildMarketingMetadata } from "@/lib/marketing-seo";
 
 export async function generateMetadata({
@@ -81,6 +82,18 @@ export default async function SignatureRequirementsPage({
 
         <LegalSection title={t("sections.whenRequired.title")}>
           <LegalParagraph>{t("sections.whenRequired.intro")}</LegalParagraph>
+          <LegalParagraph>{t("sections.whenRequired.writtenForm")}</LegalParagraph>
+          <LegalParagraph>
+            <a
+              href={fedlexUrl(
+                { law: "OR", article: "14" },
+                locale === "en-CH" ? "en" : (locale.slice(0, 2) as "de" | "fr" | "it"),
+              )}
+              className="underline underline-offset-4"
+            >
+              {t("sections.whenRequired.writtenFormSource")}
+            </a>
+          </LegalParagraph>
           <LegalMutedText>{t("sections.whenRequired.disclaimer")}</LegalMutedText>
         </LegalSection>
 

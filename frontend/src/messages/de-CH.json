@@ -46,12 +46,6 @@
     "heroCta": "Brief verfassen",
     "faqCta": "FAQ",
     "howItWorksTitle": "So funktioniert es",
-    "step1Title": "Verfassen",
-    "step1Desc": "Beschreiben Sie Ihr Anliegen. Wir machen daraus einen klaren Brief.",
-    "step2Title": "Prüfen",
-    "step2Desc": "Prüfen Sie Wortlaut und Angaben. Passen Sie alles an, bevor Sie fortfahren.",
-    "step3Title": "Versenden",
-    "step3Desc": "Bezahlen Sie sicher. Wir erstellen das finale PDF und übermitteln Ihren Auftrag für den Versand.",
     "useCasesTitle": "Für jeden wichtigen Brief",
     "useCaseCancel": "Abonnement kündigen",
     "useCaseLease": "Mietvertrag beenden",
@@ -87,7 +81,7 @@
       "hero": {
         "badge": "Für wichtige Briefe gemacht",
         "title": "Formelle Briefe senden – ohne Gang zur Poststelle",
-        "subtitle": "Sie schreiben online – wir übermitteln den Brief der Schweizerischen Post, die ihn druckt und zustellt. Kein Drucker, keine Briefmarken.",
+        "subtitle": "Sie schreiben online – wir übermitteln den Brief an ePost, die ihn druckt und der Schweizerischen Post zur Zustellung übergibt. Kein Drucker, keine Briefmarken.",
         "primaryCta": "Brief verfassen",
         "secondaryCta": "So funktioniert es",
         "proof": {
@@ -100,7 +94,7 @@
           "review": "Entwurf prüfen",
           "send": "Versenden, wenn alles stimmt"
         },
-        "priceReassurance": "inkl. Versand, Zahlung erst beim Versand"
+        "priceReassurance": "inkl. Porto, genauer Total vor der Zahlung"
       },
       "trustStrip": {
         "postal": "Ohne Poststelle, Drucker oder Briefmarken",
@@ -123,7 +117,7 @@
           },
           "send": {
             "title": "Versenden, wenn alles stimmt",
-            "body": "Bestätigen Sie den Total, bezahlen Sie sicher und wir übermitteln Ihren Brief der Schweizerischen Post."
+            "body": "Prüfen Sie den Total und bezahlen Sie sicher. Wir übermitteln den Brief an ePost, die ihn druckt und der Post übergibt."
           }
         }
       },
@@ -166,49 +160,8 @@
           "title": "An eine Behörde schreiben",
           "description": "Bereiten Sie ein offizielles Schreiben vor, das von Anfang an geordnet, respektvoll und vollständig wirkt."
         }
-      },
-      "journey": {
-        "eyebrow": "Vom Entwurf bis zum Briefkasten",
-        "title": "Den Versand übernehmen wir",
-        "intro": "Nach Ihrer Freigabe übermitteln wir den Brief der Schweizerischen Post. Sie druckt, kuvertiert und stellt ihn in der Schweiz zu.",
-        "steps": {
-          "draft": {
-            "title": "Sie geben frei",
-            "body": "Prüfen Sie den Entwurf und geben Sie ihn frei."
-          },
-          "printed": {
-            "title": "Gedruckt in der Schweiz",
-            "body": "Die Schweizerische Post druckt und kuvertiert Ihren Brief."
-          },
-          "sent": {
-            "title": "Von der Post aufgegeben",
-            "body": "Als A-Post oder Einschreiben mit Sendungsverfolgung."
-          },
-          "delivered": {
-            "title": "Im Briefkasten",
-            "body": "Zugestellt an den Empfänger – ohne Ihren Gang zur Post."
-          }
-        }
       }
     }
-  },
-  "howItWorks": {
-    "title": "So funktioniert episto",
-    "subtitle": "Drei klare Schritte zu einem professionellen Brief.",
-    "stepLabel": "Schritt {number}",
-    "step1Detail": "Teilen Sie uns mit, welche Art von Brief Sie verfassen möchten. Wir helfen bei der Struktur und bereiten einen formellen Brief im korrekten Schweizer Format vor.",
-    "step2Detail": "Prüfen Sie jeden Abschnitt Ihres Briefs. Bearbeiten Sie Absender, Empfänger, Inhalt und Beilagen. Fügen Sie bei Bedarf Ihre Unterschrift hinzu.",
-    "step3Detail": "Wählen Sie Standard oder eingeschriebenen Versand. Bezahlen Sie sicher mit Karte oder TWINT. Wir erstellen das finale PDF für die Übergabe an Die Post. Für Druck und Übergabe ist frühestens ein Tag nötig.",
-    "faqTitle": "Häufige Fragen",
-    "faq1q": "Wie lange dauert die Zustellung?",
-    "faq1a": "Für Druck und Übergabe an Die Post ist frühestens ein Tag nötig. Danach hängt die Zustellung von Die Post und der gewählten Versandart ab.",
-    "faq2q": "Kann ich meinen Brief verfolgen?",
-    "faq2a": "Eingeschriebene Briefe haben in der Regel eine Sendungsverfolgung von Die Post. Standardbriefe nicht. Wenn eine Sendungsverfolgung verfügbar ist, zeigen wir die Nummer nach der Annahme für den Versand an. Danach verfolgen Sie die Sendung über Die Post.",
-    "faq3q": "Brauche ich ein Konto?",
-    "faq3a": "Nein. Sie können Ihren Brief als Gast verfassen und versenden. Wenn Sie vor der Zahlung unterbrechen, erhalten Sie einen sicheren Link, um den Entwurf fortzusetzen.",
-    "faq4q": "Wann wird meine Zahlung tatsächlich belastet?",
-    "faq4a": "Erst nachdem der Postanbieter Ihren Brief für den Versand angenommen hat. Wird der Brief vorher abgelehnt, wird Ihnen nichts belastet.",
-    "cta": "Brief verfassen"
   },
   "pricing": {
     "title": "Einfach und ehrlich",
@@ -622,7 +575,7 @@
     "logisticsSubtitle": "Versandart und Unterschrift wählen",
     "deliveryMethodLabel": "Versandart",
     "registeredMail": "Eingeschrieben",
-    "registeredMailDesc": "Mit Zustellnachweis. Empfohlen.",
+    "registeredMailDesc": "Mit Sendungsnummer der Post. Empfohlen bei Fristen.",
     "standardMail": "Standardbrief",
     "standardMailDesc": "Versand ohne Sendungsverfolgung.",
     "attachmentsLabel": "Beilagen",
@@ -1080,7 +1033,9 @@
       "whenRequired": {
         "title": "Wann Sie vorher klären sollten",
         "intro": "Bei manchen Anliegen ergeben sich Formerfordernisse aus Gesetz, Vertrag oder Vorgaben des Empfängers. episto entscheidet diese Anforderungen nicht für Sie.",
-        "disclaimer": "Klären Sie bei Verträgen, amtlichen Eingaben oder fristkritischen Streitigkeiten vor dem Versand mit dem Empfänger oder einer Fachperson, welche Unterschriftsform verlangt wird."
+        "disclaimer": "Klären Sie bei Verträgen, amtlichen Eingaben oder fristkritischen Streitigkeiten vor dem Versand mit dem Empfänger oder einer Fachperson, welche Unterschriftsform verlangt wird.",
+        "writtenForm": "Verlangen Gesetz oder Vertrag die Schriftform, etwa bei der Kündigung einer Wohnung (Art. 266l OR), muss die Unterschrift grundsätzlich eigenhändig geschrieben sein (Art. 14 OR). Eine aufgedruckte getippte oder gezeichnete Unterschrift ist keine eigenhändige Unterschrift. Klären Sie in solchen Fällen vor dem Versand, ob der Empfänger den Brief in dieser Form akzeptiert, oder senden Sie einen Brief, den Sie selbst von Hand unterschreiben.",
+        "writtenFormSource": "Art. 14 OR auf Fedlex"
       },
       "contact": {
         "title": "Fragen",
@@ -1256,17 +1211,9 @@
     "subtitle": "Antworten und Kontakt",
     "faqTitle": "Häufige Fragen",
     "faq1q": "Wie verfasse ich einen Brief?",
-    "faq1a": "Klicken Sie auf «Brief verfassen», beschreiben Sie Ihre Situation und prüfen Sie den Entwurf Abschnitt für Abschnitt vor der Zahlung. Bis zur Einreichung für den Versand können Sie den Text bearbeiten.",
-    "faq2q": "Wann wird mein Brief tatsächlich versendet?",
-    "faq2a": "Nach der Zahlung erstellen wir das finale PDF und geben den Auftrag in den Ablauf des Anbieters. Für Druck und Übergabe an Die Post ist frühestens ein Tag nötig. Die Annahme für den Versand bedeutet die Übergabe an Die Post, nicht die Zustellung an den Empfänger.",
-    "faq3q": "Kann ich meinen Brief verfolgen?",
-    "faq3a": "Nur wenn Die Post für diese Sendung eine Sendungsverfolgung anbietet, was in der Regel bei eingeschriebenen Briefen der Fall ist. Wenn eine Sendungsverfolgung verfügbar ist, zeigen wir sie nach der Annahme für den Versand an. Danach verlassen Sie sich auf die Sendungsverfolgung von Die Post.",
-    "faq4q": "Wer ist verantwortlich, nachdem Die Post meinen Brief angenommen hat?",
-    "faq4a": "Nachdem Die Post den Brief übernommen hat, ist Die Post für Druck, Transport, Sendungsverfolgung und Zustellung zuständig. Wenn eine Sendungsverfolgung verfügbar ist, verlassen Sie sich auf die Angaben von Die Post. Auf Verzögerungen oder Zustellprobleme nach der Übergabe haben wir keinen Einfluss.",
-    "faq5q": "Wann wird meine Zahlung tatsächlich belastet?",
-    "faq5a": "Wir belasten Ihre Zahlung erst, nachdem der Postanbieter Ihren Brief für den Versand angenommen hat. Wird die Einreichung vorher abgelehnt, wird Ihnen nichts belastet.",
+    "faq1a": "Klicken Sie auf «Brief verfassen», beschreiben Sie Ihre Situation und prüfen Sie den Entwurf Abschnitt für Abschnitt vor der Zahlung. Bis zur Zahlung können Sie den Text bearbeiten.",
     "faq6q": "Kann ich eine Rückerstattung erhalten?",
-    "faq6a": "Ja, wenn das Problem durch unseren Service vor oder während der Einreichung für den Versand verursacht wurde. Sobald Die Post den Brief für den Versand angenommen hat, gibt es keine Rückerstattung wegen Meinungsänderung oder für Probleme nach der Übergabe. Bewilligte Rückerstattungen gehen auf das ursprünglich verwendete Zahlungsmittel zurück.",
+    "faq6a": "Nimmt ePost den Brief nicht an, erstatten wir den Betrag automatisch. Hat unser Service vor der Übergabe ein anderes Problem verursacht, können wir die Leistung erneut erbringen oder den Betrag zurückerstatten. Nach der Annahme durch ePost gibt es keine Rückerstattung wegen Meinungsänderung oder für postalische Probleme nach der Übergabe. Rückerstattungen gehen auf das ursprüngliche Zahlungsmittel zurück.",
     "faq7q": "Was deckt der Preis ab?",
     "faq7a": "Der Preis deckt einen Brief ab: Hilfe beim Verfassen, Erstellung des finalen PDFs, Druck durch den Anbieter und postalische Versandkosten für diesen Auftrag, die Abwicklung der Einreichung für den Versand und die Zahlungsabwicklung. Die Verrechnung erfolgt pro Brief, und jeder Auftrag wird separat belastet.",
     "faq8q": "Kann ich meinen Brief nach der Zahlung noch ändern oder stornieren?",
@@ -1286,6 +1233,73 @@
     "contactDescription": "Wenn Ihre Frage oben nicht beantwortet wird, kontaktieren Sie uns.",
     "contactEmailLabel": "E-Mail",
     "contactEmail": "contact@episto.ch",
-    "contactResponseTime": "Wir antworten in der Regel innerhalb eines Werktags."
+    "contactResponseTime": "Wir antworten in der Regel innerhalb eines Werktags.",
+    "signatureTitle": "Unterschrift auf dem Brief",
+    "signatureBody": "episto setzt eine getippte oder gezeichnete Unterschrift auf den gedruckten Brief. Wann das genügt und wann eine eigenhändige Unterschrift verlangt sein kann, erklärt die Seite zu den Unterschriftsoptionen.",
+    "signatureLink": "Unterschriftsoptionen ansehen"
+  },
+  "letterJourney": {
+    "eyebrow": "Vom Entwurf bis zum Briefkasten",
+    "title": "So wird Ihr Brief versendet",
+    "intro": "Was nach dem Schreiben passiert, Schritt für Schritt, und was Sie dabei jeweils erhalten.",
+    "steps": {
+      "draft": {
+        "title": "Sie erstellen den Entwurf",
+        "body": "Sie beschreiben Ihr Anliegen. episto schlägt einen Brief vor, den Sie frei bearbeiten."
+      },
+      "review": {
+        "title": "Sie prüfen den Brief",
+        "body": "Sie prüfen Text, Adressen und Beilagen in der Vorschau und wählen eine getippte oder gezeichnete Unterschrift sowie Standardbrief oder Einschreiben. Wenn Sie zur Zahlung weitergehen, hält episto diese Fassung fest und erstellt daraus das PDF für den Versand; daraus ergibt sich der genaue Preis."
+      },
+      "pay": {
+        "title": "Sie bezahlen",
+        "body": "Sie sehen den Gesamtpreis inklusive Porto und bezahlen mit Karte, TWINT oder einer unterstützten Wallet. Die Zahlung wird beim Abschluss belastet. Nimmt ePost den Brief nicht an, erstatten wir den Betrag automatisch."
+      },
+      "submit": {
+        "title": "Wir übermitteln den Brief an ePost",
+        "body": "Nach der Zahlung übermittelt episto das PDF über die Schnittstelle von ePost (KLARA). Sie erhalten eine E-Mail, sobald der Brief übermittelt ist."
+      },
+      "accepted": {
+        "title": "ePost druckt und gibt ihn auf",
+        "body": "Sobald ePost den Brief annimmt, erhalten Sie eine E-Mail mit der ePost-Referenz und dem Versandnachweis von episto (PDF). ePost druckt und kuvertiert den Brief und übergibt ihn der Schweizerischen Post. Dafür ist frühestens ein Tag nötig."
+      },
+      "delivery": {
+        "title": "Die Post stellt ihn zu",
+        "body": "Die Schweizerische Post stellt den Brief in der Schweiz zu. episto erhält keine Zustellbestätigung und sagt weder ein Zustelldatum noch die Einhaltung einer Frist zu."
+      }
+    },
+    "evidenceTitle": "Was Sie als Beleg erhalten",
+    "evidence": {
+      "standard": {
+        "title": "Standardbrief",
+        "body": "Eine ePost-Referenz und den Versandnachweis von episto mit dem Übermittlungsdatum. Für Standardbriefe gibt es keine Sendungsverfolgung."
+      },
+      "registered": {
+        "title": "Einschreiben",
+        "body": "Zusätzlich die Sendungsnummer der Post, sobald ePost sie liefert, mit Link zur Sendungsverfolgung der Post."
+      },
+      "delivery": {
+        "title": "Zustellung",
+        "body": "Ob und wann der Brief zugestellt wurde, zeigt nur die Post, bei Einschreiben in ihrer Sendungsverfolgung. Der Versandnachweis von episto belegt Übermittlung und Inhalt, nicht die Zustellung."
+      }
+    },
+    "faq": {
+      "paymentTiming": {
+        "question": "Wann wird meine Zahlung tatsächlich belastet?",
+        "answer": "Beim Abschluss der Zahlung im Checkout. Nimmt ePost den Brief nicht an, erstatten wir den vollen Betrag automatisch auf das verwendete Zahlungsmittel."
+      },
+      "dispatchTiming": {
+        "question": "Wann wird mein Brief tatsächlich versendet?",
+        "answer": "Nach der Zahlung übermittelt episto den Brief an ePost. Für Druck und Übergabe an die Schweizerische Post ist frühestens ein Tag nötig; danach hängt die Zustellung von der Post und der Versandart ab. Die Annahme durch ePost bedeutet, dass der Brief für Druck und Versand übernommen wurde, nicht, dass er zugestellt ist."
+      },
+      "tracking": {
+        "question": "Kann ich meinen Brief verfolgen?",
+        "answer": "Nur bei Einschreiben: Sie erhalten die Sendungsnummer der Post per E-Mail, sobald ePost sie liefert, und verfolgen die Zustellung in der Sendungsverfolgung der Post. Standardbriefe haben eine ePost-Referenz, aber keine Sendungsverfolgung."
+      },
+      "postHandoff": {
+        "question": "Wer druckt, versendet und stellt meinen Brief zu?",
+        "answer": "ePost (KLARA) druckt und kuvertiert den Brief und übergibt ihn der Schweizerischen Post, die ihn zustellt. episto betreibt keine eigene Druckerei und keine eigene Zustellung. Nach der Übergabe sind Verzögerungen, Rücksendungen und Zustellprobleme Sache der Post."
+      }
+    }
   }
 }

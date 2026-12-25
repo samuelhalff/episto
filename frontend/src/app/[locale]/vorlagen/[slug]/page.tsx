@@ -5,6 +5,7 @@ import { Link } from "@/i18n/navigation";
 import { JsonLd } from "@/components/marketing/JsonLd";
 import { MarketingLayout } from "@/components/marketing/MarketingLayout";
 import { FinalCTABand } from "@/components/marketing/FinalCTABand";
+import { LetterJourney } from "@/components/marketing/LetterJourney";
 import { MarketingSection } from "@/components/marketing/primitives";
 import {
   MarketingBody,
@@ -30,7 +31,13 @@ import {
   type LandingPage,
   type LandingUi,
 } from "@/lib/landing-content";
-import { isServiceGuideSlug } from "@/lib/landing-routes";
+import { isServiceGuideSlug, type LandingLocale } from "@/lib/landing-routes";
+import {
+  formatCheckedOn,
+  getGuideLegalSources,
+  GUIDE_REFERENCE_UI,
+  mentionsSignature,
+} from "@/lib/landing/legal-sources";
 
 // Only the pre-generated locale/slug pairs are valid pages. Unknown slugs get a
 // genuine 404 from the middleware guard in proxy.ts (which rewrites them before
@@ -123,8 +130,9 @@ export default async function LandingPageRoute({
       <MarketingLayout>
         <LandingHero page={page} ui={ui} />
         <LandingSteps page={page} ui={ui} />
-        <LandingChecklistAndNotes page={page} ui={ui} />
+        <LandingChecklistAndNotes page={page} ui={ui} locale={locale} />
         <LandingFaq page={page} ui={ui} />
+        <LetterJourney muted />
         <LandingRelated page={page} ui={ui} locale={locale} />
         <MarketingSection spacing="compact" trimTop>
           <MarketingMeta className="max-w-3xl text-xs leading-5">
@@ -240,7 +248,17 @@ function LandingSteps({ page, ui }: { page: LandingPage; ui: LandingUi }) {
   );
 }
 
-function LandingChecklistAndNotes({ page, ui }: { page: LandingPage; ui: LandingUi }) {
+function LandingChecklistAndNotes({
+  page,
+  ui,
+  locale,
+}: {
+  page: LandingPage;
+  ui: LandingUi;
+  locale: LandingLocale;
+}) {
+  const references = GUIDE_REFERENCE_UI[locale];
+  const sources = getGuideLegalSources(page.slug, locale);
   return (
     <MarketingSection contentClassName="max-w-6xl" muted spacing="tight">
       <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
@@ -263,7 +281,20 @@ function LandingChecklistAndNotes({ page, ui }: { page: LandingPage; ui: Landing
                   className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400"
                   strokeWidth={2}
                 />
-                <MarketingBody className="text-sm leading-6">{item}</MarketingBody>
+                <MarketingBody className="text-sm leading-6">
+                  {item}
+                  {mentionsSignature(locale, item) ? (
+                    <>
+                      {" "}
+                      <Link
+                        href="/signature-requirements"
+                        className="underline underline-offset-4"
+                      >
+                        {references.signatureLink}
+                      </Link>
+                    </>
+                  ) : null}
+                </MarketingBody>
               </li>
             ))}
           </ul>
@@ -302,6 +333,25 @@ function LandingChecklistAndNotes({ page, ui }: { page: LandingPage; ui: Landing
               </div>
             ))}
           </div>
+          {sources.length > 0 ? (
+            <div className="hairline mt-8 border-t pt-6">
+              <MarketingHeading as="h3" className="text-base font-semibold tracking-[-0.01em]">
+                {references.sourcesTitle}
+              </MarketingHeading>
+              <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+                {sources.map((source) => (
+                  <li key={source.href}>
+                    <a href={source.href} className="underline underline-offset-4">
+                      {source.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <MarketingMeta className="mt-3 text-xs leading-5">
+                {references.sourcesCheckedOn(formatCheckedOn())} {references.sourcesNote}
+              </MarketingMeta>
+            </div>
+          ) : null}
         </div>
       </div>
     </MarketingSection>
