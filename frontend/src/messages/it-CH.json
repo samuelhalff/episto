@@ -470,7 +470,7 @@
     "logisticsSubtitle": "Scegliere spedizione e firma",
     "deliveryMethodLabel": "Tipo di spedizione",
     "registeredMail": "Raccomandata",
-    "registeredMailDesc": "Numero d'invio della Posta se ePost lo fornisce. Consigliata in caso di termini.",
+    "registeredMailDesc": "La ricevuta della Posta vale come prova di recapito. Numero d'invio della Posta se ePost lo fornisce. Consigliata in caso di termini.",
     "standardMail": "Standard",
     "standardMailDesc": "Recapito rapido, senza tracciamento.",
     "attachmentsLabel": "Allegati",
@@ -833,7 +833,7 @@
     },
     "help": {
       "title": "Aiuto & FAQ — Redigere e spedire lettere | episto",
-      "description": "Aiuto episto: quando viene addebitato il pagamento, quando parte la lettera, tracciamento, allegati, rimborsi, account e conservazione dei dati."
+      "description": "Guida episto alla redazione, al pagamento, agli allegati, ai tempi di spedizione, al tracciamento, ai rimborsi, al conto, ai dati e all’assistenza."
     },
     "privacy": {
       "title": "Privacy — episto",
@@ -1092,7 +1092,7 @@
     "steps": {
       "draft": {
         "title": "Lei crea la bozza",
-        "body": "Descrive la Sua situazione. episto propone una lettera che Lei modifica liberamente."
+        "body": "Descriva la Sua situazione. In pochi minuti episto prepara una lettera nel formato svizzero che Lei può modificare liberamente."
       },
       "review": {
         "title": "Lei verifica la lettera",
@@ -1108,7 +1108,7 @@
       },
       "accepted": {
         "title": "ePost la stampa e la imposta",
-        "body": "Non appena ePost accetta la lettera, riceve un’unica conferma di spedizione per e-mail: il riferimento ePost, per la raccomandata il numero d’invio della Posta con il link se ePost lo comunica con l’accettazione, e un link a tempo limitato per scaricare l’attestazione di spedizione di episto con la Sua lettera (PDF). Il PDF è anche allegato se è abbastanza leggero per l’e-mail. ePost stampa la lettera, la imbusta e la consegna alla Posta svizzera. Il momento lo determina ePost; episto non garantisce alcuna data."
+        "body": "Non appena ePost accetta la lettera, riceve un’unica conferma di spedizione per e-mail: il riferimento ePost, per la raccomandata il numero d’invio della Posta con il link se ePost lo comunica con l’accettazione, e un link a tempo limitato per scaricare l’attestazione di spedizione di episto con la Sua lettera (PDF). Il PDF è anche allegato se è abbastanza leggero per l’e-mail. ePost stampa la lettera in Svizzera, la imbusta e la consegna alla Posta svizzera. Il momento lo determina ePost; episto non garantisce alcuna data. Calcoli almeno un giorno per la stampa e la consegna alla Posta svizzera."
       },
       "delivery": {
         "title": "La Posta la recapita",
@@ -1118,12 +1118,12 @@
     "evidenceTitle": "Che cosa riceve come giustificativo",
     "evidence": {
       "standard": {
-        "title": "Lettera standard",
+        "title": "Lettera standard (di norma Posta A)",
         "body": "Un riferimento ePost e l’attestazione di spedizione di episto con la data di trasmissione, dalla conferma di spedizione per e-mail (download a tempo limitato, allegata se abbastanza leggera). Le lettere standard non hanno tracciamento."
       },
       "registered": {
         "title": "Raccomandata",
-        "body": "In più, il numero d’invio della Posta con un link al tracciamento della Posta, nella conferma di spedizione se ePost lo comunica con l’accettazione della lettera."
+        "body": "Per una raccomandata, le ricevute della Posta valgono come prova dell'impostazione e del recapito. Se ePost comunica un numero d’invio all’accettazione della lettera, la conferma di spedizione contiene il numero e il link al tracciamento della Posta."
       },
       "delivery": {
         "title": "Recapito",
@@ -1137,11 +1137,11 @@
       },
       "dispatchTiming": {
         "question": "Quando la mia lettera viene davvero spedita?",
-        "answer": "Dopo il pagamento, episto trasmette la lettera a ePost. È ePost a determinare quando la lettera viene stampata e consegnata alla Posta svizzera; episto non garantisce alcuna data. Il recapito dipende poi dalla Posta e dal tipo di invio. L’accettazione da parte di ePost significa che la lettera è stata presa in carico per stampa e spedizione, non che è stata recapitata."
+        "answer": "Dopo il pagamento, episto trasmette la lettera a ePost. Calcoli almeno un giorno per la stampa e la consegna alla Posta svizzera. È ePost a determinare quando la lettera viene stampata e consegnata alla Posta svizzera; episto non garantisce alcuna data. Il recapito dipende poi dalla Posta e dal tipo di invio. L’accettazione da parte di ePost significa che la lettera è stata presa in carico per stampa e spedizione, non che è stata recapitata."
       },
       "tracking": {
         "question": "Posso tracciare la mia lettera?",
-        "answer": "Solo per la raccomandata: la conferma di spedizione per e-mail contiene il numero d’invio della Posta e un link al tracciamento se ePost lo comunica con l’accettazione della lettera; segue allora il recapito nel tracciamento della Posta. Se ePost non comunica alcun numero, la conferma contiene il riferimento ePost e l’attestazione di spedizione, ma nessun numero d’invio. Le lettere standard hanno un riferimento ePost, ma nessun tracciamento."
+        "answer": "Solo per la raccomandata. Se ePost comunica un numero d’invio all’accettazione della lettera, lo riceve per e-mail con il link al tracciamento della Posta. Se ePost non comunica alcun numero, la conferma contiene il riferimento ePost e l’attestazione di spedizione, ma nessun numero d’invio. Le lettere standard hanno un riferimento ePost, ma nessun tracciamento. Per una raccomandata, le ricevute della Posta valgono come prova dell'impostazione e del recapito."
       },
       "postHandoff": {
         "question": "Chi stampa, spedisce e recapita la mia lettera?",

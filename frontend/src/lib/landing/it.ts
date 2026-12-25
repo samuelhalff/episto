@@ -9,7 +9,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
       "Disdire correttamente il contratto di locazione in Svizzera: termine, scadenza e forma. episto La aiuta a redigere; una firma stampata non basta.",
     h1: "Disdire un appartamento: terminare il contratto di locazione correttamente e nei termini",
     quickAnswer:
-      "Per disdire il Suo appartamento in Svizzera, invii al locatore una disdetta scritta che pervenga al più tardi l'ultimo giorno prima dell'inizio del termine. Salvo accordi diversi vale un termine di tre mesi per una scadenza d'uso locale (art. 266c CO). La disdetta deve recare la firma autografa su carta o una firma elettronica qualificata con marca temporale qualificata (art. 266l e 14 CO); una firma stampata non basta. Con una raccomandata impostata allo sportello riceve un numero d'invio della Posta.",
+      "Per disdire il Suo appartamento in Svizzera, invii al locatore una disdetta scritta che pervenga al più tardi l'ultimo giorno prima dell'inizio del termine. Salvo accordi diversi vale un termine di tre mesi per una scadenza d'uso locale (art. 266c CO). La disdetta deve recare la firma autografa su carta o una firma elettronica qualificata con marca temporale qualificata (art. 266l e 14 CO); una firma stampata non basta. Con una raccomandata impostata allo sportello riceve un numero d'invio della Posta. La ricevuta della Posta permette di provare il recapito tempestivo della raccomandata.",
     steps: [
       {
         title: "Verificare il termine e la scadenza",
@@ -58,7 +58,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
       {
         question: "Devo inviare la disdetta per raccomandata?",
         answer:
-          "La legge non prescrive una modalità di invio specifica, ma esige la forma scritta (art. 266l CO). La raccomandata è consigliata perché Le permette di documentare meglio il ricevimento.",
+          "La legge non prescrive una modalità di invio specifica, ma esige la forma scritta (art. 266l CO). La raccomandata è consigliata perché Le permette di comprovare il ricevimento entro i termini.",
       },
       {
         question: "Posso recedere anticipatamente dal contratto di locazione?",
@@ -78,10 +78,10 @@ export const IT_LANDING_PAGES: LandingPage[] = [
     category: "Invio",
     metaTitle: "Spedire una raccomandata online – senza posta",
     metaDescription:
-      "Invii una raccomandata online, senza andare allo sportello. episto trasmette la lettera a ePost; riceve il numero d'invio se ePost lo fornisce.",
+      "Invii una raccomandata online in pochi minuti, senza sportello. Prova di recapito della Posta. Numero d'invio se ePost lo fornisce.",
     h1: "Spedire una raccomandata online – senza recarsi all'ufficio postale",
     quickAnswer:
-      "Scrive la lettera online e controlla testo e indirizzo nell’anteprima. Scelga «Raccomandata» e verifichi il prezzo totale prima di pagare. ePost stampa la lettera e la consegna alla Posta svizzera come raccomandata. Se ePost comunica il numero d'invio con l'accettazione della lettera, figura con il link nella conferma di spedizione per e-mail e segue il recapito nel tracciamento della Posta.",
+      "Scrive la lettera online e controlla testo e indirizzo nell’anteprima. Scelga «Raccomandata» e verifichi il prezzo totale prima di pagare. ePost stampa la lettera e la consegna alla Posta svizzera come raccomandata. Se ePost comunica il numero d'invio con l'accettazione della lettera, figura con il link nella conferma di spedizione per e-mail e segue il recapito nel tracciamento della Posta. Per una raccomandata, le ricevute della Posta valgono come prova dell'impostazione e del recapito.",
     steps: [
       {
         title: "Creare la lettera in digitale",
@@ -97,7 +97,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
       },
       {
         title: "Seguire il recapito",
-        text: "Nella conferma di spedizione per e-mail riceve l'attestazione di spedizione di episto e il numero d'invio della Posta, se ePost lo comunica con l'accettazione della lettera. Lo stato del recapito è indicato nel tracciamento della Posta.",
+        text: "Per una raccomandata, le ricevute della Posta valgono come prova dell'impostazione e del recapito. Nella conferma di spedizione per e-mail riceve l'attestazione di spedizione di episto e il numero d'invio della Posta, se ePost lo comunica con l'accettazione della lettera. Lo stato del recapito è indicato nel tracciamento della Posta.",
       },
     ],
     checklist: [
@@ -126,7 +126,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
       {
         question: "Come documento invio e recapito?",
         answer:
-          "Da episto riceve l'attestazione di spedizione con la data di trasmissione e il numero d'invio della Posta, se ePost lo fornisce. Se e quando la lettera è stata recapitata lo indica il tracciamento della Posta; episto non conferma il recapito.",
+          "Per una raccomandata, le ricevute della Posta valgono come prova dell'impostazione e del recapito. Conservi le ricevute della Posta. Da episto riceve l'attestazione di spedizione con la data di trasmissione e il numero d'invio della Posta, se ePost lo fornisce. Se e quando la lettera è stata recapitata lo indica il tracciamento della Posta; episto non conferma il recapito.",
       },
       {
         question: "Ho bisogno di un account?",
@@ -136,7 +136,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
         question: "Quanto costa una raccomandata?",
         priceFacts: ["registered"],
         answer:
-          "Il prezzo è composto dall'affrancatura per raccomandata e da una tariffa di servizio trasparente. Il totale esatto è visibile prima del pagamento.",
+          "Il prezzo è composto dall'affrancatura per raccomandata e da una tariffa di servizio trasparente. Il totale esatto è visibile prima del pagamento. Una raccomandata costa un po’ più di una lettera standard.",
       },
     ],
     related: ["wohnung-kuendigen", "brief-online-versenden", "beschwerde-schreiben"],
@@ -149,7 +149,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
       "Disdire l'assicurazione di base entro il 30 novembre e cambiare cassa. episto redige e invia per posta la Sua disdetta – se desiderato come raccomandata.",
     h1: "Disdire e cambiare la cassa malati – entro i termini per fine anno",
     quickAnswer:
-      "La cassa deve comunicarLe il nuovo premio approvato dall'UFSP almeno due mesi prima della sua entrata in vigore, quindi al più tardi a fine ottobre per il 1° gennaio. Dopo questa comunicazione può cambiare assicurazione di base con un preavviso di un mese: la Sua disdetta scritta deve pervenire alla cassa malati entro il 30 novembre e l'assicurazione termina al 31 dicembre (art. 7 cpv. 2 LAMal). Si iscriva contemporaneamente presso una nuova assicurazione di base, che è tenuta ad ammetterLa. Con una raccomandata inviata tramite episto riceve il numero d'invio della Posta, se ePost lo fornisce.",
+      "La cassa deve comunicarLe il nuovo premio approvato dall'UFSP almeno due mesi prima della sua entrata in vigore, quindi al più tardi a fine ottobre per il 1° gennaio. Dopo questa comunicazione può cambiare assicurazione di base con un preavviso di un mese: la Sua disdetta scritta deve pervenire alla cassa malati entro il 30 novembre e l'assicurazione termina al 31 dicembre (art. 7 cpv. 2 LAMal). Si iscriva contemporaneamente presso una nuova assicurazione di base, che è tenuta ad ammetterLa. Con una raccomandata inviata tramite episto riceve il numero d'invio della Posta, se ePost lo fornisce. La ricevuta della Posta vale come prova di recapito.",
     steps: [
       {
         title: "Scegliere contemporaneamente la nuova cassa",
@@ -178,7 +178,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
     notes: [
       {
         title: "Termine: 30 novembre",
-        body: "La cassa deve comunicare il nuovo premio almeno due mesi prima della sua entrata in vigore, quindi al più tardi a fine ottobre per il 1° gennaio. Dopo questa comunicazione, la disdetta dell'assicurazione di base deve pervenire alla cassa malati entro il 30 novembre (art. 7 cpv. 2 LAMal). Invii pertanto per tempo, idealmente entro metà novembre. Inoltre può cambiare cassa con un preavviso di tre mesi per la fine di giugno o di dicembre (art. 7 cpv. 1 LAMal); per la fine di giugno solo nell'assicurazione ordinaria con franchigia ordinaria, quindi non con una franchigia opzionale, non nell'assicurazione con bonus e non da un modello con scelta limitata dei fornitori di prestazioni (art. 94 cpv. 2 OAMal, art. 97 cpv. 2 OAMal, art. 100 cpv. 3 OAMal).",
+        body: "La cassa deve comunicare il nuovo premio almeno due mesi prima della sua entrata in vigore, quindi al più tardi a fine ottobre per il 1° gennaio. Dopo questa comunicazione, la disdetta dell'assicurazione di base deve pervenire alla cassa malati entro il 30 novembre (art. 7 cpv. 2 LAMal). Determinante è il ricevimento, non il timbro postale; invii pertanto per tempo, idealmente entro metà novembre. Inoltre può cambiare cassa con un preavviso di tre mesi per la fine di giugno o di dicembre (art. 7 cpv. 1 LAMal); per la fine di giugno solo nell'assicurazione ordinaria con franchigia ordinaria, quindi non con una franchigia opzionale, non nell'assicurazione con bonus e non da un modello con scelta limitata dei fornitori di prestazioni (art. 94 cpv. 2 OAMal, art. 97 cpv. 2 OAMal, art. 100 cpv. 3 OAMal).",
       },
       {
         title: "Iscriversi contemporaneamente – non attendere la conferma",
@@ -189,7 +189,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
       {
         question: "Entro quando devo disdire la cassa malati?",
         answer:
-          "Dopo la comunicazione del nuovo premio, la disdetta deve pervenire alla cassa entro il 30 novembre; l'assicurazione termina al 31 dicembre (art. 7 cpv. 2 LAMal). Si iscriva contemporaneamente presso la nuova cassa.",
+          "Dopo la comunicazione del nuovo premio, la disdetta deve pervenire alla cassa entro il 30 novembre; l'assicurazione termina al 31 dicembre (art. 7 cpv. 2 LAMal). Determinante è il ricevimento, non il timbro postale. Si iscriva contemporaneamente presso la nuova cassa.",
       },
       {
         question: "Devo disdire per raccomandata?",
@@ -204,7 +204,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
       {
         question: "episto scrive la disdetta per me?",
         answer:
-          "Sì. Lei inserisce i Suoi dati, episto formula la disdetta e la invia, se desiderato come raccomandata; riceve il numero d'invio della Posta se ePost lo fornisce.",
+          "Sì. Lei inserisce i Suoi dati, episto formula la disdetta e la invia, se desiderato come raccomandata; riceve il numero d'invio della Posta se ePost lo fornisce. La ricevuta della Posta vale come prova di recapito.",
       },
     ],
     related: ["versicherung-kuendigen", "abo-kuendigen", "einschreiben-online"],
@@ -325,7 +325,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
       {
         question: "Come devo disdire il mio contratto di lavoro?",
         answer:
-          "Disdica in modo univoco e per tempo sulla scadenza contrattuale ammessa. Se il contratto richiede la forma scritta, è opportuna una disdetta firmata a mano di cui possa dimostrare il ricevimento.",
+          "Disdica in modo univoco e per tempo sulla scadenza contrattuale ammessa. Se il contratto richiede la forma scritta, è opportuna una disdetta firmata a mano di cui possa dimostrare il ricevimento. La ricevuta della Posta vale come prova di recapito.",
       },
       {
         question: "Quale termine di disdetta vale per il mio lavoro?",
@@ -353,7 +353,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
       "Disdire un'assicurazione complementare, mobilia domestica o RC: verificare polizza, termine e anno assicurativo. episto redige e invia la lettera.",
     h1: "Disdire un'assicurazione: terminare la polizza entro i termini",
     quickAnswer:
-      "Per disdire un'assicurazione, verifichi polizza e condizioni di assicurazione per durata, termine di disdetta e fine dell'anno assicurativo. Indichi il numero di polizza e la scadenza desiderata e si faccia confermare lo scioglimento. In caso di cambio, la nuova copertura dovrebbe essere garantita in anticipo. episto formula la Sua disdetta e la invia, se desiderato come raccomandata.",
+      "Per disdire un'assicurazione, verifichi polizza e condizioni di assicurazione per durata, termine di disdetta e fine dell'anno assicurativo. Indichi il numero di polizza e la scadenza desiderata e si faccia confermare lo scioglimento. In caso di cambio, la nuova copertura dovrebbe essere garantita in anticipo. episto formula la Sua disdetta e la invia, se desiderato come raccomandata. La ricevuta della Posta vale come prova di recapito.",
     steps: [
       {
         title: "Leggere polizza e condizioni",
@@ -489,7 +489,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
       "Disdire un abbonamento fitness: verificare durata, rinnovo, termine e casi particolari. episto formula e invia la Sua disdetta in modo sicuro per posta.",
     h1: "Disdire un abbonamento fitness: terminare l'affiliazione entro i termini",
     quickAnswer:
-      "Per disdire un abbonamento fitness, verifichi contratto e CGC per durata minima, rinnovo automatico, termine di disdetta e forma richiesta. Indichi il numero di socio e la data di fine desiderata. Malattia o trasloco non comportano automaticamente lo scioglimento del contratto; spesso valgono condizioni particolari. episto formula la Sua disdetta e la invia, se desiderato come raccomandata.",
+      "Per disdire un abbonamento fitness, verifichi contratto e CGC per durata minima, rinnovo automatico, termine di disdetta e forma richiesta. Indichi il numero di socio e la data di fine desiderata. Malattia o trasloco non comportano automaticamente lo scioglimento del contratto; spesso valgono condizioni particolari. episto formula la Sua disdetta e la invia, se desiderato come raccomandata. La ricevuta della Posta vale come prova di recapito.",
     steps: [
       {
         title: "Verificare durata e termine",
@@ -625,7 +625,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
       "Scrivere un sollecito chiaro con riferimento alla fattura, importo e nuovo termine. episto formula e invia la Sua lettera – anche come raccomandata.",
     h1: "Scrivere un sollecito: esigere il pagamento insoluto in modo professionale",
     quickAnswer:
-      "Per scrivere un sollecito, indichi fattura, importo insoluto, scadenza originaria e un nuovo termine di pagamento adeguato. Formuli in modo obiettivo, indichi le coordinate di pagamento e annunci ulteriori passi solo se intende verificarli e attuarli. episto crea il Suo sollecito e lo invia, se desiderato come raccomandata.",
+      "Per scrivere un sollecito, indichi fattura, importo insoluto, scadenza originaria e un nuovo termine di pagamento adeguato. Formuli in modo obiettivo, indichi le coordinate di pagamento e annunci ulteriori passi solo se intende verificarli e attuarli. episto crea il Suo sollecito e lo invia, se desiderato come raccomandata. La ricevuta della Posta vale come prova di recapito.",
     steps: [
       {
         title: "Verificare il credito",
@@ -658,7 +658,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
       },
       {
         title: "Non inventare spese e interessi in modo forfettario",
-        body: "Le spese di sollecito dovrebbero essere pattuite contrattualmente e adeguate. In caso di mora, l'interesse moratorio legale è del 5 per cento all'anno, salvo sia stato pattuito un tasso più elevato (art. 104 CO). Indichi solo importi comprensibili.",
+        body: "Le spese di sollecito dovrebbero essere pattuite contrattualmente e adeguate. In caso di mora, l'interesse moratorio legale è del 5 per cento all'anno, salvo sia stato pattuito un tasso più elevato (art. 104 CO). Indichi solo importi comprensibili. Gli altri costi dipendono dagli accordi e dalla situazione giuridica.",
       },
     ],
     faqs: [
@@ -931,7 +931,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
     notes: [
       {
         title: "Raccomandata per termini importanti",
-        body: "Per disdette, opposizioni o altre dichiarazioni importanti, la raccomandata è spesso utile. A differenza della lettera standard, per una raccomandata riceve il numero d'invio della Posta se ePost lo fornisce, e vede allora lo stato del recapito nel tracciamento della Posta.",
+        body: "Per disdette, opposizioni o altre dichiarazioni importanti, la raccomandata è spesso utile. A differenza della lettera standard, per una raccomandata riceve il numero d'invio della Posta se ePost lo fornisce, e vede allora lo stato del recapito nel tracciamento della Posta. Per una raccomandata, le ricevute della Posta valgono come prova dell'impostazione e del recapito.",
       },
       {
         title: "Verificare l'indirizzo prima del via libera",
@@ -952,7 +952,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
       {
         question: "Posso inviare la lettera come raccomandata?",
         answer:
-          "Sì. Scelga prima del pagamento l'opzione «Raccomandata». Riceve il numero d'invio della Posta se ePost lo fornisce; con esso segue il recapito.",
+          "Sì. Scelga prima del pagamento l'opzione «Raccomandata». Riceve il numero d'invio della Posta se ePost lo fornisce; con esso segue il recapito. Per una raccomandata, le ricevute della Posta valgono come prova dell'impostazione e del recapito.",
       },
       {
         question: "Posso includere allegati?",
@@ -1054,7 +1054,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
       },
       {
         title: "Inoltrare nel termine",
-        text: "L'opposizione deve pervenire all'ufficio d'esecuzione o essere consegnata alla Posta svizzera al più tardi l'ultimo giorno del termine, preferibilmente come raccomandata. Con episto è ePost a determinare quando la lettera è consegnata alla Posta; episto non garantisce alcuna data. Se il termine è stretto, dichiari l'opposizione direttamente all'ufficio d'esecuzione.",
+        text: "L'opposizione deve pervenire all'ufficio d'esecuzione o essere consegnata alla Posta svizzera al più tardi l'ultimo giorno del termine, preferibilmente come raccomandata. Con episto, calcoli almeno un giorno dopo il pagamento per la stampa e la consegna alla Posta. È ePost a determinare quando la lettera è consegnata alla Posta; episto non garantisce alcuna data. Se il termine è stretto, dichiari l'opposizione direttamente all'ufficio d'esecuzione. Conservi la prova d’invio.",
       },
     ],
     checklist: [
@@ -1083,7 +1083,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
       {
         question: "Quanto tempo ho a disposizione?",
         answer:
-          "Il termine è di 10 giorni dalla notificazione del precetto esecutivo (art. 74 LEF). È rispettato se la Sua lettera perviene all'ufficio o è consegnata alla Posta svizzera al più tardi l'ultimo giorno (art. 31 LEF con art. 143 CPC). Con episto è ePost a determinare quando la lettera è consegnata alla Posta; episto non garantisce alcuna data.",
+          "Il termine è di 10 giorni dalla notificazione del precetto esecutivo (art. 74 LEF). È rispettato se la Sua lettera perviene all'ufficio o è consegnata alla Posta svizzera al più tardi l'ultimo giorno (art. 31 LEF con art. 143 CPC). Con episto, calcoli almeno un giorno dopo il pagamento per la stampa e la consegna alla Posta. È ePost a determinare quando la lettera è consegnata alla Posta; episto non garantisce alcuna data.",
       },
       {
         question: "Devo motivare l’opposizione?",

@@ -12,7 +12,7 @@ import { buildHelpFaqs, buildPricingFaqs } from "../src/components/marketing/faq
 import { getLandingPages, LANDING_LOCALES } from "../src/lib/landing-content";
 import { POPULAR_LANDING_SLUGS } from "../src/lib/landing-routes";
 import { buildLlmsTxt } from "../src/lib/llms-txt";
-import { buildHowToJsonLd } from "../src/lib/marketing-seo";
+import { buildFaqJsonLd, buildHowToJsonLd } from "../src/lib/marketing-seo";
 import {
   GUIDE_LEGAL_SOURCES,
   LEGAL_SOURCES_CHECKED_ON,
@@ -194,10 +194,6 @@ describe("letter journey module", () => {
  */
 const BANNED: RegExp[] = [
   /correct Swiss form and deadlines/i,
-  /gilt als Nachweis|sichert den Nachweis|Zustellnachweis|Zustellung nachweisen|Nachweis über Aufgabe und Zustellung/i,
-  /fait office de preuve|assure la preuve|preuve de distribution|preuve postale de remise|preuve de dépôt et de distribution/i,
-  /funge da prova|garantisce la prova|prova (legale )?di recapito|prova dell['’]impostazione e del recapito/i,
-  /proof of delivery|delivery record|delivery proof/i,
   /charged only after|only (be )?charged (after|when)|pay only when/i,
   /erst bei Versand bezahlen|Zahlung erst/i,
   /ne payer qu['’]au moment de l['’]envoi/i,
@@ -225,6 +221,27 @@ const BANNED: RegExp[] = [
   /Ohne Prämienänderung|Sans changement de prime|Senza modifica del premio/i,
 ];
 
+// Only the postal service provides evidence of delivery. Keep checking
+// every other clause, including claims about episto's dispatch statement.
+const DELIVERY_PROOF = [
+  /gilt als Nachweis|sichert den Nachweis|Zustellnachweis|Zustellung nachweisen|Nachweis über Aufgabe und Zustellung/i,
+  /fait office de preuve|assure la preuve|preuve de distribution|preuve postale de remise|preuve de dépôt et de distribution/i,
+  /funge da prova|garantisce la prova|prova (legale )?di recapito|prova dell['’]impostazione e del recapito/i,
+  /proof of (posting and )?delivery|delivery record|delivery proof/i,
+];
+const POSTAL_PROOF_SENTENCES = new Set([
+  "Mit Zustellnachweis der Post.",
+  "Pour un recommandé, les justificatifs de la Poste servent de preuve de dépôt et de distribution.",
+  "Le justificatif de la Poste vaut preuve de distribution.",
+  "Preuve de distribution par la Poste.",
+  "Per una raccomandata, le ricevute della Posta valgono come prova dell'impostazione e del recapito.",
+  "La ricevuta della Posta vale come prova di recapito.",
+  "Prova di recapito della Posta.",
+  "For registered mail, Swiss Post records provide proof of posting and delivery.",
+  "Swiss Post provides proof of delivery.",
+  "Swiss Post provides proof of delivery for registered mail.",
+]);
+
 const EXCLUDED_MESSAGE_PREFIXES = ["legal.", "pricing.excludedGuaranteedOutcome"];
 
 describe("assurance phrases", () => {
@@ -247,6 +264,43 @@ describe("assurance phrases", () => {
     ),
     { where: "llms.txt", text: buildLlmsTxt(null) },
   ];
+
+  it("reserves proof of delivery for Swiss Post", () => {
+    const hits = corpus.flatMap(({ where, text }) =>
+      text
+        .replace(`- ${enCH.letterJourney.evidence.registered.title}: `, "")
+        .split(/(?<=[.!?])\s+|\n+/u)
+        .filter((sentence) => !POSTAL_PROOF_SENTENCES.has(sentence))
+        .filter((sentence) => DELIVERY_PROOF.some((pattern) => pattern.test(sentence)))
+        .map((sentence) => ({ where, sentence })),
+    );
+    expect(hits).toEqual([]);
+  });
+
+  const postalProof = {
+    "de-CH": /Nachweis der Post.*Aufgabe und Zustellung/,
+    "fr-CH": /justificatifs de la Poste.*preuve de dépôt et de distribution/,
+    "it-CH": /ricevute della Posta.*prova dell'impostazione e del recapito/,
+    "en-CH": /Swiss Post records provide proof of posting and delivery/,
+  };
+
+  it("keeps the postal evidence in the journey and the help FAQ schema", () => {
+    for (const locale of Object.keys(MESSAGES) as Array<keyof typeof MESSAGES>) {
+      const t = rootTranslator(MESSAGES[locale]);
+      expect(t("letterJourney.evidence.registered.body")).toMatch(postalProof[locale]);
+      const tracking = buildHelpFaqs(t).filter(({ id }) => id === "tracking");
+      expect(buildFaqJsonLd(tracking).mainEntity[0]?.acceptedAnswer.text).toMatch(postalProof[locale]);
+    }
+    expect(buildLlmsTxt(null)).toMatch(postalProof["en-CH"]);
+  });
+
+  it.each([...LANDING_LOCALES])("%s: the registered mail guide includes postal evidence", (locale) => {
+    const guide = must(getLandingPages(locale).find((p) => p.slug === "einschreiben-online"));
+    const howTo = buildHowToJsonLd({ name: guide.h1, description: guide.quickAnswer, steps: guide.steps });
+    expect(howTo.description).toMatch(postalProof[locale]);
+    expect(howTo.step.some(({ text }) => postalProof[locale].test(text))).toBe(true);
+    expect(JSON.stringify(buildFaqJsonLd(guide.faqs))).toMatch(postalProof[locale]);
+  });
 
   it.each(BANNED.map((pattern) => [pattern.source, pattern] as const))(
     "never says %s",
@@ -617,13 +671,10 @@ describe("residential lease termination is not promoted as a common use", () => 
 // Review 5: the confirmation email carries the number only if ePost reports
 // it with the acceptance (dispatch-reconciliation.service.ts stores the
 // acceptance status and queues the email with it; an earlier number is
-// overwritten). And no lead time is promised: nothing in code or config
-// sets one (the terms keep their own wording, owner decision).
+// overwritten). The minimum processing time is stated in the terms.
 describe("tracking and timing wording matches what the backend does", () => {
   const STALE_TRACKING =
     /bis dahin geliefert|bereits geliefert|bis zur Annahme des Briefes (geliefert|liefert)|already provided|provided it by|by the time it accepts|d’ici là|déjà fourni|d’ici l’acceptation|au moment où il accepte|entro quel momento|già fornito|entro l'accettazione|al momento dell’accettazione/;
-  const LEAD_TIME =
-    /frühestens ein(en)? Tag|mindestens einen Tag|at least one day|au moins un jour|au plus tôt un jour|almeno un giorno|al più presto un giorno/;
   const surfaces = () => [
     ...LANDING_LOCALES.flatMap((locale) =>
       getLandingPages(locale).flatMap((page) => strings(page, `${locale}/${page.slug}`)),
@@ -639,25 +690,42 @@ describe("tracking and timing wording matches what the backend does", () => {
     expect(hits).toEqual([]);
   });
 
-  // Conservative default: "receipt counts, not the postmark" had no source.
-  it("states no unsourced receipt-versus-postmark rule", () => {
-    const POSTMARK = /Poststempel|cachet postal|timbro postale|postmark/i;
-    const guidance = ["de", "fr", "it"].map((language) => ({
-      key: `shared/template-guidance/${language}`,
-      text: readFileSync(
-        path.join(frontendRoot, "..", "shared", "src", "template-guidance", `${language}.ts`),
-        "utf8",
-      ),
-    }));
-    const hits = [...surfaces(), ...guidance]
-      .filter(({ text }) => POSTMARK.test(text))
-      .map(({ key }) => key);
-    expect(hits).toEqual([]);
+  const leadTime = {
+    "de-CH": /mindestens einen Tag/,
+    "fr-CH": /au moins un jour/,
+    "it-CH": /almeno un giorno/,
+    "en-CH": /at least one day/,
+  };
+
+  it("includes processing time in the journey, both FAQ schemas and llms.txt", () => {
+    for (const locale of Object.keys(MESSAGES) as Array<keyof typeof MESSAGES>) {
+      const t = rootTranslator(MESSAGES[locale]);
+      expect(t("letterJourney.steps.accepted.body")).toMatch(leadTime[locale]);
+      for (const faqs of [buildHelpFaqs(t), buildPricingFaqs(t)]) {
+        const timing = faqs.filter(({ id }) => id === "dispatchTiming");
+        expect(buildFaqJsonLd(timing).mainEntity[0]?.acceptedAnswer.text).toMatch(leadTime[locale]);
+      }
+    }
+    expect(buildLlmsTxt(null)).toMatch(leadTime["en-CH"]);
   });
 
-  it("promises no printing or handover lead time", () => {
-    const hits = surfaces().filter(({ text }) => LEAD_TIME.test(text)).map(({ key }) => key);
-    expect(hits).toEqual([]);
+  // BAG, "Quel est le délai de préavis pour changer de caisse-maladie ?"
+  // https://www.bag.admin.ch/fr/primes-et-couts-reponses-aux-questions-frequentes
+  const receipt = {
+    "de-CH": /Eingang, nicht der Poststempel/,
+    "fr-CH": /réception.*pas le cachet postal|réception, et non le cachet postal/,
+    "it-CH": /ricevimento, non il timbro postale/,
+  };
+
+  it.each([...LANDING_LOCALES])("%s: receipt governs health insurance notices", (locale) => {
+    const pages = getLandingPages(locale);
+    const health = must(pages.find((p) => p.slug === "krankenkasse-kuendigen"));
+    expect(JSON.stringify(health.notes)).toMatch(receipt[locale]);
+    expect(JSON.stringify(buildFaqJsonLd(health.faqs))).toMatch(receipt[locale]);
+    const objection = must(pages.find((p) => p.slug === "rechtsvorschlag-erheben"));
+    expect(JSON.stringify(objection.steps)).toMatch(leadTime[locale]);
+    expect(JSON.stringify(buildFaqJsonLd(objection.faqs))).toMatch(leadTime[locale]);
+    expect(JSON.stringify(objection)).not.toMatch(/Poststempel|cachet postal|timbro postale/i);
   });
 });
 

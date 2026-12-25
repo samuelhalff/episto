@@ -116,7 +116,7 @@ export const templateGuidance: Record<string, TemplateGuidanceEntry> = {
       "Firma",
     ],
     considerations: [
-      "Termine: 30 novembre: La cassa deve comunicare il nuovo premio almeno due mesi prima della sua entrata in vigore, quindi al più tardi a fine ottobre per il 1° gennaio. Dopo questa comunicazione, la disdetta dell'assicurazione di base deve pervenire alla cassa malati entro il 30 novembre (art. 7 cpv. 2 LAMal). Invii pertanto per tempo, idealmente entro metà novembre. Inoltre può cambiare cassa con un preavviso di tre mesi per la fine di giugno o di dicembre (art. 7 cpv. 1 LAMal); per la fine di giugno solo nell'assicurazione ordinaria con franchigia ordinaria, quindi non con una franchigia opzionale, non nell'assicurazione con bonus e non da un modello con scelta limitata dei fornitori di prestazioni (art. 94 cpv. 2 OAMal, art. 97 cpv. 2 OAMal, art. 100 cpv. 3 OAMal).",
+      "Termine: 30 novembre: La cassa deve comunicare il nuovo premio almeno due mesi prima della sua entrata in vigore, quindi al più tardi a fine ottobre per il 1° gennaio. Dopo questa comunicazione, la disdetta dell'assicurazione di base deve pervenire alla cassa malati entro il 30 novembre (art. 7 cpv. 2 LAMal). Determinante è il ricevimento, non il timbro postale; invii pertanto per tempo, idealmente entro metà novembre. Inoltre può cambiare cassa con un preavviso di tre mesi per la fine di giugno o di dicembre (art. 7 cpv. 1 LAMal); per la fine di giugno solo nell'assicurazione ordinaria con franchigia ordinaria, quindi non con una franchigia opzionale, non nell'assicurazione con bonus e non da un modello con scelta limitata dei fornitori di prestazioni (art. 94 cpv. 2 OAMal, art. 97 cpv. 2 OAMal, art. 100 cpv. 3 OAMal).",
       "Iscriversi contemporaneamente – non attendere la conferma: Disdica entro i termini e si iscriva contemporaneamente presso la nuova cassa. Non attenda una conferma, altrimenti rischia di superare il termine. La vecchia assicurazione termina non appena è notificata la copertura ininterrotta da parte della nuova assicurazione di base.",
     ],
   },
@@ -130,7 +130,7 @@ export const templateGuidance: Record<string, TemplateGuidanceEntry> = {
     ],
     considerations: [
       "La mora dipende dalla scadenza: Per un credito esigibile, il debitore è di principio costituito in mora solo con l'interpellazione del creditore. Se per l'adempimento è stato pattuito un giorno determinato, la mora subentra già alla scadenza di quel giorno (art. 102 CO). Verifichi il caso concreto.",
-      "Non inventare spese e interessi in modo forfettario: Le spese di sollecito dovrebbero essere pattuite contrattualmente e adeguate. In caso di mora, l'interesse moratorio legale è del 5 per cento all'anno, salvo sia stato pattuito un tasso più elevato (art. 104 CO). Indichi solo importi comprensibili.",
+      "Non inventare spese e interessi in modo forfettario: Le spese di sollecito dovrebbero essere pattuite contrattualmente e adeguate. In caso di mora, l'interesse moratorio legale è del 5 per cento all'anno, salvo sia stato pattuito un tasso più elevato (art. 104 CO). Indichi solo importi comprensibili. Gli altri costi dipendono dagli accordi e dalla situazione giuridica.",
     ],
   },
   "mietmangel-melden": {

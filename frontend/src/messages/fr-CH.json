@@ -470,7 +470,7 @@
     "logisticsSubtitle": "Envoi et signature",
     "deliveryMethodLabel": "Mode d’envoi",
     "registeredMail": "Pli recommandé",
-    "registeredMailDesc": "Numéro de suivi de la Poste si ePost le fournit. Conseillé en cas de délai.",
+    "registeredMailDesc": "Le justificatif de la Poste vaut preuve de distribution. Numéro de suivi de la Poste si ePost le fournit. Conseillé en cas de délai.",
     "standardMail": "Envoi standard",
     "standardMailDesc": "Rapide, sans suivi.",
     "attachmentsLabel": "Pièces jointes",
@@ -833,7 +833,7 @@
     },
     "help": {
       "title": "Aide & FAQ — Rédiger et envoyer un courrier | episto",
-      "description": "Aide episto : quand votre paiement est débité, quand la lettre est envoyée, suivi, pièces jointes, remboursement, compte et conservation des données."
+      "description": "Aide episto sur la rédaction, le paiement, les pièces jointes, les délais d’envoi, le suivi, les remboursements, le compte, les données et l’assistance."
     },
     "privacy": {
       "title": "Confidentialité — episto",
@@ -1092,7 +1092,7 @@
     "steps": {
       "draft": {
         "title": "Vous rédigez le projet",
-        "body": "Vous décrivez votre situation. episto propose une lettre que vous modifiez librement."
+        "body": "Décrivez votre situation. En quelques minutes, episto rédige une lettre au format suisse que vous pouvez modifier librement."
       },
       "review": {
         "title": "Vous vérifiez la lettre",
@@ -1108,7 +1108,7 @@
       },
       "accepted": {
         "title": "ePost l’imprime et la dépose",
-        "body": "Dès qu’ePost accepte la lettre, vous recevez une seule confirmation d’envoi par e-mail : la référence ePost, pour un recommandé le numéro de suivi de la Poste et son lien si ePost le communique avec l’acceptation, et un lien à durée limitée pour télécharger le justificatif d’envoi d’episto avec votre lettre (PDF). Le PDF est aussi joint lorsqu’il est assez léger pour l’e-mail. ePost imprime la lettre, la met sous enveloppe et la remet à la Poste suisse. Le moment est fixé par ePost ; episto ne garantit aucune date."
+        "body": "Dès qu’ePost accepte la lettre, vous recevez une seule confirmation d’envoi par e-mail : la référence ePost, pour un recommandé le numéro de suivi de la Poste et son lien si ePost le communique avec l’acceptation, et un lien à durée limitée pour télécharger le justificatif d’envoi d’episto avec votre lettre (PDF). Le PDF est aussi joint lorsqu’il est assez léger pour l’e-mail. ePost imprime la lettre en Suisse, la met sous enveloppe et la remet à la Poste suisse. Le moment est fixé par ePost ; episto ne garantit aucune date. Comptez au moins un jour pour l’impression et la remise à la Poste suisse."
       },
       "delivery": {
         "title": "La Poste la distribue",
@@ -1118,12 +1118,12 @@
     "evidenceTitle": "Ce que vous recevez comme justificatif",
     "evidence": {
       "standard": {
-        "title": "Lettre standard",
+        "title": "Lettre standard (Courrier A par défaut)",
         "body": "Une référence ePost et le justificatif d’envoi d’episto avec la date de transmission, depuis la confirmation d’envoi par e-mail (téléchargement à durée limitée, en pièce jointe s’il est assez léger). Les lettres standard n’ont pas de suivi."
       },
       "registered": {
         "title": "Recommandé",
-        "body": "En plus, le numéro de suivi de la Poste avec un lien vers le suivi des envois de la Poste, dans la confirmation d’envoi si ePost le communique avec l’acceptation de la lettre."
+        "body": "Pour un recommandé, les justificatifs de la Poste servent de preuve de dépôt et de distribution. Si ePost communique un numéro de suivi à l’acceptation de la lettre, la confirmation d’envoi contient ce numéro et un lien vers le suivi de la Poste."
       },
       "delivery": {
         "title": "Distribution",
@@ -1137,11 +1137,11 @@
       },
       "dispatchTiming": {
         "question": "Quand mon courrier est-il réellement envoyé ?",
-        "answer": "Après le paiement, episto transmet la lettre à ePost. C’est ePost qui détermine quand la lettre est imprimée et remise à la Poste suisse ; episto ne garantit aucune date. La distribution dépend ensuite de la Poste et du mode d’envoi. L’acceptation par ePost signifie que la lettre a été prise en charge pour l’impression et l’envoi, pas qu’elle a été distribuée."
+        "answer": "Après le paiement, episto transmet la lettre à ePost. Comptez au moins un jour pour l’impression et la remise à la Poste suisse. C’est ePost qui détermine quand la lettre est imprimée et remise à la Poste suisse ; episto ne garantit aucune date. La distribution dépend ensuite de la Poste et du mode d’envoi. L’acceptation par ePost signifie que la lettre a été prise en charge pour l’impression et l’envoi, pas qu’elle a été distribuée."
       },
       "tracking": {
         "question": "Puis-je suivre mon courrier ?",
-        "answer": "Uniquement pour un recommandé : la confirmation d’envoi par e-mail contient le numéro de suivi de la Poste et un lien vers le suivi des envois si ePost le communique avec l’acceptation de la lettre ; vous suivez alors la distribution dans le suivi des envois de la Poste. Si ePost ne communique pas de numéro, la confirmation contient la référence ePost et le justificatif d’envoi, mais pas de numéro de suivi. Les lettres standard ont une référence ePost, mais pas de suivi."
+        "answer": "Uniquement pour un recommandé. Si ePost communique un numéro de suivi à l’acceptation de la lettre, vous le recevez par e-mail avec un lien vers le suivi de la Poste. Si ePost ne communique pas de numéro, la confirmation contient la référence ePost et le justificatif d’envoi, mais pas de numéro de suivi. Les lettres standard ont une référence ePost, mais pas de suivi. Pour un recommandé, les justificatifs de la Poste servent de preuve de dépôt et de distribution."
       },
       "postHandoff": {
         "question": "Qui imprime, envoie et distribue ma lettre ?",

@@ -116,7 +116,7 @@ export const templateGuidance: Record<string, TemplateGuidanceEntry> = {
       "Signature",
     ],
     considerations: [
-      "Délai : 30 novembre: La caisse doit communiquer la nouvelle prime au moins deux mois avant son entrée en vigueur, soit fin octobre au plus tard pour le 1er janvier. Après cette communication, la résiliation de l’assurance de base doit parvenir à la caisse-maladie au plus tard le 30 novembre (art. 7, al. 2, LAMal). Envoyez donc à temps, idéalement d’ici mi-novembre. Vous pouvez en outre changer de caisse moyennant un préavis de trois mois pour la fin juin ou la fin décembre (art. 7, al. 1, LAMal) ; pour la fin juin, seulement dans l’assurance ordinaire avec franchise ordinaire, donc ni avec une franchise à option, ni dans l’assurance avec bonus, ni depuis un modèle limitant le choix des fournisseurs de prestations (art. 94, al. 2, OAMal, art. 97, al. 2, OAMal, art. 100, al. 3, OAMal).",
+      "Délai : 30 novembre: La caisse doit communiquer la nouvelle prime au moins deux mois avant son entrée en vigueur, soit fin octobre au plus tard pour le 1er janvier. Après cette communication, la résiliation de l’assurance de base doit parvenir à la caisse-maladie au plus tard le 30 novembre (art. 7, al. 2, LAMal). C’est la réception qui fait foi, pas le cachet postal ; envoyez donc à temps, idéalement d’ici mi-novembre. Vous pouvez en outre changer de caisse moyennant un préavis de trois mois pour la fin juin ou la fin décembre (art. 7, al. 1, LAMal) ; pour la fin juin, seulement dans l’assurance ordinaire avec franchise ordinaire, donc ni avec une franchise à option, ni dans l’assurance avec bonus, ni depuis un modèle limitant le choix des fournisseurs de prestations (art. 94, al. 2, OAMal, art. 97, al. 2, OAMal, art. 100, al. 3, OAMal).",
       "S’inscrire simultanément – ne pas attendre de confirmation: Résiliez dans les délais et inscrivez-vous en même temps auprès de la nouvelle caisse. N’attendez pas de confirmation, sinon vous risquez de manquer le délai. L’ancienne assurance prend fin dès que la couverture sans interruption par la nouvelle assurance de base est notifiée.",
       "Comparer les primes avant d’écrire: Avant de rédiger la résiliation, comparez les primes de votre canton selon votre franchise et votre modèle d’assurance. Vous savez ainsi vers quelle caisse partir, et l’inscription comme la résiliation peuvent être envoyées le même jour.",
     ],
@@ -131,7 +131,7 @@ export const templateGuidance: Record<string, TemplateGuidanceEntry> = {
     ],
     considerations: [
       "La demeure dépend de l’échéance: Pour une créance exigible, le débiteur n’est en principe mis en demeure que par l’interpellation du créancier. Si un jour déterminé a été convenu pour l’exécution, la demeure intervient dès l’expiration de ce jour (art. 102 CO). Examinez le cas concret.",
-      "Ne pas inventer des frais et intérêts sans base: Les frais de rappel devraient être convenus contractuellement et raisonnables. En cas de demeure, l’intérêt moratoire légal est de 5 % l’an, sauf si un taux plus élevé a été convenu (art. 104 CO). N’indiquez que des montants justifiables.",
+      "Ne pas inventer des frais et intérêts sans base: Les frais de rappel doivent être convenus contractuellement et raisonnables. En cas de demeure, l’intérêt moratoire légal est de 5 % l’an, sauf si un taux plus élevé a été convenu (art. 104 CO). N’indiquez que des montants justifiables. Les autres frais dépendent de la convention et de la situation juridique.",
     ],
   },
   "mietmangel-melden": {

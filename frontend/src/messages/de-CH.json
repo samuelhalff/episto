@@ -470,7 +470,7 @@
     "logisticsSubtitle": "Versandart und Unterschrift wählen",
     "deliveryMethodLabel": "Versandart",
     "registeredMail": "Eingeschrieben",
-    "registeredMailDesc": "Sendungsnummer der Post, falls ePost sie liefert. Empfohlen bei Fristen.",
+    "registeredMailDesc": "Mit Zustellnachweis der Post. Sendungsnummer der Post, falls ePost sie liefert. Empfohlen bei Fristen.",
     "standardMail": "Standardbrief",
     "standardMailDesc": "Versand ohne Sendungsverfolgung.",
     "attachmentsLabel": "Beilagen",
@@ -833,7 +833,7 @@
     },
     "help": {
       "title": "Hilfe & FAQ — Briefe verfassen und versenden | episto",
-      "description": "Hilfe zu episto: wann Ihre Zahlung belastet wird, wann der Brief versendet wird, Sendungsverfolgung, Beilagen, Rückerstattung, Konto und Datenaufbewahrung."
+      "description": "Hilfe zu Briefentwurf, Zahlung, Beilagen, Versandfristen, Sendungsverfolgung, Rückerstattungen, Konto, Datenaufbewahrung und Support bei episto."
     },
     "privacy": {
       "title": "Datenschutz — episto",
@@ -1092,7 +1092,7 @@
     "steps": {
       "draft": {
         "title": "Sie erstellen den Entwurf",
-        "body": "Sie beschreiben Ihr Anliegen. episto schlägt einen Brief vor, den Sie frei bearbeiten."
+        "body": "Beschreiben Sie Ihr Anliegen. episto erstellt in wenigen Minuten einen Brief im Schweizer Format, den Sie frei bearbeiten können."
       },
       "review": {
         "title": "Sie prüfen den Brief",
@@ -1108,7 +1108,7 @@
       },
       "accepted": {
         "title": "ePost druckt und gibt ihn auf",
-        "body": "Sobald ePost den Brief annimmt, erhalten Sie eine einzige Versandbestätigung per E-Mail: die ePost-Referenz, bei Einschreiben die Sendungsnummer der Post mit Link, falls ePost sie mit der Annahme meldet, und einen befristeten Link zum Herunterladen des Versandnachweises von episto mit Ihrem Brief (PDF). Ist das PDF klein genug für den E-Mail-Versand, liegt es zusätzlich bei. ePost druckt und kuvertiert den Brief und übergibt ihn der Schweizerischen Post. Wann das geschieht, bestimmt ePost; episto garantiert keinen Termin."
+        "body": "Sobald ePost den Brief annimmt, erhalten Sie eine einzige Versandbestätigung per E-Mail: die ePost-Referenz, bei Einschreiben die Sendungsnummer der Post mit Link, falls ePost sie mit der Annahme meldet, und einen befristeten Link zum Herunterladen des Versandnachweises von episto mit Ihrem Brief (PDF). Ist das PDF klein genug für den E-Mail-Versand, liegt es zusätzlich bei. ePost druckt den Brief in der Schweiz, kuvertiert ihn und übergibt ihn der Schweizerischen Post. Wann das geschieht, bestimmt ePost; episto garantiert keinen Termin. Planen Sie für Druck und Übergabe an die Schweizerische Post mindestens einen Tag ein."
       },
       "delivery": {
         "title": "Die Post stellt ihn zu",
@@ -1118,12 +1118,12 @@
     "evidenceTitle": "Was Sie als Beleg erhalten",
     "evidence": {
       "standard": {
-        "title": "Standardbrief",
+        "title": "Standardbrief (standardmässig A-Post)",
         "body": "Eine ePost-Referenz und den Versandnachweis von episto mit dem Übermittlungsdatum, aus der Versandbestätigung per E-Mail (befristeter Download, als Anhang, wenn klein genug). Für Standardbriefe gibt es keine Sendungsverfolgung."
       },
       "registered": {
         "title": "Einschreiben",
-        "body": "Zusätzlich die Sendungsnummer der Post mit Link zur Sendungsverfolgung der Post, in der Versandbestätigung, falls ePost sie mit der Annahme des Briefes meldet."
+        "body": "Beim Einschreiben dient der Nachweis der Post als Beleg für Aufgabe und Zustellung. Wenn ePost bei der Annahme des Briefes eine Sendungsnummer meldet, finden Sie diese und den Link zur Sendungsverfolgung in der Versandbestätigung."
       },
       "delivery": {
         "title": "Zustellung",
@@ -1137,11 +1137,11 @@
       },
       "dispatchTiming": {
         "question": "Wann wird mein Brief tatsächlich versendet?",
-        "answer": "Nach der Zahlung übermittelt episto den Brief an ePost. Wann ePost den Brief druckt und der Schweizerischen Post übergibt, bestimmt ePost; episto garantiert keinen Termin. Die Zustellung hängt danach von der Post und der Versandart ab. Die Annahme durch ePost bedeutet, dass der Brief für Druck und Versand übernommen wurde, nicht, dass er zugestellt ist."
+        "answer": "Nach der Zahlung übermittelt episto den Brief an ePost. Planen Sie für Druck und Übergabe an die Schweizerische Post mindestens einen Tag ein. Wann ePost den Brief druckt und der Schweizerischen Post übergibt, bestimmt ePost; episto garantiert keinen Termin. Die Zustellung hängt danach von der Post und der Versandart ab. Die Annahme durch ePost bedeutet, dass der Brief für Druck und Versand übernommen wurde, nicht, dass er zugestellt ist."
       },
       "tracking": {
         "question": "Kann ich meinen Brief verfolgen?",
-        "answer": "Nur bei Einschreiben: Die Versandbestätigung per E-Mail enthält die Sendungsnummer der Post und einen Link zur Sendungsverfolgung, falls ePost sie mit der Annahme des Briefes meldet; damit verfolgen Sie die Zustellung in der Sendungsverfolgung der Post. Meldet ePost keine Nummer, enthält die Bestätigung die ePost-Referenz und den Versandnachweis, aber keine Sendungsnummer. Standardbriefe haben eine ePost-Referenz, aber keine Sendungsverfolgung."
+        "answer": "Nur bei Einschreiben. Wenn ePost bei der Annahme eine Sendungsnummer meldet, erhalten Sie diese mit dem Link zur Sendungsverfolgung der Post in der Versandbestätigung per E-Mail. Meldet ePost keine Nummer, enthält die Bestätigung die ePost-Referenz und den Versandnachweis, aber keine Sendungsnummer. Standardbriefe haben eine ePost-Referenz, aber keine Sendungsverfolgung. Beim Einschreiben dient der Nachweis der Post als Beleg für Aufgabe und Zustellung."
       },
       "postHandoff": {
         "question": "Wer druckt, versendet und stellt meinen Brief zu?",

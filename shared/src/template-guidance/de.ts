@@ -116,7 +116,7 @@ export const templateGuidance: Record<string, TemplateGuidanceEntry> = {
       "Unterschrift",
     ],
     considerations: [
-      "Frist: 30. November: Die Kasse muss die neue Prämie mindestens zwei Monate vor deren Gültigkeit mitteilen, für den 1. Januar also spätestens Ende Oktober. Nach dieser Mitteilung muss die Kündigung der Grundversicherung bis am 30. November bei der Krankenkasse eingetroffen sein (Art. 7 Abs. 2 KVG). Versenden Sie deshalb rechtzeitig, idealerweise bis Mitte November. Daneben können Sie mit einer Frist von drei Monaten auf Ende Juni oder Ende Dezember wechseln (Art. 7 Abs. 1 KVG); auf Ende Juni allerdings nur in der ordentlichen Versicherung mit ordentlicher Franchise, also nicht mit Wahlfranchise, nicht in der Bonusversicherung und nicht aus einem Modell mit eingeschränkter Wahl der Leistungserbringer (Art. 94 Abs. 2 KVV, Art. 97 Abs. 2 KVV, Art. 100 Abs. 3 KVV).",
+      "Frist: 30. November: Die Kasse muss die neue Prämie mindestens zwei Monate vor deren Gültigkeit mitteilen, für den 1. Januar also spätestens Ende Oktober. Nach dieser Mitteilung muss die Kündigung der Grundversicherung bis am 30. November bei der Krankenkasse eingetroffen sein (Art. 7 Abs. 2 KVG). Massgebend ist der Eingang, nicht der Poststempel; versenden Sie deshalb rechtzeitig, idealerweise bis Mitte November. Daneben können Sie mit einer Frist von drei Monaten auf Ende Juni oder Ende Dezember wechseln (Art. 7 Abs. 1 KVG); auf Ende Juni allerdings nur in der ordentlichen Versicherung mit ordentlicher Franchise, also nicht mit Wahlfranchise, nicht in der Bonusversicherung und nicht aus einem Modell mit eingeschränkter Wahl der Leistungserbringer (Art. 94 Abs. 2 KVV, Art. 97 Abs. 2 KVV, Art. 100 Abs. 3 KVV).",
       "Gleichzeitig anmelden – nicht auf Bestätigung warten: Kündigen Sie fristgerecht und melden Sie sich gleichzeitig bei der neuen Kasse an. Warten Sie nicht auf eine Bestätigung, sonst verpassen Sie die Frist. Die alte Versicherung endet, sobald die lückenlose Deckung durch die neue Grundversicherung gemeldet ist.",
     ],
   },
@@ -130,7 +130,7 @@ export const templateGuidance: Record<string, TemplateGuidanceEntry> = {
     ],
     considerations: [
       "Verzug hängt von der Fälligkeit ab: Eine fällige Forderung setzt die Schuldnerin oder den Schuldner grundsätzlich erst mit der Mahnung in Verzug. War ein bestimmter Verfalltag vereinbart, tritt der Verzug bereits mit Ablauf dieses Tages ein (Art. 102 OR). Prüfen Sie den Einzelfall.",
-      "Gebühren und Zinsen nicht pauschal erfinden: Mahngebühren sollten vertraglich vereinbart und angemessen sein. Bei Zahlungsverzug beträgt der gesetzliche Verzugszins 5 Prozent pro Jahr, sofern vertraglich nicht mehr vereinbart ist (Art. 104 OR). Führen Sie nur nachvollziehbare Beträge auf.",
+      "Gebühren und Zinsen nicht pauschal erfinden: Mahngebühren sollten vertraglich vereinbart und angemessen sein. Bei Zahlungsverzug beträgt der gesetzliche Verzugszins 5 Prozent pro Jahr, sofern vertraglich nicht mehr vereinbart ist (Art. 104 OR). Führen Sie nur nachvollziehbare Beträge auf. Die übrigen Kosten richten sich nach der Vereinbarung und der Rechtslage.",
     ],
   },
   "mietmangel-melden": {

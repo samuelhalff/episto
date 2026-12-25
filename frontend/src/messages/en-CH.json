@@ -470,7 +470,7 @@
     "logisticsSubtitle": "Choose delivery and signature",
     "deliveryMethodLabel": "Delivery method",
     "registeredMail": "Registered mail",
-    "registeredMailDesc": "Swiss Post tracking number if ePost provides it. Recommended for deadlines.",
+    "registeredMailDesc": "Swiss Post provides proof of delivery. Tracking number if ePost provides it. Recommended for deadlines.",
     "standardMail": "Standard mail",
     "standardMailDesc": "Fast delivery, no tracking.",
     "attachmentsLabel": "Attachments",
@@ -834,7 +834,7 @@
     },
     "help": {
       "title": "Help & FAQ — Draft and send letters | episto",
-      "description": "Help with episto: when your payment is charged, when your letter is sent, tracking, attachments, refunds, accounts and how long your data is kept."
+      "description": "Get help with drafting, payment, attachments, dispatch times, tracking, refunds, accounts, data retention and contacting episto support."
     },
     "privacy": {
       "title": "Privacy — episto",
@@ -1093,7 +1093,7 @@
     "steps": {
       "draft": {
         "title": "You write the draft",
-        "body": "Describe your situation. episto proposes a letter that you can edit freely."
+        "body": "Describe your situation. In a few minutes, episto drafts a formal letter in Swiss format that you can edit freely."
       },
       "review": {
         "title": "You check the letter",
@@ -1109,7 +1109,7 @@
       },
       "accepted": {
         "title": "ePost prints and posts it",
-        "body": "Once ePost accepts the letter, you get one dispatch confirmation by email: the ePost reference, for registered mail the Swiss Post tracking number and link if ePost reports it with its acceptance, and a time-limited link to download episto's dispatch statement with your letter (PDF). The PDF is also attached when it is small enough to send by email. ePost prints and envelopes the letter and hands it to Swiss Post. ePost decides when; episto guarantees no date."
+        "body": "Once ePost accepts the letter, you get one dispatch confirmation by email: the ePost reference, for registered mail the Swiss Post tracking number and link if ePost reports it with its acceptance, and a time-limited link to download episto's dispatch statement with your letter (PDF). The PDF is also attached when it is small enough to send by email. ePost prints the letter in Switzerland, envelopes it, and hands it to Swiss Post. ePost decides when; episto guarantees no date. Allow at least one day for printing and handover to Swiss Post."
       },
       "delivery": {
         "title": "Swiss Post delivers it",
@@ -1119,12 +1119,12 @@
     "evidenceTitle": "What you receive as a record",
     "evidence": {
       "standard": {
-        "title": "Standard letter",
+        "title": "Standard letter (A Mail by default)",
         "body": "An ePost reference and episto's dispatch statement showing the submission date, from the dispatch confirmation email (time-limited download, attached when small enough). Standard letters have no tracking."
       },
       "registered": {
         "title": "Registered letter",
-        "body": "In addition, the Swiss Post tracking number with a link to Swiss Post tracking, in the dispatch confirmation email if ePost reports it with its acceptance of the letter."
+        "body": "For registered mail, Swiss Post records provide proof of posting and delivery. If ePost reports a tracking number when it accepts the letter, the dispatch confirmation email includes the number and a Swiss Post tracking link."
       },
       "delivery": {
         "title": "Delivery",
@@ -1138,11 +1138,11 @@
       },
       "dispatchTiming": {
         "question": "When is my letter actually sent?",
-        "answer": "After payment, episto submits the letter to ePost. ePost decides when the letter is printed and handed to Swiss Post; episto guarantees no date. Delivery then depends on Swiss Post and the delivery type. Acceptance by ePost means the letter was taken on for printing and posting, not that it has been delivered."
+        "answer": "After payment, episto submits the letter to ePost. Allow at least one day for printing and handover to Swiss Post. ePost decides when the letter is printed and handed to Swiss Post; episto guarantees no date. Delivery then depends on Swiss Post and the delivery type. Acceptance by ePost means the letter was taken on for printing and posting, not that it has been delivered."
       },
       "tracking": {
         "question": "Can I track my letter?",
-        "answer": "Only for registered mail: the dispatch confirmation email contains the Swiss Post tracking number and a link to Swiss Post tracking if ePost reports it with its acceptance of the letter; you then follow delivery in Swiss Post tracking. If ePost reports no number, the confirmation contains the ePost reference and the dispatch statement but no tracking number. Standard letters have an ePost reference but no tracking."
+        "answer": "Only for registered mail. If ePost reports a tracking number when it accepts the letter, your dispatch confirmation email includes the number and a link to Swiss Post tracking. If ePost reports no number, the confirmation contains the ePost reference and the dispatch statement but no tracking number. Standard letters have an ePost reference but no tracking. For registered mail, Swiss Post records provide proof of posting and delivery."
       },
       "postHandoff": {
         "question": "Who prints, posts and delivers my letter?",

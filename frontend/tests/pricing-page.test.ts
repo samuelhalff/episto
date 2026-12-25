@@ -1,4 +1,3 @@
-import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -7,7 +6,10 @@ import * as React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import deCH from "../src/messages/de-CH.json";
 import enCH from "../src/messages/en-CH.json";
+import frCH from "../src/messages/fr-CH.json";
+import itCH from "../src/messages/it-CH.json";
 
 const { i18nState, pricingState } = vi.hoisted(() => ({
   i18nState: { messages: {} as Record<string, unknown> },
@@ -78,15 +80,6 @@ vi.mock("../src/i18n/navigation", async () => {
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 
-function readJsonFromHead(relativePath: string) {
-  return JSON.parse(
-    execFileSync("git", ["show", `HEAD:${relativePath}`], {
-      cwd: repoRoot,
-      encoding: "utf8",
-    }),
-  ) as Record<string, unknown>;
-}
-
 const pricingHeroSource = readFileSync(
   path.join(repoRoot, "frontend/src/components/marketing/PricingHero.tsx"),
   "utf8",
@@ -124,10 +117,10 @@ import {
 } from "../src/components/marketing/PricingPageClient";
 
 const localeMessages = {
-  "de-CH": readJsonFromHead("frontend/src/messages/de-CH.json"),
-  "en-CH": readJsonFromHead("frontend/src/messages/en-CH.json"),
-  "fr-CH": readJsonFromHead("frontend/src/messages/fr-CH.json"),
-  "it-CH": readJsonFromHead("frontend/src/messages/it-CH.json"),
+  "de-CH": deCH,
+  "en-CH": enCH,
+  "fr-CH": frCH,
+  "it-CH": itCH,
 } as const;
 
 const expectedSeoPricingDescriptions = {
