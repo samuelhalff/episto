@@ -16,8 +16,12 @@
  *     modern browsers never fetch) and no script preload/modulepreload: any of
  *     them would start a download before the first paint and count in the
  *     mobile LCP (Lighthouse lantern).
+ * and it must still hydrate: the loader defines and starts the queue, the
+ * queue is not empty, every entry is a framework chunk served as JavaScript,
+ * and the loader and queue scripts carry the response's CSP nonce.
  * An application route (/de-CH/draft/new) must keep Next's default loading
- * (no boot loader): the deferral is scoped to marketing pages.
+ * (no boot loader) with at least one executable chunk script (CSP nonce).
+ * Real hydration in a browser is checked by ci/hydration-smoke.mjs.
  *
  * It also reports the first-load JavaScript of each page (the chunks the boot
  * loader starts, gzip level 9, fetched from the server), bundler-independent;
@@ -60,8 +64,21 @@ function attributes(raw) {
   return attrs;
 }
 
-/** Problems of one served HTML document (exported for the unit test). */
-export function inspectHtml(html) {
+const CHUNK_RE = /^\/_next\/static\/chunks\/[A-Za-z0-9_\-./%[\]~]+\.js$/;
+const PUSH_RE = /self\.__epistoJs\.push\.apply\(self\.__epistoJs,(\[.*?\]\])\)/;
+const INLINE_SCRIPT_RE = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi;
+
+/** Nonce of `script-src` in a Content-Security-Policy header, or null. */
+export function cspNonce(header) {
+  return /script-src[^;]*'nonce-([^']+)'/.exec(header ?? "")?.[1] ?? null;
+}
+
+/**
+ * Problems of one served marketing document (exported for the unit test).
+ * `nonce` is the CSP nonce of the response: the loader and every script that
+ * feeds it must carry it, or the browser refuses them and nothing hydrates.
+ */
+export function inspectHtml(html, nonce) {
   const problems = [];
   let loaders = 0;
   for (const m of html.matchAll(TAG_RE)) {
@@ -82,6 +99,58 @@ export function inspectHtml(html) {
   }
   if (loaders !== 1)
     problems.push(`expected one boot loader (#${BOOT_LOADER_ID}), found ${loaders}`);
+
+  // The loader must define the queue and start it; each queue push must be
+  // executable under the CSP (same nonce as the response header).
+  let loaderOk = false;
+  for (const m of html.matchAll(INLINE_SCRIPT_RE)) {
+    const attrs = attributes(m[1]);
+    const body = m[2];
+    const isLoader = attrs.get("id") === BOOT_LOADER_ID;
+    if (!isLoader && !PUSH_RE.test(body)) continue;
+    if (isLoader) {
+      loaderOk =
+        body.includes("w.__epistoJs={push:") &&
+        body.includes("first-contentful-paint") &&
+        PUSH_RE.test(body);
+    }
+    if (!nonce) problems.push("response has no script-src nonce in its CSP header");
+    else if (attrs.get("nonce") !== nonce)
+      problems.push(
+        `${isLoader ? "boot loader" : "boot queue script"} nonce does not match the CSP nonce`,
+      );
+  }
+  if (loaders === 1 && !loaderOk)
+    problems.push("boot loader is empty or does not queue the framework chunks");
+  const chunks = bootChunks(html);
+  if (chunks.length === 0) problems.push("boot queue is empty: nothing would hydrate");
+  for (const src of chunks) {
+    if (!CHUNK_RE.test(src))
+      problems.push(`boot queue entry is not a framework chunk: ${src}`);
+  }
+  return [...new Set(problems)];
+}
+
+/** Problems of the application route: Next's own, executable script tags. */
+export function inspectAppHtml(html, nonce) {
+  const problems = [];
+  if (html.includes(`id="${BOOT_LOADER_ID}"`))
+    problems.push("application route must keep Next's default script loading");
+  let executable = 0;
+  for (const m of html.matchAll(TAG_RE)) {
+    if (m[1].toLowerCase() !== "script") continue;
+    const attrs = attributes(m[2]);
+    const src = attrs.get("src") ?? "";
+    if (!CHUNK_RE.test(src) || attrs.has("nomodule")) continue;
+    if (nonce && attrs.get("nonce") !== nonce) {
+      problems.push(`script nonce does not match the CSP nonce: ${src}`);
+    } else {
+      executable += 1;
+    }
+  }
+  if (!nonce) problems.push("response has no script-src nonce in its CSP header");
+  if (executable === 0)
+    problems.push("no executable framework script (nothing would hydrate)");
   return problems;
 }
 
@@ -101,6 +170,7 @@ async function fetchText(url) {
   return {
     status: res.status,
     type: res.headers.get("content-type") ?? "",
+    nonce: cspNonce(res.headers.get("content-security-policy")),
     text: await res.text(),
   };
 }
@@ -120,11 +190,12 @@ async function main() {
   const chunkSize = async (src) => {
     if (!sizes.has(src)) {
       const res = await fetch(origin + src);
-      if (!res.ok) throw new Error(`${src}: HTTP ${res.status}`);
-      sizes.set(
-        src,
-        zlib.gzipSync(Buffer.from(await res.arrayBuffer()), { level: 9 }).length,
-      );
+      const type = res.headers.get("content-type") ?? "";
+      const bytes = Buffer.from(await res.arrayBuffer());
+      if (!res.ok || !/javascript/.test(type) || bytes.length === 0) {
+        failures.push(`${src}: not loadable as JavaScript (HTTP ${res.status} ${type})`);
+      }
+      sizes.set(src, zlib.gzipSync(bytes, { level: 9 }).length);
     }
     return sizes.get(src);
   };
@@ -136,7 +207,9 @@ async function main() {
       failures.push(`${path}: HTTP ${page.status} ${page.type}`);
       continue;
     }
-    for (const problem of inspectHtml(page.text)) failures.push(`${path}: ${problem}`);
+    for (const problem of inspectHtml(page.text, page.nonce)) {
+      failures.push(`${path}: ${problem}`);
+    }
     const chunks = bootChunks(page.text);
     let gzip = 0;
     for (const src of chunks) gzip += await chunkSize(src);
@@ -152,13 +225,10 @@ async function main() {
   const app = await fetchText(origin + APP_PATH);
   if (app.status !== 200) {
     failures.push(`${APP_PATH}: HTTP ${app.status}`);
-  } else if (
-    app.text.includes(`id="${BOOT_LOADER_ID}"`) ||
-    !/<script\b[^>]*\bsrc="\/_next\//.test(app.text)
-  ) {
-    failures.push(
-      `${APP_PATH}: application routes must keep Next's default script loading`,
-    );
+  } else {
+    for (const problem of inspectAppHtml(app.text, app.nonce)) {
+      failures.push(`${APP_PATH}: ${problem}`);
+    }
   }
 
   if (failures.length > 0) {

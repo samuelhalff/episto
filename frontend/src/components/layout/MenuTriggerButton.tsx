@@ -12,7 +12,7 @@ interface MenuTriggerButtonProps extends ButtonHTMLAttributes<HTMLButtonElement>
 // The open/closed morph is CSS keyed on the button's data-state (globals.css,
 // .menu-trigger-button[data-state="open"]), so the header ships no animation
 // library and honours prefers-reduced-motion there.
-function MenuTriggerIcon() {
+export function MenuTriggerIcon() {
   return (
     <span className="menu-trigger-icon" aria-hidden="true">
       <span className="menu-trigger-line menu-trigger-line-top" />

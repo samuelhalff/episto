@@ -9,6 +9,10 @@ import { isLandingLocale, LANDING_UI } from "../../lib/landing-ui";
 import { Logo } from "../branding/Logo";
 import { MenuTriggerButton } from "../layout/MenuTriggerButton";
 import { LanguageMenuButton } from "./LanguageMenuButton";
+import { getLocaleName, languageSwitchHref } from "./LanguageMenuTrigger";
+import { MobileNavFallback } from "./MobileNavFallback";
+import { routing } from "../../i18n/routing";
+import { useNativeUntilHydrated } from "../../lib/use-native-until-hydrated";
 import { MarketingBody } from "./typography";
 
 // The mobile menu (Radix dialog, site menu, preference controls) loads on the
@@ -23,9 +27,12 @@ export function Header() {
   const tc = useTranslations("common");
   const locale = useLocale();
   // On a template guide the CTA opens a draft seeded with that template.
-  const draftHref = getDraftingHrefForPathname(usePathname());
+  const pathname = usePathname();
+  const draftHref = getDraftingHrefForPathname(pathname);
   const [menuOpen, setMenuOpen] = useState(false);
   const [menuRequested, setMenuRequested] = useState(false);
+  const fallback = useNativeUntilHydrated();
+  const localized = (href: string) => `/${locale}${href === "/" ? "" : href}`;
 
   return (
     <header
@@ -77,17 +84,47 @@ export function Header() {
             {t("nav.writeLetter")}
           </Link>
 
-          <MenuTriggerButton
-            compact
-            isOpen={menuOpen}
-            className="md:hidden"
-            onClick={() => {
-              setMenuRequested(true);
-              setMenuOpen((open) => !open);
-            }}
-            aria-label={menuOpen ? tc("closeMenu") : tc("openMenu")}
-            aria-expanded={menuOpen}
-          />
+          {fallback.native ? (
+            <MobileNavFallback
+              detailsRef={fallback.attach}
+              onToggle={fallback.onToggle}
+              openLabel={tc("openMenu")}
+              menuLabel={t("nav.mobileMenuLabel")}
+              primary={{ href: localized(draftHref), label: t("nav.writeLetter") }}
+              links={[
+                { href: localized("/"), label: tc("appName") },
+                ...(isLandingLocale(locale)
+                  ? [
+                      {
+                        href: localized("/vorlagen"),
+                        label: LANDING_UI[locale].breadcrumbHub,
+                      },
+                    ]
+                  : []),
+                { href: localized("/pricing"), label: t("nav.pricing") },
+                { href: localized("/help"), label: t("nav.help") },
+              ]}
+              languageLabel={tc("language")}
+              languages={routing.locales.map((nextLocale) => ({
+                href: languageSwitchHref(pathname, nextLocale),
+                label: getLocaleName(nextLocale),
+                hrefLang: nextLocale,
+                current: nextLocale === locale,
+              }))}
+            />
+          ) : (
+            <MenuTriggerButton
+              compact
+              isOpen={menuOpen}
+              className="md:hidden"
+              onClick={() => {
+                setMenuRequested(true);
+                setMenuOpen((open) => !open);
+              }}
+              aria-label={menuOpen ? tc("closeMenu") : tc("openMenu")}
+              aria-expanded={menuOpen}
+            />
+          )}
         </div>
       </div>
 

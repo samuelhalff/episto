@@ -20,7 +20,12 @@ import {
   MarketingMeta,
   getMarketingBodyToneClassName,
 } from "./typography";
-import { getLocaleCode, getLocaleName, LanguageMenuTrigger } from "./LanguageMenuTrigger";
+import {
+  getLocaleCode,
+  getLocaleName,
+  LanguageMenuTrigger,
+  languageSwitchTarget,
+} from "./LanguageMenuTrigger";
 
 function cx(...classNames: Array<string | false | null | undefined>) {
   return classNames.filter(Boolean).join(" ");
@@ -163,15 +168,10 @@ export function LanguageSwitcher({
       return;
     }
 
-    // The /vorlagen landing pages exist in de/fr/it-CH but not en-CH. Switching
-    // to a locale without them would 404, so fall back to that locale's home.
-    const landingPath = pathname === "/vorlagen" || pathname.startsWith("/vorlagen/");
-    const target =
-      landingPath && nextLocale === "en-CH"
-        ? "/"
-        : buildLocalizedRoute(pathname, searchParams);
+    const target = languageSwitchTarget(pathname, nextLocale);
+    const route = target === "/" ? "/" : buildLocalizedRoute(target, searchParams);
 
-    router.replace(target, { locale: nextLocale });
+    router.replace(route, { locale: nextLocale });
   }
 
   if (variant === "menu") {

@@ -82,7 +82,7 @@ export function Footer() {
                 />
               }
             >
-              <LanguageMenuButton className="w-full sm:w-auto" />
+              <LanguageMenuButton className="w-full sm:w-auto" placement="above" />
             </Suspense>
           </div>
         </div>

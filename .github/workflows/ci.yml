@@ -280,7 +280,7 @@ jobs:
           NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY: pk_test_dummy
       - name: Marketing first-load JS guard
         run: node ci/check-marketing-bundle.mjs frontend/.next
-      - name: Framework JS after first paint (served marketing HTML)
+      - name: Framework JS after first paint (served HTML + browser hydration smoke)
         run: |
           cp -r frontend/.next/static frontend/.next/standalone/frontend/.next/static
           cp -r frontend/public frontend/.next/standalone/frontend/public
@@ -291,6 +291,8 @@ jobs:
             sleep 1
           done
           node ci/check-deferred-boot.mjs http://127.0.0.1:3100 || { cat standalone.log; exit 1; }
+          npx playwright install --with-deps chromium
+          node ci/hydration-smoke.mjs http://127.0.0.1:3100 || { cat standalone.log; exit 1; }
 
   docker-build:
     name: Docker build
