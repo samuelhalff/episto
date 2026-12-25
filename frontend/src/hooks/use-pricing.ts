@@ -5,6 +5,7 @@ import {
   type PublicPricingResponse,
 } from "@episto/shared";
 import { apiFetch } from "../lib/api";
+import { trustedPricing } from "../lib/pricing-facts";
 
 /**
  * Fetch canonical pricing from the backend.
@@ -16,19 +17,17 @@ import { apiFetch } from "../lib/api";
  * The query stays warm for 5 minutes because pricing is served from stored
  * synced data rather than recalculated from the provider on every page view.
  */
-export function usePricing(
-  options: { initialData?: PublicPricingResponse | null | undefined } = {},
-) {
-  // Server-rendered marketing pages hand over the snapshot they rendered with,
-  // so the first client render matches the HTML instead of showing loaders.
-  const initialData = options.initialData ?? undefined;
-  return useQuery<PublicPricingResponse>({
+export function usePricing() {
+  // The same trust checks as every marketing surface (derivePricingFacts): a
+  // stale, incomplete or inconsistent snapshot becomes `null`, so the draft
+  // flow shows its "price unavailable" state instead of a possibly wrong
+  // amount. Checkout keeps its own live draft-specific quote.
+  return useQuery<PublicPricingResponse | null>({
     queryKey: queryKeys.pricing(),
     queryFn: async () => {
       const response = await apiFetch<PublicPricingResponse>("/v1/pricing");
-      return PublicPricingResponseSchema.parse(response);
+      return trustedPricing(PublicPricingResponseSchema.parse(response));
     },
-    ...(initialData ? { initialData } : {}),
     staleTime: 5 * 60 * 1000,
     refetchOnWindowFocus: false,
   });
