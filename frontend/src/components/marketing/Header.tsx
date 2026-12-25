@@ -43,7 +43,7 @@ export function Header() {
 
         <MarketingBody
           as="nav"
-          aria-label="Main navigation"
+          aria-label={t("nav.mainLabel")}
           className="hidden items-center gap-7 text-sm md:flex"
         >
           {/* Landing pages exist in de/fr/it-CH only; link only where they exist. */}
@@ -98,6 +98,7 @@ export function Header() {
           title={tc("appName")}
           description={t("nav.writeLetter")}
           closeLabel={tc("closeMenu")}
+          menuLabel={t("nav.mobileMenuLabel")}
         />
       ) : null}
     </header>

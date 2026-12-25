@@ -44,7 +44,9 @@
       "howItWorks": "Come funziona",
       "pricing": "Prezzi",
       "help": "Aiuto",
-      "writeLetter": "Scrivere la lettera"
+      "writeLetter": "Scrivere la lettera",
+      "mainLabel": "Navigazione principale",
+      "mobileMenuLabel": "Menu di navigazione"
     },
     "footer": {
       "privacy": "Privacy",
@@ -52,7 +54,8 @@
       "imprint": "Colofone",
       "help": "Aiuto",
       "copyright": "© {year} episto. Tutti i diritti riservati.",
-      "madeBy": "Sito realizzato da"
+      "madeBy": "Sito realizzato da",
+      "navLabel": "Navigazione a piè di pagina"
     },
     "appName": "episto",
     "homepage": {

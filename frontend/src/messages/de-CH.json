@@ -44,7 +44,9 @@
       "howItWorks": "So funktioniert es",
       "pricing": "Preise",
       "help": "Hilfe",
-      "writeLetter": "Brief verfassen"
+      "writeLetter": "Brief verfassen",
+      "mainLabel": "Hauptnavigation",
+      "mobileMenuLabel": "Navigationsmenü"
     },
     "footer": {
       "privacy": "Datenschutz",
@@ -52,7 +54,8 @@
       "imprint": "Impressum",
       "help": "Hilfe",
       "copyright": "© {year} episto. Alle Rechte vorbehalten.",
-      "madeBy": "Website von"
+      "madeBy": "Website von",
+      "navLabel": "Fusszeilen-Navigation"
     },
     "appName": "episto",
     "homepage": {

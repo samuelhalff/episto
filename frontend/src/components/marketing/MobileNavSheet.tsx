@@ -25,19 +25,21 @@ export function MobileNavSheet({
   title,
   description,
   closeLabel,
+  menuLabel,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   title: string;
   description: string;
   closeLabel: string;
+  menuLabel: string;
 }) {
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent
         side="right"
         className={`md:hidden ${getSheetSurfaceClassName("navigation")}`}
-        aria-label="Navigation menu"
+        aria-label={menuLabel}
       >
         <SheetHeader className="px-5 pb-5 pt-5">
           <div className="flex items-center justify-between gap-4">
@@ -67,7 +69,10 @@ export function MobileNavSheet({
 
         <SheetBody className="px-5 pb-[calc(env(safe-area-inset-bottom,0px)+1rem)]">
           <div className="border-t border-zinc-200/80 pt-5 dark:border-zinc-800">
-            <SiteMenuPanel onNavigate={() => onOpenChange(false)} />
+            <SiteMenuPanel
+              navAriaLabel={menuLabel}
+              onNavigate={() => onOpenChange(false)}
+            />
           </div>
         </SheetBody>
       </SheetContent>

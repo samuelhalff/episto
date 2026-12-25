@@ -29,7 +29,7 @@ export function Footer() {
         <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
           <MarketingMeta
             as="nav"
-            aria-label="Footer navigation"
+            aria-label={t("footer.navLabel")}
             tone="muted"
             className="flex flex-wrap gap-x-6 gap-y-3 text-sm"
           >
