@@ -42,11 +42,12 @@ const MARKETING_PAGES = [
  * Budget for the gzip-compressed first-load JavaScript of one marketing route
  * (the proxy serves brotli, which is smaller still). React DOM plus the Next
  * router alone are about 120 KB of it. Before the marketing/application split
- * the routes loaded 366-383 KB (Turbopack); after it about 218-224 KB (webpack
- * verification build, 25.12.2026). Tighten it to the measured Turbopack value
- * plus a small margin; never raise it to let a regression through.
+ * the routes loaded 366-383 KB (Turbopack); after it 228.3-234.6 KB (Turbopack
+ * production build after merging passe-1 a/b/c, 25.12.2026; the pricing page is
+ * the largest). Budget = that maximum plus about 10 KB; never raise it to let a
+ * regression through.
  */
-export const FIRST_LOAD_GZIP_BUDGET_KB = 260;
+export const FIRST_LOAD_GZIP_BUDGET_KB = 245;
 
 /** Strings that only exist in application modules (minification keeps them). */
 const FORBIDDEN_MARKERS = [
