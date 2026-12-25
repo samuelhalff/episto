@@ -4,12 +4,12 @@ export const FR_LANDING_PAGES: LandingPage[] = [
   {
     slug: "wohnung-kuendigen",
     category: "Résiliation",
-    metaTitle: "Résilier son appartement en Suisse – lettre & envoi",
+    metaTitle: "Résilier son appartement en Suisse – délai & forme",
     metaDescription:
-      "Résiliez votre bail en Suisse dans les règles : vérifiez délai, terme et forme. episto rédige votre résiliation et l’envoie – en recommandé sur demande.",
+      "Résiliez votre bail en Suisse dans les règles : délai, terme et forme. episto vous aide à rédiger ; la résiliation doit porter votre signature manuscrite.",
     h1: "Résilier son appartement : mettre fin au bail correctement et dans les délais",
     quickAnswer:
-      "Pour résilier votre appartement en Suisse, adressez au bailleur une résiliation écrite qui lui parvient au plus tard le dernier jour avant le début du délai. Sauf accord contraire, le délai est de trois mois pour un terme fixé par l’usage local (art. 266c CO). Un recommandé vous donne un numéro de suivi de la Poste.",
+      "Pour résilier votre appartement en Suisse, adressez au bailleur une résiliation écrite qui lui parvient au plus tard le dernier jour avant le début du délai. Sauf accord contraire, le délai est de trois mois pour un terme fixé par l’usage local (art. 266c CO). La résiliation doit être signée à la main (art. 266l et 14 CO). Un recommandé vous donne un numéro de suivi de la Poste.",
     steps: [
       {
         title: "Vérifier le délai et le terme",
@@ -21,11 +21,11 @@ export const FR_LANDING_PAGES: LandingPage[] = [
       },
       {
         title: "Rédiger la résiliation",
-        text: "Formulez un courrier clair avec l’objet, la date de résiliation et la signature. episto en fait une lettre soignée en quelques minutes.",
+        text: "Formulez un courrier clair avec l’objet, la date de résiliation et la référence au bail. episto vous aide à en rédiger le texte en quelques minutes.",
       },
       {
-        title: "Envoyer à temps",
-        text: "Envoyez la résiliation suffisamment tôt, de préférence en recommandé : le suivi des envois de la Poste indique alors l’état de la distribution. episto transmet la lettre à ePost, qui l’imprime et la remet à la Poste suisse ; cela prend au moins un jour.",
+        title: "Signer à la main et envoyer à temps",
+        text: "Imprimez la résiliation, signez-la à la main (tous les locataires) et envoyez-la vous-même suffisamment tôt, de préférence en recommandé. Une résiliation envoyée par episto ne porte qu’une signature imprimée et est nulle pour un bail d’habitation (art. 266l et 266o CO).",
       },
     ],
     checklist: [
@@ -209,7 +209,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
       {
         question: "Puis-je changer de caisse en cours d’année ?",
         answer:
-          "Oui, pour la fin juin, si la résiliation parvient à la caisse moyennant un préavis de trois mois, soit au plus tard le 31 mars (art. 7, al. 1, LAMal). Cela ne vaut que pour l’assurance ordinaire avec franchise ordinaire : avec une franchise à option, dans l’assurance avec bonus ou dans un modèle limitant le choix des fournisseurs de prestations (par exemple médecin de famille ou HMO), le changement n’est possible que pour la fin de l’année (art. 94, al. 2, OAMal, art. 97, al. 2, OAMal, art. 100, al. 3, OAMal).",
+          "Oui, pour la fin juin, si la résiliation parvient à la caisse moyennant un préavis de trois mois, soit au plus tard le 31 mars (art. 7, al. 1, LAMal). Cela ne vaut que pour l’assurance ordinaire avec franchise ordinaire : avec une franchise à option, dans l’assurance avec bonus ou dans un modèle limitant le choix des fournisseurs de prestations (par exemple médecin de famille ou HMO), le changement n’est possible, en règle générale, que pour la fin d’une année civile, moyennant les délais de l’art. 7, al. 1 et 2, LAMal (art. 94, al. 2, OAMal, art. 97, al. 2, OAMal, art. 100, al. 3, OAMal). Dans ces modèles aussi, vous pouvez donc résilier pour la fin de l’année jusqu’au 30 novembre après l’annonce de la nouvelle prime. Demeure réservé un changement en cours d’année lorsque la caisse annonce une modification de prime en cours d’année (art. 7, al. 2, LAMal), ainsi que dans les autres cas de l’art. 7 LAMal (art. 94, al. 3, OAMal, art. 97, al. 3, OAMal, art. 100, al. 4, OAMal).",
       },
       {
         question: "episto rédige-t-il la résiliation pour moi ?",

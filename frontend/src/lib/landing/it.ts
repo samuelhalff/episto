@@ -4,12 +4,12 @@ export const IT_LANDING_PAGES: LandingPage[] = [
   {
     slug: "wohnung-kuendigen",
     category: "Disdetta",
-    metaTitle: "Disdire un appartamento – lettera e invio",
+    metaTitle: "Disdire un appartamento – termini e forma",
     metaDescription:
-      "Disdire correttamente il contratto di locazione in Svizzera: termine, scadenza e forma. episto redige la disdetta e La invia – anche come raccomandata.",
+      "Disdire correttamente il contratto di locazione in Svizzera: termine, scadenza e forma. episto La aiuta a redigere; la disdetta va firmata a mano.",
     h1: "Disdire un appartamento: terminare il contratto di locazione correttamente e nei termini",
     quickAnswer:
-      "Per disdire il Suo appartamento in Svizzera, invii al locatore una disdetta scritta che pervenga al più tardi l'ultimo giorno prima dell'inizio del termine. Salvo accordi diversi vale un termine di tre mesi per una scadenza d'uso locale (art. 266c CO). Con una raccomandata riceve un numero d'invio della Posta.",
+      "Per disdire il Suo appartamento in Svizzera, invii al locatore una disdetta scritta che pervenga al più tardi l'ultimo giorno prima dell'inizio del termine. Salvo accordi diversi vale un termine di tre mesi per una scadenza d'uso locale (art. 266c CO). La disdetta deve recare la firma autografa (art. 266l e 14 CO). Con una raccomandata riceve un numero d'invio della Posta.",
     steps: [
       {
         title: "Verificare il termine e la scadenza",
@@ -21,11 +21,11 @@ export const IT_LANDING_PAGES: LandingPage[] = [
       },
       {
         title: "Redigere la disdetta",
-        text: "Formuli una lettera chiara con oggetto, data di disdetta e firma. episto La aiuta a creare una lettera precisa in pochi minuti.",
+        text: "Formuli una lettera chiara con oggetto, data di disdetta e riferimento al contratto. episto La aiuta a redigerne il testo in pochi minuti.",
       },
       {
-        title: "Inviare per tempo",
-        text: "Invii la disdetta con sufficiente anticipo, preferibilmente come raccomandata: il tracciamento della Posta mostra allora lo stato del recapito. episto trasmette la lettera a ePost, che la stampa e la consegna alla Posta svizzera; ciò richiede almeno un giorno.",
+        title: "Firmare a mano e inviare per tempo",
+        text: "Stampi la disdetta, la firmi a mano (tutti i conduttori) e la invii Lei stesso con sufficiente anticipo, preferibilmente come raccomandata. Una disdetta inviata tramite episto reca solo una firma stampata ed è nulla per la locazione di un'abitazione (art. 266l e 266o CO).",
       },
     ],
     checklist: [
@@ -200,7 +200,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
       {
         question: "Posso cambiare durante l'anno?",
         answer:
-          "Sì, per la fine di giugno, se la disdetta perviene alla cassa con un preavviso di tre mesi, quindi entro il 31 marzo (art. 7 cpv. 1 LAMal). Vale solo per l'assicurazione ordinaria con franchigia ordinaria: con una franchigia opzionale, nell'assicurazione con bonus o in un modello con scelta limitata dei fornitori di prestazioni (ad esempio medico di famiglia o HMO), il cambiamento è possibile solo per la fine dell'anno (art. 94 cpv. 2 OAMal, art. 97 cpv. 2 OAMal, art. 100 cpv. 3 OAMal).",
+          "Sì, per la fine di giugno, se la disdetta perviene alla cassa con un preavviso di tre mesi, quindi entro il 31 marzo (art. 7 cpv. 1 LAMal). Vale solo per l'assicurazione ordinaria con franchigia ordinaria: con una franchigia opzionale, nell'assicurazione con bonus o in un modello con scelta limitata dei fornitori di prestazioni (ad esempio medico di famiglia o HMO), il cambiamento è di regola possibile solo per la fine di un anno civile, osservando i termini dell'art. 7 cpv. 1 e 2 LAMal (art. 94 cpv. 2 OAMal, art. 97 cpv. 2 OAMal, art. 100 cpv. 3 OAMal). Anche in questi modelli può quindi disdire per la fine dell'anno entro il 30 novembre dopo la comunicazione del nuovo premio. Resta riservato un cambiamento durante l'anno se la cassa comunica una modifica del premio durante l'anno (art. 7 cpv. 2 LAMal), nonché negli altri casi dell'art. 7 LAMal (art. 94 cpv. 3 OAMal, art. 97 cpv. 3 OAMal, art. 100 cpv. 4 OAMal).",
       },
       {
         question: "episto scrive la disdetta per me?",

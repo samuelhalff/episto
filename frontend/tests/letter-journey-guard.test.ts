@@ -11,6 +11,7 @@ import itCH from "../src/messages/it-CH.json";
 import { buildHelpFaqs, buildPricingFaqs } from "../src/components/marketing/faq-content";
 import { getLandingPages, LANDING_LOCALES } from "../src/lib/landing-content";
 import { buildLlmsTxt } from "../src/lib/llms-txt";
+import { buildHowToJsonLd } from "../src/lib/marketing-seo";
 import {
   GUIDE_LEGAL_SOURCES,
   LEGAL_SOURCES_CHECKED_ON,
@@ -373,6 +374,61 @@ describe("health insurance and lease guidance (review 25.12.2026)", () => {
     "%s: a printed signature voids a residential lease termination (OR 266o)",
     (locale) => {
       expect(page(locale, "wohnung-kuendigen")).toMatch(/266o (OR|CO)/);
+    },
+  );
+
+  // Review 3: what a search result and the HowTo rich result say about the
+  // lease guide. episto's dispatch carries a printed signature, so it is not
+  // a valid way for a tenant to terminate a residential lease (OR 266l/266o).
+  const DISPATCH_CLAIM: Record<string, RegExp> = {
+    "de-CH": /episto (schreibt|versendet|übermittelt|erstellt)|versendet sie|ePost/,
+    "fr-CH": /episto (rédige|l’envoie|envoie|transmet)|l’envoie|ePost/,
+    "it-CH": /episto (redige|La invia|invia|trasmette)|La invia|ePost/,
+  };
+  const HAND_SIGNED: Record<string, RegExp> = {
+    "de-CH": /von Hand/,
+    "fr-CH": /signature manuscrite|à la main/,
+    "it-CH": /firmata a mano|firma autografa/,
+  };
+  it.each([...LANDING_LOCALES])(
+    "%s: lease metadata and HowTo do not offer episto dispatch as a valid termination",
+    (locale) => {
+      const lease = getLandingPages(locale).find((p) => p.slug === "wohnung-kuendigen");
+      if (!lease) throw new Error(`${locale}: wohnung-kuendigen missing`);
+      const howTo = JSON.stringify(
+        buildHowToJsonLd({ name: lease.h1, description: lease.quickAnswer, steps: lease.steps }),
+      );
+      const surfaces = { metaTitle: lease.metaTitle, metaDescription: lease.metaDescription, howTo };
+      for (const [surface, text] of Object.entries(surfaces)) {
+        expect(text, `${locale} ${surface}`).not.toMatch(must(DISPATCH_CLAIM[locale]));
+      }
+      expect(lease.metaDescription).toMatch(must(HAND_SIGNED[locale]));
+      expect(howTo).toMatch(/[Aa]rt\. 266l\b/);
+      expect(JSON.stringify(lease.steps.at(-1))).toMatch(/266o (OR|CO)/);
+    },
+  );
+
+  // Review 3: the year-end restriction for special models is the ordinary
+  // rule; the November route and the KVG 7 reservations still apply.
+  const FAQ_QUESTION: Record<string, RegExp> = {
+    "de-CH": /unterjährig wechseln/,
+    "fr-CH": /en cours d’année/,
+    "it-CH": /durante l'anno/,
+  };
+  const FAQ_QUALIFIED: Record<string, RegExp[]> = {
+    "de-CH": [/ordentlicherweise/, /30\. November/, /Art\. 94 Abs\. 3 KVV/, /Art\. 97 Abs\. 3 KVV/, /Art\. 100 Abs\. 4 KVV/],
+    "fr-CH": [/en règle générale/, /30 novembre/, /art\. 94, al\. 3, OAMal/, /art\. 97, al\. 3, OAMal/, /art\. 100, al\. 4, OAMal/],
+    "it-CH": [/di regola/, /30 novembre/, /art\. 94 cpv\. 3 OAMal/, /art\. 97 cpv\. 3 OAMal/, /art\. 100 cpv\. 4 OAMal/],
+  };
+  it.each([...LANDING_LOCALES])(
+    "%s: the mid-year FAQ states year end as the ordinary rule, with its reservations",
+    (locale) => {
+      const faq = getLandingPages(locale)
+        .find((p) => p.slug === "krankenkasse-kuendigen")
+        ?.faqs.find((item) => must(FAQ_QUESTION[locale]).test(item.question));
+      if (!faq) throw new Error(`${locale}: mid-year FAQ missing`);
+      for (const pattern of must(FAQ_QUALIFIED[locale])) expect(faq.answer).toMatch(pattern);
+      expect(faq.answer).not.toMatch(/nur auf Ende Jahr möglich|que pour la fin de l’année|solo per la fine dell'anno/);
     },
   );
 

@@ -4,12 +4,12 @@ export const DE_LANDING_PAGES: LandingPage[] = [
   {
     slug: "wohnung-kuendigen",
     category: "Kündigung",
-    metaTitle: "Wohnung kündigen in der Schweiz – Brief & Versand",
+    metaTitle: "Wohnung kündigen in der Schweiz – Frist & Form",
     metaDescription:
-      "Mietvertrag in der Schweiz korrekt kündigen: Frist, Termin und Form. episto schreibt Ihre Kündigung und versendet sie – auf Wunsch als Einschreiben.",
+      "Mietvertrag in der Schweiz korrekt kündigen: Frist, Termin und Form. episto hilft beim Formulieren; unterschreiben müssen Sie die Kündigung von Hand.",
     h1: "Wohnung kündigen: Mietvertrag korrekt und fristgerecht beenden",
     quickAnswer:
-      "Um Ihre Wohnung in der Schweiz zu kündigen, senden Sie dem Vermieter eine schriftliche Kündigung, die spätestens am letzten Tag vor Fristbeginn eintrifft. Ohne abweichende Vereinbarung gilt eine Frist von drei Monaten auf einen ortsüblichen Termin (Art. 266c OR). Mit einem Einschreiben erhalten Sie eine Sendungsnummer der Post.",
+      "Um Ihre Wohnung in der Schweiz zu kündigen, senden Sie dem Vermieter eine schriftliche Kündigung, die spätestens am letzten Tag vor Fristbeginn eintrifft. Ohne abweichende Vereinbarung gilt eine Frist von drei Monaten auf einen ortsüblichen Termin (Art. 266c OR). Die Kündigung muss eigenhändig unterschrieben sein (Art. 266l und 14 OR). Die Kündigung muss eigenhändig unterschrieben sein (Art. 266l und 14 OR). Mit einem Einschreiben erhalten Sie eine Sendungsnummer der Post.",
     steps: [
       {
         title: "Frist und Termin prüfen",
@@ -21,11 +21,11 @@ export const DE_LANDING_PAGES: LandingPage[] = [
       },
       {
         title: "Kündigung verfassen",
-        text: "Formulieren Sie ein klares Schreiben mit Betreff, Kündigungsdatum und Unterschrift. episto erstellt daraus in Minuten einen sauberen Brief.",
+        text: "Formulieren Sie ein klares Schreiben mit Betreff, Kündigungsdatum und Bezug auf den Mietvertrag. episto hilft Ihnen, den Text in wenigen Minuten zu formulieren.",
       },
       {
-        title: "Rechtzeitig versenden",
-        text: "Versenden Sie die Kündigung früh genug, am besten als Einschreiben: Die Sendungsverfolgung der Post zeigt dann den Zustellstatus. episto übermittelt den Brief an ePost, die ihn druckt und der Schweizerischen Post übergibt; das dauert mindestens einen Tag.",
+        title: "Von Hand unterschreiben und rechtzeitig versenden",
+        text: "Drucken Sie die Kündigung aus, unterschreiben Sie sie eigenhändig (alle Mieterinnen und Mieter) und senden Sie sie früh genug selbst ab, am besten als Einschreiben. Eine über episto versandte Kündigung trägt nur eine gedruckte Unterschrift und ist bei der Wohnungsmiete nichtig (Art. 266l und 266o OR).",
       },
     ],
     checklist: [
@@ -201,7 +201,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
       {
         question: "Kann ich unterjährig wechseln?",
         answer:
-          "Ja, auf Ende Juni, wenn die Kündigung mit einer Frist von drei Monaten, also bis am 31. März, bei der Kasse eintrifft (Art. 7 Abs. 1 KVG). Das gilt nur in der ordentlichen Versicherung mit ordentlicher Franchise: Mit einer Wahlfranchise, in der Bonusversicherung oder in einem Modell mit eingeschränkter Wahl der Leistungserbringer (etwa Hausarzt- oder HMO-Modell) ist der Wechsel nur auf Ende Jahr möglich (Art. 94 Abs. 2 KVV, Art. 97 Abs. 2 KVV, Art. 100 Abs. 3 KVV).",
+          "Ja, auf Ende Juni, wenn die Kündigung mit einer Frist von drei Monaten, also bis am 31. März, bei der Kasse eintrifft (Art. 7 Abs. 1 KVG). Das gilt nur in der ordentlichen Versicherung mit ordentlicher Franchise: Mit einer Wahlfranchise, in der Bonusversicherung oder in einem Modell mit eingeschränkter Wahl der Leistungserbringer (etwa Hausarzt- oder HMO-Modell) ist der Wechsel ordentlicherweise nur auf das Ende eines Kalenderjahres möglich, mit den Fristen von Art. 7 Abs. 1 und 2 KVG (Art. 94 Abs. 2 KVV, Art. 97 Abs. 2 KVV, Art. 100 Abs. 3 KVV). Auch in diesen Modellen können Sie also nach der Mitteilung der neuen Prämie bis am 30. November auf Ende Jahr kündigen. Vorbehalten bleibt ein Wechsel während des Jahres, wenn die Kasse eine Prämienänderung während des Jahres mitteilt (Art. 7 Abs. 2 KVG), sowie in den weiteren Fällen von Art. 7 KVG (Art. 94 Abs. 3 KVV, Art. 97 Abs. 3 KVV, Art. 100 Abs. 4 KVV).",
       },
       {
         question: "Schreibt episto die Kündigung für mich?",
