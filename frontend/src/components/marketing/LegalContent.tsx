@@ -113,8 +113,9 @@ export function LegalDefinitionList({
  * One link style for every legal page, so an internal cross-reference, an
  * outside authority and a support address all look like the same promise.
  */
+// amber-800 (#92400e): 6.3:1 on the paper background; amber-700 was 4.48:1.
 const LEGAL_LINK_CLASS_NAME =
-  "font-medium text-amber-700 underline underline-offset-4 dark:text-amber-300";
+  "font-medium text-amber-800 underline underline-offset-4 dark:text-amber-300";
 
 export function LegalExternalLink({
   href,
