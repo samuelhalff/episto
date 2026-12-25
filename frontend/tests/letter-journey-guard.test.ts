@@ -385,10 +385,23 @@ describe("health insurance and lease guidance (review 25.12.2026)", () => {
     "fr-CH": /episto (rédige|l’envoie|envoie|transmet)|l’envoie|ePost/,
     "it-CH": /episto (redige|La invia|invia|trasmette)|La invia|ePost/,
   };
-  const HAND_SIGNED: Record<string, RegExp> = {
-    "de-CH": /von Hand/,
-    "fr-CH": /signature manuscrite|à la main/,
-    "it-CH": /firmata a mano|firma autografa/,
+  // Review 4: on paper a handwritten signature, or a qualified electronic
+  // signature with a qualified timestamp (OR 14 al. 2bis); episto's printed
+  // signature is neither.
+  const PRINTED_NOT_ENOUGH: Record<string, RegExp> = {
+    "de-CH": /gedruckte Unterschrift genügt nicht/,
+    "fr-CH": /signature imprimée ne suffit pas/,
+    "it-CH": /firma stampata non basta/,
+  };
+  const QUALIFIED_ESIG: Record<string, RegExp> = {
+    "de-CH": /qualifizierte elektronische Signatur mit qualifiziertem Zeitstempel/,
+    "fr-CH": /signature électronique qualifiée avec horodatage qualifié/,
+    "it-CH": /firma elettronica qualificata con marca temporale qualificata/,
+  };
+  const ON_PAPER: Record<string, RegExp> = {
+    "de-CH": /Auf Papier[^.]*von Hand/,
+    "fr-CH": /Sur papier[^.]*à la main/,
+    "it-CH": /Su carta[^.]*a mano/,
   };
   it.each([...LANDING_LOCALES])(
     "%s: lease metadata and HowTo do not offer episto dispatch as a valid termination",
@@ -402,11 +415,30 @@ describe("health insurance and lease guidance (review 25.12.2026)", () => {
       for (const [surface, text] of Object.entries(surfaces)) {
         expect(text, `${locale} ${surface}`).not.toMatch(must(DISPATCH_CLAIM[locale]));
       }
-      expect(lease.metaDescription).toMatch(must(HAND_SIGNED[locale]));
+      expect(lease.metaDescription).toMatch(must(PRINTED_NOT_ENOUGH[locale]));
+      expect(lease.quickAnswer).toMatch(must(PRINTED_NOT_ENOUGH[locale]));
+      expect(lease.quickAnswer).toMatch(must(QUALIFIED_ESIG[locale]));
       expect(howTo).toMatch(/[Aa]rt\. 266l\b/);
-      expect(JSON.stringify(lease.steps.at(-1))).toMatch(/266o (OR|CO)/);
+      const lastStep = JSON.stringify(lease.steps.at(-1));
+      expect(lastStep).toMatch(/266o (OR|CO)/);
+      expect(lastStep).toMatch(must(ON_PAPER[locale]));
+      expect(lastStep).toMatch(must(QUALIFIED_ESIG[locale]));
+      expect(lastStep).toMatch(/[Aa]rt\. 14,? (Abs\.|al\.|cpv\.) 2bis,? (OR|CO)/);
     },
   );
+
+  // A scripted edit once repeated a sentence in a quick answer.
+  it.each([...LANDING_LOCALES])("%s: no guide text repeats a sentence back to back", (locale) => {
+    for (const page of getLandingPages(locale)) {
+      for (const { text } of strings(page)) {
+        // Split before a capital so that "Art. 266l" stays in one sentence.
+        const sentences = text.split(/(?<=[.!?])\s+(?=[A-ZÄÖÜÀÉÈ])/u);
+        for (let i = 1; i < sentences.length; i++) {
+          expect(sentences[i], `${locale}/${page.slug}`).not.toBe(sentences[i - 1]);
+        }
+      }
+    }
+  });
 
   // Review 3: the year-end restriction for special models is the ordinary
   // rule; the November route and the KVG 7 reservations still apply.

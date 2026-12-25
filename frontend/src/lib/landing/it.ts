@@ -6,10 +6,10 @@ export const IT_LANDING_PAGES: LandingPage[] = [
     category: "Disdetta",
     metaTitle: "Disdire un appartamento – termini e forma",
     metaDescription:
-      "Disdire correttamente il contratto di locazione in Svizzera: termine, scadenza e forma. episto La aiuta a redigere; la disdetta va firmata a mano.",
+      "Disdire correttamente il contratto di locazione in Svizzera: termine, scadenza e forma. episto La aiuta a redigere; una firma stampata non basta.",
     h1: "Disdire un appartamento: terminare il contratto di locazione correttamente e nei termini",
     quickAnswer:
-      "Per disdire il Suo appartamento in Svizzera, invii al locatore una disdetta scritta che pervenga al più tardi l'ultimo giorno prima dell'inizio del termine. Salvo accordi diversi vale un termine di tre mesi per una scadenza d'uso locale (art. 266c CO). La disdetta deve recare la firma autografa (art. 266l e 14 CO). Con una raccomandata riceve un numero d'invio della Posta.",
+      "Per disdire il Suo appartamento in Svizzera, invii al locatore una disdetta scritta che pervenga al più tardi l'ultimo giorno prima dell'inizio del termine. Salvo accordi diversi vale un termine di tre mesi per una scadenza d'uso locale (art. 266c CO). La disdetta deve recare la firma autografa su carta o una firma elettronica qualificata con marca temporale qualificata (art. 266l e 14 CO); una firma stampata non basta. Con una raccomandata riceve un numero d'invio della Posta.",
     steps: [
       {
         title: "Verificare il termine e la scadenza",
@@ -24,8 +24,8 @@ export const IT_LANDING_PAGES: LandingPage[] = [
         text: "Formuli una lettera chiara con oggetto, data di disdetta e riferimento al contratto. episto La aiuta a redigerne il testo in pochi minuti.",
       },
       {
-        title: "Firmare a mano e inviare per tempo",
-        text: "Stampi la disdetta, la firmi a mano (tutti i conduttori) e la invii Lei stesso con sufficiente anticipo, preferibilmente come raccomandata. Una disdetta inviata tramite episto reca solo una firma stampata ed è nulla per la locazione di un'abitazione (art. 266l e 266o CO).",
+        title: "Firmare validamente e inviare per tempo",
+        text: "Su carta, tutti i conduttori firmano la disdetta a mano; la invii Lei stesso con sufficiente anticipo, preferibilmente come raccomandata. Alla firma autografa è equiparata una firma elettronica qualificata con marca temporale qualificata (art. 14 cpv. 2bis CO). La firma stampata che episto appone sulla lettera non è né l'una né l'altra: una disdetta inviata tramite episto è nulla per la locazione di un'abitazione (art. 266l e 266o CO).",
       },
     ],
     checklist: [

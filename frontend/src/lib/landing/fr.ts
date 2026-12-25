@@ -6,10 +6,10 @@ export const FR_LANDING_PAGES: LandingPage[] = [
     category: "Résiliation",
     metaTitle: "Résilier son appartement en Suisse – délai & forme",
     metaDescription:
-      "Résiliez votre bail en Suisse dans les règles : délai, terme et forme. episto vous aide à rédiger ; la résiliation doit porter votre signature manuscrite.",
+      "Résiliez votre bail en Suisse dans les règles : délai, terme et forme. episto vous aide à rédiger ; une signature imprimée ne suffit pas.",
     h1: "Résilier son appartement : mettre fin au bail correctement et dans les délais",
     quickAnswer:
-      "Pour résilier votre appartement en Suisse, adressez au bailleur une résiliation écrite qui lui parvient au plus tard le dernier jour avant le début du délai. Sauf accord contraire, le délai est de trois mois pour un terme fixé par l’usage local (art. 266c CO). La résiliation doit être signée à la main (art. 266l et 14 CO). Un recommandé vous donne un numéro de suivi de la Poste.",
+      "Pour résilier votre appartement en Suisse, adressez au bailleur une résiliation écrite qui lui parvient au plus tard le dernier jour avant le début du délai. Sauf accord contraire, le délai est de trois mois pour un terme fixé par l’usage local (art. 266c CO). La résiliation doit être signée à la main sur papier ou porter une signature électronique qualifiée avec horodatage qualifié (art. 266l et 14 CO) ; une signature imprimée ne suffit pas. Un recommandé vous donne un numéro de suivi de la Poste.",
     steps: [
       {
         title: "Vérifier le délai et le terme",
@@ -24,8 +24,8 @@ export const FR_LANDING_PAGES: LandingPage[] = [
         text: "Formulez un courrier clair avec l’objet, la date de résiliation et la référence au bail. episto vous aide à en rédiger le texte en quelques minutes.",
       },
       {
-        title: "Signer à la main et envoyer à temps",
-        text: "Imprimez la résiliation, signez-la à la main (tous les locataires) et envoyez-la vous-même suffisamment tôt, de préférence en recommandé. Une résiliation envoyée par episto ne porte qu’une signature imprimée et est nulle pour un bail d’habitation (art. 266l et 266o CO).",
+        title: "Signer valablement et envoyer à temps",
+        text: "Sur papier, tous les locataires signent la résiliation à la main ; envoyez-la vous-même suffisamment tôt, de préférence en recommandé. Une signature électronique qualifiée avec horodatage qualifié est assimilée à la signature manuscrite (art. 14, al. 2bis, CO). La signature imprimée qu’episto appose sur la lettre n’est ni l’une ni l’autre : une résiliation envoyée par episto est nulle pour un bail d’habitation (art. 266l et 266o CO).",
       },
     ],
     checklist: [

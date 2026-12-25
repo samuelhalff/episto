@@ -6,10 +6,10 @@ export const DE_LANDING_PAGES: LandingPage[] = [
     category: "Kündigung",
     metaTitle: "Wohnung kündigen in der Schweiz – Frist & Form",
     metaDescription:
-      "Mietvertrag in der Schweiz korrekt kündigen: Frist, Termin und Form. episto hilft beim Formulieren; unterschreiben müssen Sie die Kündigung von Hand.",
+      "Mietvertrag in der Schweiz korrekt kündigen: Frist, Termin und Form. episto hilft beim Formulieren; eine gedruckte Unterschrift genügt nicht.",
     h1: "Wohnung kündigen: Mietvertrag korrekt und fristgerecht beenden",
     quickAnswer:
-      "Um Ihre Wohnung in der Schweiz zu kündigen, senden Sie dem Vermieter eine schriftliche Kündigung, die spätestens am letzten Tag vor Fristbeginn eintrifft. Ohne abweichende Vereinbarung gilt eine Frist von drei Monaten auf einen ortsüblichen Termin (Art. 266c OR). Die Kündigung muss eigenhändig unterschrieben sein (Art. 266l und 14 OR). Die Kündigung muss eigenhändig unterschrieben sein (Art. 266l und 14 OR). Mit einem Einschreiben erhalten Sie eine Sendungsnummer der Post.",
+      "Um Ihre Wohnung in der Schweiz zu kündigen, senden Sie dem Vermieter eine schriftliche Kündigung, die spätestens am letzten Tag vor Fristbeginn eintrifft. Ohne abweichende Vereinbarung gilt eine Frist von drei Monaten auf einen ortsüblichen Termin (Art. 266c OR). Die Kündigung muss auf Papier eigenhändig unterschrieben sein oder eine qualifizierte elektronische Signatur mit qualifiziertem Zeitstempel tragen (Art. 266l und 14 OR); eine gedruckte Unterschrift genügt nicht. Mit einem Einschreiben erhalten Sie eine Sendungsnummer der Post.",
     steps: [
       {
         title: "Frist und Termin prüfen",
@@ -24,8 +24,8 @@ export const DE_LANDING_PAGES: LandingPage[] = [
         text: "Formulieren Sie ein klares Schreiben mit Betreff, Kündigungsdatum und Bezug auf den Mietvertrag. episto hilft Ihnen, den Text in wenigen Minuten zu formulieren.",
       },
       {
-        title: "Von Hand unterschreiben und rechtzeitig versenden",
-        text: "Drucken Sie die Kündigung aus, unterschreiben Sie sie eigenhändig (alle Mieterinnen und Mieter) und senden Sie sie früh genug selbst ab, am besten als Einschreiben. Eine über episto versandte Kündigung trägt nur eine gedruckte Unterschrift und ist bei der Wohnungsmiete nichtig (Art. 266l und 266o OR).",
+        title: "Gültig unterschreiben und rechtzeitig versenden",
+        text: "Auf Papier unterschreiben alle Mieterinnen und Mieter die Kündigung von Hand; senden Sie sie früh genug selbst ab, am besten als Einschreiben. Gleichgestellt ist eine qualifizierte elektronische Signatur mit qualifiziertem Zeitstempel (Art. 14 Abs. 2bis OR). Die gedruckte Unterschrift, die episto auf den Brief setzt, ist keines von beiden: Eine über episto versandte Kündigung ist bei der Wohnungsmiete nichtig (Art. 266l und 266o OR).",
       },
     ],
     checklist: [
