@@ -102,7 +102,7 @@ export const EN_TEMPLATE_INTAKE: Record<string, TemplateIntake> = {
   },
   "rechtsvorschlag-erheben": {
     title: "Object to a Swiss payment order",
-    prepare: ["The payment order", "When it was served", "The amount you dispute"],
+    prepare: ["The payment order", "When it was served", "The exact amount you dispute"],
   },
   "mietmangel-melden": {
     title: "Report a defect in a rented home",

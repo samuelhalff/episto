@@ -1047,7 +1047,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
       },
       {
         title: "Form wählen",
-        text: "Der Rechtsvorschlag kann mündlich oder schriftlich beim Betreibungsamt erklärt werden. Schriftlich mit Nachweis ist am sichersten; einen teilweisen Rechtsvorschlag müssen Sie beziffern.",
+        text: "Der Rechtsvorschlag kann mündlich oder schriftlich beim Betreibungsamt erklärt werden. Schriftlich mit Nachweis ist am sichersten. Bei einem teilweisen Rechtsvorschlag müssen Sie den bestrittenen Betrag genau angeben.",
       },
       {
         title: "Rechtsvorschlag verfassen",
@@ -1062,7 +1062,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
       "Vollständige Adresse und Angaben der betriebenen Person",
       "Zuständiges Betreibungsamt und Betreibungsnummer",
       "Zustelldatum des Zahlungsbefehls",
-      "Erklärung, dass Rechtsvorschlag erhoben wird (ganz oder teilweise)",
+      "Rechtsvorschlag erklären und bei Teilbestreitung den bestrittenen Betrag genau angeben",
       "Datum und Unterschrift",
     ],
     notes: [
@@ -1089,7 +1089,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
       {
         question: "Muss ich den Rechtsvorschlag begründen?",
         answer:
-          "Nein. Der Rechtsvorschlag muss nicht begründet werden. Sie können ihn ganz oder – unter Angabe des anerkannten Betrags – teilweise erheben.",
+          "Nein. Der Rechtsvorschlag muss nicht begründet werden. Wenn Sie nur einen Teil der Forderung bestreiten, müssen Sie den bestrittenen Betrag genau angeben (Art. 74 Abs. 2 SchKG).",
       },
       {
         question: "Was passiert nach dem Rechtsvorschlag?",

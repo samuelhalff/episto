@@ -247,6 +247,18 @@ describe("the empty-composer guidance slot", () => {
     expect(screen.getByText("Der Mietvertrag")).toBeTruthy();
   });
 
+  it("localizes subscription guidance when the draft switches to English", () => {
+    const props = { slug: "abo-kuendigen", guidance: idleGuidance } as const;
+    const { rerender } = render(<IntakeGuidanceSlot {...props} />);
+    expect(screen.getByRole("heading", { name: "Abo kündigen" })).toBeTruthy();
+
+    localeForTest = "en-CH";
+    rerender(<IntakeGuidanceSlot {...props} />);
+    expect(screen.getByRole("heading", { name: "Cancel a subscription" })).toBeTruthy();
+    expect(screen.getByText("A recent invoice")).toBeTruthy();
+    expect(screen.getByRole("button", { name: "templateTurnOff" })).toBeTruthy();
+  });
+
   it("never reports guidance as off while the template is still present", () => {
     render(
       <IntakeGuidanceSlot

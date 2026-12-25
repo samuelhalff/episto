@@ -1056,7 +1056,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
       },
       {
         title: "Choisir la forme",
-        text: "L’opposition peut être déclarée oralement ou par écrit à l’office des poursuites. L’écrit avec preuve est le plus sûr; une opposition partielle doit être chiffrée.",
+        text: "L’opposition peut être déclarée oralement ou par écrit à l’office des poursuites. L’écrit avec preuve est le plus sûr. En cas d’opposition partielle, vous devez indiquer précisément le montant contesté.",
       },
       {
         title: "Rédiger l’opposition",
@@ -1071,7 +1071,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
       "Adresse complète et coordonnées de la personne poursuivie",
       "Office des poursuites compétent et numéro de poursuite",
       "Date de notification du commandement de payer",
-      "Déclaration que vous formez opposition (totale ou partielle)",
+      "Déclaration d’opposition et, si elle est partielle, montant exact contesté",
       "Date et signature",
     ],
     notes: [
@@ -1098,7 +1098,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
       {
         question: "Dois-je motiver l’opposition ?",
         answer:
-          "Non. L’opposition n’a pas à être motivée. Vous pouvez la former en totalité ou – en indiquant le montant reconnu – partiellement.",
+          "Non. L’opposition n’a pas à être motivée. Si vous ne contestez qu’une partie de la créance, vous devez indiquer précisément le montant contesté (art. 74, al. 2, LP).",
       },
       {
         question: "Que se passe-t-il après l’opposition ?",

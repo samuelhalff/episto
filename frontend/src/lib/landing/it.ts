@@ -1047,7 +1047,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
       },
       {
         title: "Scegliere la forma",
-        text: "L’opposizione può essere dichiarata oralmente o per iscritto all’ufficio d’esecuzione. La forma scritta con prova è la più sicura; un’opposizione parziale va quantificata.",
+        text: "L’opposizione può essere dichiarata oralmente o per iscritto all’ufficio d’esecuzione. La forma scritta con prova è la più sicura. In caso di opposizione parziale, deve indicare con esattezza l’importo contestato.",
       },
       {
         title: "Redigere l’opposizione",
@@ -1062,7 +1062,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
       "Indirizzo completo e dati della persona escussa",
       "Ufficio d’esecuzione competente e numero d’esecuzione",
       "Data di notificazione del precetto esecutivo",
-      "Dichiarazione di interporre opposizione (totale o parziale)",
+      "Dichiarazione di opposizione e, se parziale, importo esatto contestato",
       "Data e firma",
     ],
     notes: [
@@ -1089,7 +1089,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
       {
         question: "Devo motivare l’opposizione?",
         answer:
-          "No. L’opposizione non deve essere motivata. Può interporla totalmente o – indicando l’importo riconosciuto – parzialmente.",
+          "No. L’opposizione non deve essere motivata. Se contesta solo una parte del credito, deve indicare con esattezza l’importo contestato (art. 74 cpv. 2 LEF).",
       },
       {
         question: "Cosa succede dopo l’opposizione?",

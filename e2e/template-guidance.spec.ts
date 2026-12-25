@@ -21,8 +21,8 @@ import {
  * usable against production, where the model is billed and the post is real.
  */
 
-const SLUG = "wohnung-kuendigen";
-const TEMPLATE_TITLE = "Wohnung kündigen";
+const SLUG = "abo-kuendigen";
+const TEMPLATE_TITLE = "Abo kündigen";
 const TURN_OFF = "Vorlagenhilfe ausschalten";
 const PREPARE_TITLE = "Das haben Sie idealerweise zur Hand";
 const STARTER_CLEARED =
@@ -73,7 +73,7 @@ async function openDraft(page: Page, query = ""): Promise<string> {
 const openWorkspaceFromTemplate = (page: Page) => openDraft(page, `?template=${SLUG}`);
 
 test.describe("template guidance in the workspace", () => {
-  let session: SessionContext;
+  let session: SessionContext | undefined;
 
   test.beforeEach(async ({ page }) => {
     session = await createSession("de-CH");
@@ -81,7 +81,8 @@ test.describe("template guidance in the workspace", () => {
   });
 
   test.afterEach(async () => {
-    await disposeSession(session);
+    if (session) await disposeSession(session);
+    session = undefined;
   });
 
   // US-1 / US-2 / US-3: the template is visible, says what to have ready, and
@@ -93,7 +94,9 @@ test.describe("template guidance in the workspace", () => {
 
     await expect(page.getByText(TEMPLATE_TITLE, { exact: true })).toBeVisible();
     await expect(page.getByText(PREPARE_TITLE)).toBeVisible();
-    await expect(page.getByText("Der Mietvertrag")).toBeVisible();
+    await expect(
+      page.getByText("Der Abonnementsvertrag oder die Bestellbestätigung"),
+    ).toBeVisible();
 
     // US-3: nothing about the panel may disable the composer.
     await expect(composer(page)).toBeEnabled();
@@ -105,7 +108,7 @@ test.describe("template guidance in the workspace", () => {
   // and says so.
   test("turns guidance off and clears the untouched starter", async ({ page }) => {
     await openWorkspaceFromTemplate(page);
-    await expect(composer(page)).not.toBeEmpty();
+    await expect(composer(page)).toHaveValue("Ich möchte ein Abo kündigen.");
 
     await page.getByRole("button", { name: TURN_OFF }).first().click();
 
@@ -119,12 +122,12 @@ test.describe("template guidance in the workspace", () => {
     await openWorkspaceFromTemplate(page);
     await composer(page).click();
     await composer(page).press("End");
-    await composer(page).type(" Der Vermieter heisst Muster AG.");
+    await composer(page).type(" Der Anbieter heisst Muster AG.");
 
     await page.getByRole("button", { name: TURN_OFF }).first().click();
 
     await expect(page.getByText(TEXT_KEPT)).toBeVisible();
-    await expect(composer(page)).toContainText("Muster AG");
+    await expect(composer(page)).toHaveValue(/Muster AG/);
   });
 
   // US-5b: the write is what matters, not the optimistic UI. A reload is the
@@ -165,39 +168,21 @@ test.describe("template guidance in the workspace", () => {
     expect(box.x).toBeGreaterThanOrEqual(0);
     expect(box.x + box.width).toBeLessThanOrEqual(390);
   });
-});
 
-/**
- * US-8: a draft can carry a template slug into a locale that has no authored
- * copy for it. This is reached by *switching* locale, not by entering in en-CH:
- * `/en-CH/draft/new?template=` builds no `templateContext` at all, because that
- * is derived from the landing page and en-CH has none — so nothing is applied
- * and there is correctly nothing to show.
- *
- * The switch is the case that matters. Guidance is already in metadata and still
- * reaches the model, so the chip must keep naming it and offering the off
- * switch, even with no title to show.
- */
-test.describe("template guidance carried into a locale with no copy", () => {
-  test("still names and can stop the template after a switch to en-CH", async ({
+  // US-8: the same draft should show guidance in the new locale.
+  test("shows English subscription guidance after a switch to en-CH", async ({
     page,
   }) => {
-    const session = await createSession("de-CH");
-    await attachSessionCookie(page, session);
-
     const draftId = await openWorkspaceFromTemplate(page);
     await expect(page.getByText(TEMPLATE_TITLE, { exact: true })).toBeVisible();
 
     await page.goto(`/en-CH/draft/${draftId}`);
     await expect(composer(page)).toBeVisible();
 
-    // No authored title in this locale, so the chip falls back to saying only
-    // that a template is active — which is true everywhere.
-    await expect(page.getByText("Template active")).toBeVisible();
+    await expect(page.getByText("Cancel a subscription", { exact: true })).toBeVisible();
+    await expect(page.getByText("A recent invoice", { exact: true })).toBeVisible();
     await expect(
       page.getByRole("button", { name: "Turn off template guidance" }).first(),
     ).toBeVisible();
-
-    await disposeSession(session);
   });
 });

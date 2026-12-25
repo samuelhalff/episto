@@ -652,6 +652,29 @@ describe("tracking and timing wording matches what the backend does", () => {
   });
 });
 
+// Art. 74 para. 2 DEBA requires the exact disputed portion of the claim.
+describe("partial objections to payment orders", () => {
+  const disputedAmount = {
+    "de-CH": /bestrittenen Betrag genau/,
+    "fr-CH": /précisément le montant contesté|montant exact contesté/,
+    "it-CH": /con esattezza l’importo contestato|importo esatto contestato/,
+    "en-CH": /exact disputed amount/,
+  };
+
+  it.each(LANDING_LOCALES)("%s specifies the exact disputed amount", (locale) => {
+    const guide = must(
+      getLandingPages(locale).find((p) => p.slug === "rechtsvorschlag-erheben"),
+    );
+    expect(guide.steps.map((step) => step.text).join(" ")).toMatch(
+      disputedAmount[locale],
+    );
+    expect(guide.checklist.join(" ")).toMatch(disputedAmount[locale]);
+    expect(guide.faqs.map((faq) => faq.answer).join(" ")).not.toMatch(
+      /anerkannten Betrag|montant reconnu|importo riconosciuto|acknowledged amount/i,
+    );
+  });
+});
+
 // Conservative default (owner asleep, 25.12.2026): the residential lease guide
 // leads to how to sign validly, not into the episto send flow, and the
 // composer offers no "end a lease" shortcut.

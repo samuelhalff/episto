@@ -164,7 +164,7 @@ export const templateGuidance: Record<string, TemplateGuidanceEntry> = {
     checklist: [
       "Enforcement number and office",
       "Service date",
-      "Clear objection and disputed amount if partial",
+      "Clear objection with the exact disputed amount for a partial objection",
       "Name, date and signature for a written objection",
     ],
     considerations: [

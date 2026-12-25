@@ -115,7 +115,7 @@ export const MORE_GUIDES: LandingPage[] = [
       "Dispute a payment order within 10 days of service. Identify the enforcement office and case number, and decide whether you dispute all or part of the claim.",
     h1: "Object to a debt enforcement payment order",
     quickAnswer:
-      "If you dispute a payment order, you can object at service or within 10 days of service through the debt enforcement office. Specify whether you dispute the whole claim or a particular amount. Filing with the office is different from writing to the creditor.",
+      "If you dispute a payment order, you can object at service or within 10 days of service through the debt enforcement office. If you dispute only part of the claim, state the exact amount you dispute. Filing with the office is different from writing to the creditor.",
     steps: [
       {
         title: "Check the order",
@@ -123,7 +123,7 @@ export const MORE_GUIDES: LandingPage[] = [
       },
       {
         title: "State the scope",
-        text: "Make a clear objection. For a partial objection, specify the disputed amount.",
+        text: "Make a clear objection. For a partial objection, you must state the exact disputed amount (Art. 74 para. 2 DEBA).",
       },
       {
         title: "File in time",
@@ -133,7 +133,7 @@ export const MORE_GUIDES: LandingPage[] = [
     checklist: [
       "Enforcement number and office",
       "Service date",
-      "Clear objection and disputed amount if partial",
+      "Clear objection with the exact disputed amount for a partial objection",
       "Name, date and signature for a written objection",
     ],
     notes: [
