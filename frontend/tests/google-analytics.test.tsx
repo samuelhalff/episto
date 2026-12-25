@@ -27,6 +27,23 @@ describe("Google Analytics: on by default, off after « Ablehnen »", () => {
     delete window[disabled];
   });
 
+  // First test: the guard wraps sendBeacon/fetch once per module, so the spies
+  // must be in place before any other test disables GA.
+  it("drops a Google batch flushed after « Ablehnen » (beacon and fetch)", async () => {
+    const beacon = vi.fn(() => true);
+    const fetchSpy = vi.fn(() => Promise.resolve(new Response(null)));
+    Object.defineProperty(navigator, "sendBeacon", { value: beacon, configurable: true, writable: true });
+    window.fetch = fetchSpy as unknown as typeof fetch;
+    render(<GoogleAnalytics />);
+    setAnalyticsConsent("denied");
+    expect(navigator.sendBeacon("https://region1.google-analytics.com/g/collect?v=2", "en=web_vitals")).toBe(true);
+    await window.fetch("https://www.google-analytics.com/g/collect?v=2");
+    await window.fetch("/api/drafts");
+    expect(beacon).not.toHaveBeenCalled();
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
+    expect(fetchSpy).toHaveBeenCalledWith("/api/drafts", undefined);
+  });
+
   it("never loads on the refusal press, after the timeout or on a later visit", () => {
     const page = render(
       <>

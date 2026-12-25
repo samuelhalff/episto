@@ -20,7 +20,32 @@ declare global {
 const discard = () => 0;
 let previousPush: unknown[]["push"] | undefined;
 
+const GOOGLE_HIT = /google-analytics\.com|googletagmanager\.com|analytics\.google\.com|\/g\/collect/;
+let hitGuard = false;
+
+// gtag.js batches events and flushes them about a second later; ga-disable
+// does not drop a batch already formed, so a hit captured before « Ablehnen »
+// could leave after it (seen on houle.ai, 25.12.2026). While GA is disabled,
+// Google hits sent with sendBeacon or fetch are dropped.
+function installHitGuard() {
+  if (hitGuard) return;
+  hitGuard = true;
+  const blocked = (input: unknown) => {
+    const url =
+      typeof input === "string" ? input : input instanceof URL ? input.href : ((input as Request | undefined)?.url ?? "");
+    return window[DISABLE_KEY] === true && GOOGLE_HIT.test(url);
+  };
+  if (typeof navigator.sendBeacon === "function") {
+    const beacon = navigator.sendBeacon.bind(navigator);
+    navigator.sendBeacon = (url, data) => (blocked(url) ? true : beacon(url, data));
+  }
+  const original = window.fetch.bind(window);
+  window.fetch = ((input: RequestInfo | URL, init?: RequestInit) =>
+    blocked(input) ? Promise.resolve(new Response(null, { status: 204 })) : original(input, init)) as typeof fetch;
+}
+
 function disableAnalytics() {
+  installHitGuard();
   window[DISABLE_KEY] = true;
   if (window.gtag) window.gtag = discard;
   const layer = window.dataLayer;
