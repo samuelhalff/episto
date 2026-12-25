@@ -30,6 +30,8 @@ export const MARKETING_ENTRIES = [
   "app/[locale]/signature-requirements/page.tsx",
 ];
 
+const DYNAMIC_IMPORT = /\bimport\(\s*["']([^"']+)["']\s*\)/g;
+
 const STATIC_IMPORT = /(?:^|[\s;])(?:import|export)\s+(type\s+)?(?:[^'";]*?\s+from\s+)?["']([^"']+)["']/g;
 
 function resolveLocal(from: string, specifier: string): string | null {
@@ -50,12 +52,19 @@ export interface ClientGraph {
   /** Every module rendered by the routes, server or client. */
   allModules: Set<string>;
   packages: Map<string, string>;
+  /**
+   * Dynamic `import()` targets of client modules (local modules as paths
+   * relative to src, packages as specifiers), with the importing module. Each
+   * becomes a chunk the browser downloads when the call runs after hydration.
+   */
+  dynamicImports: Map<string, string>;
 }
 
 export function collectClientGraph(entries: string[]): ClientGraph {
   const modules = new Set<string>();
   const allModules = new Set<string>();
   const packages = new Map<string, string>();
+  const dynamicImports = new Map<string, string>();
   const visited = new Set<string>();
 
   const walk = (file: string, inClient: boolean) => {
@@ -66,6 +75,14 @@ export function collectClientGraph(entries: string[]): ClientGraph {
     const isClient = inClient || /^\s*["']use client["']/.test(source);
     allModules.add(path.relative(srcRoot, file));
     if (isClient) modules.add(path.relative(srcRoot, file));
+    if (isClient) {
+      for (const match of source.matchAll(DYNAMIC_IMPORT)) {
+        const specifier = match[1] ?? "";
+        const local = resolveLocal(file, specifier);
+        const target = local ? path.relative(srcRoot, local) : specifier;
+        if (!dynamicImports.has(target)) dynamicImports.set(target, path.relative(srcRoot, file));
+      }
+    }
     for (const match of source.matchAll(STATIC_IMPORT)) {
       if (match[1]) continue; // type-only imports are erased
       const specifier = match[2] ?? "";
@@ -78,5 +95,5 @@ export function collectClientGraph(entries: string[]): ClientGraph {
   };
 
   for (const entry of entries) walk(path.join(srcRoot, entry), false);
-  return { modules, allModules, packages };
+  return { modules, allModules, packages, dynamicImports };
 }

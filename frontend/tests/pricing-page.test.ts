@@ -62,10 +62,6 @@ vi.mock("next-intl", () => {
   };
 });
 
-// Marketing pages read pricing through the React-Query-free hook.
-vi.mock("../src/hooks/use-public-pricing", () => ({
-  usePublicPricing: () => pricingState.value,
-}));
 
 vi.mock("../src/i18n/navigation", async () => {
   const React = await import("react");
@@ -375,7 +371,9 @@ function renderPricingSections() {
       React.Fragment,
       null,
       React.createElement(PricingHeroPanel),
-      React.createElement(PricingBreakdownSection),
+      React.createElement(PricingBreakdownSection, {
+        pricing: (pricingState.value.data ?? null) as never,
+      }),
     ),
   );
 }

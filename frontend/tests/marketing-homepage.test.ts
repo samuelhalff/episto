@@ -461,11 +461,9 @@ describe("marketing homepage shared visual primitives", () => {
     expect(howItWorksIndex).toBeGreaterThan(trustStripIndex);
     expect(confidenceIndex).toBeGreaterThan(howItWorksIndex);
     expect(useCasesIndex).toBeGreaterThan(confidenceIndex);
-    expect(homepageSource).toContain("const initialStandardPrice = priceBand");
-    expect(homepageSource).toContain(
-      "<HomepageHero initialPrice={initialStandardPrice} />",
-    );
-    expect(homepageSource).toContain("initialPrice={initialStandardPrice}");
+    expect(homepageSource).toContain("const snapshot = await getTrustedPublicPricing();");
+    expect(homepageSource).toContain("<HomepageHero pricing={snapshot} />");
+    expect(homepageSource).toContain("pricing={snapshot}");
     expect(homepageSource).not.toContain("const steps = [");
     expect(homepageSource).not.toContain("const useCases = [");
     expect(homepageSource).not.toContain("const trustItems = [");

@@ -299,7 +299,7 @@ describe.each(Object.entries(TRUSTED))("%s snapshot", (_name, pricing) => {
       const markup = renderToStaticMarkup(
         <QueryClientProvider client={new QueryClient()}>
           <NextIntlClientProvider locale={locale} messages={messages} timeZone="Europe/Zurich">
-            <PricingBreakdownSection initialPricing={pricing} />
+            <PricingBreakdownSection pricing={pricing} />
           </NextIntlClientProvider>
         </QueryClientProvider>,
       );

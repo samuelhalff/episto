@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
+import type { PublicPricingResponse } from "@episto/shared";
 import type { Locale } from "../../i18n/routing";
 import { getDraftingHref } from "../../lib/drafting-url";
 import { HeroPrice } from "./HeroPrice";
@@ -7,7 +8,7 @@ import { LetterSpecimen } from "./LetterSpecimen";
 import { MarketingActionLink } from "./primitives";
 import { MarketingBody, MarketingHeading } from "./typography";
 
-export function HomepageHero({ initialPrice }: { initialPrice?: string | undefined }) {
+export function HomepageHero({ pricing }: { pricing: PublicPricingResponse | null }) {
   const t = useTranslations("marketing");
   const locale = useLocale() as Locale;
 
@@ -45,7 +46,7 @@ export function HomepageHero({ initialPrice }: { initialPrice?: string | undefin
               {t("homepage.hero.secondaryCta")}
             </MarketingActionLink>
           </div>
-          <HeroPrice initialPrice={initialPrice} />
+          <HeroPrice pricing={pricing} />
         </div>
 
         <div className="relative">

@@ -47,6 +47,22 @@ const FORBIDDEN_PACKAGES = [
   "@episto/shared/schemas",
 ];
 
+/**
+ * Every chunk a marketing page may load after hydration, with what triggers
+ * it. None of them runs for a first-time visitor who does nothing: anything
+ * loaded unconditionally on mount belongs in the first-load budget (and in the
+ * server HTML), not behind an `import()`.
+ */
+const ON_DEMAND_IMPORTS: Record<string, string> = {
+  "components/product/ResumeDraftPromptIsland.tsx":
+    "returning visitors only (ResumeDraftPromptGate checks the local hint first)",
+  "components/feedback/FeedbackDialog.tsx": "opened by a click on the feedback button",
+  "components/marketing/NotFoundTemplateSuggestions.tsx": "root 404 page only",
+  // instrumentation-client.ts: error reporting after first paint, and only when
+  // NEXT_PUBLIC_SENTRY_DSN is set at build time (no deploy config sets it).
+  "@sentry/nextjs": "error reporting, only with a frontend Sentry DSN",
+};
+
 const graph = collectClientGraph(MARKETING_ENTRIES);
 
 describe("marketing client bundle (static import graph)", () => {
@@ -65,6 +81,24 @@ describe("marketing client bundle (static import graph)", () => {
       (pkg) => `${pkg} <- ${graph.packages.get(pkg)}`,
     );
     expect(leaked).toEqual([]);
+  });
+
+  it("loads nothing after hydration except declared on-demand chunks", () => {
+    const undeclared = [...graph.dynamicImports]
+      .filter(([target]) => !(target in ON_DEMAND_IMPORTS))
+      .map(([target, from]) => `${target} <- ${from}`);
+    expect(undeclared).toEqual([]);
+  });
+
+  it("never fetches or validates pricing in the browser (the server passes it checked)", () => {
+    const leaked = [...graph.dynamicImports.keys()].filter(
+      (target) => FORBIDDEN_PACKAGES.includes(target) || target.startsWith("hooks/"),
+    );
+    expect(leaked).toEqual([]);
+    for (const module of graph.modules) {
+      const source = readFileSync(path.join(srcRoot, module), "utf8");
+      expect(source, module).not.toMatch(/["'`]\/v1\/pricing["'`]/);
+    }
   });
 
   it("only reads message namespaces the locale layout sends to the browser", () => {

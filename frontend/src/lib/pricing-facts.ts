@@ -66,6 +66,11 @@ function deriveDelivery(
   // The headline tier and the one-page matrix example must be the same amount,
   // otherwise two sources disagree and nothing is advertised.
   if (first.totalCents !== headlineCents) return null;
+  // The pricing page prints the backend's display strings: they must state the
+  // same amounts as the cents they belong to.
+  if (examples.some((example) => example.displayPrice !== formatChf(example.totalCents))) {
+    return null;
+  }
 
   const increments: number[] = [];
   for (const [index, current] of examples.entries()) {
@@ -100,6 +105,9 @@ export function derivePricingFacts(
 ): PricingFacts | null {
   if (!pricing) return null;
   if (pricing.sync.freshness !== "fresh") return null;
+  for (const kind of DELIVERY_KINDS) {
+    if (pricing[kind].displayPrice !== formatChf(pricing[kind].totalCents)) return null;
+  }
 
   const examples = pricing.providerBreakdown.pageCountExamples;
   const standard = deriveDelivery("standard", pricing.standard.totalCents, examples.standard);
@@ -117,6 +125,18 @@ export function derivePricingFacts(
     standard,
     registered,
   };
+}
+
+/**
+ * The snapshot itself when it passes every check of `derivePricingFacts`,
+ * otherwise null. Every surface that shows the raw snapshot (pricing page,
+ * home hero) goes through this, so an untrusted snapshot states no amount
+ * anywhere, exactly like the derived facts.
+ */
+export function trustedPricing(
+  pricing: PublicPricingResponse | null | undefined,
+): PublicPricingResponse | null {
+  return pricing && derivePricingFacts(pricing) ? pricing : null;
 }
 
 /** "CHF 4.55" — the same format the backend's displayPrice uses. */

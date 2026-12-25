@@ -1,7 +1,12 @@
 import "server-only";
 import { cache } from "react";
 import { PublicPricingResponseSchema, type PublicPricingResponse } from "@episto/shared";
-import { centsToDecimal, derivePricingFacts, type PricingFacts } from "./pricing-facts";
+import {
+  centsToDecimal,
+  derivePricingFacts,
+  trustedPricing,
+  type PricingFacts,
+} from "./pricing-facts";
 
 export interface ServicePriceBand {
   /** Real total a customer pays for a one-page standard letter (postage + service). */
@@ -34,6 +39,14 @@ export const getPublicPricing = cache(async (): Promise<PublicPricingResponse | 
     return null;
   }
 });
+
+/**
+ * The snapshot for surfaces that render it directly (pricing page, home), or
+ * null when it fails the trust checks of derivePricingFacts.
+ */
+export async function getTrustedPublicPricing(): Promise<PublicPricingResponse | null> {
+  return trustedPricing(await getPublicPricing());
+}
 
 /** Validated tariff facts for every marketing surface (see pricing-facts.ts). */
 export async function getPricingFacts(): Promise<PricingFacts | null> {

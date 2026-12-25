@@ -6,7 +6,7 @@ import { LetterJourney } from "@/components/marketing/LetterJourney";
 import { MarketingLayout } from "@/components/marketing/MarketingLayout";
 import { PricingBreakdownSection } from "@/components/marketing/PricingPageClient";
 import { buildMarketingMetadata, buildServiceJsonLd } from "@/lib/marketing-seo";
-import { getPublicPricing } from "@/lib/server-pricing";
+import { getTrustedPublicPricing } from "@/lib/server-pricing";
 import { derivePricingFacts } from "@/lib/pricing-facts";
 
 export async function generateMetadata({
@@ -36,7 +36,7 @@ export default async function PricingPage({
   const seo = await getTranslations({ locale, namespace: "seo" });
   // One snapshot: rendered into the initial HTML (no loading placeholders, no
   // layout shift) and the source of the structured offers.
-  const pricing = await getPublicPricing();
+  const pricing = await getTrustedPublicPricing();
 
   return (
     <>
@@ -57,7 +57,7 @@ export default async function PricingPage({
           primaryAction={{ href: "/draft/new", label: t("cta") }}
           secondaryAction={{ href: "/help", label: tm("nav.help") }}
         />
-        <PricingBreakdownSection initialPricing={pricing} />
+        <PricingBreakdownSection pricing={pricing} />
         <LetterJourney muted />
       </MarketingLayout>
     </>
