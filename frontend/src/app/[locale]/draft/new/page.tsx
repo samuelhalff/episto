@@ -272,12 +272,15 @@ export default function NewDraftPage() {
           workspacePatch.templateContext = seedTemplateContext;
         }
         const hasWorkspacePatch = Object.keys(workspacePatch).length > 0;
-        if (hasWorkspacePatch || preferRegistered) {
+        // New drafts inherit the active session's locale, which can predate a language switch.
+        const needsLocaleUpdate = draft.locale !== sessionLocale;
+        if (hasWorkspacePatch || preferRegistered || needsLocaleUpdate) {
           const { draft: updatedDraft } = await apiFetch<{ draft: DraftLetter }>(
             `/v1/drafts/${draft.id}`,
             {
               method: "PATCH",
               body: JSON.stringify({
+                ...(needsLocaleUpdate ? { locale: sessionLocale } : {}),
                 ...(hasWorkspacePatch ? { workspacePatch } : {}),
                 ...(preferRegistered ? { deliveryType: "registered" } : {}),
               }),
