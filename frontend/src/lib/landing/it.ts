@@ -146,7 +146,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
     category: "Disdetta",
     metaTitle: "Disdire e cambiare cassa malati – lettera e termine",
     metaDescription:
-      "Disdire l'assicurazione di base entro il 30 novembre e cambiare cassa. episto redige e invia per posta la Sua disdetta – se desiderato come raccomandata.",
+      "Per cambiare cassa a fine anno, la disdetta deve arrivare alla cassa entro il 30 novembre. episto la redige e la invia anche per raccomandata.",
     h1: "Disdire e cambiare la cassa malati – entro i termini per fine anno",
     quickAnswer:
       "La cassa deve comunicarLe il nuovo premio approvato dall'UFSP almeno due mesi prima della sua entrata in vigore, quindi al più tardi a fine ottobre per il 1° gennaio. Dopo questa comunicazione può cambiare assicurazione di base con un preavviso di un mese: la Sua disdetta scritta deve pervenire alla cassa malati entro il 30 novembre e l'assicurazione termina al 31 dicembre (art. 7 cpv. 2 LAMal). Si iscriva contemporaneamente presso una nuova assicurazione di base, che è tenuta ad ammetterLa. Con una raccomandata inviata tramite episto riceve il numero d'invio della Posta, se ePost lo fornisce. La ricevuta della Posta vale come prova di recapito.",
@@ -581,7 +581,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
       "Oggetto chiaro con numero cliente, ordinazione o fattura",
       "Descrizione cronologica e obiettiva",
       "Soluzione concreta desiderata e termine di risposta",
-      "Prove pertinenti in copia o PDF",
+      "Per la spedizione con episto, riunire prove e foto in un unico PDF di massimo 5 MB",
     ],
     notes: [
       {
@@ -717,6 +717,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
       "Data, numero di riferimento e designazione della decisione",
       "Richiesta chiara: cosa dev'essere modificato?",
       "Motivazione comprensibile con prove",
+      "Per la spedizione con episto, riunire prove e foto in un unico PDF di massimo 5 MB",
       "Data, firma e prova di invio entro i termini",
     ],
     notes: [

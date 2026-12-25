@@ -1,13 +1,14 @@
 import { getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
 import { JsonLd } from "@/components/marketing/JsonLd";
+import { PriceFactsBlock } from "@/components/marketing/PriceFactsBlock";
 import { MarketingHero } from "@/components/marketing/MarketingHero";
 import { LetterJourney } from "@/components/marketing/LetterJourney";
 import { MarketingLayout } from "@/components/marketing/MarketingLayout";
 import { PricingBreakdownSection } from "@/components/marketing/PricingPageClient";
 import { buildMarketingMetadata, buildServiceJsonLd } from "@/lib/marketing-seo";
 import { getTrustedPublicPricing } from "@/lib/server-pricing";
-import { derivePricingFacts } from "@/lib/pricing-facts";
+import { DELIVERY_KINDS, derivePricingFacts } from "@/lib/pricing-facts";
 
 export async function generateMetadata({
   params,
@@ -32,11 +33,11 @@ export default async function PricingPage({
 }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "pricing" });
-  const tm = await getTranslations({ locale, namespace: "marketing" });
   const seo = await getTranslations({ locale, namespace: "seo" });
   // One snapshot: rendered into the initial HTML (no loading placeholders, no
   // layout shift) and the source of the structured offers.
   const pricing = await getTrustedPublicPricing();
+  const facts = derivePricingFacts(pricing);
 
   return (
     <>
@@ -46,16 +47,24 @@ export default async function PricingPage({
           title: seo("pricing.title"),
           description: seo("pricing.description"),
           pathname: "/pricing",
-          pricing: derivePricingFacts(pricing),
+          pricing: facts,
         })}
       />
       <MarketingLayout>
         <MarketingHero
           eyebrow={t("noHiddenFees")}
           title={t("title")}
-          subtitle={t("subtitle")}
+          subtitle={
+            facts ? (
+              <PriceFactsBlock locale={locale} facts={facts} kinds={DELIVERY_KINDS} />
+            ) : (
+              t("subtitle")
+            )
+          }
           primaryAction={{ href: "/draft/new", label: t("cta") }}
-          secondaryAction={{ href: "/help", label: tm("nav.help") }}
+          {...(facts
+            ? { secondaryAction: { href: "#calculator", label: t("simulatorTitle") } }
+            : {})}
         />
         <PricingBreakdownSection pricing={pricing} />
         <LetterJourney muted />

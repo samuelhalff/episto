@@ -34,6 +34,8 @@ import {
 } from "@/lib/landing-breadcrumbs";
 import {
   getLandingPage,
+  dispatchNotice,
+  guideAction,
   isLandingLocale,
   LANDING_LOCALES,
   LANDING_SLUGS,
@@ -46,7 +48,9 @@ import { isSelfSendSlug, isServiceGuideSlug } from "@/lib/landing-routes";
 import {
   formatCheckedOn,
   getGuideLegalSources,
+  getProcedureExample,
   GUIDE_REFERENCE_UI,
+  LEGAL_SOURCES_CHECKED_ON,
   mentionsSignature,
 } from "@/lib/landing/legal-sources";
 import { getDraftingHref } from "@/lib/drafting-url";
@@ -175,7 +179,10 @@ export default async function LandingPageRoute({
             <FinalCTABand
               title={ui.ctaBandTitle}
               body={ui.ctaBandBody}
-              primaryAction={{ href: draftHref, label: ui.ctaLabel }}
+              primaryAction={{
+                href: draftHref,
+                label: guideAction(locale, page.slug) ?? ui.ctaLabel,
+              }}
             />
           )}
         </MarketingSection>
@@ -206,11 +213,18 @@ function LandingHero({
   return (
     <MarketingSection spacing="tight">
       <nav aria-label={ui.breadcrumbLabel}>
-        <MarketingMeta as="ol" className="flex flex-wrap items-center gap-2 text-xs">
+        <MarketingMeta as="ol" className="flex flex-wrap items-center gap-2 text-sm">
           {breadcrumbs.map((crumb, index) => {
             const isCurrent = index === breadcrumbs.length - 1;
             return (
-              <li key={crumb.url} className="flex items-center gap-2">
+              <li
+                key={crumb.url}
+                className={
+                  isCurrent
+                    ? "hidden items-center gap-2 sm:flex"
+                    : "flex items-center gap-2"
+                }
+              >
                 {index > 0 ? <span aria-hidden="true">/</span> : null}
                 {isCurrent ? (
                   <span aria-current="page" className="text-[var(--app-fg)]">
@@ -237,8 +251,11 @@ function LandingHero({
           >
             {page.h1}
           </MarketingHeading>
+          <MarketingBody className="mt-4 max-w-prose text-base leading-7">
+            {page.quickAnswer}
+          </MarketingBody>
         </div>
-        <div className="hairline border-t pt-4 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+        <div className="hairline border-t pt-4">
           {selfSend ? (
             <Link href={SIGNATURE_HREF} className="btn-primary">
               {ui.selfSendCtaLabel}
@@ -250,6 +267,9 @@ function LandingHero({
                 facts={pricing}
                 kinds={getLandingPriceBlockKinds(page.slug)}
               />
+              <MarketingBody tone="strong" className="mt-3 text-sm font-medium leading-6">
+                {dispatchNotice[locale]}
+              </MarketingBody>
               {needsSignatureCheck ? (
                 <MarketingBody className="mt-4 border-l-2 border-amber-400 pl-3 text-sm leading-6">
                   {references.signatureWarning}{" "}
@@ -259,16 +279,10 @@ function LandingHero({
                 </MarketingBody>
               ) : null}
               <Link href={draftHref} className="btn-primary mt-4 w-full sm:w-auto">
-                {ui.ctaLabel}
+                {guideAction(locale, page.slug) ?? ui.ctaLabel}
               </Link>
             </>
           )}
-        </div>
-        <div className="max-w-prose lg:col-start-1">
-          <p className="section-label">{ui.quickAnswerLabel}</p>
-          <MarketingBody className="mt-2 text-base leading-7">
-            {page.quickAnswer}
-          </MarketingBody>
         </div>
       </div>
     </MarketingSection>
@@ -333,6 +347,7 @@ function LandingChecklistAndNotes({
 }) {
   const references = GUIDE_REFERENCE_UI[locale];
   const sources = getGuideLegalSources(page.slug, locale);
+  const example = getProcedureExample(page.slug, locale);
   return (
     <MarketingSection contentClassName="max-w-6xl" muted spacing="tight">
       <div className="grid gap-6 lg:grid-cols-2 lg:gap-16">
@@ -377,7 +392,7 @@ function LandingChecklistAndNotes({
               href={getDraftingHref(page.slug)}
               className="btn-primary mt-5 w-full sm:w-auto"
             >
-              {ui.ctaLabel}
+              {guideAction(locale, page.slug) ?? ui.ctaLabel}
             </Link>
           )}
         </div>
@@ -415,6 +430,14 @@ function LandingChecklistAndNotes({
               </div>
             ))}
           </div>
+          {example ? (
+            <p className="mt-4 text-sm leading-6">
+              <a href={example.href} className="underline underline-offset-4">
+                {example.label}
+              </a>{" "}
+              <time dateTime={LEGAL_SOURCES_CHECKED_ON}>({formatCheckedOn()})</time>
+            </p>
+          ) : null}
           {sources.length > 0 ? (
             <div className="hairline mt-8 border-t pt-6">
               <MarketingHeading

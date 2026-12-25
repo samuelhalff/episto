@@ -69,11 +69,11 @@ export default async function HomePage({
         <HomepageHero pricing={snapshot} />
         <TrustStrip />
         <HowItWorksSteps />
+        <PopularTemplates locale={locale} />
         <DispatchJourney />
         <ConfidenceBlock />
         <UseCaseGrid />
-        <PopularTemplates locale={locale} />
-        <MarketingSection>
+        <MarketingSection spacing="tight" trimTop>
           <FinalCTABand
             title={t("ctaTitle")}
             body={

@@ -158,8 +158,7 @@ export default function NewDraftPage() {
     const starter = getDraftStarter(slug, sessionLocale);
     // Only the slug is sent: the panel's copy and the assistant's guidance are
     // both looked up from it, so they cannot be made to describe two different
-    // templates. Still gated on the locale having authored copy — entering in a
-    // locale with no landing page seeds nothing, as before.
+    // templates. English has editable starters but no localized guide panel.
     const context: TemplateContext | null = getLandingPage(sessionLocale, slug)
       ? { slug }
       : null;
@@ -273,12 +272,15 @@ export default function NewDraftPage() {
           workspacePatch.templateContext = seedTemplateContext;
         }
         const hasWorkspacePatch = Object.keys(workspacePatch).length > 0;
-        if (hasWorkspacePatch || preferRegistered) {
+        // New drafts inherit the active session's locale, which can predate a language switch.
+        const needsLocaleUpdate = draft.locale !== sessionLocale;
+        if (hasWorkspacePatch || preferRegistered || needsLocaleUpdate) {
           const { draft: updatedDraft } = await apiFetch<{ draft: DraftLetter }>(
             `/v1/drafts/${draft.id}`,
             {
               method: "PATCH",
               body: JSON.stringify({
+                ...(needsLocaleUpdate ? { locale: sessionLocale } : {}),
                 ...(hasWorkspacePatch ? { workspacePatch } : {}),
                 ...(preferRegistered ? { deliveryType: "registered" } : {}),
               }),

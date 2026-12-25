@@ -29,6 +29,13 @@ export function TrustStrip() {
                 <Link href="/privacy#retention" className="underline underline-offset-4">
                   {t(key)}
                 </Link>
+              ) : key === "homepage.trustStrip.encryption" ? (
+                <Link
+                  href="/help#privacyRetention"
+                  className="underline underline-offset-4"
+                >
+                  {t(key)}
+                </Link>
               ) : (
                 t(key)
               )}

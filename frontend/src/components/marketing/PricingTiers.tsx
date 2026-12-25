@@ -1,5 +1,3 @@
-"use client";
-
 import { getPerPageIncrementDisplayPrice } from "./pricing-calculations";
 import { MarketingNotice, MarketingSection } from "./primitives";
 import { PriceAmount } from "./pricing-shared";
@@ -13,6 +11,7 @@ type TranslationFn = (key: string, values?: TranslationValues) => string;
 function TariffRow({
   title,
   caption,
+  evidence,
   note,
   loading,
   price,
@@ -20,6 +19,7 @@ function TariffRow({
 }: {
   title: string;
   caption: string;
+  evidence: string;
   note?: string | undefined;
   loading: boolean;
   price: string | undefined;
@@ -36,8 +36,10 @@ function TariffRow({
       >
         {title}
       </MarketingHeading>
-      <dd className="min-w-0 sm:col-start-1 sm:row-start-2 sm:mt-1.5">
-        <MarketingBody className="text-sm leading-6">{caption}</MarketingBody>
+      <dd className="min-w-0 sm:col-span-2 sm:col-start-1 sm:row-start-2 sm:mt-1.5">
+        <MarketingBody className="text-sm leading-6">
+          {caption} · {evidence}
+        </MarketingBody>
         {note ? (
           <MarketingBody tone="muted" className="mt-1 text-sm">
             {note}
@@ -78,13 +80,14 @@ function PricingTariff({
     <div>
       <MarketingHeading
         as="h2"
-        className="text-2xl font-semibold tracking-[-0.04em] sm:text-3xl md:text-4xl"
+        className="text-2xl font-semibold tracking-[-0.04em] sm:text-3xl"
       >
         {t("summaryCardTitle")}
       </MarketingHeading>
-      <dl className="mt-8 max-w-3xl">
+      <dl className="mt-5 max-w-3xl">
         <TariffRow
           title={t("standardOptionTitle")}
+          evidence={t("standardEvidence")}
           caption={t("priceCaption")}
           note={
             !loading && standardPerPage
@@ -97,6 +100,7 @@ function PricingTariff({
         />
         <TariffRow
           title={t("registeredOptionTitle")}
+          evidence={t("registeredEvidence")}
           caption={t("priceCaption")}
           note={
             !loading && registeredPerPage
@@ -133,7 +137,7 @@ export function PricingTiersSection({
 }) {
   return (
     <MarketingSection spacing="tight" trimTop trimBottom>
-      <div className="space-y-12">
+      <div className="grid items-start gap-8 lg:grid-cols-2 lg:gap-14">
         {showMissingPricingNotice ? (
           <MarketingNotice>
             <MarketingBody>{t("pricingUnavailableBody")}</MarketingBody>
@@ -162,7 +166,7 @@ export function PricingTiersSection({
             </div>
 
             {provider ? (
-              <PricingSimulator loading={loading} provider={provider} t={t} />
+              <PricingSimulator loading={loading} provider={provider} />
             ) : loading ? (
               // Only reached when the server had no snapshot and the client is
               // still fetching: hold the simulator's space so it cannot shift

@@ -48,7 +48,7 @@ export const templateGuidance: Record<string, TemplateGuidanceEntry> = {
       "Oggetto chiaro con numero cliente, ordinazione o fattura",
       "Descrizione cronologica e obiettiva",
       "Soluzione concreta desiderata e termine di risposta",
-      "Prove pertinenti in copia o PDF",
+      "Per la spedizione con episto, riunire prove e foto in un unico PDF di massimo 5 MB",
     ],
     considerations: [
       "Fatti invece di accuse: Una cronologia precisa, dati concreti e prove comprensibili hanno di solito più efficacia di accuse generiche o formulazioni emotive.",
@@ -74,6 +74,7 @@ export const templateGuidance: Record<string, TemplateGuidanceEntry> = {
       "Data, numero di riferimento e designazione della decisione",
       "Richiesta chiara: cosa dev'essere modificato?",
       "Motivazione comprensibile con prove",
+      "Per la spedizione con episto, riunire prove e foto in un unico PDF di massimo 5 MB",
       "Data, firma e prova di invio entro i termini",
     ],
     considerations: [

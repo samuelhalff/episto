@@ -8,10 +8,10 @@ export function HowItWorksSteps() {
   const t = useTranslations("marketing");
 
   return (
-    <MarketingSection contentClassName="max-w-6xl">
+    <MarketingSection contentClassName="max-w-6xl" spacing="tight">
       <div
         id="how-it-works"
-        className="grid scroll-mt-24 gap-10 lg:grid-cols-[minmax(0,18rem)_1fr] lg:gap-16"
+        className="grid scroll-mt-24 gap-6 lg:grid-cols-[minmax(0,18rem)_1fr] lg:gap-16"
       >
         <EditorialHeader
           eyebrow={t("homepage.howItWorks.eyebrow")}
@@ -24,7 +24,7 @@ export function HowItWorksSteps() {
           {stepKeys.map((key, index) => (
             <li
               key={key}
-              className="grid grid-cols-[auto_1fr] items-start gap-x-5 border-t-2 border-[var(--app-fg)] py-6 sm:gap-x-7"
+              className="grid grid-cols-[auto_1fr] items-start gap-x-5 border-t-2 border-[var(--app-fg)] py-4 sm:gap-x-7"
             >
               <span
                 aria-hidden="true"

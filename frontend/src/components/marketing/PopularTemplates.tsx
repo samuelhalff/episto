@@ -41,10 +41,10 @@ export function PopularTemplates({ locale }: { locale: Locale }) {
         </MarketingHeading>
       </div>
 
-      <ul className="mt-10 grid gap-x-12 sm:grid-cols-2">
+      <ul className="mt-5 grid gap-x-12 sm:grid-cols-2">
         {pages.map((page) => (
           <li key={page.slug} className="hairline border-t">
-            <Link href={`/vorlagen/${page.slug}`} className="group block py-6">
+            <Link href={`/vorlagen/${page.slug}`} className="group block py-4">
               <MarketingMeta as="span" className="block text-xs tracking-normal">
                 {page.category}
               </MarketingMeta>
@@ -62,7 +62,7 @@ export function PopularTemplates({ locale }: { locale: Locale }) {
               </span>
               <MarketingBody
                 as="span"
-                className="mt-2 block max-w-md text-sm leading-6 line-clamp-2"
+                className="mt-2 hidden max-w-md text-sm leading-6 sm:block"
               >
                 {page.metaDescription}
               </MarketingBody>
@@ -71,7 +71,7 @@ export function PopularTemplates({ locale }: { locale: Locale }) {
         ))}
       </ul>
 
-      <div className="mt-10">
+      <div className="mt-5">
         <Link
           href="/vorlagen"
           className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--app-fg)] underline underline-offset-4 hover:no-underline"

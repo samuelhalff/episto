@@ -1,11 +1,6 @@
 /**
- * Consent infrastructure for analytics.
- *
- * Google Analytics runs in Consent Mode v2: the tag loads with analytics
- * consent defaulted to "denied", so no analytics cookies or personal data are
- * collected until the visitor explicitly opts in. On opt-in a `consent update`
- * flips analytics_storage to "granted". Consent is persisted in localStorage
- * and broadcast so the banner and the GA loader react without a reload.
+ * Analytics is opt-in. Only an explicit grant permits loading Google Analytics.
+ * Decisions persist in localStorage and are broadcast to the banner and loader.
  */
 
 const ACK_KEY = "privacy_acknowledged";

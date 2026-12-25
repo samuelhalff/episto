@@ -36,7 +36,6 @@ export function LegalPageHeader({
 }) {
   return (
     <header className={cx(LEGAL_PAGE_HEADER_CLASS_NAME, className)}>
-      {notice}
       <div className="space-y-3 sm:space-y-4">
         {eyebrow}
         <MarketingHeading
@@ -51,6 +50,7 @@ export function LegalPageHeader({
           </MarketingBody>
         ) : null}
       </div>
+      {notice}
     </header>
   );
 }

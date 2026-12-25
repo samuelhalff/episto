@@ -48,7 +48,7 @@ export const templateGuidance: Record<string, TemplateGuidanceEntry> = {
       "Klarer Betreff mit Kunden-, Bestell- oder Rechnungsnummer",
       "Chronologische und sachliche Schilderung",
       "Konkrete gewünschte Lösung und Antwortfrist",
-      "Relevante Belege als Kopie oder PDF",
+      "Für den Versand mit episto alle Belege und Fotos in einem einzigen PDF bis 5 MB zusammenfassen",
     ],
     considerations: [
       "Fakten statt Vorwürfe: Eine präzise Chronologie, konkrete Daten und nachvollziehbare Belege wirken meist stärker als pauschale Vorwürfe oder emotionale Formulierungen.",
@@ -74,6 +74,7 @@ export const templateGuidance: Record<string, TemplateGuidanceEntry> = {
       "Datum, Aktenzeichen und Bezeichnung des Entscheids",
       "Klarer Antrag: was soll geändert werden?",
       "Nachvollziehbare Begründung mit Belegen",
+      "Für den Versand mit episto alle Belege und Fotos in einem einzigen PDF bis 5 MB zusammenfassen",
       "Datum, Unterschrift und fristgerechter Versandnachweis",
     ],
     considerations: [

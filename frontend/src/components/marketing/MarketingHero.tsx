@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
 import { MarketingActionLink } from "./primitives";
-import { MarketingBody, MarketingHeading } from "./typography";
+import { MarketingHeading } from "./typography";
 
 interface HeroAction {
   href: string;
@@ -11,7 +11,7 @@ interface HeroAction {
 interface MarketingHeroProps {
   eyebrow: string;
   title: string;
-  subtitle: string;
+  subtitle: ReactNode;
   primaryAction: HeroAction;
   secondaryAction?: HeroAction;
   panel?: ReactNode;
@@ -45,13 +45,8 @@ export function MarketingHero({
           >
             {title}
           </MarketingHeading>
-          <MarketingBody
-            tone="hero"
-            className="mt-4 max-w-2xl text-base leading-7 md:text-lg md:leading-8"
-          >
-            {subtitle}
-          </MarketingBody>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="mt-4 max-w-xl text-base leading-7">{subtitle}</div>
+          <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
             <MarketingActionLink
               href={primaryAction.href}
               className="w-full sm:w-auto sm:px-7 sm:py-4 sm:text-base"

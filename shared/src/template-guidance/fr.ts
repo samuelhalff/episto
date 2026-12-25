@@ -48,7 +48,7 @@ export const templateGuidance: Record<string, TemplateGuidanceEntry> = {
       "Objet clair avec numéro de client, de commande ou de facture",
       "Exposé chronologique et objectif",
       "Solution concrète souhaitée et délai de réponse",
-      "Preuves pertinentes en copie ou au format PDF",
+      "Pour un envoi avec episto, regrouper les justificatifs et photos dans un seul PDF de 5 Mo maximum",
     ],
     considerations: [
       "Des faits, pas des reproches: Une chronologie précise, des données concrètes et des preuves compréhensibles sont souvent plus efficaces que des reproches généraux ou des formulations émotionnelles.",
@@ -74,6 +74,7 @@ export const templateGuidance: Record<string, TemplateGuidanceEntry> = {
       "Date, numéro de référence et désignation de la décision",
       "Demande claire : que faut-il modifier ?",
       "Motivation compréhensible avec preuves",
+      "Pour un envoi avec episto, regrouper les justificatifs et photos dans un seul PDF de 5 Mo maximum",
       "Date, signature et preuve d’envoi dans les délais",
     ],
     considerations: [

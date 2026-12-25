@@ -1,4 +1,6 @@
 import React from "react";
+import { getDraftingHref, getTemplateSlugFromPathname } from "../../lib/drafting-url";
+import { getLandingPageType, isSelfSendSlug } from "../../lib/landing-routes";
 import { ChevronDown, Globe } from "lucide-react";
 
 /**
@@ -24,20 +26,24 @@ export function getLocaleName(value: string) {
 
 /**
  * Path (without locale prefix) to open in `nextLocale`. The /vorlagen landing
- * pages exist in de/fr/it-CH but not en-CH: switching there would 404, so it
- * falls back to that locale's home. Shared by the React menu (router.replace)
- * and the server-rendered fallback links.
+ * guides have no English translation. Offer the corresponding draft or
+ * signature guidance explicitly in both the native and hydrated menus.
  */
 export function languageSwitchTarget(pathname: string, nextLocale: string) {
-  const landingPath = pathname === "/vorlagen" || pathname.startsWith("/vorlagen/");
-  return landingPath && nextLocale === "en-CH" ? "/" : pathname;
+  if (nextLocale !== "en-CH") return pathname;
+  const slug = getTemplateSlugFromPathname(pathname);
+  if (slug && getLandingPageType(slug)) {
+    return isSelfSendSlug(slug) ? "/signature-requirements" : getDraftingHref(slug);
+  }
+  return pathname === "/vorlagen" || pathname.startsWith("/vorlagen/") ? "/" : pathname;
 }
 
 export function languageOptionLabel(pathname: string, nextLocale: string) {
   const name = getLocaleName(nextLocale);
-  return languageSwitchTarget(pathname, nextLocale) === pathname
-    ? name
-    : `${name} (homepage only)`;
+  const target = languageSwitchTarget(pathname, nextLocale);
+  if (target === pathname) return name;
+  if (target === "/signature-requirements") return `${name} (signature guide)`;
+  return target === "/" ? `${name} (homepage)` : `${name} (start draft)`;
 }
 
 /** Plain href of the same page in `nextLocale` (works without JavaScript). */

@@ -12,6 +12,10 @@ import type { LandingLocale } from "../landing-routes";
 export const LEGAL_SOURCES_CHECKED_ON = "2026-12-25";
 
 const LAWS = {
+  VwVG: {
+    eli: "cc/1969/737_757_755",
+    abbr: { de: "VwVG", fr: "PA", it: "PA", en: "APA" },
+  },
   OR: { eli: "cc/27/317_321_377", abbr: { de: "OR", fr: "CO", it: "CO", en: "CO" } },
   SchKG: {
     eli: "cc/11/529_488_529",
@@ -152,6 +156,41 @@ const LANDING_LANGUAGE: Record<LandingLocale, FedlexLanguage> = {
   "fr-CH": "fr",
   "it-CH": "it",
 };
+
+// A sector or procedure-specific example is not a rule for all complaints or
+// objections. Keep its scope visible in the link, separate from general advice.
+export function getProcedureExample(slug: string, locale: LandingLocale) {
+  const language = LANDING_LANGUAGE[locale];
+  if (slug === "einsprache-erheben") {
+    const article = { law: "VwVG", article: "22" } as const;
+    const scope = {
+      "de-CH": "Beispiel für Fristen im Verwaltungsverfahren des Bundes",
+      "fr-CH": "Exemple de délais en procédure administrative fédérale",
+      "it-CH": "Esempio di termini nella procedura amministrativa federale",
+    };
+    return {
+      href: fedlexUrl(article, language),
+      label: `${scope[locale]} (${legalReferenceLabel(article, language)})`,
+    };
+  }
+  if (slug === "beschwerde-schreiben") {
+    return {
+      "de-CH": {
+        label: "Beispiel Telekommunikation – Voraussetzungen für eine Schlichtung bei ombudscom",
+        href: "https://www.ombudscom.ch/kontakt/schlichtungsbegehren",
+      },
+      "fr-CH": {
+        label: "Exemple des télécommunications – réclamation préalable à la conciliation chez ombudscom",
+        href: "https://ombudscom.ch/fr/procedure-de-conciliation/checkliste-lettre-plaintes",
+      },
+      "it-CH": {
+        label: "Esempio delle telecomunicazioni – requisiti per la conciliazione presso ombudscom",
+        href: "https://www.ombudscom.ch/it/contatto/richiesta-conciliazione/",
+      },
+    }[locale];
+  }
+  return null;
+}
 
 export function getGuideLegalSources(
   slug: string,

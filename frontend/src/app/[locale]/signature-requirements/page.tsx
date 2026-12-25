@@ -62,9 +62,9 @@ export default async function SignatureRequirementsPage({
         <LegalCallout title={t("readThisFirst")}>
           <LegalList
             items={[
-              t("callout.notLegalAdvice"),
               t("callout.printedSignature"),
               t("callout.legalForm"),
+              t("callout.notLegalAdvice"),
             ]}
           />
         </LegalCallout>

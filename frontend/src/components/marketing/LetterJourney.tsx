@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { buildLetterJourney, LETTER_JOURNEY_NAMESPACE } from "@/lib/letter-journey";
-import { EditorialHeader, MarketingSection } from "./primitives";
+import { MarketingSection } from "./primitives";
 import { MarketingBody, MarketingHeading } from "./typography";
 
 /**
@@ -23,11 +23,20 @@ export function LetterJourney({
   return (
     <MarketingSection contentClassName="max-w-6xl" muted={muted} spacing="tight">
       <div id="letter-journey" className="scroll-mt-24">
-        <EditorialHeader
-          eyebrow={journey.eyebrow}
-          title={journey.title}
-          intro={journey.intro}
-        />
+        <div className="grid gap-3 lg:grid-cols-[minmax(0,18rem)_1fr] lg:gap-16">
+          <div>
+            <p className="section-label">{journey.eyebrow}</p>
+            <MarketingHeading
+              as="h2"
+              className="mt-2 text-2xl font-semibold tracking-tight"
+            >
+              {journey.title}
+            </MarketingHeading>
+          </div>
+          <MarketingBody className="max-w-prose text-base leading-7">
+            {journey.intro}
+          </MarketingBody>
+        </div>
 
         <details className="hairline mt-5 border-y">
           <summary className="cursor-pointer py-4 text-sm font-semibold underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4">

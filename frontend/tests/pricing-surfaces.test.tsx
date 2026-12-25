@@ -210,7 +210,16 @@ describe("live snapshot", () => {
       allowed.add(formatChf(live.registeredSurchargeCents));
       for (const route of ["home", "pricing"] as const) {
         stubBackend(clone());
-        const text = textOf(await renderRoute(route, locale));
+        const markup = await renderRoute(route, locale);
+        const text = textOf(markup);
+        if (route === "pricing") {
+          const opening = textOf((markup.split("</h1>")[1] ?? "").split('href="/draft/new"')[0] ?? "");
+          expect(opening).toContain(formatChf(facts.standard.firstPageCents));
+          expect(opening).toContain(formatChf(facts.registered.firstPageCents));
+          expect(opening).toMatch(/MWST|TVA|IVA|VAT/);
+          expect(markup).toContain('id="calculator"');
+          expect(markup).toContain('href="/draft/new?delivery=standard"');
+        }
         expect(text, route).toContain(formatChf(facts.standard.firstPageCents));
         const stated = [...text.matchAll(/CHF\s?\d+\.\d{2}/g)].map((match) => match[0]);
         for (const amount of stated) expect(allowed, `${route}: ${amount}`).toContain(amount);

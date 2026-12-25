@@ -110,7 +110,7 @@
         "cards": {
           "structured": {
             "title": "Reads like a proper letter",
-            "body": "Your notes become a clear, formal letter — not a rushed message."
+            "body": "Your notes become a formal letter. A payment reminder, for example, sets out the invoice number, outstanding balance and payment deadline."
           },
           "review": {
             "title": "You check every detail",
@@ -146,7 +146,7 @@
     }
   },
   "pricing": {
-    "title": "Simple, honest pricing",
+    "title": "How much does it cost to send a letter in Switzerland?",
     "subtitle": "Prices shown upfront",
     "priceUnavailable": "Price unavailable",
     "pricingUnavailableBody": "Pricing information is temporarily unavailable. Please try again shortly.",
@@ -155,6 +155,8 @@
     "standardOptionTitle": "Standard",
     "registeredOptionTitle": "Registered",
     "priceCaption": "1-page letter",
+    "standardEvidence": "ePost reference and dispatch statement, without postal tracking.",
+    "registeredEvidence": "Swiss Post provides proof of delivery. You get a tracking link if ePost supplies a number when it accepts the letter.",
     "standardAdditionalPageLabel": "Each additional page",
     "registeredAdditionalPageLabel": "Each additional page",
     "simulatorTitle": "Pricing simulator",
@@ -228,7 +230,7 @@
       "pageDescription": "Terms for using {serviceName}, the letter-preparation and dispatch-submission service operated by {companyName}.",
       "referenceNotice": "English is the reference language for all versions of this document. Translations into other languages are provided for convenience only. The English version prevails.",
       "importantTitle": "Important",
-      "importantItem1": "Your contract is with West Bay SA, not with Swiss Post.",
+      "importantItem1": "Your contract is with {companyName}, not with Swiss Post.",
       "importantItem2": "At least one day is required, at the earliest, before your PDF can be printed and handed over to Swiss Post delivery services.",
       "importantItem3": "Do not use the service if you need to meet a deadline that expires on the day your order is confirmed on the website.",
       "importantItem4": "Once Swiss Post has taken over, printing, transport, tracking, returns, and delivery are outside our control.",
@@ -828,7 +830,7 @@
   "seo": {
     "home": {
       "title": "episto — Prepare and send serious letters online",
-      "description": "Draft formal letters, review every detail, and arrange postal dispatch in Switzerland without opening an account."
+      "description": "Write and review a letter online for any Swiss address. ePost prints it and hands it to Swiss Post for standard or registered delivery. No account needed."
     },
     "pricing": {
       "title": "Pricing — Send letters by Swiss Post | episto",
@@ -852,7 +854,7 @@
     },
     "signatureRequirements": {
       "title": "Signature requirements — episto",
-      "description": "When to use a font or drawn signature on Swiss letters sent with episto."
+      "description": "episto prints both typed and drawn signatures. If you need to sign by hand, a printed signature is insufficient."
     }
   },
   "signatureTiers": {
@@ -873,7 +875,7 @@
   },
   "signatureRequirements": {
     "pageTitle": "Signature choices",
-    "pageIntro": "A plain-language reference for the font and drawn signatures available in {service}.",
+    "pageIntro": "{service} prints both typed and drawn signatures. If you need to sign by hand, a printed signature is insufficient.",
     "informationalEyebrow": "Informational — not legal advice",
     "translationNotice": "English reference version. If a translation differs, the English version prevails.",
     "readThisFirst": "Read this first",
@@ -1067,15 +1069,15 @@
     "faq6q": "Can I get a refund?",
     "faq6a": "If ePost does not accept the letter, the amount is refunded automatically. If our service caused another problem before handover, we may provide the service again or refund the amount. Once ePost has accepted the letter, there is no refund for a change of mind or for postal issues after handover. Refunds go back to the original payment method.",
     "faq7q": "What does the price cover?",
-    "faq7a": "The price covers one letter: drafting support, final PDF creation, provider-side printing and postal dispatch costs for that order, dispatch submission handling, and payment processing. Pricing is per letter, and each order is charged separately.",
+    "faq7a": "You pay per letter. The price includes drafting support, the final PDF, printing, postage, dispatch handling and payment processing.",
     "faq8q": "Can I edit or cancel after checkout?",
     "faq8a": "No. Once checkout is completed, the content is locked for dispatch processing. If acceptance for dispatch has already happened, we cannot cancel the order. If something looks wrong before acceptance, contact support immediately and we will review what is still possible.",
     "faq9q": "What files can I attach?",
     "faq9a": "For dispatch through ePost, you can enclose one PDF up to 5 MB. Combine multiple documents or images (PNG, JPEG) into one PDF before uploading.",
     "faq10q": "Do I need an account?",
     "faq10a": "No. Choose “Write your letter” in the same browser to resume an unfinished draft while your session is active. That access ends when the session expires or you clear cookies. Checkout requires an email address for your receipt and dispatch confirmation.",
-    "faq11q": "How long do you keep my data and files?",
-    "faq11a": "When a session expires, files from unfinished drafts are queued for deletion. After submission to ePost, text extracted from attachments is deleted during scheduled cleanup. Deletion periods for the dispatch PDF, attachments and signature start at submission. Pending retries can delay deletion. Accounting obligations may require longer retention of payment records.",
+    "faq11q": "How do you protect my data and how long do you keep it?",
+    "faq11a": "episto stores drafts in encrypted form. A draft link works only in the session where you created the draft. When a session expires, files from unfinished drafts are queued for deletion. After submission to ePost, text extracted from attachments is deleted during scheduled cleanup. Deletion periods for the dispatch PDF, attachments and signature start at submission. Pending retries can delay deletion. Accounting obligations may require longer retention of payment records.",
     "faq12q": "What if the address is wrong or delivery runs into problems?",
     "faq12a": "Check the recipient address carefully before checkout. If an address issue is caught before acceptance for dispatch, you may need to correct and resubmit the letter. After Swiss Post has accepted the letter, delivery problems, returns, and address-based exceptions depend on Swiss Post handling and the address provided.",
     "ctaEyebrow": "Ready to start?",
@@ -1092,7 +1094,7 @@
   "letterJourney": {
     "eyebrow": "From draft to letterbox",
     "title": "How your letter is sent",
-    "intro": "You approve the preview. episto then creates the dispatch PDF and shows the total. You pay before episto submits the letter to ePost. Allow at least one day for printing and posting.",
+    "intro": "You review and approve the letter in the preview. episto uses that version to create the dispatch PDF and shows the total. You pay before episto submits the letter to ePost. If ePost rejects it, you get an automatic refund. Allow at least one day for printing and posting.",
     "details": "See dispatch steps, receipts and tracking",
     "steps": {
       "draft": {
@@ -1101,7 +1103,7 @@
       },
       "review": {
         "title": "You check the letter",
-        "body": "Choose standard or registered mail. Check the text, addresses, PDF attachments and typed or drawn signature in the preview. Continuing to payment approves this version. episto locks it and creates the final dispatch PDF. There is no separate PDF approval step."
+        "body": "Choose standard or registered mail. Check the text, addresses, PDF attachment and signature. When you continue to payment, you approve the preview as the content of the final dispatch PDF. episto saves that version and generates the PDF without asking you to approve it again."
       },
       "pay": {
         "title": "You pay",
