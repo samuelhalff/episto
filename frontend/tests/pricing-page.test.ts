@@ -100,6 +100,10 @@ const pricingFaqSource = readFileSync(
   path.join(repoRoot, "frontend/src/components/marketing/PricingFaq.tsx"),
   "utf8",
 );
+const faqAccordionSource = readFileSync(
+  path.join(repoRoot, "frontend/src/components/marketing/FaqAccordion.tsx"),
+  "utf8",
+);
 const pricingSharedSource = readFileSync(
   path.join(repoRoot, "frontend/src/components/marketing/pricing-shared.tsx"),
   "utf8",
@@ -532,12 +536,17 @@ describe("pricing page source contract", () => {
     expect(pricingFaqSource).toContain('href="/help"');
     expect(pricingFaqSource).toContain('variant="heroSecondary"');
     expect(pricingFaqSource).toContain("MarketingFaqItem");
-    expect(pricingFaqSource).toContain("key={faq.id}");
-    expect(pricingFaqSource).not.toContain("key={faq.question}");
-    // Included/excluded is a hairline ledger; FAQ uses native disclosure rows.
-    expect(pricingFaqSource).toContain("<details");
-    expect(pricingFaqSource).toContain("group-open:rotate-180");
-    expect(pricingFaqSource).toContain("hairline");
+    // Included/excluded is a hairline ledger; FAQ uses the shared accordion
+    // (native disclosure rows) also used by /help and the guides.
+    expect(pricingFaqSource).toContain("<FaqAccordion items={pricingFaqs} />");
+    expect(faqAccordionSource).toContain("key={faq.id ?? faq.question}");
+    expect(faqAccordionSource).toContain("<details");
+    expect(faqAccordionSource).toContain("<summary");
+    expect(faqAccordionSource).toContain("min-h-12");
+    expect(faqAccordionSource).toContain("focus-visible:ring-2");
+    expect(faqAccordionSource).toContain("group-open:rotate-180");
+    expect(faqAccordionSource).toContain("hairline");
+    expect(faqAccordionSource).not.toMatch(/shadow-|MarketingCard|rounded-2xl/);
     expect(pricingFaqSource).not.toContain("MarketingCard");
     expect(pricingFaqSource).not.toContain("text-emerald-700 dark:text-emerald-300");
     expect(pricingFaqSource).not.toContain("text-red-700 dark:text-red-300");

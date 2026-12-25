@@ -36,8 +36,14 @@ export function setAnalyticsConsent(value: "granted" | "denied"): void {
   window.dispatchEvent(new Event(CONSENT_EVENT));
 }
 
+/**
+ * Analytics run by default and after « Akzeptieren »; only « Ablehnen »
+ * (stored "denied") turns them off (Sam, 25.12.2026: "on ne charge plus rien
+ * si Refuser, on prend les stats sinon"). Never true on the server.
+ */
 export function hasAnalyticsConsent(): boolean {
-  return getAnalyticsConsent() === "granted";
+  if (typeof window === "undefined") return false;
+  return getAnalyticsConsent() !== "denied";
 }
 
 /**

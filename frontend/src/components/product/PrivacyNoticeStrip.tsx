@@ -18,7 +18,7 @@ interface ConsentCopy {
 // Self-contained per-locale copy for the consent banner (mirrors the other
 // contained widgets). Honestly discloses Google Analytics + offers a choice.
 const DE_CONSENT_COPY: ConsentCopy = {
-  body: "Wir nutzen Google Analytics, um zu verstehen, wie episto genutzt wird. Sie entscheiden, ob wir dürfen.",
+  body: "Wir nutzen Google Analytics, um zu verstehen, wie episto genutzt wird. Mit «Ablehnen» schalten Sie es ab.",
   policy: "Datenschutz",
   accept: "Akzeptieren",
   decline: "Ablehnen",
@@ -27,19 +27,19 @@ const DE_CONSENT_COPY: ConsentCopy = {
 const COPY: Record<string, ConsentCopy> = {
   "de-CH": DE_CONSENT_COPY,
   "fr-CH": {
-    body: "Nous utilisons Google Analytics pour comprendre comment episto est utilisé. C'est votre choix.",
+    body: "Nous utilisons Google Analytics pour comprendre comment episto est utilisé. « Refuser » le désactive.",
     policy: "Confidentialité",
     accept: "Accepter",
     decline: "Refuser",
   },
   "it-CH": {
-    body: "Utilizziamo Google Analytics per capire come viene usato episto. La scelta è Sua.",
+    body: "Utilizziamo Google Analytics per capire come viene usato episto. Con «Rifiuto» lo disattiva.",
     policy: "Privacy",
     accept: "Accetto",
     decline: "Rifiuto",
   },
   "en-CH": {
-    body: "We use Google Analytics to understand how episto is used. It's your choice.",
+    body: "We use Google Analytics to understand how episto is used. “Decline” turns it off.",
     policy: "Privacy",
     accept: "Accept",
     decline: "Decline",
@@ -60,7 +60,7 @@ export function PrivacyNoticeStrip() {
   if (!undecided) return null;
 
   return (
-    <div className="fixed inset-x-4 bottom-4 z-50 sm:left-1/2 sm:right-auto sm:w-[min(42rem,calc(100vw-2rem))] sm:-translate-x-1/2">
+    <div data-consent-banner className="fixed inset-x-4 bottom-4 z-50 sm:left-1/2 sm:right-auto sm:w-[min(42rem,calc(100vw-2rem))] sm:-translate-x-1/2">
       <div className="app-sticky-bar rounded-2xl px-4 py-3">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <p

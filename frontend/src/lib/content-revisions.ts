@@ -22,12 +22,7 @@ const guideRevisions = {
   "mahnung-schreiben": "2026-12-25",
   "einsprache-erheben": "2026-12-25",
   "mietzins-senken": "2026-12-25",
-  "brief-an-behoerde": {
-    "en-CH": "2026-12-25",
-    "de-CH": "2026-07-25",
-    "fr-CH": "2026-07-27",
-    "it-CH": "2026-07-27",
-  },
+  "brief-an-behoerde": "2026-12-25",
   "brief-online-versenden": "2026-12-25",
   "nebenkostenabrechnung-pruefen": "2026-12-25",
   "rechtsvorschlag-erheben": "2026-12-25",
@@ -48,7 +43,7 @@ const revisions: Partial<Record<string, string | Partial<Record<Locale, string>>
   "/pricing": "2026-12-25", // tariff date and payment sequence
   // Publication of the localized page copy (42d3949, aa2977d), independent
   // of the effective dates of the underlying legal documents.
-  "/privacy": "2026-07-23",
+  "/privacy": "2026-12-25", // analytics on by default, off after « Ablehnen »
   "/terms": "2026-07-23",
   "/imprint": "2026-07-23",
   "/help": "2026-12-25", // file limits, recovery and retention

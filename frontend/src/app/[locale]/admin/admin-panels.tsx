@@ -59,7 +59,7 @@ export function HealthPanel({ health }: { health: HealthResponse }) {
               )}
             </div>
             {s.status.ok ? (
-              <CheckCircle2 className="h-5 w-5 shrink-0 text-green-500" />
+              <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-500" />
             ) : (
               <XCircle className="h-5 w-5 shrink-0 text-destructive" />
             )}

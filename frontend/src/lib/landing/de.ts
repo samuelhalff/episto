@@ -58,7 +58,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
       {
         question: "Muss ich die Kündigung per Einschreiben senden?",
         answer:
-          "Gesetzlich ist keine bestimmte Versandart vorgeschrieben, wohl aber die Schriftform (Art. 266l OR). Ein Einschreiben wird empfohlen, weil Sie damit den fristgerechten Zugang beweisen können.",
+          "Nein. Gesetzlich ist keine bestimmte Versandart vorgeschrieben, wohl aber die Schriftform (Art. 266l OR). Ein Einschreiben wird empfohlen, weil Sie damit den fristgerechten Zugang beweisen können.",
       },
       {
         question: "Kann ich vorzeitig aus dem Mietvertrag aussteigen?",
@@ -68,7 +68,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
       {
         question: "Kann episto die Kündigung für mich versenden?",
         answer:
-          "Für eine Wohnung nicht gültig: Die Unterschrift, die episto auf den Brief druckt, erfüllt die Schriftform nicht, und eine so versandte Kündigung ist nichtig (Art. 266l und 266o OR). Unterschreiben Sie die Kündigung auf Papier von Hand oder mit einer qualifizierten elektronischen Signatur mit qualifiziertem Zeitstempel und senden Sie sie selbst.",
+          "Nein, für eine Wohnung nicht gültig: Die Unterschrift, die episto auf den Brief druckt, erfüllt die Schriftform nicht, und eine so versandte Kündigung ist nichtig (Art. 266l und 266o OR). Unterschreiben Sie die Kündigung auf Papier von Hand oder mit einer qualifizierten elektronischen Signatur mit qualifiziertem Zeitstempel und senden Sie sie selbst.",
       },
     ],
     related: ["abo-kuendigen", "mietmangel-melden", "mietzins-senken"],
@@ -195,7 +195,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
       {
         question: "Muss ich per Einschreiben kündigen?",
         answer:
-          "Ein Einschreiben ist nicht zwingend, wird aber empfohlen. Wegen der knappen Frist Ende November ist der nachweisbare Zugang besonders wichtig.",
+          "Nein, ein Einschreiben ist nicht zwingend, wird aber empfohlen. Wegen der knappen Frist Ende November ist der nachweisbare Zugang besonders wichtig.",
       },
       {
         question: "Kann ich unterjährig wechseln?",
@@ -263,7 +263,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
       {
         question: "Kann ich ein online abgeschlossenes Abo widerrufen?",
         answer:
-          "In der Schweiz gibt es für Online-Abschlüsse kein allgemeines Widerrufsrecht. Massgebend ist, ob der Anbieter in den AGB freiwillig eine Rücktritts- oder Testfrist gewährt. Das gesetzliche Widerrufsrecht gilt nur in bestimmten Fällen, etwa bei einem Angebot an der Haustür oder am Telefon, wenn die Leistung mehr als 100 Franken kostet und Sie die Vertragsverhandlungen nicht ausdrücklich gewünscht haben (Art. 40a–40c OR).",
+          "Nicht generell: In der Schweiz gibt es für Online-Abschlüsse kein allgemeines Widerrufsrecht. Massgebend ist, ob der Anbieter in den AGB freiwillig eine Rücktritts- oder Testfrist gewährt. Das gesetzliche Widerrufsrecht gilt nur in bestimmten Fällen, etwa bei einem Angebot an der Haustür oder am Telefon, wenn die Leistung mehr als 100 Franken kostet und Sie die Vertragsverhandlungen nicht ausdrücklich gewünscht haben (Art. 40a–40c OR).",
       },
       {
         question: "Was passiert, wenn ich die Kündigungsfrist verpasse?",
@@ -336,7 +336,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
       {
         question: "Muss ich meine Eigenkündigung begründen?",
         answer:
-          "Bei einer ordentlichen Kündigung müssen Arbeitnehmerinnen und Arbeitnehmer normalerweise keinen Grund nennen. Ein kurzer Dank kann den professionellen Ton wahren, ist aber freiwillig.",
+          "Nein, bei einer ordentlichen Kündigung müssen Arbeitnehmerinnen und Arbeitnehmer normalerweise keinen Grund nennen. Ein kurzer Dank kann den professionellen Ton wahren, ist aber freiwillig.",
       },
       {
         question: "Kann episto auch um ein Arbeitszeugnis bitten?",
@@ -409,7 +409,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
       {
         question: "Muss ich eine neue Versicherung vor der Kündigung haben?",
         answer:
-          "Wenn Sie den Schutz weiterhin benötigen, ist das sehr empfehlenswert. Besonders bei Zusatzversicherungen ist eine neue Aufnahme nicht garantiert; vermeiden Sie deshalb eine unbeabsichtigte Deckungslücke.",
+          "Nicht zwingend, aber wenn Sie den Schutz weiterhin benötigen, ist das sehr empfehlenswert. Besonders bei Zusatzversicherungen ist eine neue Aufnahme nicht garantiert; vermeiden Sie deshalb eine unbeabsichtigte Deckungslücke.",
       },
     ],
     related: ["krankenkasse-kuendigen", "abo-kuendigen", "einschreiben-online"],
@@ -540,7 +540,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
       {
         question: "Kann ich bei einem Umzug aus dem Vertrag aussteigen?",
         answer:
-          "Ein Umzug berechtigt nicht automatisch zur Kündigung. Prüfen Sie, ob die AGB eine Distanzregel enthalten, und bitten Sie andernfalls mit einem Wohnsitznachweis um Kulanz.",
+          "Nicht automatisch: Ein Umzug allein berechtigt nicht zur Kündigung. Prüfen Sie, ob die AGB eine Distanzregel enthalten, und bitten Sie andernfalls mit einem Wohnsitznachweis um Kulanz.",
       },
       {
         question: "Was mache ich, wenn das Studio die Kündigung nicht bestätigt?",
@@ -676,7 +676,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
       {
         question: "Darf ich Mahngebühren und Verzugszins verlangen?",
         answer:
-          "Das ist nicht automatisch in jeder Höhe zulässig. Prüfen Sie Vertrag, AGB und die konkrete Rechtslage und weisen Sie nur Beträge aus, die nachvollziehbar begründet sind.",
+          "Nicht automatisch und nicht in jeder Höhe. Prüfen Sie Vertrag, AGB und die konkrete Rechtslage und weisen Sie nur Beträge aus, die nachvollziehbar begründet sind.",
       },
       {
         question: "Wann sollte ich eine Mahnung per Einschreiben senden?",
@@ -885,7 +885,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
       {
         question: "Braucht ein Behördenbrief eine Unterschrift?",
         answer:
-          "Bei formellen Gesuchen und Rechtsmitteln ist eine Unterschrift häufig erforderlich. Beachten Sie die konkrete Verfahrens- oder Formularvorgabe der zuständigen Stelle.",
+          "Oft ja: Bei formellen Gesuchen und Rechtsmitteln ist eine Unterschrift häufig erforderlich. Beachten Sie die konkrete Verfahrens- oder Formularvorgabe der zuständigen Stelle.",
       },
       {
         question: "Soll ich den Brief an das Amt per Einschreiben senden?",
@@ -958,7 +958,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
       {
         question: "Kann ich Beilagen mitversenden?",
         answer:
-          "Für den Versand über ePost können Sie ein PDF bis 5 MB beilegen. Fassen Sie mehrere Dokumente oder Bilder (PNG, JPEG) vor dem Hochladen in einem PDF zusammen. Prüfen Sie vor der Freigabe, ob alle Seiten vollständig und gut lesbar sind.",
+          "Ja, für den Versand über ePost können Sie ein PDF bis 5 MB beilegen. Fassen Sie mehrere Dokumente oder Bilder (PNG, JPEG) vor dem Hochladen in einem PDF zusammen. Prüfen Sie vor der Freigabe, ob alle Seiten vollständig und gut lesbar sind.",
       },
     ],
     related: ["einschreiben-online", "brief-an-behoerde", "beschwerde-schreiben"],

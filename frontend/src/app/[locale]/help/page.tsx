@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server";
+import { FaqAccordion } from "@/components/marketing/FaqAccordion";
 import type { Locale } from "@/i18n/routing";
-import { ChevronDown } from "lucide-react";
 import { JsonLd } from "@/components/marketing/JsonLd";
 import { Link } from "@/i18n/navigation";
 import { HelpPageCta } from "@/components/marketing/HelpPageCta";
@@ -65,38 +65,21 @@ export default async function HelpPage({
             </div>
 
             <div>
-              {faqs.map((faq) => (
-                <details
-                  key={faq.id}
-                  id={faq.id}
-                  className="hairline group scroll-mt-24 border-t py-4 first:border-t-0 first:pt-0"
-                >
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/60">
-                    <MarketingBody
-                      as="span"
-                      tone="emphasis"
-                      className="text-base font-semibold tracking-[-0.01em] sm:text-lg"
-                    >
-                      {faq.question}
-                    </MarketingBody>
-                    <ChevronDown
-                      aria-hidden="true"
-                      className="h-4 w-4 shrink-0 text-[var(--app-muted)] transition-transform duration-200 group-open:rotate-180"
-                    />
-                  </summary>
-                  <MarketingBody tone="soft" className="mt-3 max-w-2xl text-sm leading-7">
-                    {faq.answer}
-                  </MarketingBody>
-                  {faq.id === "privacyRetention" ? (
-                    <Link
-                      href="/privacy#retention"
-                      className="inline-flex min-h-11 items-center text-sm underline underline-offset-4"
-                    >
-                      {tRoot("legal.privacy.retentionTitle")}
-                    </Link>
-                  ) : null}
-                </details>
-              ))}
+              <FaqAccordion
+                large
+                items={faqs.map((faq) => ({
+                  ...faq,
+                  after:
+                    faq.id === "privacyRetention" ? (
+                      <Link
+                        href="/privacy#retention"
+                        className="mb-3 inline-flex min-h-11 items-center text-sm underline underline-offset-4"
+                      >
+                        {tRoot("legal.privacy.retentionTitle")}
+                      </Link>
+                    ) : null,
+                }))}
+              />
             </div>
           </div>
         </MarketingSection>

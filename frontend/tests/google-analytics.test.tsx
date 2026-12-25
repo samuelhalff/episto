@@ -12,7 +12,7 @@ const scripts = () =>
   document.querySelectorAll<HTMLScriptElement>('script[src*="googletagmanager.com"]');
 const disabled = "ga-disable-G-TEST";
 
-describe("Google Analytics opt-in", () => {
+describe("Google Analytics: on by default, off after « Ablehnen »", () => {
   beforeEach(() => {
     vi.useFakeTimers();
   });
@@ -25,6 +25,23 @@ describe("Google Analytics opt-in", () => {
     delete window.dataLayer;
     delete window.gtag;
     delete window[disabled];
+  });
+
+  // First test: the guard wraps sendBeacon/fetch once per module, so the spies
+  // must be in place before any other test disables GA.
+  it("drops a Google batch flushed after « Ablehnen » (beacon and fetch)", async () => {
+    const beacon = vi.fn(() => true);
+    const fetchSpy = vi.fn(() => Promise.resolve(new Response(null)));
+    Object.defineProperty(navigator, "sendBeacon", { value: beacon, configurable: true, writable: true });
+    window.fetch = fetchSpy as unknown as typeof fetch;
+    render(<GoogleAnalytics />);
+    setAnalyticsConsent("denied");
+    expect(navigator.sendBeacon("https://region1.google-analytics.com/g/collect?v=2", "en=web_vitals")).toBe(true);
+    await window.fetch("https://www.google-analytics.com/g/collect?v=2");
+    await window.fetch("/api/drafts");
+    expect(beacon).not.toHaveBeenCalled();
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
+    expect(fetchSpy).toHaveBeenCalledWith("/api/drafts", undefined);
   });
 
   it("never loads on the refusal press, after the timeout or on a later visit", () => {
@@ -64,11 +81,11 @@ describe("Google Analytics opt-in", () => {
     expect(window[disabled]).toBe(true);
   });
 
-  it("waits for an explicit grant even after the delay, then configures GA once", () => {
+  it("loads by default after the delay (no decision), then configures GA once", () => {
     render(<GoogleAnalytics nonce="example" />);
-    vi.advanceTimersByTime(6000);
     expect(scripts()).toHaveLength(0);
-    setAnalyticsConsent("granted");
+    vi.advanceTimersByTime(6000);
+    expect(scripts()).toHaveLength(1);
     fireEvent.keyDown(window);
     expect(scripts()).toHaveLength(1);
     expect(scripts()[0]?.nonce).toBe("example");
@@ -115,13 +132,13 @@ describe("Google Analytics opt-in", () => {
     expect(scripts()).toHaveLength(1);
   });
 
-  it("discards queued commands and blocks a late tag after consent is cleared in another tab", () => {
+  it("discards queued commands and blocks a late tag after « Ablehnen » in another tab", () => {
     setAnalyticsConsent("granted");
     render(<GoogleAnalytics />);
     vi.advanceTimersByTime(5000);
     const layer = window.dataLayer as unknown[];
     expect(layer.length).toBeGreaterThan(0);
-    localStorage.clear();
+    localStorage.setItem("analytics_consent", "denied");
     window.dispatchEvent(new StorageEvent("storage"));
     expect(layer).toHaveLength(0);
     const send = vi.fn(() => 0);

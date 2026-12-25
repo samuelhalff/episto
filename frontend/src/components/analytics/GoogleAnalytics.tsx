@@ -20,7 +20,32 @@ declare global {
 const discard = () => 0;
 let previousPush: unknown[]["push"] | undefined;
 
+const GOOGLE_HIT = /google-analytics\.com|googletagmanager\.com|analytics\.google\.com|\/g\/collect/;
+let hitGuard = false;
+
+// gtag.js batches events and flushes them about a second later; ga-disable
+// does not drop a batch already formed, so a hit captured before « Ablehnen »
+// could leave after it (seen on houle.ai, 25.12.2026). While GA is disabled,
+// Google hits sent with sendBeacon or fetch are dropped.
+function installHitGuard() {
+  if (hitGuard) return;
+  hitGuard = true;
+  const blocked = (input: unknown) => {
+    const url =
+      typeof input === "string" ? input : input instanceof URL ? input.href : ((input as Request | undefined)?.url ?? "");
+    return window[DISABLE_KEY] === true && GOOGLE_HIT.test(url);
+  };
+  if (typeof navigator.sendBeacon === "function") {
+    const beacon = navigator.sendBeacon.bind(navigator);
+    navigator.sendBeacon = (url, data) => (blocked(url) ? true : beacon(url, data));
+  }
+  const original = window.fetch.bind(window);
+  window.fetch = ((input: RequestInfo | URL, init?: RequestInit) =>
+    blocked(input) ? Promise.resolve(new Response(null, { status: 204 })) : original(input, init)) as typeof fetch;
+}
+
 function disableAnalytics() {
+  installHitGuard();
   window[DISABLE_KEY] = true;
   if (window.gtag) window.gtag = discard;
   const layer = window.dataLayer;
@@ -67,8 +92,10 @@ export function GoogleAnalytics({ nonce }: { nonce?: string | undefined }) {
   useEffect(() => {
     if (!GA_ID) return;
 
-    // Interaction (including pointerdown on the banner) only opens the
-    // performance gate. Always check the stored decision before loading GA.
+    // GA runs by default (no decision yet) and after « Akzeptieren »; only
+    // « Ablehnen » keeps it off (Sam, 25.12.2026). An interaction opens the
+    // performance gate, except one on the privacy banner: pressing « Ablehnen »
+    // must not load gtag.js before the click stores the refusal.
     let ready = false;
     const syncConsent = () => {
       if (!hasAnalyticsConsent()) {
@@ -77,15 +104,18 @@ export function GoogleAnalytics({ nonce }: { nonce?: string | undefined }) {
         startAnalytics(nonce);
       }
     };
-    const start = () => {
+    const start = (event?: Event) => {
+      const target = event?.target;
+      if (target instanceof Element && target.closest("[data-consent-banner]")) return;
       ready = true;
+      for (const name of INTERACTION_EVENTS) window.removeEventListener(name, start);
       syncConsent();
     };
     const unsubscribe = subscribeConsent(syncConsent);
     syncConsent();
     const timer = window.setTimeout(start, LOAD_DELAY_MS);
     for (const name of INTERACTION_EVENTS) {
-      window.addEventListener(name, start, { once: true, passive: true });
+      window.addEventListener(name, start, { passive: true });
     }
     return () => {
       unsubscribe();
