@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { Link } from "../../i18n/navigation";
 import { isLandingLocale, LANDING_UI } from "../../lib/landing-content";
 import { FeedbackTrigger } from "../feedback/FeedbackTrigger";
-import { LanguageSwitcher } from "./LanguageSwitcher";
+import { LanguageMenuButton } from "./LanguageMenuButton";
 import { ThemeToggle } from "./ThemeToggle";
 import { MarketingMeta } from "./typography";
 
@@ -29,7 +29,7 @@ export function Footer() {
         <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
           <MarketingMeta
             as="nav"
-            aria-label="Footer navigation"
+            aria-label={t("footer.navLabel")}
             tone="muted"
             className="flex flex-wrap gap-x-6 gap-y-3 text-sm"
           >
@@ -82,7 +82,7 @@ export function Footer() {
                 />
               }
             >
-              <LanguageSwitcher variant="menu" className="w-full sm:w-auto" />
+              <LanguageMenuButton className="w-full sm:w-auto" placement="above" />
             </Suspense>
           </div>
         </div>

@@ -44,7 +44,9 @@
       "howItWorks": "Fonctionnement",
       "pricing": "Tarifs",
       "help": "Aide",
-      "writeLetter": "Rédiger votre courrier"
+      "writeLetter": "Rédiger votre courrier",
+      "mainLabel": "Navigation principale",
+      "mobileMenuLabel": "Menu de navigation"
     },
     "footer": {
       "privacy": "Confidentialité",
@@ -52,7 +54,8 @@
       "imprint": "Mentions légales",
       "help": "Aide",
       "copyright": "© {year} episto. Tous droits réservés.",
-      "madeBy": "Site réalisé par"
+      "madeBy": "Site réalisé par",
+      "navLabel": "Navigation du pied de page"
     },
     "appName": "episto",
     "homepage": {

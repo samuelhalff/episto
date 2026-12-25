@@ -33,6 +33,11 @@ const FORBIDDEN_CLIENT_MODULES = [
   "components/ui/ApplicationProviders.tsx",
   "components/feedback/FeedbackDialog.tsx",
   "components/product/ResumeDraftPrompt.tsx",
+  // Menus load on first use (LanguageMenuButton, Header's MobileNavSheet).
+  "components/marketing/LanguageSwitcher.tsx",
+  "components/layout/SiteMenuPanel.tsx",
+  "components/ui/sheet.tsx",
+  "components/ui/dropdown-menu.tsx",
 ];
 
 /** Package specifiers that must never reach marketing client JS. */
@@ -45,6 +50,9 @@ const FORBIDDEN_PACKAGES = [
   "@episto/shared",
   "@episto/shared/contracts",
   "@episto/shared/schemas",
+  // Dialog and dropdown (with its positioning library): loaded on first use.
+  "@radix-ui/react-dialog",
+  "@radix-ui/react-dropdown-menu",
 ];
 
 /**
@@ -58,6 +66,9 @@ const ON_DEMAND_IMPORTS: Record<string, string> = {
     "returning visitors only (ResumeDraftPromptGate checks the local hint first)",
   "components/feedback/FeedbackDialog.tsx": "opened by a click on the feedback button",
   "components/marketing/NotFoundTemplateSuggestions.tsx": "root 404 page only",
+  "components/marketing/MobileNavSheet.tsx": "opened by a tap on the mobile menu button",
+  "components/marketing/LanguageSwitcher.tsx":
+    "language menu, fetched on the first hover, focus or click of its button",
   // instrumentation-client.ts: error reporting after first paint, and only when
   // NEXT_PUBLIC_SENTRY_DSN is set at build time (no deploy config sets it).
   "@sentry/nextjs": "error reporting, only with a frontend Sentry DSN",
@@ -68,7 +79,7 @@ const graph = collectClientGraph(MARKETING_ENTRIES);
 describe("marketing client bundle (static import graph)", () => {
   it("sees the marketing client islands (walker sanity check)", () => {
     expect(graph.modules).toContain("components/marketing/Header.tsx");
-    expect(graph.modules).toContain("components/layout/SiteMenuPanel.tsx");
+    expect(graph.modules).toContain("components/marketing/LanguageMenuButton.tsx");
   });
 
   it("keeps application and guide-content modules out of marketing pages", () => {

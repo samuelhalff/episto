@@ -11,7 +11,7 @@ const headerLanguageMenuSource = readFileSync(
   "utf8",
 );
 const languageSwitcherSource = readFileSync(
-  path.join(repoRoot, "frontend/src/components/marketing/LanguageSwitcher.tsx"),
+  path.join(repoRoot, "frontend/src/components/marketing/LanguageMenuTrigger.tsx"),
   "utf8",
 );
 

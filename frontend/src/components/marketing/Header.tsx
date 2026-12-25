@@ -1,32 +1,38 @@
 "use client";
 
 import { useState } from "react";
+import dynamic from "next/dynamic";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "../../i18n/navigation";
 import { getDraftingHrefForPathname } from "../../lib/drafting-url";
 import { isLandingLocale, LANDING_UI } from "../../lib/landing-ui";
 import { Logo } from "../branding/Logo";
 import { MenuTriggerButton } from "../layout/MenuTriggerButton";
-import { HeaderLanguageMenu } from "../layout/HeaderLanguageMenu";
-import { SiteMenuPanel } from "../layout/SiteMenuPanel";
-import {
-  getSheetSurfaceClassName,
-  Sheet,
-  SheetBody,
-  SheetContent,
-  SheetDescription,
-  SheetHeader,
-  SheetTitle,
-} from "../ui/sheet";
-import { MarketingBody, MarketingHeading } from "./typography";
+import { LanguageMenuButton } from "./LanguageMenuButton";
+import { getLocaleName, languageSwitchHref } from "./LanguageMenuTrigger";
+import { MobileNavFallback } from "./MobileNavFallback";
+import { routing } from "../../i18n/routing";
+import { useNativeUntilHydrated } from "../../lib/use-native-until-hydrated";
+import { MarketingBody } from "./typography";
+
+// The mobile menu (Radix dialog, site menu, preference controls) loads on the
+// first tap of the menu button, not with the page (marketing first-load JS).
+const MobileNavSheet = dynamic(
+  () => import("./MobileNavSheet").then((module) => module.MobileNavSheet),
+  { ssr: false },
+);
 
 export function Header() {
   const t = useTranslations("marketing");
   const tc = useTranslations("common");
   const locale = useLocale();
   // On a template guide the CTA opens a draft seeded with that template.
-  const draftHref = getDraftingHrefForPathname(usePathname());
+  const pathname = usePathname();
+  const draftHref = getDraftingHrefForPathname(pathname);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [menuRequested, setMenuRequested] = useState(false);
+  const fallback = useNativeUntilHydrated();
+  const localized = (href: string) => `/${locale}${href === "/" ? "" : href}`;
 
   return (
     <header
@@ -44,7 +50,7 @@ export function Header() {
 
         <MarketingBody
           as="nav"
-          aria-label="Main navigation"
+          aria-label={t("nav.mainLabel")}
           className="hidden items-center gap-7 text-sm md:flex"
         >
           {/* Landing pages exist in de/fr/it-CH only; link only where they exist. */}
@@ -72,62 +78,66 @@ export function Header() {
 
         <div className="flex items-center gap-4">
           <div className="hidden md:block">
-            <HeaderLanguageMenu />
+            <LanguageMenuButton compact />
           </div>
           <Link href={draftHref} className="btn-primary hidden px-4 py-2 md:inline-flex">
             {t("nav.writeLetter")}
           </Link>
 
-          <MenuTriggerButton
-            compact
-            isOpen={menuOpen}
-            className="md:hidden"
-            onClick={() => setMenuOpen((open) => !open)}
-            aria-label={menuOpen ? tc("closeMenu") : tc("openMenu")}
-            aria-expanded={menuOpen}
-          />
+          {fallback.native ? (
+            <MobileNavFallback
+              detailsRef={fallback.attach}
+              onToggle={fallback.onToggle}
+              openLabel={tc("openMenu")}
+              menuLabel={t("nav.mobileMenuLabel")}
+              primary={{ href: localized(draftHref), label: t("nav.writeLetter") }}
+              links={[
+                { href: localized("/"), label: tc("appName") },
+                ...(isLandingLocale(locale)
+                  ? [
+                      {
+                        href: localized("/vorlagen"),
+                        label: LANDING_UI[locale].breadcrumbHub,
+                      },
+                    ]
+                  : []),
+                { href: localized("/pricing"), label: t("nav.pricing") },
+                { href: localized("/help"), label: t("nav.help") },
+              ]}
+              languageLabel={tc("language")}
+              languages={routing.locales.map((nextLocale) => ({
+                href: languageSwitchHref(pathname, nextLocale),
+                label: getLocaleName(nextLocale),
+                hrefLang: nextLocale,
+                current: nextLocale === locale,
+              }))}
+            />
+          ) : (
+            <MenuTriggerButton
+              compact
+              isOpen={menuOpen}
+              className="md:hidden"
+              onClick={() => {
+                setMenuRequested(true);
+                setMenuOpen((open) => !open);
+              }}
+              aria-label={menuOpen ? tc("closeMenu") : tc("openMenu")}
+              aria-expanded={menuOpen}
+            />
+          )}
         </div>
       </div>
 
-      <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
-        <SheetContent
-          side="right"
-          className={`md:hidden ${getSheetSurfaceClassName("navigation")}`}
-          aria-label="Navigation menu"
-        >
-          <SheetHeader className="px-5 pb-5 pt-5">
-            <div className="flex items-center justify-between gap-4">
-              <div className="min-w-0">
-                <SheetTitle>
-                  <MarketingHeading
-                    as="span"
-                    className="text-base font-semibold tracking-tight"
-                  >
-                    {tc("appName")}
-                  </MarketingHeading>
-                </SheetTitle>
-                <SheetDescription className="mt-1">
-                  <MarketingBody as="span" tone="muted" className="text-sm">
-                    {t("nav.writeLetter")}
-                  </MarketingBody>
-                </SheetDescription>
-              </div>
-              <MenuTriggerButton
-                compact
-                isOpen
-                onClick={() => setMenuOpen(false)}
-                aria-label={tc("closeMenu")}
-              />
-            </div>
-          </SheetHeader>
-
-          <SheetBody className="px-5 pb-[calc(env(safe-area-inset-bottom,0px)+1rem)]">
-            <div className="border-t border-zinc-200/80 pt-5 dark:border-zinc-800">
-              <SiteMenuPanel onNavigate={() => setMenuOpen(false)} />
-            </div>
-          </SheetBody>
-        </SheetContent>
-      </Sheet>
+      {menuRequested ? (
+        <MobileNavSheet
+          open={menuOpen}
+          onOpenChange={setMenuOpen}
+          title={tc("appName")}
+          description={t("nav.writeLetter")}
+          closeLabel={tc("closeMenu")}
+          menuLabel={t("nav.mobileMenuLabel")}
+        />
+      ) : null}
     </header>
   );
 }

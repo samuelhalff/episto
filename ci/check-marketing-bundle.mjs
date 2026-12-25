@@ -55,10 +55,18 @@ const MARKETING_PAGES = [
  * the routes loaded 366-383 KB (Turbopack); after it 228.3-234.6 KB (Turbopack
  * production build after merging passe-1 a/b/c, 25.12.2026), and 228.3-233.3 KB
  * once pricing moved to the server (same day; the pricing page is the
- * largest). Budget = that maximum plus about 10 KB; never raise it to let a
- * regression through.
+ * largest). The language dropdown and the mobile menu dialog then moved out of
+ * the first load (loaded on first use, about 27 KB of Turbopack chunks:
+ * dropdown/popper 15.5 KB, dialog 11.3 KB); the webpack build of that change
+ * served 191.0-196.6 KB (ci/check-deferred-boot.mjs). Budget = the expected
+ * Turbopack maximum (about 207 KB) plus about 5 KB; tighten it to the measured
+ * maximum + 5 KB, never raise it to let a regression through.
+ *
+ * Since the same change, this JavaScript starts only after the first paint
+ * (src/lib/defer-boot.ts, guarded by ci/check-deferred-boot.mjs), so it no
+ * longer delays the LCP; the budget still bounds main-thread work and data.
  */
-export const FIRST_LOAD_GZIP_BUDGET_KB = 245;
+export const FIRST_LOAD_GZIP_BUDGET_KB = 212;
 
 /** Present in any chunk that fetches pricing in the browser. */
 const CLIENT_PRICING_MARKER = "/v1/pricing";

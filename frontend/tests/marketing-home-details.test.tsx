@@ -28,11 +28,15 @@ vi.mock("../src/i18n/navigation", () => ({
 
 import type * as React from "react";
 import { DispatchJourney } from "../src/components/marketing/DispatchJourney";
-import { LetterSpecimen } from "../src/components/marketing/LetterSpecimen";
+import {
+  HERO_WEBP_WIDTHS,
+  LetterSpecimen,
+} from "../src/components/marketing/LetterSpecimen";
 import { TrustStrip } from "../src/components/marketing/TrustStrip";
 import { routing } from "../src/i18n/routing";
 
 const read = (file: string) => readFileSync(path.join(srcRoot, file), "utf8");
+const frontendRoot = path.resolve(srcRoot, "..");
 
 describe("homepage and visual details", () => {
   it("states each reassurance once: the hero carries no second checklist", () => {
@@ -65,6 +69,44 @@ describe("homepage and visual details", () => {
       expect(image?.closest("a")?.getAttribute("href"), locale).toBe(
         `/hero/letter-${locale}.png`,
       );
+    }
+  });
+
+  it("serves the hero letter (mobile LCP) as small high-priority WebP renditions", () => {
+    for (const locale of routing.locales) {
+      const markup = renderToStaticMarkup(<LetterSpecimen locale={locale} />);
+      const document = new DOMParser().parseFromString(markup, "text/html");
+      const image = document.querySelector("img");
+      expect(image?.getAttribute("fetchpriority"), locale).toBe("high");
+      expect(image?.getAttribute("loading"), locale).toBeNull();
+      const candidates = (image?.getAttribute("srcset") ?? "").split(",").map((part) => {
+        const [url, descriptor] = part.trim().split(/\s+/);
+        return { url: url ?? "", width: Number.parseInt(descriptor ?? "", 10) };
+      });
+      expect(
+        candidates.map((c) => c.width),
+        locale,
+      ).toEqual([...HERO_WEBP_WIDTHS]);
+      const pngWidth = Number(image?.getAttribute("width"));
+      const pngHeight = Number(image?.getAttribute("height"));
+      for (const { url, width } of [
+        ...candidates,
+        { url: image?.getAttribute("src") ?? "", width: 640 },
+      ]) {
+        const file = path.join(frontendRoot, "public", url);
+        const bytes = readFileSync(file);
+        // RIFF....WEBPVP8 : lossy WebP; frame size at bytes 26-29.
+        expect(bytes.toString("ascii", 0, 4) + bytes.toString("ascii", 8, 16), url).toBe(
+          "RIFFWEBPVP8 ",
+        );
+        const actualWidth = bytes.readUInt16LE(26) & 0x3fff;
+        const actualHeight = bytes.readUInt16LE(28) & 0x3fff;
+        expect(actualWidth, url).toBe(width);
+        expect(Math.abs(actualHeight - (width * pngHeight) / pngWidth), url).toBeLessThan(
+          1.5,
+        );
+        expect(bytes.length, url).toBeLessThan(40_000);
+      }
     }
   });
 

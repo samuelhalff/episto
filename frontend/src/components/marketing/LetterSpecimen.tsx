@@ -53,9 +53,30 @@ const HERO_SIZE: Record<Locale, { width: number; height: number }> = {
   "en-CH": { width: 1452, height: 1728 },
 };
 
+/**
+ * Widths of the WebP renditions in /public/hero/letter-<locale>-<width>.webp
+ * (resized from the PNG, quality 80). The figure is at most 26rem (416 px)
+ * wide; 832 covers it at 2x. On phones this image is the LCP element: it is
+ * fetched with high priority and weighs 9-30 KB instead of the 113-124 KB PNG,
+ * which stays the full-resolution file behind the link.
+ */
+export const HERO_WEBP_WIDTHS = [416, 640, 832] as const;
+
+export function heroImageSources(locale: Locale) {
+  const key: Locale = locale in HERO_CAPTION ? locale : "de-CH";
+  const webp = (width: number) => `/hero/letter-${key}-${width}.webp`;
+  return {
+    full: `/hero/letter-${key}.png`,
+    src: webp(640),
+    srcSet: HERO_WEBP_WIDTHS.map((width) => `${webp(width)} ${width}w`).join(", "),
+    sizes: "(min-width: 448px) 416px, calc(100vw - 2rem)",
+  };
+}
+
 export function LetterSpecimen({ locale }: { locale: Locale }) {
   const key: Locale = locale in HERO_CAPTION ? locale : "de-CH";
-  const src = `/hero/letter-${key}.png`;
+  const image = heroImageSources(key);
+  const src = image.full;
 
   // The full-resolution sample opens on its own (pinch-zoomable on phones);
   // the link names the action, the image carries the letter's text.
@@ -68,7 +89,11 @@ export function LetterSpecimen({ locale }: { locale: Locale }) {
         className="group block rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/60 focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--app-bg)]"
       >
         <img
-          src={src}
+          src={image.src}
+          srcSet={image.srcSet}
+          sizes={image.sizes}
+          fetchPriority="high"
+          decoding="async"
           alt={HERO_ALT[key]}
           width={HERO_SIZE[key].width}
           height={HERO_SIZE[key].height}

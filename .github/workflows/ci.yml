@@ -280,6 +280,19 @@ jobs:
           NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY: pk_test_dummy
       - name: Marketing first-load JS guard
         run: node ci/check-marketing-bundle.mjs frontend/.next
+      - name: Framework JS after first paint (served HTML + browser hydration smoke)
+        run: |
+          cp -r frontend/.next/static frontend/.next/standalone/frontend/.next/static
+          cp -r frontend/public frontend/.next/standalone/frontend/public
+          PORT=3100 HOSTNAME=127.0.0.1 API_URL=http://127.0.0.1:9 \
+            node frontend/.next/standalone/frontend/server.js > standalone.log 2>&1 &
+          for i in $(seq 1 60); do
+            curl -fsS -o /dev/null http://127.0.0.1:3100/de-CH && break
+            sleep 1
+          done
+          node ci/check-deferred-boot.mjs http://127.0.0.1:3100 || { cat standalone.log; exit 1; }
+          npx playwright install --with-deps chromium
+          node ci/hydration-smoke.mjs http://127.0.0.1:3100 || { cat standalone.log; exit 1; }
 
   docker-build:
     name: Docker build
