@@ -27,6 +27,7 @@ import { ActionButton, ActionLink } from "@/components/product/ActionButton";
 import { ConfirmDialog } from "@/components/product/ConfirmDialog";
 import { Link, useRouter } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
+import { seedCurrentSession } from "@/hooks/use-session";
 import { ApiError, apiFetch } from "@/lib/api";
 import { findRecoverableDraft, shouldForceFreshEntry } from "@/lib/new-draft-entry";
 import { getLandingPage } from "@/lib/landing-content";
@@ -254,7 +255,7 @@ export default function NewDraftPage() {
             method: "POST",
             body: JSON.stringify({ locale: sessionLocale }),
           });
-          queryClient.setQueryData(queryKeys.session("current"), session);
+          seedCurrentSession(queryClient, session);
 
           if (state.kind === "ready") {
             setState({ kind: "ready", hasActiveSession: true });
@@ -363,7 +364,7 @@ export default function NewDraftPage() {
           const { session } = await apiFetch<{ session: Session }>(
             "/v1/sessions/current",
           );
-          queryClient.setQueryData(queryKeys.session("current"), session);
+          seedCurrentSession(queryClient, session);
 
           if (!forceFreshEntry) {
             const existingDraft = await getRecoverableDraft();
