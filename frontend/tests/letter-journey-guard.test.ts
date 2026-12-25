@@ -10,6 +10,7 @@ import frCH from "../src/messages/fr-CH.json";
 import itCH from "../src/messages/it-CH.json";
 import { buildHelpFaqs, buildPricingFaqs } from "../src/components/marketing/faq-content";
 import { getLandingPages, LANDING_LOCALES } from "../src/lib/landing-content";
+import { POPULAR_LANDING_SLUGS } from "../src/lib/landing-routes";
 import { buildLlmsTxt } from "../src/lib/llms-txt";
 import { buildHowToJsonLd } from "../src/lib/marketing-seo";
 import {
@@ -512,5 +513,98 @@ describe("signature requirements page", () => {
         expect(t(key).length, `${locale}:${key}`).toBeGreaterThan(0);
       }
     }
+  });
+});
+
+// After-pass review (25.12.2026): ePost may never return a Swiss Post
+// tracking number, so no episto surface may promise one unconditionally.
+// Every sentence that names the tracking number (or tracking) carries the
+// condition, in guides, metadata, FAQ (and so FAQ JSON-LD), messages and
+// llms.txt.
+describe("registered mail tracking is always conditional", () => {
+  const TERM: Record<string, RegExp> = {
+    "de-CH": /Sendungsnummer/,
+    "fr-CH": /numéro de suivi/,
+    "it-CH": /numero d'invio/,
+    "en-CH": /tracking number/i,
+  };
+  // Allowed: a negation ("no tracking number"), posting it yourself at the
+  // counter, or the condition tied to ePost.
+  const NEGATION: Record<string, RegExp> = {
+    "de-CH": /\b(kein|keine|keinen)\b/i,
+    "fr-CH": /\b(aucun|pas de)\b/i,
+    "it-CH": /\b(nessun|non)\b/i,
+    "en-CH": /\b(no|not)\b/i,
+  };
+  const COUNTER: Record<string, RegExp> = {
+    "de-CH": /Postschalter/,
+    "fr-CH": /guichet/,
+    "it-CH": /sportello/,
+    "en-CH": /post office counter/,
+  };
+  const CONDITION: Record<string, RegExp> = {
+    "de-CH": /\b(falls|wenn|sofern|ob)\b/i,
+    "fr-CH": /\b(si|lorsque)\b/i,
+    "it-CH": /\b(se|qualora)\b/i,
+    "en-CH": /\b(if|when|whether)\b/i,
+  };
+  const allowed = (locale: string, s: string) =>
+    must(NEGATION[locale]).test(s) ||
+    must(COUNTER[locale]).test(s) ||
+    (/ePost/.test(s) && must(CONDITION[locale]).test(s));
+  const sentences = (text: string) =>
+    text.split(/(?<=[.!?])\s+(?=[A-ZÄÖÜÀÉÈ«])/u).filter((s) => s.split(/\s+/).length >= 3);
+
+  function unconditional(locale: string, items: { key: string; text: string }[]) {
+    return items.flatMap(({ key, text }) =>
+      sentences(text)
+        .filter((s) => must(TERM[locale]).test(s) && !allowed(locale, s))
+        .map((s) => `${key}: ${s}`),
+    );
+  }
+
+  it.each([...LANDING_LOCALES])("%s guides and their metadata", (locale) => {
+    const items = getLandingPages(locale).flatMap((page) => strings(page, page.slug));
+    expect(unconditional(locale, items)).toEqual([]);
+  });
+
+  it.each(Object.keys(MESSAGES))("%s messages (pricing, help, journey, app)", (locale) => {
+    const items = strings(MESSAGES[locale as keyof typeof MESSAGES]);
+    expect(unconditional(locale, items)).toEqual([]);
+  });
+
+  it("llms.txt", () => {
+    expect(unconditional("en-CH", [{ key: "llms.txt", text: buildLlmsTxt(null) }])).toEqual([]);
+  });
+});
+
+// After-pass review (25.12.2026): a tenant's residential lease termination
+// sent through episto is void (printed signature, OR 266l/266o), so it is
+// not promoted as a common use. The guide page itself stays, with its warning.
+describe("residential lease termination is not promoted as a common use", () => {
+  const LEASE = /Miet|Wohnung|bail|logement|locazione|appartament|lease|tenan/i;
+
+  it("is not in the popular templates (homepage band, 404 page)", () => {
+    expect(POPULAR_LANDING_SLUGS as readonly string[]).not.toContain("wohnung-kuendigen");
+  });
+
+  it("is not a homepage use case in any locale", () => {
+    expect(read("src/components/marketing/UseCaseGrid.tsx")).not.toMatch(/"lease"/);
+    for (const [locale, messages] of Object.entries(MESSAGES)) {
+      const useCases = get(messages, "marketing.homepage.useCases");
+      for (const { key, text } of strings(useCases)) {
+        expect(text, `${locale} ${key}`).not.toMatch(LEASE);
+      }
+    }
+  });
+
+  it("is not a common use in llms.txt, and its guide link carries the warning", () => {
+    const llms = buildLlmsTxt(null);
+    const commonUses = llms.split("\n").find((line) => line.startsWith("- Common uses:"));
+    expect(commonUses).toBeDefined();
+    expect(commonUses).not.toMatch(LEASE);
+    const leaseLine = llms.split("\n").find((line) => line.includes("/wohnung-kuendigen"));
+    expect(leaseLine).toMatch(/void/);
+    expect(leaseLine).toMatch(/266o/);
   });
 });

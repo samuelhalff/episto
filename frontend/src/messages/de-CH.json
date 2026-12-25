@@ -148,9 +148,9 @@
           "title": "Abonnement kündigen",
           "description": "Beenden Sie eine Mitgliedschaft oder einen Vertrag mit einer sauberen schriftlichen Kündigung."
         },
-        "lease": {
-          "title": "Mietverhältnis beenden",
-          "description": "Verfassen Sie eine formelle Mitteilung an Vermietung oder Verwaltung, ohne bei null beginnen zu müssen."
+        "reminder": {
+          "title": "Zahlung einfordern",
+          "description": "Mahnen Sie eine offene Rechnung klar und mit Frist, damit Ihre Forderung schriftlich festgehalten ist."
         },
         "complaint": {
           "title": "Beschwerde einreichen",
@@ -575,7 +575,7 @@
     "logisticsSubtitle": "Versandart und Unterschrift wählen",
     "deliveryMethodLabel": "Versandart",
     "registeredMail": "Eingeschrieben",
-    "registeredMailDesc": "Mit Sendungsnummer der Post. Empfohlen bei Fristen.",
+    "registeredMailDesc": "Sendungsnummer der Post, falls ePost sie liefert. Empfohlen bei Fristen.",
     "standardMail": "Standardbrief",
     "standardMailDesc": "Versand ohne Sendungsverfolgung.",
     "attachmentsLabel": "Beilagen",

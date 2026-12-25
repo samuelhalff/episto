@@ -148,9 +148,9 @@
           "title": "Disdire un abbonamento",
           "description": "Concluda un abbonamento o un contratto di servizio con una comunicazione scritta corretta."
         },
-        "lease": {
-          "title": "Disdire una locazione",
-          "description": "Prepari una comunicazione formale al locatore o all'amministrazione senza partire da una pagina vuota."
+        "reminder": {
+          "title": "Sollecitare un pagamento",
+          "description": "Solleciti una fattura non pagata in modo chiaro e con un termine, così la Sua richiesta resta per iscritto."
         },
         "complaint": {
           "title": "Presentare un reclamo",
@@ -575,7 +575,7 @@
     "logisticsSubtitle": "Scegliere spedizione e firma",
     "deliveryMethodLabel": "Tipo di spedizione",
     "registeredMail": "Raccomandata",
-    "registeredMailDesc": "Con numero d'invio della Posta. Consigliata in caso di termini.",
+    "registeredMailDesc": "Numero d'invio della Posta se ePost lo fornisce. Consigliata in caso di termini.",
     "standardMail": "Standard",
     "standardMailDesc": "Recapito rapido, senza tracciamento.",
     "attachmentsLabel": "Allegati",

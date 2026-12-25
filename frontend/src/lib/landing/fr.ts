@@ -9,7 +9,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
       "Résiliez votre bail en Suisse dans les règles : délai, terme et forme. episto vous aide à rédiger ; une signature imprimée ne suffit pas.",
     h1: "Résilier son appartement : mettre fin au bail correctement et dans les délais",
     quickAnswer:
-      "Pour résilier votre appartement en Suisse, adressez au bailleur une résiliation écrite qui lui parvient au plus tard le dernier jour avant le début du délai. Sauf accord contraire, le délai est de trois mois pour un terme fixé par l’usage local (art. 266c CO). La résiliation doit être signée à la main sur papier ou porter une signature électronique qualifiée avec horodatage qualifié (art. 266l et 14 CO) ; une signature imprimée ne suffit pas. Un recommandé vous donne un numéro de suivi de la Poste.",
+      "Pour résilier votre appartement en Suisse, adressez au bailleur une résiliation écrite qui lui parvient au plus tard le dernier jour avant le début du délai. Sauf accord contraire, le délai est de trois mois pour un terme fixé par l’usage local (art. 266c CO). La résiliation doit être signée à la main sur papier ou porter une signature électronique qualifiée avec horodatage qualifié (art. 266l et 14 CO) ; une signature imprimée ne suffit pas. Un recommandé déposé au guichet vous donne un numéro de suivi de la Poste.",
     steps: [
       {
         title: "Vérifier le délai et le terme",
@@ -79,7 +79,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
     category: "Envoi",
     metaTitle: "Envoyer un recommandé en ligne – sans guichet",
     metaDescription:
-      "Envoyez un recommandé en ligne, sans passer au guichet. episto transmet votre lettre à ePost ; la Poste la distribue, avec un numéro de suivi des envois.",
+      "Envoyez un recommandé en ligne, sans passer au guichet. episto transmet votre lettre à ePost ; vous recevez le numéro de suivi si ePost le fournit.",
     h1: "Envoyer un recommandé en ligne – sans passer par le bureau de poste",
     quickAnswer:
       "Vous rédigez la lettre en ligne et vérifiez le texte et l’adresse dans l’aperçu. Choisissez « Recommandé » et vérifiez le prix total avant de payer. ePost imprime la lettre et la remet à la Poste suisse en recommandé. Si ePost fournit le numéro de suivi d’ici l’acceptation de la lettre, il figure avec son lien dans la confirmation d’envoi par e-mail et vous suivez la distribution dans le suivi des envois de la Poste.",
@@ -127,7 +127,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
       {
         question: "Comment documenter l’envoi et la distribution ?",
         answer:
-          "episto vous remet le justificatif d’envoi avec la date de transmission et le numéro de suivi de la Poste. Si et quand la lettre a été distribuée, c’est le suivi des envois de la Poste qui l’indique ; episto ne confirme pas lui-même la distribution.",
+          "episto vous remet le justificatif d’envoi avec la date de transmission et le numéro de suivi de la Poste si ePost le fournit. Si et quand la lettre a été distribuée, c’est le suivi des envois de la Poste qui l’indique ; episto ne confirme pas lui-même la distribution.",
       },
       {
         question: "Ai-je besoin d’un compte ?",
@@ -151,7 +151,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
       "Résilier l’assurance de base avant le 30 novembre et changer de caisse. episto rédige et envoie votre résiliation – en recommandé si vous le souhaitez.",
     h1: "Résilier et changer de caisse-maladie – dans les délais pour la fin d’année",
     quickAnswer:
-      "La caisse doit vous communiquer la nouvelle prime approuvée par l’OFSP au moins deux mois avant son entrée en vigueur, soit fin octobre au plus tard pour le 1er janvier. Après cette communication, vous pouvez changer d’assurance de base moyennant un préavis d’un mois : votre résiliation écrite doit parvenir à la caisse-maladie au plus tard le 30 novembre, l’assurance prend alors fin le 31 décembre (art. 7, al. 2, LAMal). Inscrivez-vous simultanément auprès d’une nouvelle assurance de base ; elle est tenue de vous accepter. Un recommandé vous donne un numéro de suivi de la Poste.",
+      "La caisse doit vous communiquer la nouvelle prime approuvée par l’OFSP au moins deux mois avant son entrée en vigueur, soit fin octobre au plus tard pour le 1er janvier. Après cette communication, vous pouvez changer d’assurance de base moyennant un préavis d’un mois : votre résiliation écrite doit parvenir à la caisse-maladie au plus tard le 30 novembre, l’assurance prend alors fin le 31 décembre (art. 7, al. 2, LAMal). Inscrivez-vous simultanément auprès d’une nouvelle assurance de base ; elle est tenue de vous accepter. Avec un recommandé envoyé par episto, vous recevez le numéro de suivi de la Poste si ePost le fournit.",
     steps: [
       {
         title: "Choisir une nouvelle caisse en même temps",
@@ -214,7 +214,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
       {
         question: "episto rédige-t-il la résiliation pour moi ?",
         answer:
-          "Oui. Vous saisissez vos données, episto formule la résiliation et l’envoie, en recommandé avec numéro de suivi de la Poste si vous le souhaitez.",
+          "Oui. Vous saisissez vos données, episto formule la résiliation et l’envoie, en recommandé si vous le souhaitez ; vous recevez le numéro de suivi de la Poste si ePost le fournit.",
       },
     ],
     related: ["versicherung-kuendigen", "abo-kuendigen", "einschreiben-online"],
@@ -941,7 +941,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
     notes: [
       {
         title: "Recommandé pour les délais importants",
-        body: "Pour les résiliations, les oppositions ou d’autres déclarations importantes, un recommandé est souvent utile. Contrairement à la lettre standard, vous recevez un numéro de suivi avec lequel la Poste indique l’état de la distribution.",
+        body: "Pour les résiliations, les oppositions ou d’autres déclarations importantes, un recommandé est souvent utile. Contrairement à la lettre standard, un recommandé a un numéro de suivi de la Poste ; vous le recevez si ePost le fournit et voyez alors l’état de la distribution dans le suivi des envois.",
       },
       {
         title: "Vérifier l’adresse avant validation",
@@ -962,7 +962,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
       {
         question: "Puis-je envoyer la lettre en recommandé ?",
         answer:
-          "Oui. Choisissez l’option « Recommandé » avant le paiement si vous souhaitez un numéro de suivi de la Poste pour suivre la distribution.",
+          "Oui. Choisissez l’option « Recommandé » avant le paiement. Vous recevez le numéro de suivi de la Poste si ePost le fournit ; il permet de suivre la distribution.",
       },
       {
         question: "Puis-je joindre des annexes ?",

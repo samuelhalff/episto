@@ -148,9 +148,9 @@
           "title": "Résilier un abonnement",
           "description": "Mettez fin à un abonnement ou à un contrat de service au moyen d’un courrier clair et en bonne forme."
         },
-        "lease": {
-          "title": "Mettre fin à un bail",
-          "description": "Rédigez un avis formel à votre bailleur ou à votre régie sans partir d’une page blanche."
+        "reminder": {
+          "title": "Réclamer un paiement",
+          "description": "Relancez une facture impayée clairement et avec un délai, pour que votre demande soit consignée par écrit."
         },
         "complaint": {
           "title": "Déposer une réclamation",
@@ -575,7 +575,7 @@
     "logisticsSubtitle": "Envoi et signature",
     "deliveryMethodLabel": "Mode d’envoi",
     "registeredMail": "Pli recommandé",
-    "registeredMailDesc": "Avec numéro de suivi de la Poste. Conseillé en cas de délai.",
+    "registeredMailDesc": "Numéro de suivi de la Poste si ePost le fournit. Conseillé en cas de délai.",
     "standardMail": "Envoi standard",
     "standardMailDesc": "Rapide, sans suivi.",
     "attachmentsLabel": "Pièces jointes",

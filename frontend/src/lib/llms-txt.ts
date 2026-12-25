@@ -18,7 +18,7 @@ const LLMS_TEMPLATE = `# episto
 ## Key facts
 - Coverage: recipient addresses in Switzerland; interface in German, French, Italian and English (de-CH, fr-CH, it-CH, en-CH).
 - Fulfilment: episto prepares the letter and submits it through ePost (KLARA); ePost prints and posts it, Swiss Post delivers it. episto does not run its own print or delivery network.
-- Common uses: cancelling a subscription, insurance, gym, phone contract or lease; filing a complaint; raising an objection (Einsprache); sending a payment reminder (Mahnung); writing to an authority; sending registered mail online.
+- Common uses: cancelling a subscription, insurance, gym or phone contract; filing a complaint; raising an objection (Einsprache); sending a payment reminder (Mahnung); writing to an authority; sending registered mail online.
 - Records: every letter gets an ePost reference and episto's dispatch statement (submission date and content); registered mail adds the Swiss Post tracking number when ePost provides it. Delivery status is shown only by Swiss Post tracking; episto confirms no delivery and guarantees no deadline.
 {{PRICING}}
 - Payment: card, TWINT and supported wallets (Apple Pay, Google Pay); VAT (8.1%) included, receipt issued by email.
@@ -33,7 +33,6 @@ Letter guides with general legal context (with links to the statutes on Fedlex w
 - [Modelli e guide (IT)](https://episto.ch/it-CH/vorlagen)
 
 Popular guides (German URLs; French and Italian versions exist under the same slugs at /fr-CH/ and /it-CH/):
-- [Wohnung kündigen](https://episto.ch/de-CH/vorlagen/wohnung-kuendigen)
 - [Einschreiben online senden](https://episto.ch/de-CH/vorlagen/einschreiben-online)
 - [Krankenkasse kündigen](https://episto.ch/de-CH/vorlagen/krankenkasse-kuendigen)
 - [Abo kündigen](https://episto.ch/de-CH/vorlagen/abo-kuendigen)
@@ -51,6 +50,7 @@ Popular guides (German URLs; French and Italian versions exist under the same sl
 - [Rechtsvorschlag erheben](https://episto.ch/de-CH/vorlagen/rechtsvorschlag-erheben)
 - [Mietmangel melden](https://episto.ch/de-CH/vorlagen/mietmangel-melden)
 - [Arbeitszeugnis korrigieren lassen](https://episto.ch/de-CH/vorlagen/arbeitszeugnis-korrigieren)
+- [Wohnung kündigen](https://episto.ch/de-CH/vorlagen/wohnung-kuendigen): drafting help only. A tenant's termination of a residential lease must be signed by hand on paper or with a qualified electronic signature (Art. 266l and 14 CO); one sent through episto carries a printed signature and is void (Art. 266o CO).
 
 ## Main pages
 - [How it works (EN)](https://episto.ch/en-CH)

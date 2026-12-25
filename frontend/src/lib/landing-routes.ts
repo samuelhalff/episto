@@ -69,13 +69,15 @@ export function isDraftTemplateSlug(slug: string): slug is DraftTemplateSlug {
 /**
  * Highest-intent DRAFTING templates surfaced as internal links (homepage band +
  * 404 page). Must be a subset of LANDING_SLUGS and contain no service guides —
- * enforced by landing-routes.test.ts.
+ * enforced by landing-routes.test.ts. Never the residential lease guide: a
+ * tenant's termination sent through episto (printed signature) is void
+ * (OR 266l/266o), so it is not promoted as a common use.
  */
 export const POPULAR_LANDING_SLUGS = [
-  "wohnung-kuendigen",
   "krankenkasse-kuendigen",
   "abo-kuendigen",
   "versicherung-kuendigen",
   "beschwerde-schreiben",
   "mahnung-schreiben",
+  "einsprache-erheben",
 ] as const;

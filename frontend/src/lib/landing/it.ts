@@ -9,7 +9,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
       "Disdire correttamente il contratto di locazione in Svizzera: termine, scadenza e forma. episto La aiuta a redigere; una firma stampata non basta.",
     h1: "Disdire un appartamento: terminare il contratto di locazione correttamente e nei termini",
     quickAnswer:
-      "Per disdire il Suo appartamento in Svizzera, invii al locatore una disdetta scritta che pervenga al più tardi l'ultimo giorno prima dell'inizio del termine. Salvo accordi diversi vale un termine di tre mesi per una scadenza d'uso locale (art. 266c CO). La disdetta deve recare la firma autografa su carta o una firma elettronica qualificata con marca temporale qualificata (art. 266l e 14 CO); una firma stampata non basta. Con una raccomandata riceve un numero d'invio della Posta.",
+      "Per disdire il Suo appartamento in Svizzera, invii al locatore una disdetta scritta che pervenga al più tardi l'ultimo giorno prima dell'inizio del termine. Salvo accordi diversi vale un termine di tre mesi per una scadenza d'uso locale (art. 266c CO). La disdetta deve recare la firma autografa su carta o una firma elettronica qualificata con marca temporale qualificata (art. 266l e 14 CO); una firma stampata non basta. Con una raccomandata impostata allo sportello riceve un numero d'invio della Posta.",
     steps: [
       {
         title: "Verificare il termine e la scadenza",
@@ -79,7 +79,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
     category: "Invio",
     metaTitle: "Spedire una raccomandata online – senza posta",
     metaDescription:
-      "Invii una raccomandata online, senza andare allo sportello. episto trasmette la lettera a ePost; la Posta la recapita, con numero d'invio per il tracciamento.",
+      "Invii una raccomandata online, senza andare allo sportello. episto trasmette la lettera a ePost; riceve il numero d'invio se ePost lo fornisce.",
     h1: "Spedire una raccomandata online – senza recarsi all'ufficio postale",
     quickAnswer:
       "Scrive la lettera online e controlla testo e indirizzo nell’anteprima. Scelga «Raccomandata» e verifichi il prezzo totale prima di pagare. ePost stampa la lettera e la consegna alla Posta svizzera come raccomandata. Se ePost fornisce il numero d'invio entro l'accettazione della lettera, figura con il link nella conferma di spedizione per e-mail e segue il recapito nel tracciamento della Posta.",
@@ -127,7 +127,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
       {
         question: "Come documento invio e recapito?",
         answer:
-          "Da episto riceve l'attestazione di spedizione con la data di trasmissione e il numero d'invio della Posta. Se e quando la lettera è stata recapitata lo indica il tracciamento della Posta; episto non conferma il recapito.",
+          "Da episto riceve l'attestazione di spedizione con la data di trasmissione e il numero d'invio della Posta, se ePost lo fornisce. Se e quando la lettera è stata recapitata lo indica il tracciamento della Posta; episto non conferma il recapito.",
       },
       {
         question: "Ho bisogno di un account?",
@@ -150,7 +150,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
       "Disdire l'assicurazione di base entro il 30 novembre e cambiare cassa. episto redige e invia per posta la Sua disdetta – se desiderato come raccomandata.",
     h1: "Disdire e cambiare la cassa malati – entro i termini per fine anno",
     quickAnswer:
-      "La cassa deve comunicarLe il nuovo premio approvato dall'UFSP almeno due mesi prima della sua entrata in vigore, quindi al più tardi a fine ottobre per il 1° gennaio. Dopo questa comunicazione può cambiare assicurazione di base con un preavviso di un mese: la Sua disdetta scritta deve pervenire alla cassa malati entro il 30 novembre e l'assicurazione termina al 31 dicembre (art. 7 cpv. 2 LAMal). Si iscriva contemporaneamente presso una nuova assicurazione di base, che è tenuta ad ammetterLa. Una raccomandata Le dà un numero d'invio della Posta.",
+      "La cassa deve comunicarLe il nuovo premio approvato dall'UFSP almeno due mesi prima della sua entrata in vigore, quindi al più tardi a fine ottobre per il 1° gennaio. Dopo questa comunicazione può cambiare assicurazione di base con un preavviso di un mese: la Sua disdetta scritta deve pervenire alla cassa malati entro il 30 novembre e l'assicurazione termina al 31 dicembre (art. 7 cpv. 2 LAMal). Si iscriva contemporaneamente presso una nuova assicurazione di base, che è tenuta ad ammetterLa. Con una raccomandata inviata tramite episto riceve il numero d'invio della Posta, se ePost lo fornisce.",
     steps: [
       {
         title: "Scegliere contemporaneamente la nuova cassa",
@@ -205,7 +205,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
       {
         question: "episto scrive la disdetta per me?",
         answer:
-          "Sì. Lei inserisce i Suoi dati, episto formula la disdetta e la invia, se desiderato come raccomandata con numero d'invio della Posta.",
+          "Sì. Lei inserisce i Suoi dati, episto formula la disdetta e la invia, se desiderato come raccomandata; riceve il numero d'invio della Posta se ePost lo fornisce.",
       },
     ],
     related: ["versicherung-kuendigen", "abo-kuendigen", "einschreiben-online"],
@@ -932,7 +932,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
     notes: [
       {
         title: "Raccomandata per termini importanti",
-        body: "Per disdette, opposizioni o altre dichiarazioni importanti, la raccomandata è spesso utile. A differenza della lettera standard, riceve un numero d'invio con cui la Posta indica lo stato del recapito.",
+        body: "Per disdette, opposizioni o altre dichiarazioni importanti, la raccomandata è spesso utile. A differenza della lettera standard, una raccomandata ha un numero d'invio della Posta; lo riceve se ePost lo fornisce e vede allora lo stato del recapito nel tracciamento della Posta.",
       },
       {
         title: "Verificare l'indirizzo prima del via libera",
@@ -953,7 +953,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
       {
         question: "Posso inviare la lettera come raccomandata?",
         answer:
-          "Sì. Scelga prima del pagamento l'opzione «Raccomandata» se desidera un numero d'invio della Posta per seguire il recapito.",
+          "Sì. Scelga prima del pagamento l'opzione «Raccomandata». Riceve il numero d'invio della Posta se ePost lo fornisce; con esso segue il recapito.",
       },
       {
         question: "Posso includere allegati?",

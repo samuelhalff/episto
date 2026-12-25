@@ -9,7 +9,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
       "Mietvertrag in der Schweiz korrekt kündigen: Frist, Termin und Form. episto hilft beim Formulieren; eine gedruckte Unterschrift genügt nicht.",
     h1: "Wohnung kündigen: Mietvertrag korrekt und fristgerecht beenden",
     quickAnswer:
-      "Um Ihre Wohnung in der Schweiz zu kündigen, senden Sie dem Vermieter eine schriftliche Kündigung, die spätestens am letzten Tag vor Fristbeginn eintrifft. Ohne abweichende Vereinbarung gilt eine Frist von drei Monaten auf einen ortsüblichen Termin (Art. 266c OR). Die Kündigung muss auf Papier eigenhändig unterschrieben sein oder eine qualifizierte elektronische Signatur mit qualifiziertem Zeitstempel tragen (Art. 266l und 14 OR); eine gedruckte Unterschrift genügt nicht. Mit einem Einschreiben erhalten Sie eine Sendungsnummer der Post.",
+      "Um Ihre Wohnung in der Schweiz zu kündigen, senden Sie dem Vermieter eine schriftliche Kündigung, die spätestens am letzten Tag vor Fristbeginn eintrifft. Ohne abweichende Vereinbarung gilt eine Frist von drei Monaten auf einen ortsüblichen Termin (Art. 266c OR). Die Kündigung muss auf Papier eigenhändig unterschrieben sein oder eine qualifizierte elektronische Signatur mit qualifiziertem Zeitstempel tragen (Art. 266l und 14 OR); eine gedruckte Unterschrift genügt nicht. Geben Sie die Kündigung am Postschalter als Einschreiben auf, erhalten Sie dort eine Sendungsnummer.",
     steps: [
       {
         title: "Frist und Termin prüfen",
@@ -79,10 +79,10 @@ export const DE_LANDING_PAGES: LandingPage[] = [
     category: "Versand",
     metaTitle: "Einschreiben online versenden – ohne Poststelle",
     metaDescription:
-      "Einschreiben online versenden, ohne Gang zur Poststelle. episto übermittelt Ihren Brief an ePost; die Post stellt ihn zu, mit Sendungsnummer zur Verfolgung.",
+      "Einschreiben online versenden, ohne Gang zur Poststelle. episto übermittelt Ihren Brief an ePost; die Sendungsnummer erhalten Sie, falls ePost sie liefert.",
     h1: "Einschreiben online versenden – ohne Gang zur Poststelle",
     quickAnswer:
-      "Sie verfassen den Brief online und prüfen Text und Adresse in der Vorschau. Wählen Sie «Einschreiben» und prüfen Sie den Gesamtpreis vor der Zahlung. ePost druckt den Brief und übergibt ihn der Schweizerischen Post als Einschreiben. Liefert ePost die Sendungsnummer bis zur Annahme des Briefes, steht sie mit Link in der Versandbestätigung per E-Mail, und Sie verfolgen die Zustellung in der Sendungsverfolgung der Post.",
+      "Sie verfassen den Brief online und prüfen Text und Adresse in der Vorschau. Wählen Sie «Einschreiben» und prüfen Sie den Gesamtpreis vor der Zahlung. ePost druckt den Brief und übergibt ihn der Schweizerischen Post als Einschreiben. Falls ePost die Sendungsnummer bis zur Annahme des Briefes liefert, steht sie mit Link in der Versandbestätigung per E-Mail, und Sie verfolgen die Zustellung in der Sendungsverfolgung der Post.",
     steps: [
       {
         title: "Brief digital erstellen",
@@ -127,7 +127,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
       {
         question: "Wie belege ich Versand und Zustellung?",
         answer:
-          "Von episto erhalten Sie den Versandnachweis mit dem Übermittlungsdatum und die Sendungsnummer der Post. Ob und wann der Brief zugestellt wurde, zeigt die Sendungsverfolgung der Post; episto selbst bestätigt keine Zustellung.",
+          "Von episto erhalten Sie den Versandnachweis mit dem Übermittlungsdatum und die Sendungsnummer der Post, falls ePost sie liefert. Ob und wann der Brief zugestellt wurde, zeigt die Sendungsverfolgung der Post; episto selbst bestätigt keine Zustellung.",
       },
       {
         question: "Brauche ich ein Konto?",
@@ -151,7 +151,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
       "Grundversicherung bis 30. November kündigen und die Kasse wechseln. episto schreibt und versendet Ihre Kündigung – auf Wunsch als Einschreiben.",
     h1: "Krankenkasse kündigen und wechseln – fristgerecht zum Jahresende",
     quickAnswer:
-      "Die Krankenkasse muss Ihnen die neue, vom BAG genehmigte Prämie mindestens zwei Monate vor deren Gültigkeit mitteilen, für den 1. Januar also spätestens Ende Oktober. Nach dieser Mitteilung können Sie die Grundversicherung mit einer Frist von einem Monat wechseln: Ihre schriftliche Kündigung muss bis am 30. November bei der Krankenkasse eintreffen, die Versicherung endet dann per 31. Dezember (Art. 7 Abs. 2 KVG). Melden Sie sich gleichzeitig bei einer neuen Grundversicherung an; sie muss Sie aufnehmen. Ein Einschreiben gibt Ihnen eine Sendungsnummer der Post.",
+      "Die Krankenkasse muss Ihnen die neue, vom BAG genehmigte Prämie mindestens zwei Monate vor deren Gültigkeit mitteilen, für den 1. Januar also spätestens Ende Oktober. Nach dieser Mitteilung können Sie die Grundversicherung mit einer Frist von einem Monat wechseln: Ihre schriftliche Kündigung muss bis am 30. November bei der Krankenkasse eintreffen, die Versicherung endet dann per 31. Dezember (Art. 7 Abs. 2 KVG). Melden Sie sich gleichzeitig bei einer neuen Grundversicherung an; sie muss Sie aufnehmen. Bei einem Einschreiben über episto erhalten Sie die Sendungsnummer der Post, falls ePost sie liefert.",
     steps: [
       {
         title: "Neue Kasse zeitgleich wählen",
@@ -206,7 +206,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
       {
         question: "Schreibt episto die Kündigung für mich?",
         answer:
-          "Ja. Sie geben Ihre Angaben ein, episto formuliert die Kündigung und versendet sie, auf Wunsch als Einschreiben mit Sendungsnummer der Post.",
+          "Ja. Sie geben Ihre Angaben ein, episto formuliert die Kündigung und versendet sie, auf Wunsch als Einschreiben; die Sendungsnummer der Post erhalten Sie, falls ePost sie liefert.",
       },
     ],
     related: ["versicherung-kuendigen", "abo-kuendigen", "einschreiben-online"],
@@ -932,7 +932,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
     notes: [
       {
         title: "Einschreiben bei wichtigen Fristen",
-        body: "Für Kündigungen, Einsprachen oder andere wichtige Erklärungen ist ein Einschreiben häufig sinnvoll. Anders als beim Standardbrief erhalten Sie eine Sendungsnummer, mit der die Post den Zustellstatus zeigt.",
+        body: "Für Kündigungen, Einsprachen oder andere wichtige Erklärungen ist ein Einschreiben häufig sinnvoll. Anders als der Standardbrief hat ein Einschreiben eine Sendungsnummer der Post; Sie erhalten sie, falls ePost sie liefert, und sehen damit den Zustellstatus in der Sendungsverfolgung der Post.",
       },
       {
         title: "Adresse vor Freigabe prüfen",
@@ -953,7 +953,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
       {
         question: "Kann ich den Brief als Einschreiben senden?",
         answer:
-          "Ja. Wählen Sie vor der Zahlung die Option «Einschreiben», wenn Sie eine Sendungsnummer der Post möchten, mit der Sie die Zustellung verfolgen.",
+          "Ja. Wählen Sie vor der Zahlung die Option «Einschreiben». Die Sendungsnummer der Post erhalten Sie, falls ePost sie liefert; damit verfolgen Sie die Zustellung.",
       },
       {
         question: "Kann ich Beilagen mitversenden?",

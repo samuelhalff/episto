@@ -148,9 +148,9 @@
           "title": "Cancel a subscription",
           "description": "End a membership or service contract with a proper written notice."
         },
-        "lease": {
-          "title": "End a lease",
-          "description": "Write a formal notice to your landlord or property manager without starting from a blank page."
+        "reminder": {
+          "title": "Chase a payment",
+          "description": "Follow up on an unpaid invoice clearly and with a deadline, so your demand is on record in writing."
         },
         "complaint": {
           "title": "File a complaint",
@@ -575,7 +575,7 @@
     "logisticsSubtitle": "Choose delivery and signature",
     "deliveryMethodLabel": "Delivery method",
     "registeredMail": "Registered mail",
-    "registeredMailDesc": "With a Swiss Post tracking number. Recommended for deadlines.",
+    "registeredMailDesc": "Swiss Post tracking number if ePost provides it. Recommended for deadlines.",
     "standardMail": "Standard mail",
     "standardMailDesc": "Fast delivery, no tracking.",
     "attachmentsLabel": "Attachments",
