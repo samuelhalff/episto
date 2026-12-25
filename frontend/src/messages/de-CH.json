@@ -31,7 +31,7 @@
   },
   "home": {
     "title": "Formelle Briefe senden – ohne Gang zur Poststelle",
-    "subtitle": "Verfassen, prüfen und Ihren Brief in der Schweiz für den Versand vorbereiten."
+    "subtitle": "Sie beschreiben Ihr Anliegen. episto schreibt den Brief, Sie prüfen ihn. Nach Ihrer Freigabe und Zahlung druckt ePost den Brief und übergibt ihn der Schweizerischen Post. Kein Drucker, keine Briefmarken."
   },
   "marketing": {
     "pricingFrom": "Ab {price} pro Brief",
@@ -41,6 +41,7 @@
     "ctaTitle": "Bereit, Ihren Brief zu verfassen?",
     "ctaButton": "Brief verfassen",
     "nav": {
+      "templates": "Vorlagen",
       "howItWorks": "So funktioniert es",
       "pricing": "Preise",
       "help": "Hilfe",
@@ -62,7 +63,7 @@
       "hero": {
         "badge": "Für wichtige Briefe gemacht",
         "title": "Formelle Briefe senden – ohne Gang zur Poststelle",
-        "subtitle": "Sie schreiben online – wir übermitteln den Brief an ePost, die ihn druckt und der Schweizerischen Post zur Zustellung übergibt. Kein Drucker, keine Briefmarken.",
+        "subtitle": "Sie beschreiben Ihr Anliegen. episto schreibt den Brief, Sie prüfen ihn. Nach Ihrer Freigabe und Zahlung druckt ePost den Brief und übergibt ihn der Schweizerischen Post. Kein Drucker, keine Briefmarken.",
         "primaryCta": "Brief verfassen",
         "secondaryCta": "So funktioniert es",
         "proof": {
@@ -110,7 +111,7 @@
         "cards": {
           "structured": {
             "title": "Ihr Brief klingt wie ein richtiger Brief",
-            "body": "Aus Ihren Stichpunkten entsteht ein formeller Brief. Bei einer Mahnung etwa stehen Rechnungsnummer, offener Betrag und Zahlungsfrist klar im Text."
+            "body": "«Die Rechnung ist noch offen.» Daraus wird zum Beispiel «Bitte überweisen Sie den offenen Betrag von [Betrag] zur Rechnung [Nummer] bis zum [Datum].»"
           },
           "review": {
             "title": "Sie prüfen jedes Detail",
@@ -830,7 +831,7 @@
   "seo": {
     "home": {
       "title": "episto — Wichtige Briefe online verfassen und versenden",
-      "description": "Formelle Briefe online verfassen, prüfen und an Schweizer Adressen senden. ePost druckt den Brief und übergibt ihn der Post, auf Wunsch als Einschreiben."
+      "description": "Sie schildern Ihr Anliegen, episto verfasst den Brief. Sie prüfen ihn, ePost druckt ihn und übergibt ihn der Schweizerischen Post, auch als Einschreiben."
     },
     "pricing": {
       "title": "Preise — Briefe online per Post versenden | episto",
@@ -874,6 +875,7 @@
     }
   },
   "signatureRequirements": {
+    "backToGuide": "Zurück zur Anleitung",
     "pageTitle": "Unterschriftsoptionen",
     "pageIntro": "{service} druckt sowohl getippte als auch gezeichnete Unterschriften. Ist eine eigenhändige Unterschrift nötig, genügt dieser Ausdruck nicht.",
     "informationalEyebrow": "Informativ — keine Rechtsberatung",
@@ -1076,7 +1078,7 @@
     "faq9a": "Für den Versand über ePost können Sie ein PDF bis 5 MB beilegen. Fassen Sie mehrere Dokumente oder Bilder (PNG, JPEG) vor dem Hochladen in einem PDF zusammen.",
     "faq10q": "Brauche ich ein Konto?",
     "faq10a": "Nein. Öffnen Sie «Brief verfassen» im selben Browser, solange Ihre Sitzung aktiv ist. Sie können einen vorhandenen Entwurf fortsetzen. Nach Ablauf der Sitzung oder dem Löschen der Cookies ist dieser Zugriff nicht mehr möglich. Für die Zahlung benötigen Sie eine E-Mail-Adresse für Quittung und Versandbestätigung.",
-    "faq11q": "Wie schützen Sie meine Daten und wie lange speichern Sie sie?",
+    "faq11q": "Wie schützen Sie meine Daten und wann beginnt die Löschung?",
     "faq11a": "episto speichert Entwürfe verschlüsselt. Ein Link zum Entwurf funktioniert nur in der Sitzung, in der Sie ihn erstellt haben. Nach Ablauf der Sitzung werden Dateien unvollendeter Entwürfe zur Löschung vorgemerkt. Nach der Übermittlung an ePost löscht episto den aus Beilagen gelesenen Text im Rahmen der planmässigen Bereinigung. Für Versand-PDF, Beilagen und Unterschrift beginnen die Löschfristen mit der Übermittlung. Ausstehende Versandversuche können die Löschung verzögern. Für Zahlungs- und Buchhaltungsdaten gelten längere gesetzliche Fristen.",
     "faq12q": "Was passiert bei einer falschen Adresse oder bei Zustellproblemen?",
     "faq12a": "Prüfen Sie die Empfängeradresse vor der Zahlung sorgfältig. Wird vor der Annahme für den Versand ein Adressproblem erkannt, müssen Sie den Brief unter Umständen korrigieren und erneut einreichen. Nach der Annahme durch Die Post hängen Zustellprobleme, Retouren und adressbedingte Ausnahmen von der Bearbeitung durch Die Post und von der verwendeten Adresse ab.",
@@ -1094,7 +1096,7 @@
   "letterJourney": {
     "eyebrow": "Vom Entwurf bis zum Briefkasten",
     "title": "So wird Ihr Brief versendet",
-    "intro": "Sie prüfen und bestätigen den Brief in der Vorschau. episto erstellt daraus das Versand-PDF und zeigt den Gesamtpreis. Sie bezahlen vor der Übermittlung an ePost. Lehnt ePost den Brief ab, erhalten Sie automatisch Ihr Geld zurück. Planen Sie mindestens einen Tag für Druck und Postaufgabe ein.",
+    "intro": "Mit dem Schritt zur Zahlung geben Sie die Vorschau frei. episto erstellt daraus das Versand-PDF ohne zweite Freigabe und zeigt den Gesamtpreis. Sie bezahlen vor der Übermittlung an ePost. Lehnt ePost ab, erhalten Sie automatisch Ihr Geld zurück. Planen Sie mindestens einen Tag für Druck und Postaufgabe ein.",
     "details": "Versand, Belege und Sendungsverfolgung im Detail",
     "steps": {
       "draft": {

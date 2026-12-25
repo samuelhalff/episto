@@ -12,6 +12,7 @@ const guideRevisions = {
   "arbeitsvertrag-kuendigen": "2026-12-25",
   "versicherung-kuendigen": "2026-12-25",
   "handyabo-kuendigen": {
+    "en-CH": "2026-12-25",
     "de-CH": "2026-07-25",
     "fr-CH": "2026-07-27",
     "it-CH": "2026-07-27",
@@ -22,6 +23,7 @@ const guideRevisions = {
   "einsprache-erheben": "2026-12-25",
   "mietzins-senken": "2026-12-25",
   "brief-an-behoerde": {
+    "en-CH": "2026-12-25",
     "de-CH": "2026-07-25",
     "fr-CH": "2026-07-27",
     "it-CH": "2026-07-27",
@@ -29,7 +31,12 @@ const guideRevisions = {
   "brief-online-versenden": "2026-12-25",
   "nebenkostenabrechnung-pruefen": "2026-12-25",
   "rechtsvorschlag-erheben": "2026-12-25",
-  "mietmangel-melden": "2026-07-27",
+  "mietmangel-melden": {
+    "en-CH": "2026-12-25",
+    "de-CH": "2026-07-27",
+    "fr-CH": "2026-07-27",
+    "it-CH": "2026-07-27",
+  },
   "arbeitszeugnis-korrigieren": "2026-12-25",
 } satisfies Record<
   (typeof LANDING_SLUGS)[number],

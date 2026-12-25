@@ -5,11 +5,11 @@ import dynamic from "next/dynamic";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "../../i18n/navigation";
 import { getDraftingHrefForPathname } from "../../lib/drafting-url";
-import { isLandingLocale, LANDING_UI } from "../../lib/landing-ui";
+
 import { Logo } from "../branding/Logo";
 import { MenuTriggerButton } from "../layout/MenuTriggerButton";
 import { LanguageMenuButton } from "./LanguageMenuButton";
-import { languageOptionLabel, languageSwitchHref } from "./LanguageMenuTrigger";
+import { getLocaleName, languageSwitchHref } from "./LanguageMenuTrigger";
 import { MobileNavFallback } from "./MobileNavFallback";
 import { routing } from "../../i18n/routing";
 import { useNativeUntilHydrated } from "../../lib/use-native-until-hydrated";
@@ -22,13 +22,16 @@ const MobileNavSheet = dynamic(
   { ssr: false },
 );
 
-export function Header() {
+export function Header({
+  draftHref: originHref,
+  originGuide,
+}: { draftHref?: string | undefined; originGuide?: string | undefined } = {}) {
   const t = useTranslations("marketing");
   const tc = useTranslations("common");
   const locale = useLocale();
   // On a template guide the CTA opens a draft seeded with that template.
   const pathname = usePathname();
-  const draftHref = getDraftingHrefForPathname(pathname);
+  const draftHref = originHref ?? getDraftingHrefForPathname(pathname);
   const [menuOpen, setMenuOpen] = useState(false);
   const [menuRequested, setMenuRequested] = useState(false);
   const fallback = useNativeUntilHydrated();
@@ -53,15 +56,12 @@ export function Header() {
           aria-label={t("nav.mainLabel")}
           className="hidden items-center gap-7 text-sm md:flex"
         >
-          {/* Landing pages exist in de/fr/it-CH only; link only where they exist. */}
-          {isLandingLocale(locale) ? (
-            <Link
-              href="/vorlagen"
-              className="text-[var(--app-muted)] transition-colors hover:text-[var(--app-fg)]"
-            >
-              {LANDING_UI[locale].breadcrumbHub}
-            </Link>
-          ) : null}
+          <Link
+            href="/vorlagen"
+            className="text-[var(--app-muted)] transition-colors hover:text-[var(--app-fg)]"
+          >
+            {t("nav.templates")}
+          </Link>
           <Link
             href="/pricing"
             className="text-[var(--app-muted)] transition-colors hover:text-[var(--app-fg)]"
@@ -78,7 +78,7 @@ export function Header() {
 
         <div className="flex items-center gap-4">
           <div className="hidden md:block">
-            <LanguageMenuButton compact />
+            <LanguageMenuButton originGuide={originGuide} compact />
           </div>
           <Link href={draftHref} className="btn-primary hidden px-4 py-2 md:inline-flex">
             {t("nav.writeLetter")}
@@ -93,21 +93,17 @@ export function Header() {
               primary={{ href: localized(draftHref), label: t("nav.writeLetter") }}
               links={[
                 { href: localized("/"), label: tc("appName") },
-                ...(isLandingLocale(locale)
-                  ? [
-                      {
-                        href: localized("/vorlagen"),
-                        label: LANDING_UI[locale].breadcrumbHub,
-                      },
-                    ]
-                  : []),
+                {
+                  href: localized("/vorlagen"),
+                  label: t("nav.templates"),
+                },
                 { href: localized("/pricing"), label: t("nav.pricing") },
                 { href: localized("/help"), label: t("nav.help") },
               ]}
               languageLabel={tc("language")}
               languages={routing.locales.map((nextLocale) => ({
-                href: languageSwitchHref(pathname, nextLocale),
-                label: languageOptionLabel(pathname, nextLocale),
+                href: languageSwitchHref(pathname, nextLocale, originGuide),
+                label: getLocaleName(nextLocale),
                 hrefLang: nextLocale,
                 current: nextLocale === locale,
               }))}
@@ -130,6 +126,7 @@ export function Header() {
 
       {menuRequested ? (
         <MobileNavSheet
+          draftHref={draftHref}
           open={menuOpen}
           onOpenChange={setMenuOpen}
           title={tc("appName")}

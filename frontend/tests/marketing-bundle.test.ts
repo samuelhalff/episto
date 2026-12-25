@@ -1,7 +1,10 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { MARKETING_CLIENT_NAMESPACES } from "../src/i18n/marketing-messages";
+import {
+  pickMarketingMessages,
+  MARKETING_CLIENT_NAMESPACES,
+} from "../src/i18n/marketing-messages";
 import {
   collectClientGraph,
   MARKETING_ENTRIES,
@@ -21,6 +24,11 @@ import {
 /** Application or content modules that must never reach marketing client JS. */
 const FORBIDDEN_CLIENT_MODULES = [
   "lib/landing-content.ts",
+  "lib/landing-ui.ts",
+  "lib/landing/en.ts",
+  "lib/landing/en-requests.ts",
+  "lib/landing/en-postal.ts",
+  "lib/landing/samples.ts",
   "lib/landing/de.ts",
   "lib/landing/fr.ts",
   "lib/landing/it.ts",
@@ -84,6 +92,21 @@ describe("marketing client bundle (static import graph)", () => {
     expect(graph.modules).not.toContain("components/marketing/PricingFaq.tsx");
     expect(MARKETING_CLIENT_NAMESPACES).not.toContain("letterJourney");
     expect(MARKETING_CLIENT_NAMESPACES).not.toContain("help");
+  });
+
+  it("sends only navigation copy from the marketing dictionary", () => {
+    const nav = { templates: "Templates" };
+    const marketing = { nav, homepage: { hero: "Server copy" } };
+    expect(pickMarketingMessages({ marketing })).toEqual({ marketing: { nav } });
+    for (const file of [
+      "components/marketing/Header.tsx",
+      "components/layout/SiteMenuPanel.tsx",
+    ]) {
+      const source = readFileSync(path.join(srcRoot, file), "utf8");
+      const keys = [...source.matchAll(/\bt\("([^"]+)"/g)].map((match) => match[1]);
+      expect(keys).toContain("nav.templates");
+      expect(keys.every((key) => key?.startsWith("nav."))).toBe(true);
+    }
   });
 
   it("sees the marketing client islands (walker sanity check)", () => {

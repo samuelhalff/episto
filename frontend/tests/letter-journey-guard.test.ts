@@ -311,11 +311,13 @@ describe("health insurance and lease guidance (review 25.12.2026)", () => {
   const page = (locale: (typeof LANDING_LOCALES)[number], slug: string) =>
     JSON.stringify(getLandingPages(locale).find((candidate) => candidate.slug === slug));
   const NOTICE: Record<string, RegExp> = {
+    "en-CH": /at least two months before it takes effect/,
     "de-CH": /mindestens zwei Monate vor deren Gültigkeit mitteilen/,
     "fr-CH": /au moins deux mois avant son entrée en vigueur/,
     "it-CH": /almeno due mesi prima della sua entrata in vigore/,
   };
   const KVV: Record<string, RegExp[]> = {
+    "en-CH": [/Art\. 94 para\. 2 HIO/, /Art\. 97 para\. 2 HIO/, /Art\. 100 para\. 3 HIO/],
     "de-CH": [/Art\. 94 Abs\. 2 KVV/, /Art\. 97 Abs\. 2 KVV/, /Art\. 100 Abs\. 3 KVV/],
     "fr-CH": [/art\. 94, al\. 2, OAMal/, /art\. 97, al\. 2, OAMal/, /art\. 100, al\. 3, OAMal/],
     "it-CH": [/art\. 94 cpv\. 2 OAMal/, /art\. 97 cpv\. 2 OAMal/, /art\. 100 cpv\. 3 OAMal/],
@@ -323,6 +325,7 @@ describe("health insurance and lease guidance (review 25.12.2026)", () => {
   // End of June: ordinary insurance only; bonus insurance is excluded too
   // (KVV 97 al. 2), in the note and in the FAQ answer.
   const BONUS: Record<string, RegExp> = {
+    "en-CH": /excludes optional deductibles, bonus insurance[\s\S]*optional deductible, bonus insurance or/,
     "de-CH": /nicht in der Bonusversicherung[\s\S]*in der Bonusversicherung oder/,
     "fr-CH": /ni dans l’assurance avec bonus[\s\S]*dans l’assurance avec bonus ou/,
     "it-CH": /non nell'assicurazione con bonus[\s\S]*nell'assicurazione con bonus o/,
@@ -349,6 +352,7 @@ describe("health insurance and lease guidance (review 25.12.2026)", () => {
   // lease guide. episto's dispatch carries a printed signature, so it is not
   // a valid way for a tenant to terminate a residential lease (OR 266l/266o).
   const DISPATCH_CLAIM: Record<string, RegExp> = {
+    "en-CH": /episto (writes|sends|submits|creates)|ePost/,
     "de-CH": /episto (schreibt|versendet|übermittelt|erstellt)|versendet sie|ePost/,
     "fr-CH": /episto (rédige|l’envoie|envoie|transmet)|l’envoie|ePost/,
     "it-CH": /episto (redige|La invia|invia|trasmette)|La invia|ePost/,
@@ -357,16 +361,19 @@ describe("health insurance and lease guidance (review 25.12.2026)", () => {
   // signature with a qualified timestamp (OR 14 al. 2bis); episto's printed
   // signature is neither.
   const PRINTED_NOT_ENOUGH: Record<string, RegExp> = {
+    "en-CH": /printed signature is not sufficient/,
     "de-CH": /gedruckte Unterschrift genügt nicht/,
     "fr-CH": /signature imprimée ne suffit pas/,
     "it-CH": /firma stampata non basta/,
   };
   const QUALIFIED_ESIG: Record<string, RegExp> = {
+    "en-CH": /qualified electronic signature with a qualified timestamp/,
     "de-CH": /qualifizierte elektronische Signatur mit qualifiziertem Zeitstempel/,
     "fr-CH": /signature électronique qualifiée avec horodatage qualifié/,
     "it-CH": /firma elettronica qualificata con marca temporale qualificata/,
   };
   const ON_PAPER: Record<string, RegExp> = {
+    "en-CH": /On paper[^.]*by hand/,
     "de-CH": /Auf Papier[^.]*von Hand/,
     "fr-CH": /Sur papier[^.]*à la main/,
     "it-CH": /Su carta[^.]*a mano/,
@@ -391,7 +398,7 @@ describe("health insurance and lease guidance (review 25.12.2026)", () => {
       expect(lastStep).toMatch(/266o (OR|CO)/);
       expect(lastStep).toMatch(must(ON_PAPER[locale]));
       expect(lastStep).toMatch(must(QUALIFIED_ESIG[locale]));
-      expect(lastStep).toMatch(/[Aa]rt\. 14,? (Abs\.|al\.|cpv\.) 2bis,? (OR|CO)/);
+      expect(lastStep).toMatch(/[Aa]rt\. 14,? (Abs\.|al\.|cpv\.|para\.) 2bis,? (OR|CO)/);
     },
   );
 
@@ -411,11 +418,13 @@ describe("health insurance and lease guidance (review 25.12.2026)", () => {
   // Review 3: the year-end restriction for special models is the ordinary
   // rule; the November route and the KVG 7 reservations still apply.
   const FAQ_QUESTION: Record<string, RegExp> = {
+    "en-CH": /switch mid-year/,
     "de-CH": /unterjährig wechseln/,
     "fr-CH": /en cours d’année/,
     "it-CH": /durante l'anno/,
   };
   const FAQ_QUALIFIED: Record<string, RegExp[]> = {
+    "en-CH": [/normally/, /30 November/, /Art\. 94 para\. 3 HIO/, /Art\. 97 para\. 3 HIO/, /Art\. 100 para\. 4 HIO/],
     "de-CH": [/ordentlicherweise/, /30\. November/, /Art\. 94 Abs\. 3 KVV/, /Art\. 97 Abs\. 3 KVV/, /Art\. 100 Abs\. 4 KVV/],
     "fr-CH": [/en règle générale/, /30 novembre/, /art\. 94, al\. 3, OAMal/, /art\. 97, al\. 3, OAMal/, /art\. 100, al\. 4, OAMal/],
     "it-CH": [/di regola/, /30 novembre/, /art\. 94 cpv\. 3 OAMal/, /art\. 97 cpv\. 3 OAMal/, /art\. 100 cpv\. 4 OAMal/],
@@ -447,7 +456,7 @@ describe("signature requirements page", () => {
     const linking = sourceFiles(path.join(frontendRoot, "src"))
       .filter((file) => !file.endsWith("sitemap.ts"))
       .filter((file) =>
-        readFileSync(file, "utf8").includes('href="/signature-requirements"'),
+        /href="\/signature-requirements"|href=\{signatureHref\(page.slug\)\}/.test(readFileSync(file, "utf8")),
       )
       .map((file) => path.relative(frontendRoot, file));
     expect(linking).toContain(path.join("src", "app", "[locale]", "help", "page.tsx"));
@@ -625,6 +634,7 @@ describe("tracking and timing wording matches what the backend does", () => {
   // BAG, "Quel est le délai de préavis pour changer de caisse-maladie ?"
   // https://www.bag.admin.ch/fr/primes-et-couts-reponses-aux-questions-frequentes
   const receipt = {
+    "en-CH": /receipt, not the postmark/,
     "de-CH": /Eingang, nicht der Poststempel/,
     "fr-CH": /réception.*pas le cachet postal|réception, et non le cachet postal/,
     "it-CH": /ricevimento, non il timbro postale/,
@@ -648,9 +658,9 @@ describe("tracking and timing wording matches what the backend does", () => {
 describe("residential lease guide does not open the send flow", () => {
   const route = read("src/app/[locale]/vorlagen/[slug]/page.tsx");
   it("swaps the CTAs, the price block and the dispatch journey for self-send guides", () => {
-    expect(route).toMatch(/selfSend \? \(\s*<Link href=\{SIGNATURE_HREF\}/);
+    expect(route).toMatch(/selfSend \? \(\s*<Link href=\{signatureHref\(page.slug\)\}/);
     expect(route).toMatch(/\{selfSend \? null : <LetterJourney muted \/>\}/);
-    expect(route).toMatch(/primaryAction=\{\{ href: SIGNATURE_HREF, label: ui\.selfSendCtaLabel \}\}/);
+    expect(route).toMatch(/primaryAction=\{\{ href: signatureHref\(slug\), label: ui\.selfSendCtaLabel \}\}/);
   });
   it("has no lease shortcut in the composer", () => {
     expect(read("src/components/product/draft-flow/intake-shortcuts.ts")).not.toMatch(/lease/i);
@@ -662,7 +672,7 @@ describe("residential lease guide does not open the send flow", () => {
 });
 
 describe("withdrawal right is qualified (OR 40a-40c)", () => {
-  it.each(["de", "fr", "it"])("%s abo guide states the CHF 100 threshold and 40a–40c", (loc) => {
+  it.each(["de", "fr", "it", "en"])("%s abo guide states the CHF 100 threshold and 40a–40c", (loc) => {
     const src = readFileSync(
       path.join(path.dirname(fileURLToPath(import.meta.url)), `../src/lib/landing/${loc}.ts`),
       "utf8",

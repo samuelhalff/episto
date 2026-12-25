@@ -26,6 +26,7 @@ export function MobileNavSheet({
   description,
   closeLabel,
   menuLabel,
+  draftHref,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -33,6 +34,7 @@ export function MobileNavSheet({
   description: string;
   closeLabel: string;
   menuLabel: string;
+  draftHref: string;
 }) {
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
@@ -70,6 +72,7 @@ export function MobileNavSheet({
         <SheetBody className="px-5 pb-[calc(env(safe-area-inset-bottom,0px)+1rem)]">
           <div className="border-t border-zinc-200/80 pt-5 dark:border-zinc-800">
             <SiteMenuPanel
+              draftHref={draftHref}
               navAriaLabel={menuLabel}
               onNavigate={() => onOpenChange(false)}
             />

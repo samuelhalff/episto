@@ -31,7 +31,7 @@
   },
   "home": {
     "title": "Envoyez des lettres formelles sans passer à la poste",
-    "subtitle": "Rédigez, relisez et préparez votre courrier pour l’envoi postal en Suisse."
+    "subtitle": "Décrivez votre situation. episto rédige la lettre, vous la relisez. Après votre validation et le paiement, ePost l’imprime et la remet à la Poste suisse. Sans imprimante ni timbres."
   },
   "marketing": {
     "pricingFrom": "Dès {price} par courrier",
@@ -41,6 +41,7 @@
     "ctaTitle": "Prêt à rédiger votre courrier ?",
     "ctaButton": "Rédiger votre courrier",
     "nav": {
+      "templates": "Modèles",
       "howItWorks": "Fonctionnement",
       "pricing": "Tarifs",
       "help": "Aide",
@@ -62,7 +63,7 @@
       "hero": {
         "badge": "Pensé pour les courriers importants",
         "title": "Envoyez des lettres formelles sans passer à la poste",
-        "subtitle": "Vous écrivez en ligne — nous transmettons la lettre à ePost, qui l’imprime et la remet à la Poste suisse pour distribution. Sans imprimante, sans timbres.",
+        "subtitle": "Décrivez votre situation. episto rédige la lettre, vous la relisez. Après votre validation et le paiement, ePost l’imprime et la remet à la Poste suisse. Sans imprimante ni timbres.",
         "primaryCta": "Rédiger votre courrier",
         "secondaryCta": "Voir comment cela fonctionne",
         "proof": {
@@ -110,7 +111,7 @@
         "cards": {
           "structured": {
             "title": "Le ton d’un vrai courrier",
-            "body": "Vos notes deviennent une lettre formelle. Pour un rappel, par exemple, le texte précise le numéro de facture, le solde dû et le délai de paiement."
+            "body": "À partir de « La facture est impayée », episto peut rédiger « Merci de régler le solde de [montant] pour la facture [numéro] d’ici au [date]. »"
           },
           "review": {
             "title": "Vous vérifiez chaque détail",
@@ -830,7 +831,7 @@
   "seo": {
     "home": {
       "title": "episto — Préparer et envoyer des courriers importants en ligne",
-      "description": "Rédigez et vérifiez votre lettre en ligne pour une adresse en Suisse. ePost l’imprime et la remet à La Poste, en recommandé si vous le souhaitez."
+      "description": "Décrivez votre demande. episto rédige la lettre, vous la relisez. ePost l’imprime et la remet à la Poste suisse, en recommandé si vous le souhaitez."
     },
     "pricing": {
       "title": "Tarifs — Envoyer une lettre par la poste | episto",
@@ -874,6 +875,7 @@
     }
   },
   "signatureRequirements": {
+    "backToGuide": "Retour au guide",
     "pageTitle": "Choix de signature",
     "pageIntro": "{service} imprime votre signature, qu’elle soit saisie ou dessinée. Cette impression ne suffit pas si une signature manuscrite est exigée.",
     "informationalEyebrow": "Information — pas un conseil juridique",
@@ -1076,7 +1078,7 @@
     "faq9a": "Pour un envoi via ePost, vous pouvez joindre un seul PDF de 5 Mo maximum. Regroupez vos documents ou images (PNG, JPEG) dans ce PDF avant de le charger.",
     "faq10q": "Ai-je besoin d’un compte ?",
     "faq10a": "Non. Pour reprendre un brouillon, revenez dans le même navigateur et commencez une lettre pendant que la session est active. Ce lien avec le brouillon disparaît à l’expiration de la session ou si vous effacez les cookies. Au paiement, indiquez une adresse e-mail pour le reçu et la confirmation d’envoi.",
-    "faq11q": "Comment protégez-vous mes données et combien de temps les conservez-vous ?",
+    "faq11q": "Comment protégez-vous mes données et quand commence leur suppression ?",
     "faq11a": "episto conserve les brouillons sous forme chiffrée. Le lien vers un brouillon fonctionne uniquement dans la session où vous l’avez créé. À l’expiration de la session, les fichiers des brouillons inachevés sont mis en attente de suppression. Après transmission à ePost, le texte extrait des annexes est supprimé lors d’un nettoyage planifié. Les délais de suppression du PDF, des annexes et de la signature courent dès la transmission. Un nouvel essai d’envoi en attente peut retarder la suppression. Les obligations comptables peuvent prolonger la conservation des données de paiement.",
     "faq12q": "Que se passe-t-il si l’adresse est fausse ou s’il y a un problème de distribution ?",
     "faq12a": "Vérifiez soigneusement l’adresse du destinataire avant le paiement. Si un problème d’adresse est détecté avant l’acceptation pour l’envoi, vous devrez peut-être corriger le courrier et le soumettre à nouveau. Après l’acceptation par La Poste, les problèmes de distribution, les retours et les exceptions liées à l’adresse dépendent du traitement de La Poste et de l’adresse fournie.",
@@ -1094,7 +1096,7 @@
   "letterJourney": {
     "eyebrow": "Du brouillon à la boîte aux lettres",
     "title": "Comment votre lettre est envoyée",
-    "intro": "Vous vérifiez et validez la lettre dans l’aperçu. episto génère le PDF d’envoi et affiche le prix total. Vous payez avant la transmission à ePost. En cas de refus par ePost, vous êtes automatiquement remboursé. Prévoyez au moins un jour pour l’impression et le dépôt à la Poste.",
+    "intro": "En passant au paiement, vous validez l’aperçu. episto crée le PDF d’envoi sans autre validation et affiche le total. Vous payez avant la transmission à ePost. En cas de refus par ePost, le remboursement est automatique. Prévoyez au moins un jour pour l’impression et le dépôt à la Poste.",
     "details": "Envoi, justificatifs et suivi en détail",
     "steps": {
       "draft": {

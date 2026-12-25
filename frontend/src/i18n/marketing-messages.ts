@@ -20,7 +20,20 @@ export function pickMarketingMessages(
 ): Record<string, unknown> {
   const picked: Record<string, unknown> = {};
   for (const namespace of MARKETING_CLIENT_NAMESPACES) {
-    if (namespace in messages) picked[namespace] = messages[namespace];
+    if (!(namespace in messages)) continue;
+    const value = messages[namespace];
+    // Only Header and the site menu need marketing translations in the browser.
+    // Leave the homepage, specimen and footer copy in the server-rendered HTML.
+    if (
+      namespace === "marketing" &&
+      value &&
+      typeof value === "object" &&
+      "nav" in value
+    ) {
+      picked.marketing = { nav: value.nav };
+    } else {
+      picked[namespace] = value;
+    }
   }
   return picked;
 }

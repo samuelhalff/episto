@@ -1,3 +1,4 @@
+import { GuideDeadlineSource } from "@/components/marketing/GuideDeadlineSource";
 import { ArrowRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
@@ -67,6 +68,7 @@ export function PopularTemplates({ locale }: { locale: Locale }) {
                 {page.metaDescription}
               </MarketingBody>
             </Link>
+            <GuideDeadlineSource slug={page.slug} locale={locale} />
           </li>
         ))}
       </ul>

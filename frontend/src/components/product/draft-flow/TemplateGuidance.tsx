@@ -17,7 +17,7 @@ interface TemplateGuidanceProps {
 /**
  * Copy is looked up from the trusted static intake registry by slug and escaped
  * by React — no string from draft metadata is ever rendered. Returns null when
- * the slug is unknown or the active locale has no landing content (en-CH), so a
+ * the slug is unknown or the active locale has no landing content, so a
  * locale switch hides the panel rather than showing stale copy.
  */
 function useTemplateCopy(slug: string | null) {
@@ -87,10 +87,7 @@ export function TemplateGuidanceChip({ slug, guidance }: TemplateGuidanceProps) 
   const t = useTranslations("draft");
   const copy = useTemplateCopy(slug);
 
-  // Keyed on the slug, not on the copy: en-CH has no landing content, and
-  // hiding the chip there would leave guidance reaching the model with nothing
-  // on screen naming it and no way to stop it. Without a title it says only
-  // that a template is active, which is true in every locale.
+  // Keep the turn-off control available even if localized copy is missing.
   if (!slug) return null;
 
   return (

@@ -9,8 +9,12 @@
  */
 import type { DraftTemplateSlug } from "@episto/shared";
 
-export const LANDING_LOCALES = ["de-CH", "fr-CH", "it-CH"] as const;
+export const LANDING_LOCALES = ["de-CH", "fr-CH", "it-CH", "en-CH"] as const;
 export type LandingLocale = (typeof LANDING_LOCALES)[number];
+
+export function isLandingLocale(locale: string): locale is LandingLocale {
+  return (LANDING_LOCALES as readonly string[]).includes(locale);
+}
 
 export const LANDING_SLUGS = [
   "wohnung-kuendigen",

@@ -9,7 +9,7 @@ export function ConfidenceBlock() {
 
   return (
     <MarketingSection muted contentClassName="max-w-6xl" spacing="tight">
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,22rem)_1fr] lg:gap-16">
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,18rem)_1fr] lg:gap-10">
         <EditorialHeader
           eyebrow={t("homepage.confidence.eyebrow")}
           title={t("homepage.confidence.title")}
@@ -17,19 +17,19 @@ export function ConfidenceBlock() {
           className="lg:sticky lg:top-28 lg:self-start"
         />
 
-        <dl>
+        <dl className="grid gap-x-8 sm:grid-cols-2">
           {cardKeys.map((key) => (
-            <div key={key} className="hairline border-t py-4 first:border-t-0 first:pt-0">
+            <div
+              key={key}
+              className="hairline border-t py-3 first:border-t-0 first:pt-0 sm:first:col-span-2 last:pb-0"
+            >
               <MarketingHeading
                 as="dt"
                 className="text-lg font-semibold tracking-[-0.02em] sm:text-xl"
               >
                 {t(`homepage.confidence.cards.${key}.title`)}
               </MarketingHeading>
-              <MarketingBody
-                as="dd"
-                className="mt-2 max-w-2xl text-sm leading-6 sm:text-base sm:leading-7"
-              >
+              <MarketingBody as="dd" className="mt-1 max-w-2xl text-sm leading-6">
                 {t(`homepage.confidence.cards.${key}.body`)}
               </MarketingBody>
             </div>

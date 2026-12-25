@@ -2,10 +2,12 @@
 import { templateGuidance as de } from "./de.ts";
 import { templateGuidance as fr } from "./fr.ts";
 import { templateGuidance as it } from "./it.ts";
+import { templateGuidance as en } from "./en.ts";
 import type { TemplateGuidanceEntry } from "./types.ts";
 
 export const REGISTRY: Record<string, Record<string, TemplateGuidanceEntry>> = {
   de,
   fr,
   it,
+  en,
 };

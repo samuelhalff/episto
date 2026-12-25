@@ -20,12 +20,7 @@ import {
   MarketingMeta,
   getMarketingBodyToneClassName,
 } from "./typography";
-import {
-  getLocaleCode,
-  languageOptionLabel,
-  LanguageMenuTrigger,
-  languageSwitchTarget,
-} from "./LanguageMenuTrigger";
+import { getLocaleCode, getLocaleName, LanguageMenuTrigger } from "./LanguageMenuTrigger";
 
 function cx(...classNames: Array<string | false | null | undefined>) {
   return classNames.filter(Boolean).join(" ");
@@ -63,7 +58,6 @@ function MenuLanguageSwitcher({
   className,
   defaultOpen = false,
 }: SharedLanguageSwitcherProps & Pick<LanguageSwitcherProps, "compact" | "defaultOpen">) {
-  const pathname = usePathname();
   const [open, setOpen] = useState(defaultOpen);
 
   function handleSelect(nextLocale: string) {
@@ -103,7 +97,7 @@ function MenuLanguageSwitcher({
                 )}
               >
                 <MarketingBody as="span" tone="inherit">
-                  {languageOptionLabel(pathname, nextLocale)}
+                  {getLocaleName(nextLocale)}
                 </MarketingBody>
                 <span className="ml-auto flex items-center gap-2 pl-4">
                   <MarketingMeta
@@ -169,9 +163,7 @@ export function LanguageSwitcher({
       return;
     }
 
-    const target = languageSwitchTarget(pathname, nextLocale);
-    const route =
-      target === pathname ? buildLocalizedRoute(target, searchParams) : target;
+    const route = buildLocalizedRoute(pathname, searchParams);
 
     router.replace(route, { locale: nextLocale });
   }

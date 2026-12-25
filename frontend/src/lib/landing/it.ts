@@ -78,10 +78,10 @@ export const IT_LANDING_PAGES: LandingPage[] = [
     category: "Invio",
     metaTitle: "Spedire una raccomandata online – senza posta",
     metaDescription:
-      "Invii una raccomandata online in pochi minuti, senza sportello. Prova di recapito della Posta. Numero d'invio se ePost lo fornisce.",
+      "Prepari la raccomandata in pochi minuti. Calcoli almeno un giorno per la stampa e la consegna alla Posta. Prova di recapito della Posta.",
     h1: "Spedire una raccomandata online – senza recarsi all'ufficio postale",
     quickAnswer:
-      "Verifichi l’anteprima e confermi la modalità di spedizione. ePost stampa la lettera e la consegna alla Posta svizzera come raccomandata. Per una raccomandata, le ricevute della Posta valgono come prova dell'impostazione e del recapito. Se ePost comunica il numero d'invio all'accettazione, riceve il link per e-mail.",
+      "ePost stampa la lettera e la consegna alla Posta svizzera. Per una raccomandata, le ricevute della Posta valgono come prova dell'impostazione e del recapito. Riceve il link se ePost comunica il numero d'invio.",
     steps: [
       {
         title: "Creare la lettera in digitale",
@@ -136,7 +136,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
         question: "Quanto costa una raccomandata?",
         priceFacts: ["registered"],
         answer:
-          "Il prezzo è composto dall'affrancatura per raccomandata e da una tariffa di servizio trasparente. Il totale esatto è visibile prima del pagamento. Una raccomandata costa un po’ più di una lettera standard.",
+          "Il totale include l’affrancatura per raccomandata e la tariffa di servizio. Lo vede prima del pagamento.",
       },
     ],
     related: ["wohnung-kuendigen", "brief-online-versenden", "beschwerde-schreiben"],
@@ -146,7 +146,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
     category: "Disdetta",
     metaTitle: "Disdire e cambiare cassa malati – lettera e termine",
     metaDescription:
-      "Per cambiare cassa a fine anno, la disdetta deve arrivare alla cassa entro il 30 novembre. episto la redige e la invia anche per raccomandata.",
+      "Cambio di cassa a fine anno per l’assicurazione di base. Dopo l’annuncio del nuovo premio di gennaio, la disdetta deve arrivare alla cassa entro il 30 novembre.",
     h1: "Disdire e cambiare la cassa malati – entro i termini per fine anno",
     quickAnswer:
       "La cassa deve comunicarLe il nuovo premio approvato dall'UFSP almeno due mesi prima della sua entrata in vigore, quindi al più tardi a fine ottobre per il 1° gennaio. Dopo questa comunicazione può cambiare assicurazione di base con un preavviso di un mese: la Sua disdetta scritta deve pervenire alla cassa malati entro il 30 novembre e l'assicurazione termina al 31 dicembre (art. 7 cpv. 2 LAMal). Si iscriva contemporaneamente presso una nuova assicurazione di base, che è tenuta ad ammetterLa. Con una raccomandata inviata tramite episto riceve il numero d'invio della Posta, se ePost lo fornisce. La ricevuta della Posta vale come prova di recapito.",
@@ -557,7 +557,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
       "Scrivere un reclamo obiettivo, indicare la richiesta e allegare le prove. episto formula e invia la Sua lettera di reclamo – anche come raccomandata.",
     h1: "Scrivere un reclamo: obiettivo, chiaro e convincente",
     quickAnswer:
-      "Per scrivere un reclamo, descriva l'accaduto in ordine cronologico, menzioni contratto, ordinazione o fattura e formuli una soluzione concreta. Documenti la Sua esposizione con i documenti pertinenti e fissi se necessario un termine di risposta adeguato. episto La aiuta a trasformare tutto in una lettera di reclamo professionale e La invia per Lei.",
+      "Descriva i fatti, indichi il numero dell’ordine o della fattura e proponga una soluzione. Alleghi le prove e fissi un termine di risposta. episto redige e invia il Suo reclamo.",
     steps: [
       {
         title: "Ordinare i fatti",
@@ -693,7 +693,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
       "Opposizione a una fattura o decisione. Verifichi termine, forma e prove. episto redige correttamente la lettera secondo le Sue indicazioni.",
     h1: "Fare opposizione: reagire entro i termini e in modo comprensibile",
     quickAnswer:
-      "Per fare opposizione, verifichi innanzitutto quale rimedio giuridico è ammesso, quale autorità è competente e quando scade il termine. Designi con precisione la decisione impugnata, formuli una richiesta chiara e la motivi con le prove. Per le fatture, spesso è sufficiente un'obiezione scritta. episto formula e invia la Sua lettera.",
+      "Verifichi rimedio giuridico, autorità competente e termine. Indichi la decisione, la modifica richiesta e i motivi con le relative prove. episto redige e invia la Sua opposizione.",
     steps: [
       {
         title: "Verificare rimedio giuridico e termine",
@@ -903,7 +903,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
       "Invii una lettera online senza stampante né sportello. episto la redige, ePost la stampa e la consegna alla Posta svizzera.",
     h1: "Spedire una lettera online – senza stampante né ufficio postale",
     quickAnswer:
-      "Chi desidera spedire una lettera online inserisce contenuto e destinatario in formato digitale, verifica la lettera finale e incarica stampa, imbustamento e consegna alla Posta. A seconda della richiesta, si sceglie posta standard o raccomandata. Così si risparmiano stampante e viaggio all'ufficio postale. Con episto si fa tutto online in pochi minuti.",
+      "Descriva la situazione e indichi il destinatario. episto redige la lettera in pochi minuti. La controlli e scelga la spedizione standard o raccomandata. ePost la stampa e la consegna alla Posta.",
     steps: [
       {
         title: "Inserire la richiesta",
@@ -1036,7 +1036,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
     category: "Esecuzione",
     metaTitle: "Interporre opposizione – termine e lettera",
     metaDescription:
-      "Interporre opposizione a un precetto esecutivo: termine di 10 giorni, forma ed effetto da verificare. episto redige la Sua opposizione e la invia per posta.",
+      "Ha 10 giorni dalla notifica del precetto esecutivo per fare opposizione. Come formulare e presentare l’opposizione in tempo.",
     h1: "Interporre opposizione a un precetto esecutivo",
     quickAnswer:
       "Chi riceve un precetto esecutivo dell’ufficio d’esecuzione e non riconosce il credito può interporre opposizione entro 10 giorni dalla notificazione. L’opposizione non deve essere motivata e sospende l’esecuzione. Il creditore deve poi procedere con il rigetto o con un’azione. episto redige la Sua opposizione.",

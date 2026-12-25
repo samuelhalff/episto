@@ -39,7 +39,9 @@ describe("customer header contract", () => {
     expect(marketingHeaderSource).toContain(
       'import { LanguageMenuButton } from "./LanguageMenuButton";',
     );
-    expect(marketingHeaderSource).toContain("<LanguageMenuButton compact />");
+    expect(marketingHeaderSource).toContain(
+      "<LanguageMenuButton originGuide={originGuide} compact />",
+    );
     expect(marketingHeaderSource).not.toContain(
       'import { LanguageSwitcher } from "./LanguageSwitcher";',
     );
@@ -77,9 +79,7 @@ describe("customer header contract", () => {
     // footer, so on mobile there was no navigation path to templates at all.
     for (const source of [marketingHeaderSource, siteMenuPanelSource]) {
       expect(source).toMatch(/href[=:]\s*"\/vorlagen"/);
-      // Landing pages are de/fr/it-CH only — en-CH must not link to a 404.
-      expect(source).toContain("isLandingLocale(locale)");
-      expect(source).toContain("LANDING_UI[locale].breadcrumbHub");
+      expect(source).toContain('t("nav.templates")');
     }
   });
 });

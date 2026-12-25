@@ -15,6 +15,11 @@ function strings(source: unknown): string[] {
 
 /** Abbreviations as cited in guide text, per language, mapped to the law id. */
 const CITED_LAWS: Record<string, LawId> = {
+  DEBA: "SchKG",
+  HIA: "KVG",
+  HIO: "KVV",
+  HISA: "KVAG",
+  ICA: "VVG",
   OR: "OR",
   CO: "OR",
   SchKG: "SchKG",
@@ -34,7 +39,7 @@ const CITED_LAWS: Record<string, LawId> = {
 };
 
 const CITATION =
-  /\b[Aa]rt\.\s*(\d+[a-z]?)(?:,?\s*(?:Abs\.|al\.|cpv\.)\s*\d+)?(?:,?\s*lit\.\s*[a-z])?,?\s+(OR|CO|SchKG|LP|LEF|ZPO|CPC|KVG|LAMal|KVV|OAMal|KVAG|LSAMal|LVAMal|VVG|LCA)\b/g;
+  /\b[Aa]rt\.\s*(\d+[a-z]?)(?:,?\s*(?:Abs\.|al\.|cpv\.|para\.)\s*\d+(?:bis)?)?(?:,?\s*lit\.\s*[a-z])?,?\s+(OR|CO|SchKG|LP|LEF|ZPO|CPC|KVG|LAMal|KVV|OAMal|KVAG|LSAMal|LVAMal|VVG|LCA|DEBA|HIA|HIO|HISA|ICA)\b/g;
 
 describe("verifiable guidance", () => {
   it("lists a Fedlex source for every article a guide cites", () => {

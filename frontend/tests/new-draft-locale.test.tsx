@@ -6,7 +6,7 @@ import { cleanup, render, waitFor } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
 
 import NewDraftPage from "../src/app/[locale]/draft/new/page";
-import { languageSwitchHref } from "../src/components/marketing/LanguageMenuTrigger";
+import { getDraftingHref } from "../src/lib/drafting-url";
 import { apiFetch } from "../src/lib/api";
 
 const replace = vi.fn();
@@ -35,12 +35,15 @@ afterEach(() => {
 
 it.each([
   {
-    entry: "an English guide switch",
-    href: languageSwitchHref("/vorlagen/abo-kuendigen", "en-CH"),
+    entry: "an English template after switching language",
+    href: `/en-CH${getDraftingHref("abo-kuendigen")}`,
     sessionLocale: "fr-CH",
     expectedPatch: {
       locale: "en-CH",
-      workspacePatch: { intakeInput: "I want to cancel a subscription." },
+      workspacePatch: {
+        templateContext: { slug: "abo-kuendigen" },
+        intakeInput: "I want to cancel a subscription.",
+      },
     },
   },
   {
@@ -48,6 +51,12 @@ it.each([
     href: "/en-CH/draft/new",
     sessionLocale: "fr-CH",
     expectedPatch: { locale: "en-CH" },
+  },
+  {
+    entry: "a self-send guide cannot seed a dispatch via a hand-written query",
+    href: "/en-CH/draft/new?template=wohnung-kuendigen",
+    sessionLocale: "en-CH",
+    expectedPatch: null,
   },
   {
     entry: "a blank English draft in an English session",

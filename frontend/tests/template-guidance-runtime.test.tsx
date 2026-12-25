@@ -231,10 +231,10 @@ describe("the empty-composer guidance slot", () => {
   };
 
   it("keeps naming and offering to stop the template in a locale with no copy", () => {
-    localeForTest = "en-CH";
+    localeForTest = "es-ES";
     render(<IntakeGuidanceSlot slug={SLUG} guidance={idleGuidance} />);
 
-    // en-CH has no landing content. Hiding the surface there would leave
+    // An unsupported locale has no landing content. Hiding the surface there would leave
     // guidance reaching the model with nothing on screen and no way to stop it.
     expect(screen.getByText("templateChipLabelGeneric")).toBeTruthy();
     expect(screen.getByRole("button", { name: "templateTurnOff" })).toBeTruthy();

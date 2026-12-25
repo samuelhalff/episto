@@ -125,8 +125,15 @@ export interface GuideReferenceUi {
 }
 
 export const GUIDE_REFERENCE_UI: Record<LandingLocale, GuideReferenceUi> = {
+  "en-CH": {
+    signatureWarning: "Check the signature requirements before sending. episto prints your signature. This is insufficient if a handwritten original is required.",
+    sourcesTitle: "Legal sources",
+    sourcesCheckedOn: (date) => `Source texts checked on ${date}. Links open Fedlex in German.`,
+    sourcesNote: "Check the wording of your contract, regulations or appeal instructions for any special rules.",
+    signatureLink: "Which signature do I need?",
+  },
   "de-CH": {
-    signatureWarning: "Prüfen Sie die Formvorschriften vor dem Versand. episto druckt Ihre Unterschrift. Ist eine eigenhändige Unterschrift vorgeschrieben, genügt dieser Ausdruck nicht.",
+    signatureWarning: "Prüfen Sie die Formvorschriften. Die gedruckte Unterschrift von episto genügt nicht, wenn Sie eigenhändig unterschreiben müssen.",
     sourcesTitle: "Gesetzliche Grundlagen",
     sourcesCheckedOn: (date) => `Mit dem Gesetzestext auf Fedlex abgeglichen am ${date}.`,
     sourcesNote:
@@ -134,7 +141,7 @@ export const GUIDE_REFERENCE_UI: Record<LandingLocale, GuideReferenceUi> = {
     signatureLink: "Welche Unterschrift genügt?",
   },
   "fr-CH": {
-    signatureWarning: "Vérifiez la forme exigée avant l’envoi. episto imprime votre signature. Si une signature manuscrite originale est requise, cette impression ne suffit pas.",
+    signatureWarning: "Vérifiez la forme exigée. La signature imprimée par episto ne suffit pas si l’original manuscrit est requis.",
     sourcesTitle: "Bases légales",
     sourcesCheckedOn: (date) => `Comparé au texte légal sur Fedlex le ${date}.`,
     sourcesNote:
@@ -142,7 +149,7 @@ export const GUIDE_REFERENCE_UI: Record<LandingLocale, GuideReferenceUi> = {
     signatureLink: "Quelle signature suffit ?",
   },
   "it-CH": {
-    signatureWarning: "Verifichi i requisiti di forma prima dell’invio. episto stampa la Sua firma. Se occorre una firma autografa originale, quella stampata non basta.",
+    signatureWarning: "Verifichi la forma richiesta. La firma stampata da episto non basta se occorre l’originale autografo.",
     sourcesTitle: "Basi legali",
     sourcesCheckedOn: (date) => `Confrontato con il testo di legge su Fedlex il ${date}.`,
     sourcesNote:
@@ -152,6 +159,7 @@ export const GUIDE_REFERENCE_UI: Record<LandingLocale, GuideReferenceUi> = {
 };
 
 const LANDING_LANGUAGE: Record<LandingLocale, FedlexLanguage> = {
+  "en-CH": "en",
   "de-CH": "de",
   "fr-CH": "fr",
   "it-CH": "it",
@@ -164,6 +172,7 @@ export function getProcedureExample(slug: string, locale: LandingLocale) {
   if (slug === "einsprache-erheben") {
     const article = { law: "VwVG", article: "22" } as const;
     const scope = {
+      "en-CH": "Example of time limits in federal administrative proceedings (in German)",
       "de-CH": "Beispiel für Fristen im Verwaltungsverfahren des Bundes",
       "fr-CH": "Exemple de délais en procédure administrative fédérale",
       "it-CH": "Esempio di termini nella procedura amministrativa federale",
@@ -175,6 +184,10 @@ export function getProcedureExample(slug: string, locale: LandingLocale) {
   }
   if (slug === "beschwerde-schreiben") {
     return {
+      "en-CH": {
+        label: "Telecommunications example — ombudscom conciliation requirements (in German)",
+        href: "https://www.ombudscom.ch/kontakt/schlichtungsbegehren",
+      },
       "de-CH": {
         label: "Beispiel Telekommunikation – Voraussetzungen für eine Schlichtung bei ombudscom",
         href: "https://www.ombudscom.ch/kontakt/schlichtungsbegehren",
@@ -213,6 +226,7 @@ export function formatCheckedOn(): string {
  * which explains typed/drawn signatures and when a handwritten one is needed.
  */
 const SIGNATURE_PATTERN: Record<LandingLocale, RegExp> = {
+  "en-CH": /\bsign(?:ature|atures|ed)?\b/i,
   "de-CH": /unterschrift|unterschreib/i,
   "fr-CH": /signature|signé/i,
   "it-CH": /firma|firmat/i,

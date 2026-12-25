@@ -1,7 +1,6 @@
 import { useLocale, useTranslations } from "next-intl";
 import { Suspense } from "react";
 import { Link } from "../../i18n/navigation";
-import { isLandingLocale, LANDING_UI } from "../../lib/landing-content";
 import { FeedbackTrigger } from "../feedback/FeedbackTrigger";
 import { LanguageMenuButton } from "./LanguageMenuButton";
 import { ThemeToggle } from "./ThemeToggle";
@@ -15,7 +14,7 @@ const HOULE_URL: Record<string, string> = {
   "en-CH": "https://houle.ai/en/",
 };
 
-export function Footer() {
+export function Footer({ originGuide }: { originGuide?: string | undefined } = {}) {
   const t = useTranslations("marketing");
   const locale = useLocale();
 
@@ -39,15 +38,12 @@ export function Footer() {
             >
               {t("footer.help")}
             </Link>
-            {/* Landing pages exist in de/fr/it-CH; link only where they exist. */}
-            {isLandingLocale(locale) ? (
-              <Link
-                href="/vorlagen"
-                className="transition-colors hover:text-zinc-950 dark:hover:text-white"
-              >
-                {LANDING_UI[locale].breadcrumbHub}
-              </Link>
-            ) : null}
+            <Link
+              href="/vorlagen"
+              className="transition-colors hover:text-zinc-950 dark:hover:text-white"
+            >
+              {t("nav.templates")}
+            </Link>
             <Link
               href="/privacy"
               className="transition-colors hover:text-zinc-950 dark:hover:text-white"
@@ -82,7 +78,11 @@ export function Footer() {
                 />
               }
             >
-              <LanguageMenuButton className="w-full sm:w-auto" placement="above" />
+              <LanguageMenuButton
+                originGuide={originGuide}
+                className="w-full sm:w-auto"
+                placement="above"
+              />
             </Suspense>
           </div>
         </div>

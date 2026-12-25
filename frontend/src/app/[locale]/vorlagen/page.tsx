@@ -1,3 +1,4 @@
+import { GuideDeadlineSource } from "@/components/marketing/GuideDeadlineSource";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import type { Locale } from "@/i18n/routing";
@@ -31,7 +32,7 @@ export const dynamicParams = false;
 
 const GUIDES_ANCHOR = "versand";
 const HUB_SHORTCUT_CLASS =
-  "app-list-item inline-flex min-h-11 items-center rounded-full px-4 text-sm font-medium text-[var(--app-muted-strong)] transition-colors hover:text-[var(--app-fg)]";
+  "app-list-item inline-flex min-h-11 items-center rounded-full px-3 text-sm font-medium text-[var(--app-muted-strong)] transition-colors hover:text-[var(--app-fg)]";
 
 /** Stable ASCII anchor for a category label ("Kündigung" -> "kundigung"). */
 function getCategoryAnchor(category: string): string {
@@ -94,37 +95,25 @@ export default async function VorlagenHubPage({
       />
       <MarketingLayout>
         <MarketingSection spacing="tight">
-          <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_26rem] lg:gap-14">
-            <div className="max-w-3xl">
-              <p className="section-label">{ui.hubEyebrow}</p>
-              <MarketingHeading
-                as="h1"
-                tone="hero"
-                className="mt-4 text-3xl font-semibold leading-[1.05] tracking-[-0.04em] sm:text-4xl md:text-5xl"
-              >
-                {ui.hubTitle}
-              </MarketingHeading>
-              <MarketingBody
-                tone="hero"
-                className="mt-5 text-base leading-7 md:text-lg md:leading-8"
-              >
-                {ui.hubIntro}
-              </MarketingBody>
-            </div>
-            <div className="hairline border-t pt-4">
-              <PriceFactsBlock locale={locale} facts={pricing} kinds={DELIVERY_KINDS} />
-              <MarketingBody tone="strong" className="mt-3 text-sm font-medium leading-6">
-                {dispatchNotice[locale]}
-              </MarketingBody>
-              <Link href={draftHref} className="btn-primary mt-4 w-full sm:w-auto">
-                {ui.ctaLabel}
-              </Link>
-            </div>
+          <div className="max-w-3xl">
+            <p className="section-label">{ui.hubEyebrow}</p>
+            <MarketingHeading
+              as="h1"
+              tone="hero"
+              className="mt-4 text-3xl font-semibold leading-[1.05] tracking-[-0.04em] sm:text-4xl md:text-5xl"
+            >
+              {ui.hubTitle}
+            </MarketingHeading>
+            <MarketingBody
+              tone="hero"
+              className="mt-3 text-base leading-6 md:text-lg md:leading-8"
+            >
+              {ui.hubIntro}
+            </MarketingBody>
           </div>
-
           {/* Shortcuts: every topic and the dispatch guides, one tap away. */}
-          <nav aria-label={ui.hubJumpLabel} className="mt-6">
-            <ul className="flex flex-wrap gap-2">
+          <nav aria-label={ui.hubJumpLabel} className="mt-2">
+            <ul className="flex flex-wrap gap-1.5">
               {categories.map((category) => (
                 <li key={category}>
                   <a
@@ -167,7 +156,7 @@ export default async function VorlagenHubPage({
                   >
                     {category}
                   </MarketingHeading>
-                  <ul className="mt-4">
+                  <ul className="mt-2">
                     {items.map((page) => (
                       <li key={page.slug}>
                         <Link
@@ -197,6 +186,7 @@ export default async function VorlagenHubPage({
                             className="mt-1 h-4 w-4 shrink-0 text-[var(--app-muted-strong)] transition-transform group-hover:translate-x-0.5"
                           />
                         </Link>
+                        <GuideDeadlineSource slug={page.slug} locale={locale} />
                       </li>
                     ))}
                   </ul>
@@ -213,25 +203,31 @@ export default async function VorlagenHubPage({
               >
                 {ui.hubGuidesTitle}
               </MarketingHeading>
-              <ul className="mt-6 grid gap-x-14 md:grid-cols-2">
+              <ul className="mt-3 grid gap-x-14 md:grid-cols-2">
                 {serviceGuides.map((page) => (
                   <li key={page.slug}>
                     <Link
                       href={`/vorlagen/${page.slug}`}
-                      className="hairline group -mx-4 block border-t px-4 py-5 transition-colors hover:bg-[var(--app-surface-muted)]"
+                      className="hairline group -mx-3 flex items-start gap-3 border-t px-3 py-4 transition-colors hover:bg-[var(--app-surface-muted)]"
                     >
-                      <MarketingHeading
-                        as="h3"
-                        className="text-base font-semibold tracking-[-0.01em] group-hover:underline"
-                      >
-                        {page.h1}
-                      </MarketingHeading>
-                      <MarketingBody
-                        tone="muted"
-                        className="mt-1.5 hidden max-w-2xl text-sm leading-6 sm:block"
-                      >
-                        {page.metaDescription}
-                      </MarketingBody>
+                      <div className="min-w-0 flex-1">
+                        <MarketingHeading
+                          as="h3"
+                          className="text-base font-semibold tracking-[-0.01em] group-hover:underline"
+                        >
+                          {page.h1}
+                        </MarketingHeading>
+                        <MarketingBody
+                          tone="muted"
+                          className="mt-1.5 hidden max-w-2xl text-sm leading-6 sm:block"
+                        >
+                          {page.metaDescription}
+                        </MarketingBody>
+                      </div>
+                      <ArrowRight
+                        aria-hidden="true"
+                        className="mt-1 h-4 w-4 shrink-0 text-[var(--app-muted-strong)] transition-transform group-hover:translate-x-0.5"
+                      />
                     </Link>
                   </li>
                 ))}
@@ -240,7 +236,13 @@ export default async function VorlagenHubPage({
           ) : null}
         </MarketingSection>
 
-        <MarketingSection>
+        <MarketingSection spacing="tight" trimTop>
+          <div className="mb-6 grid items-center gap-4 lg:grid-cols-2 lg:gap-12">
+            <PriceFactsBlock locale={locale} facts={pricing} kinds={DELIVERY_KINDS} />
+            <MarketingBody tone="strong" className="text-sm font-medium leading-6">
+              {dispatchNotice[locale]}
+            </MarketingBody>
+          </div>
           <FinalCTABand
             title={ui.ctaBandTitle}
             body={ui.ctaBandBody}

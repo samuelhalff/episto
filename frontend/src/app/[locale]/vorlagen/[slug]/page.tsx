@@ -53,11 +53,14 @@ import {
   LEGAL_SOURCES_CHECKED_ON,
   mentionsSignature,
 } from "@/lib/landing/legal-sources";
+import { getLetterSample } from "@/lib/landing/samples";
 import { getDraftingHref } from "@/lib/drafting-url";
 import { LandingFaq, LandingRelated } from "./landing-sections";
 
 /** Where self-send guides point instead of the send flow. */
-const SIGNATURE_HREF = "/signature-requirements";
+function signatureHref(slug: string) {
+  return `/signature-requirements?guide=${encodeURIComponent(slug)}`;
+}
 
 // Only the pre-generated locale/slug pairs are valid pages. Unknown slugs get a
 // genuine 404 from the middleware guard in proxy.ts (which rewrites them before
@@ -163,21 +166,21 @@ export default async function LandingPageRoute({
         <LandingFaq faqs={faqs} ui={ui} />
         {selfSend ? null : <LetterJourney muted />}
         <LandingRelated page={page} ui={ui} locale={locale} />
-        <MarketingSection spacing="compact" trimTop>
+        <MarketingSection spacing="tight" trimTop>
           <MarketingMeta className="max-w-3xl text-xs leading-5">
             {ui.disclaimer}
           </MarketingMeta>
         </MarketingSection>
-        <MarketingSection>
+        <MarketingSection spacing="tight" trimTop>
           {selfSend ? (
             <FinalCTABand
               title={ui.selfSendBandTitle}
               body={ui.selfSendBandBody}
-              primaryAction={{ href: SIGNATURE_HREF, label: ui.selfSendCtaLabel }}
+              primaryAction={{ href: signatureHref(slug), label: ui.selfSendCtaLabel }}
             />
           ) : (
             <FinalCTABand
-              title={ui.ctaBandTitle}
+              title={page.metaTitle}
               body={ui.ctaBandBody}
               primaryAction={{
                 href: draftHref,
@@ -241,7 +244,7 @@ function LandingHero({
         </MarketingMeta>
       </nav>
 
-      <div className="mt-5 grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_26rem] lg:gap-x-14">
+      <div className="mt-3 grid items-start gap-3 lg:grid-cols-[minmax(0,1fr)_26rem] lg:gap-x-14">
         <div className="min-w-0">
           <p className="section-label">{page.category}</p>
           <MarketingHeading
@@ -251,13 +254,13 @@ function LandingHero({
           >
             {page.h1}
           </MarketingHeading>
-          <MarketingBody className="mt-4 max-w-prose text-base leading-7">
+          <MarketingBody className="mt-3 max-w-prose text-base leading-6 sm:leading-7">
             {page.quickAnswer}
           </MarketingBody>
         </div>
-        <div className="hairline border-t pt-4">
+        <div className="hairline border-t pt-3">
           {selfSend ? (
-            <Link href={SIGNATURE_HREF} className="btn-primary">
+            <Link href={signatureHref(page.slug)} className="btn-primary">
               {ui.selfSendCtaLabel}
             </Link>
           ) : (
@@ -267,18 +270,21 @@ function LandingHero({
                 facts={pricing}
                 kinds={getLandingPriceBlockKinds(page.slug)}
               />
-              <MarketingBody tone="strong" className="mt-3 text-sm font-medium leading-6">
+              <MarketingBody tone="strong" className="mt-2 text-sm font-medium leading-5">
                 {dispatchNotice[locale]}
               </MarketingBody>
               {needsSignatureCheck ? (
-                <MarketingBody className="mt-4 border-l-2 border-amber-400 pl-3 text-sm leading-6">
+                <MarketingBody className="mt-2 border-l-2 border-amber-400 pl-3 text-sm leading-5">
                   {references.signatureWarning}{" "}
-                  <Link href={SIGNATURE_HREF} className="underline underline-offset-4">
+                  <Link
+                    href={signatureHref(page.slug)}
+                    className="underline underline-offset-4"
+                  >
                     {references.signatureLink}
                   </Link>
                 </MarketingBody>
               ) : null}
-              <Link href={draftHref} className="btn-primary mt-4 w-full sm:w-auto">
+              <Link href={draftHref} className="btn-primary mt-3 w-full sm:w-auto">
                 {guideAction(locale, page.slug) ?? ui.ctaLabel}
               </Link>
             </>
@@ -291,7 +297,7 @@ function LandingHero({
 
 function LandingSteps({ page, ui }: { page: LandingPage; ui: LandingUi }) {
   return (
-    <MarketingSection contentClassName="max-w-6xl" spacing="tight">
+    <MarketingSection contentClassName="max-w-6xl" spacing="tight" trimTop>
       <div className="grid gap-6 lg:grid-cols-[minmax(0,18rem)_1fr] lg:gap-16">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <p className="section-label">{ui.stepsEyebrow}</p>
@@ -311,7 +317,7 @@ function LandingSteps({ page, ui }: { page: LandingPage; ui: LandingUi }) {
             {page.steps.map((step, index) => (
               <li
                 key={step.title}
-                className="hairline grid grid-cols-[auto_1fr] gap-x-4 border-t py-5 first:border-t-0 first:pt-0 sm:gap-x-7"
+                className="hairline grid grid-cols-[auto_1fr] gap-x-4 border-t py-4 first:border-t-0 first:pt-0 sm:gap-x-7"
               >
                 <span className="numeral text-3xl font-semibold text-[var(--action-choice-active-fg)] sm:text-4xl dark:text-amber-200/90">
                   {index + 1}
@@ -346,6 +352,7 @@ function LandingChecklistAndNotes({
   locale: LandingLocale;
 }) {
   const references = GUIDE_REFERENCE_UI[locale];
+  const sample = getLetterSample(page.slug, locale);
   const sources = getGuideLegalSources(page.slug, locale);
   const example = getProcedureExample(page.slug, locale);
   return (
@@ -376,7 +383,7 @@ function LandingChecklistAndNotes({
                     <>
                       {" "}
                       <Link
-                        href="/signature-requirements"
+                        href={signatureHref(page.slug)}
                         className="underline underline-offset-4"
                       >
                         {references.signatureLink}
@@ -387,6 +394,12 @@ function LandingChecklistAndNotes({
               </li>
             ))}
           </ul>
+          {sample ? (
+            <figure className="mt-5 border-l-2 border-amber-400 pl-4">
+              <figcaption className="section-label">{ui.sampleLabel}</figcaption>
+              <blockquote className="mt-2 text-base leading-6">{sample}</blockquote>
+            </figure>
+          ) : null}
           {isSelfSendSlug(page.slug) ? null : (
             <Link
               href={getDraftingHref(page.slug)}

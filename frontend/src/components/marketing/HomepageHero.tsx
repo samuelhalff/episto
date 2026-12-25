@@ -14,7 +14,7 @@ export function HomepageHero({ pricing }: { pricing: PublicPricingResponse | nul
 
   return (
     <section className="relative overflow-hidden">
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 pb-14 pt-10 sm:px-6 sm:pb-20 sm:pt-14 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-16 lg:pb-24 lg:pt-20">
+      <div className="mx-auto grid max-w-7xl items-center gap-6 px-4 pb-8 pt-7 sm:px-6 sm:pb-12 sm:pt-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-16 lg:pb-16 lg:pt-16">
         <div className="relative z-10 max-w-xl">
           <p className="section-label">{t("homepage.hero.badge")}</p>
           <MarketingHeading
@@ -30,7 +30,7 @@ export function HomepageHero({ pricing }: { pricing: PublicPricingResponse | nul
           >
             {t("homepage.hero.subtitle")}
           </MarketingBody>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
             <MarketingActionLink
               href={getDraftingHref()}
               className="w-full sm:w-auto sm:px-7 sm:py-4 sm:text-base"

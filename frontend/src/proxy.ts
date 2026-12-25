@@ -26,7 +26,7 @@ function isUnknownVorlagenPath(pathname: string): boolean {
 
   const locale = segments[0] ?? "";
   if (!SITE_LOCALES.has(locale)) return false; // let i18n normalize the locale first
-  if (!LANDING_LOCALE_SET.has(locale)) return true; // valid locale, but no landing pages (e.g. en-CH)
+  if (!LANDING_LOCALE_SET.has(locale)) return true; // valid locale, but no landing pages
   if (segments.length === 2) return false; // /{locale}/vorlagen hub is valid
   if (segments.length === 3) return !LANDING_SLUG_SET.has(segments[2] ?? ""); // unknown slug
   return true; // nothing exists deeper than /{locale}/vorlagen/{slug}

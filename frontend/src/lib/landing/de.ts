@@ -78,10 +78,10 @@ export const DE_LANDING_PAGES: LandingPage[] = [
     category: "Versand",
     metaTitle: "Einschreiben online versenden – ohne Poststelle",
     metaDescription:
-      "Einschreiben online in wenigen Minuten, ohne Gang zur Poststelle. Mit Zustellnachweis der Post. Die Sendungsnummer erhalten Sie, falls ePost sie liefert.",
+      "Einschreiben in Minuten vorbereiten. Für Druck und Postaufgabe mindestens einen Tag einplanen. Mit Zustellnachweis der Post.",
     h1: "Einschreiben online versenden – ohne Gang zur Poststelle",
     quickAnswer:
-      "Prüfen Sie Ihren Brief in der Vorschau und bestätigen Sie die Versandart. ePost druckt den Brief und übergibt ihn der Schweizerischen Post als Einschreiben. Beim Einschreiben dient der Nachweis der Post als Beleg für Aufgabe und Zustellung. Wenn ePost bei der Annahme eine Sendungsnummer meldet, erhalten Sie den Link zur Verfolgung per E-Mail.",
+      "ePost druckt Ihren Brief und übergibt ihn der Schweizerischen Post. Beim Einschreiben dient der Nachweis der Post als Beleg für Aufgabe und Zustellung. Den Tracking-Link erhalten Sie, falls ePost die Sendungsnummer meldet.",
     steps: [
       {
         title: "Brief digital erstellen",
@@ -137,7 +137,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
         question: "Was kostet ein Einschreiben?",
         priceFacts: ["registered"],
         answer:
-          "Der Preis setzt sich aus dem Einschreiben-Porto und einer transparenten Servicepauschale zusammen. Den genauen Gesamtpreis sehen Sie vor der Zahlung. Ein Einschreiben kostet etwas mehr als ein Standardbrief.",
+          "Der Gesamtpreis enthält das Einschreiben-Porto und die Servicepauschale. Sie sehen ihn vor der Zahlung.",
       },
     ],
     related: ["wohnung-kuendigen", "brief-online-versenden", "beschwerde-schreiben"],
@@ -147,7 +147,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
     category: "Kündigung",
     metaTitle: "Krankenkasse kündigen & wechseln – Brief & Frist",
     metaDescription:
-      "Zum Jahreswechsel muss die Kündigung bis 30. November bei der Kasse eintreffen. episto verfasst und versendet sie, auch als Einschreiben.",
+      "Grundversicherung zum Jahresende wechseln? Nach Mitteilung der neuen Januarprämie muss die Kündigung bis 30. November bei der Kasse eintreffen.",
     h1: "Krankenkasse kündigen und wechseln – fristgerecht zum Jahresende",
     quickAnswer:
       "Die Krankenkasse muss Ihnen die neue, vom BAG genehmigte Prämie mindestens zwei Monate vor deren Gültigkeit mitteilen, für den 1. Januar also spätestens Ende Oktober. Nach dieser Mitteilung können Sie die Grundversicherung mit einer Frist von einem Monat wechseln: Ihre schriftliche Kündigung muss bis am 30. November bei der Krankenkasse eintreffen, die Versicherung endet dann per 31. Dezember (Art. 7 Abs. 2 KVG). Melden Sie sich gleichzeitig bei einer neuen Grundversicherung an; sie muss Sie aufnehmen. Bei einem Einschreiben über episto erhalten Sie die Sendungsnummer der Post, falls ePost sie liefert. Ein Einschreiben der Post belegt die Zustellung.",
@@ -558,7 +558,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
       "Eine sachliche Beschwerde schreiben, Forderung klar nennen und Belege beifügen. episto formuliert und versendet Ihren Reklamationsbrief – auch als Einschreiben.",
     h1: "Beschwerde schreiben: sachlich, klar und überzeugend",
     quickAnswer:
-      "Wenn Sie eine Beschwerde schreiben, schildern Sie den Vorfall chronologisch, nennen Sie Vertrag, Bestellung oder Rechnung und formulieren Sie eine konkrete Lösung. Belegen Sie Ihre Darstellung mit relevanten Unterlagen und setzen Sie bei Bedarf eine angemessene Antwortfrist. episto macht daraus einen professionellen Beschwerdebrief und versendet ihn für Sie.",
+      "Nennen Sie den Vorfall, die Bestell- oder Rechnungsnummer und die gewünschte Lösung. Legen Sie Belege bei und setzen Sie eine Antwortfrist. episto formuliert und versendet Ihre Beschwerde.",
     steps: [
       {
         title: "Sachverhalt ordnen",
@@ -694,7 +694,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
       "Einsprache gegen Rechnung, Entscheid oder Verfügung. Prüfen Sie Frist, Form und Belege. episto formuliert den Brief korrekt nach Ihren Angaben.",
     h1: "Einsprache erheben: fristgerecht und nachvollziehbar reagieren",
     quickAnswer:
-      "Wenn Sie Einsprache erheben, prüfen Sie zuerst, welches Rechtsmittel zulässig ist, welche Stelle zuständig ist und wann die Frist endet. Bezeichnen Sie den angefochtenen Entscheid genau, stellen Sie einen klaren Antrag und begründen Sie ihn mit Belegen. Bei Rechnungen genügt häufig ein schriftlicher Einwand. episto formuliert und versendet Ihr Schreiben.",
+      "Prüfen Sie Rechtsmittel, zuständige Stelle und Frist. Nennen Sie den Entscheid und die verlangte Änderung. Begründen Sie Ihren Antrag mit Belegen. episto formuliert und versendet Ihre Einsprache.",
     steps: [
       {
         title: "Rechtsmittel und Frist prüfen",
@@ -903,7 +903,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
       "Brief online versenden, ohne Drucker oder Poststellenbesuch. episto formuliert den Brief, ePost druckt ihn und übergibt ihn der Schweizerischen Post.",
     h1: "Brief online versenden – ohne Drucker oder Poststellenbesuch",
     quickAnswer:
-      "Wer einen Brief online versenden möchte, erfasst Inhalt und Empfänger digital, prüft das fertige Schreiben und beauftragt Druck, Kuvertierung und Postaufgabe. Je nach Anliegen wählen Sie Standardpost oder Einschreiben. So sparen Sie Drucker und Weg zur Poststelle. Mit episto erledigen Sie alles online in wenigen Minuten.",
+      "Beschreiben Sie Ihr Anliegen und geben Sie die Adresse an. episto erstellt in Minuten den Entwurf. Sie prüfen ihn und wählen Standardbrief oder Einschreiben. ePost druckt und übergibt den Brief der Post.",
     steps: [
       {
         title: "Anliegen eingeben",
@@ -1036,7 +1036,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
     category: "Betreibung",
     metaTitle: "Rechtsvorschlag erheben – Frist und Brief",
     metaDescription:
-      "Gegen einen Zahlungsbefehl Rechtsvorschlag erheben: Frist von 10 Tagen, Form und Wirkung prüfen. episto formuliert Ihren Rechtsvorschlag und versendet ihn.",
+      "Rechtsvorschlag innert 10 Tagen ab Zustellung des Zahlungsbefehls erheben. So formulieren Sie Ihren Einwand und reichen ihn rechtzeitig ein.",
     h1: "Rechtsvorschlag erheben: Zahlungsbefehl bestreiten",
     quickAnswer:
       "Wer einen Zahlungsbefehl des Betreibungsamts erhält und die Forderung nicht anerkennt, kann innert 10 Tagen seit Zustellung Rechtsvorschlag erheben. Der Rechtsvorschlag muss nicht begründet werden und stoppt die Betreibung vorläufig. Die Gläubigerin muss dann den Weg über Rechtsöffnung oder Klage gehen. episto formuliert Ihren Rechtsvorschlag.",

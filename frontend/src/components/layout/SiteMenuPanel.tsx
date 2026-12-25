@@ -11,42 +11,39 @@ import {
   Palette,
   PenSquare,
 } from "lucide-react";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { Link, usePathname } from "../../i18n/navigation";
 import { getDraftingHrefForPathname } from "../../lib/drafting-url";
-import { isLandingLocale, LANDING_UI } from "../../lib/landing-ui";
+
 import { openFeedback } from "../feedback/AppFeedbackLauncher";
 import { LanguageSwitcher } from "../marketing/LanguageSwitcher";
 import { ThemeToggle } from "../marketing/ThemeToggle";
 import { getAppButtonClassName } from "../ui/app-button";
 
 interface SiteMenuPanelProps {
+  draftHref?: string;
   onNavigate?: (() => void) | undefined;
   navAriaLabel?: string | undefined;
 }
 
 export function SiteMenuPanel({
   onNavigate,
+  draftHref: originHref,
   navAriaLabel = "Navigation menu",
 }: SiteMenuPanelProps) {
   const t = useTranslations("marketing");
   const tc = useTranslations("common");
-  const locale = useLocale();
   // On a template guide the CTA opens a draft seeded with that template.
-  const draftHref = getDraftingHrefForPathname(usePathname());
+  const pathname = usePathname();
+  const draftHref = originHref ?? getDraftingHrefForPathname(pathname);
 
   const navItems = [
     { href: "/", label: tc("appName"), icon: Home },
-    // Landing pages exist in de/fr/it-CH only; link only where they exist.
-    ...(isLandingLocale(locale)
-      ? [
-          {
-            href: "/vorlagen",
-            label: LANDING_UI[locale].breadcrumbHub,
-            icon: FileText,
-          },
-        ]
-      : []),
+    {
+      href: "/vorlagen",
+      label: t("nav.templates"),
+      icon: FileText,
+    },
     { href: "/pricing", label: t("nav.pricing"), icon: CreditCard },
     { href: "/help", label: t("nav.help"), icon: CircleHelp },
   ];

@@ -226,7 +226,14 @@ describe.each(Object.entries(TRUSTED))("%s snapshot", (_name, pricing) => {
         } else {
           expect(visible).toBe(faq.answer);
         }
-        for (const amount of statedAmounts(visible)) expect(allowed).toContain(amount);
+        const faqAmounts = new Set(allowed);
+        const difference = facts.registered.firstPageCents - facts.standard.firstPageCents;
+        if (faq.priceFacts?.length === 1 && faq.priceFacts[0] === "registered" && difference > 0) {
+          expect(visible).toContain(formatChf(difference));
+          expect(visible.indexOf(formatChf(difference))).toBeGreaterThan(visible.indexOf(formatChf(facts.registered.firstPageCents)));
+          faqAmounts.add(formatChf(difference));
+        }
+        for (const amount of statedAmounts(visible)) expect(faqAmounts).toContain(amount);
       });
 
       // Service offers: one per delivery type, never starting at another

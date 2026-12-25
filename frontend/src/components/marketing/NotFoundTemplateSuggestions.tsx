@@ -12,7 +12,7 @@ import { POPULAR_LANDING_SLUGS } from "@/lib/landing-routes";
  * Popular-template links for the 404 pages. A visitor hitting a 404 most likely
  * mistyped or followed a stale /vorlagen link, so surfacing the highest-intent
  * templates + the hub recovers the lead instead of dead-ending on the generic
- * CTAs. Renders nothing for non-landing locales (e.g. en-CH).
+ * CTAs. Renders nothing for non-landing locales.
  *
  * Uses `next/link` with explicit locale-prefixed hrefs so it works both inside
  * the next-intl provider ([locale]/not-found) and outside it (root not-found).

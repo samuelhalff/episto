@@ -86,7 +86,7 @@ describe("marketing homepage locale copy", () => {
         "marketing.homepage.hero.badge": "Built for important letters",
         "marketing.homepage.hero.title": "Send formal letters without the post office",
         "marketing.homepage.hero.subtitle":
-          "Write it online — we submit it to ePost, which prints it and hands it to Swiss Post for delivery. No printer, no stamps.",
+          "Describe your situation. episto drafts the letter for you to review. Once you approve and pay, ePost prints it and hands it to Swiss Post. No printer or stamps needed.",
         "marketing.homepage.hero.proof.noAccount": "No account needed",
         "marketing.homepage.hero.proof.exactTotal": "Exact total before payment",
         "marketing.homepage.hero.proof.privacy": "Your details stay private",
@@ -102,7 +102,7 @@ describe("marketing homepage locale copy", () => {
         "marketing.homepage.hero.title":
           "Formelle Briefe senden – ohne Gang zur Poststelle",
         "marketing.homepage.hero.subtitle":
-          "Sie schreiben online – wir übermitteln den Brief an ePost, die ihn druckt und der Schweizerischen Post zur Zustellung übergibt. Kein Drucker, keine Briefmarken.",
+          "Sie beschreiben Ihr Anliegen. episto schreibt den Brief, Sie prüfen ihn. Nach Ihrer Freigabe und Zahlung druckt ePost den Brief und übergibt ihn der Schweizerischen Post. Kein Drucker, keine Briefmarken.",
         "marketing.homepage.hero.proof.noAccount": "Kein Konto nötig",
         "marketing.homepage.hero.proof.exactTotal": "Genauer Gesamtpreis vor der Zahlung",
         "marketing.homepage.hero.proof.privacy": "Ihre Angaben bleiben privat",
@@ -116,7 +116,7 @@ describe("marketing homepage locale copy", () => {
         "marketing.homepage.hero.title":
           "Envoyez des lettres formelles sans passer à la poste",
         "marketing.homepage.hero.subtitle":
-          "Vous écrivez en ligne — nous transmettons la lettre à ePost, qui l’imprime et la remet à la Poste suisse pour distribution. Sans imprimante, sans timbres.",
+          "Décrivez votre situation. episto rédige la lettre, vous la relisez. Après votre validation et le paiement, ePost l’imprime et la remet à la Poste suisse. Sans imprimante ni timbres.",
         "marketing.homepage.hero.proof.noAccount": "Sans compte",
         "marketing.homepage.hero.proof.exactTotal": "Total exact avant paiement",
         "marketing.homepage.hero.proof.privacy": "Vos données restent privées",
@@ -132,7 +132,7 @@ describe("marketing homepage locale copy", () => {
         "marketing.homepage.hero.badge": "Pensato per lettere importanti",
         "marketing.homepage.hero.title": "Invii lettere formali senza andare alla posta",
         "marketing.homepage.hero.subtitle":
-          "Lei scrive online — trasmettiamo la lettera a ePost, che la stampa e la consegna alla Posta svizzera per il recapito. Senza stampante, senza francobolli.",
+          "Descriva la Sua situazione. episto redige la lettera e Lei la controlla. Dopo la conferma e il pagamento, ePost la stampa e la consegna alla Posta svizzera. Senza stampante né francobolli.",
         "marketing.homepage.hero.proof.noAccount": "Senza account",
         "marketing.homepage.hero.proof.exactTotal": "Totale esatto prima del pagamento",
         "marketing.homepage.hero.proof.privacy": "I Suoi dati restano riservati",
