@@ -116,11 +116,13 @@ export interface GuideReferenceUi {
   /** Receives the formatted check date. */
   sourcesCheckedOn: (date: string) => string;
   sourcesNote: string;
+  signatureWarning: string;
   signatureLink: string;
 }
 
 export const GUIDE_REFERENCE_UI: Record<LandingLocale, GuideReferenceUi> = {
   "de-CH": {
+    signatureWarning: "Prüfen Sie die Formvorschriften vor dem Versand. episto druckt Ihre Unterschrift. Ist eine eigenhändige Unterschrift vorgeschrieben, genügt dieser Ausdruck nicht.",
     sourcesTitle: "Gesetzliche Grundlagen",
     sourcesCheckedOn: (date) => `Mit dem Gesetzestext auf Fedlex abgeglichen am ${date}.`,
     sourcesNote:
@@ -128,6 +130,7 @@ export const GUIDE_REFERENCE_UI: Record<LandingLocale, GuideReferenceUi> = {
     signatureLink: "Welche Unterschrift genügt?",
   },
   "fr-CH": {
+    signatureWarning: "Vérifiez la forme exigée avant l’envoi. episto imprime votre signature. Si une signature manuscrite originale est requise, cette impression ne suffit pas.",
     sourcesTitle: "Bases légales",
     sourcesCheckedOn: (date) => `Comparé au texte légal sur Fedlex le ${date}.`,
     sourcesNote:
@@ -135,6 +138,7 @@ export const GUIDE_REFERENCE_UI: Record<LandingLocale, GuideReferenceUi> = {
     signatureLink: "Quelle signature suffit ?",
   },
   "it-CH": {
+    signatureWarning: "Verifichi i requisiti di forma prima dell’invio. episto stampa la Sua firma. Se occorre una firma autografa originale, quella stampata non basta.",
     sourcesTitle: "Basi legali",
     sourcesCheckedOn: (date) => `Confrontato con il testo di legge su Fedlex il ${date}.`,
     sourcesNote:

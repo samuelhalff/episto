@@ -18,8 +18,8 @@ const LLMS_TEMPLATE = `# episto
 ## Key facts
 - Coverage: recipient addresses in Switzerland; interface in German, French, Italian and English (de-CH, fr-CH, it-CH, en-CH).
 - Fulfilment: episto prepares the letter and submits it through ePost (KLARA); ePost prints it in Switzerland and posts it, Swiss Post delivers it. episto does not run its own print or delivery network.
-- Common uses: cancelling a subscription, insurance, gym or phone contract; filing a complaint; raising an objection (Einsprache); sending a payment reminder (Mahnung); writing to an authority; sending registered mail online.
-- Records: every letter gets an ePost reference and episto's dispatch statement (submission date and content); registered mail adds the Swiss Post tracking number if ePost reports it with its acceptance of the letter. Swiss Post provides proof of delivery for registered mail. Delivery status is shown only by Swiss Post tracking; episto confirms no delivery and guarantees no deadline.
+- Common uses: cancelling a subscription, insurance, gym or phone contract; filing a complaint; drafting an objection (Einsprache) after checking signature requirements; sending a payment reminder (Mahnung); writing to an authority; sending registered mail online.
+- Records: every letter accepted by ePost gets an ePost reference and episto's dispatch statement (submission date and content); registered mail adds the Swiss Post tracking number if ePost reports it with its acceptance of the letter. Swiss Post provides proof of delivery for registered mail. Delivery status is shown only by Swiss Post tracking; episto confirms no delivery and guarantees no deadline.
 {{PRICING}}
 - Payment: card, TWINT and supported wallets (Apple Pay, Google Pay); VAT (8.1%) included, receipt issued by email.
 - Operator: West Bay SA, Genthod (Geneva), Switzerland — UID/VAT CHE-107.892.984 MWST.
@@ -27,7 +27,7 @@ const LLMS_TEMPLATE = `# episto
 {{JOURNEY}}
 
 ## Guides and templates
-Letter guides with Swiss deadlines, general legal context (with links to the statutes on Fedlex where they cite the law), checklists and a prefilled draft. They are general information, not legal advice. Hubs:
+Letter guides with Swiss deadlines, general legal context (with links to the statutes on Fedlex where they cite the law), checklists and prefilled drafts for eligible templates. They are general information, not legal advice. Hubs:
 - [Vorlagen & Ratgeber (DE)](https://episto.ch/de-CH/vorlagen)
 - [Modèles & guides (FR)](https://episto.ch/fr-CH/vorlagen)
 - [Modelli e guide (IT)](https://episto.ch/it-CH/vorlagen)

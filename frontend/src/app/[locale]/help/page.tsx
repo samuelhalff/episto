@@ -86,6 +86,14 @@ export default async function HelpPage({
                   <MarketingBody tone="soft" className="mt-3 max-w-2xl text-sm leading-7">
                     {faq.answer}
                   </MarketingBody>
+                  {faq.id === "privacyRetention" ? (
+                    <Link
+                      href="/privacy#retention"
+                      className="inline-flex min-h-11 items-center text-sm underline underline-offset-4"
+                    >
+                      {tRoot("legal.privacy.retentionTitle")}
+                    </Link>
+                  ) : null}
                 </details>
               ))}
             </div>
@@ -106,7 +114,10 @@ export default async function HelpPage({
               {t("signatureBody")}
             </MarketingBody>
             <p className="mt-3 text-sm">
-              <Link href="/signature-requirements" className="underline underline-offset-4">
+              <Link
+                href="/signature-requirements"
+                className="underline underline-offset-4"
+              >
                 {t("signatureLink")}
               </Link>
             </p>

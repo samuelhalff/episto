@@ -22,7 +22,7 @@ import {
 } from "./typography";
 import {
   getLocaleCode,
-  getLocaleName,
+  languageOptionLabel,
   LanguageMenuTrigger,
   languageSwitchTarget,
 } from "./LanguageMenuTrigger";
@@ -63,6 +63,7 @@ function MenuLanguageSwitcher({
   className,
   defaultOpen = false,
 }: SharedLanguageSwitcherProps & Pick<LanguageSwitcherProps, "compact" | "defaultOpen">) {
+  const pathname = usePathname();
   const [open, setOpen] = useState(defaultOpen);
 
   function handleSelect(nextLocale: string) {
@@ -86,7 +87,7 @@ function MenuLanguageSwitcher({
           className={className}
         />
       </DropdownMenuTrigger>
-      <DropdownMenuContent className="w-[220px]" align="end">
+      <DropdownMenuContent className="w-[min(17rem,calc(100vw-2rem))]" align="end">
         <DropdownMenuRadioGroup value={locale} onValueChange={handleSelect}>
           {routing.locales.map((nextLocale) => {
             const isActive = nextLocale === locale;
@@ -102,7 +103,7 @@ function MenuLanguageSwitcher({
                 )}
               >
                 <MarketingBody as="span" tone="inherit">
-                  {getLocaleName(nextLocale)}
+                  {languageOptionLabel(pathname, nextLocale)}
                 </MarketingBody>
                 <span className="ml-auto flex items-center gap-2 pl-4">
                   <MarketingMeta

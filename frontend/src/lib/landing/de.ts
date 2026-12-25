@@ -81,7 +81,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
       "Einschreiben online in wenigen Minuten, ohne Gang zur Poststelle. Mit Zustellnachweis der Post. Die Sendungsnummer erhalten Sie, falls ePost sie liefert.",
     h1: "Einschreiben online versenden – ohne Gang zur Poststelle",
     quickAnswer:
-      "Sie verfassen den Brief online und prüfen Text und Adresse in der Vorschau. Wählen Sie «Einschreiben» und prüfen Sie den Gesamtpreis vor der Zahlung. ePost druckt den Brief und übergibt ihn der Schweizerischen Post als Einschreiben. Falls ePost die Sendungsnummer mit der Annahme des Briefes meldet, steht sie mit Link in der Versandbestätigung per E-Mail, und Sie verfolgen die Zustellung in der Sendungsverfolgung der Post. Beim Einschreiben dient der Nachweis der Post als Beleg für Aufgabe und Zustellung.",
+      "Prüfen Sie Ihren Brief in der Vorschau und bestätigen Sie die Versandart. ePost druckt den Brief und übergibt ihn der Schweizerischen Post als Einschreiben. Beim Einschreiben dient der Nachweis der Post als Beleg für Aufgabe und Zustellung. Wenn ePost bei der Annahme eine Sendungsnummer meldet, erhalten Sie den Link zur Verfolgung per E-Mail.",
     steps: [
       {
         title: "Brief digital erstellen",
@@ -104,7 +104,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
       "Vollständige Empfängeradresse in der Schweiz",
       "Klarer Betreff und Anliegen",
       "Datum und Unterschrift",
-      "Allfällige Beilagen als PDF",
+      "Beilagen in einem PDF bis 5 MB",
       "Auswahl «Einschreiben» beim Versand",
     ],
     notes: [
@@ -218,7 +218,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
       "Streaming-, Magazin- oder Mitglieder-Abo korrekt kündigen: Frist, Laufzeit und Nachweis prüfen. episto schreibt und versendet Ihre Kündigung – sicher per Post.",
     h1: "Abo kündigen: Vertrag rechtzeitig und nachweisbar beenden",
     quickAnswer:
-      "Wenn Sie ein Abo kündigen, prüfen Sie zuerst Laufzeit, Kündigungsfrist und die verlangte Form in Vertrag oder AGB. Nennen Sie Kundennummer und gewünschtes Enddatum und verlangen Sie eine Bestätigung. In der Schweiz besteht bei Online-Abschlüssen kein allgemeines Widerrufsrecht. Das gesetzliche Widerrufsrecht gilt nur in bestimmten Fällen, etwa bei einem Angebot an der Haustür oder am Telefon, wenn die Leistung mehr als 100 Franken kostet und Sie die Vertragsverhandlungen nicht ausdrücklich gewünscht haben (Art. 40a–40c OR). episto formuliert Ihre Kündigung und versendet sie für Sie.",
+      "Wenn Sie ein Abo kündigen, prüfen Sie zuerst Laufzeit, Kündigungsfrist und die verlangte Form in Vertrag oder AGB. Nennen Sie Kundennummer und gewünschtes Enddatum und verlangen Sie eine Bestätigung. episto formuliert Ihre Kündigung und versendet sie für Sie.",
     steps: [
       {
         title: "Vertrag und AGB prüfen",
@@ -234,7 +234,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
       },
       {
         title: "Fristgerecht versenden",
-        text: "Senden Sie die Kündigung rechtzeitig und bei wichtigen oder teuren Abos nachweisbar. episto übernimmt Druck und Postversand.",
+        text: "Senden Sie die Kündigung rechtzeitig und bei wichtigen oder teuren Abos nachweisbar. ePost übernimmt für episto Druck und Postaufgabe.",
       },
     ],
     checklist: [
@@ -263,7 +263,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
       {
         question: "Kann ich ein online abgeschlossenes Abo widerrufen?",
         answer:
-          "In der Schweiz gibt es für Online-Abschlüsse kein allgemeines Widerrufsrecht. Massgebend ist, ob der Anbieter in den AGB freiwillig eine Rücktritts- oder Testfrist gewährt.",
+          "In der Schweiz gibt es für Online-Abschlüsse kein allgemeines Widerrufsrecht. Massgebend ist, ob der Anbieter in den AGB freiwillig eine Rücktritts- oder Testfrist gewährt. Das gesetzliche Widerrufsrecht gilt nur in bestimmten Fällen, etwa bei einem Angebot an der Haustür oder am Telefon, wenn die Leistung mehr als 100 Franken kostet und Sie die Vertragsverhandlungen nicht ausdrücklich gewünscht haben (Art. 40a–40c OR).",
       },
       {
         question: "Was passiert, wenn ich die Kündigungsfrist verpasse?",
@@ -691,7 +691,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
     category: "Fristbrief",
     metaTitle: "Einsprache erheben – Frist & Brief für die Schweiz",
     metaDescription:
-      "Einsprache gegen Rechnung, Entscheid oder Verfügung erheben: Frist, zuständige Stelle, Begründung und Belege prüfen. episto erstellt den Brief korrekt.",
+      "Einsprache gegen Rechnung, Entscheid oder Verfügung. Prüfen Sie Frist, Form und Belege. episto formuliert den Brief korrekt nach Ihren Angaben.",
     h1: "Einsprache erheben: fristgerecht und nachvollziehbar reagieren",
     quickAnswer:
       "Wenn Sie Einsprache erheben, prüfen Sie zuerst, welches Rechtsmittel zulässig ist, welche Stelle zuständig ist und wann die Frist endet. Bezeichnen Sie den angefochtenen Entscheid genau, stellen Sie einen klaren Antrag und begründen Sie ihn mit Belegen. Bei Rechnungen genügt häufig ein schriftlicher Einwand. episto formuliert und versendet Ihr Schreiben.",
@@ -899,7 +899,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
     category: "Versand",
     metaTitle: "Brief online versenden – Druck & Schweizer Post",
     metaDescription:
-      "Brief online schreiben und über die Schweizer Post versenden lassen – ohne Drucker und Poststellenbesuch. episto übernimmt Formulierung, Druck und Versand.",
+      "Brief online versenden, ohne Drucker oder Poststellenbesuch. episto formuliert den Brief, ePost druckt ihn und übergibt ihn der Schweizerischen Post.",
     h1: "Brief online versenden – ohne Drucker oder Poststellenbesuch",
     quickAnswer:
       "Wer einen Brief online versenden möchte, erfasst Inhalt und Empfänger digital, prüft das fertige Schreiben und beauftragt Druck, Kuvertierung und Postaufgabe. Je nach Anliegen wählen Sie Standardpost oder Einschreiben. So sparen Sie Drucker und Weg zur Poststelle. Mit episto erledigen Sie alles online in wenigen Minuten.",
@@ -925,7 +925,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
       "Vollständige Absenderadresse",
       "Korrekte Schweizer Empfängeradresse",
       "Klarer Betreff und geprüfter Briefinhalt",
-      "Allfällige Beilagen als PDF",
+      "Beilagen in einem PDF bis 5 MB",
       "Passende Versandart: Standard oder Einschreiben",
     ],
     notes: [
@@ -957,7 +957,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
       {
         question: "Kann ich Beilagen mitversenden?",
         answer:
-          "Ja. Relevante Beilagen können Sie in der Regel als PDF hinzufügen. Prüfen Sie vor der Freigabe, ob alle Seiten vollständig und gut lesbar sind.",
+          "Für den Versand über ePost können Sie ein PDF bis 5 MB beilegen. Fassen Sie mehrere Dokumente oder Bilder (PNG, JPEG) vor dem Hochladen in einem PDF zusammen. Prüfen Sie vor der Freigabe, ob alle Seiten vollständig und gut lesbar sind.",
       },
     ],
     related: ["einschreiben-online", "brief-an-behoerde", "beschwerde-schreiben"],

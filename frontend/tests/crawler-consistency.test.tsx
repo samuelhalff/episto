@@ -5,7 +5,7 @@
  * - each sitemap URL is its page's canonical;
  * - hreflang alternates point only at sitemap URLs, reciprocally, with an
  *   x-default;
- * - the sitemap carries no shared or build-time lastmod;
+ * - the sitemap carries only documented editorial dates;
  * - Help metadata stays descriptive in every locale;
  * - template-page breadcrumbs say the same thing visibly and in JSON-LD.
  */
@@ -145,9 +145,18 @@ describe("sitemap crawl", () => {
     expect(urls.size).toBe(entries.length);
   });
 
-  it("advertises no shared or build-time lastmod", () => {
-    // No per-page revision source exists; a date may only come from one.
-    expect(entries.filter((entry) => entry.lastModified !== undefined)).toEqual([]);
+  it("uses real editorial dates, with no build-time fallback", () => {
+    const revision = (path: string) =>
+      must(entries.find((entry) => entry.url.endsWith(path))).lastModified;
+    expect(revision("/de-CH/vorlagen/handyabo-kuendigen")).toBe("2026-07-25");
+    expect(revision("/fr-CH/vorlagen/handyabo-kuendigen")).toBe("2026-07-27");
+    expect(revision("/it-CH/vorlagen/abo-kuendigen")).toBe("2026-12-25");
+    expect(revision("/en-CH/terms")).toBeUndefined();
+    for (const { lastModified } of entries) {
+      if (lastModified === undefined) continue;
+      expect(lastModified).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(Date.parse(String(lastModified))).toBeLessThanOrEqual(Date.now());
+    }
   });
 
   it("gives every URL a self canonical and reciprocal, in-sitemap hreflang", async () => {
@@ -214,6 +223,12 @@ describe("template-page breadcrumbs", () => {
       const scripts = [
         ...markup.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g),
       ].flatMap((match) => [JSON.parse(must(match[1]))].flat());
+      const article = scripts.find((node) => node["@type"] === "Article");
+      if (article) {
+        const entry = must(sitemap().find((item) => item.url === article.url));
+        expect(article.dateModified).toBeDefined();
+        expect(article.dateModified).toBe(entry.lastModified);
+      }
       const list = scripts.find(
         (node: { "@type"?: string }) => node["@type"] === "BreadcrumbList",
       ) as { itemListElement: Array<{ name: string; item: string }> };
@@ -257,4 +272,28 @@ describe("self-send guide rendering", () => {
       }
     },
   );
+});
+
+describe("first drafting action", () => {
+  afterEach(() => { vi.unstubAllGlobals(); });
+
+  it.each(LANDING_LOCALES)("%s shows the tariff, form limits and delivery choice before drafting", async (locale) => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: async () => liveFixture }));
+    const { default: hub } = await import("../src/app/[locale]/vorlagen/page");
+    const { default: guide } = await import("../src/app/[locale]/vorlagen/[slug]/page");
+    const hubHtml = renderToStaticMarkup(await hub({ params: Promise.resolve({ locale }) }));
+    const beforeAction = hubHtml.split('href="/draft/new"')[0] ?? "";
+    expect(beforeAction).toContain(liveFixture.standard.displayPrice);
+    expect(beforeAction).toContain(liveFixture.registered.displayPrice);
+
+    const renderGuide = async (slug: string) =>
+      renderToStaticMarkup(await guide({ params: Promise.resolve({ locale, slug }) }));
+    const objection = await renderGuide("einsprache-erheben");
+    const actions = objection.split('href="/draft/new?template=einsprache-erheben"');
+    expect(actions).toHaveLength(4);
+    expect(actions[0]).toContain('href="/signature-requirements"');
+    expect(actions[0]).toContain('data-price-facts="available"');
+    const registered = await renderGuide("einschreiben-online");
+    expect(registered.match(/href="\/draft\/new\?delivery=registered"/g)).toHaveLength(3);
+  });
 });

@@ -3,7 +3,8 @@
  *
  * Drafting templates carry their slug so the new draft starts seeded with the
  * topic (draft/new reads ?template=); service guides and every other page open
- * a blank draft. The header, the mobile menu and the page CTAs all call this,
+ * a blank draft, with registered delivery preselected on its dedicated guide.
+ * The header, the mobile menu and the page CTAs all call this,
  * so a visitor reading a template guide gets the same seeded draft whichever
  * button they press. Paths are locale-less, for the i18n <Link>.
  */
@@ -12,6 +13,7 @@ import { isDraftTemplateSlug, isSelfSendSlug } from "./landing-routes";
 export const NEW_DRAFT_PATH = "/draft/new";
 
 export function getDraftingHref(templateSlug?: string | null): string {
+  if (templateSlug === "einschreiben-online") return `${NEW_DRAFT_PATH}?delivery=registered`;
   // Self-send guides (residential lease) never seed the send flow.
   return templateSlug && isDraftTemplateSlug(templateSlug) && !isSelfSendSlug(templateSlug)
     ? `${NEW_DRAFT_PATH}?template=${encodeURIComponent(templateSlug)}`

@@ -81,7 +81,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
       "Envoyez un recommandé en ligne en quelques minutes, sans guichet. Preuve de distribution par la Poste. Numéro de suivi si ePost le fournit.",
     h1: "Envoyer un recommandé en ligne – sans passer par le bureau de poste",
     quickAnswer:
-      "Vous rédigez la lettre en ligne et vérifiez le texte et l’adresse dans l’aperçu. Choisissez « Recommandé » et vérifiez le prix total avant de payer. ePost imprime la lettre et la remet à la Poste suisse en recommandé. Si ePost communique le numéro de suivi avec l’acceptation de la lettre, il figure avec son lien dans la confirmation d’envoi par e-mail et vous suivez la distribution dans le suivi des envois de la Poste. Pour un recommandé, les justificatifs de la Poste servent de preuve de dépôt et de distribution.",
+      "Vérifiez l’aperçu et confirmez le mode d’envoi. ePost imprime la lettre et la remet à la Poste suisse en recommandé. Pour un recommandé, les justificatifs de la Poste servent de preuve de dépôt et de distribution. Si ePost fournit un numéro de suivi à l’acceptation, vous recevez le lien par e-mail.",
     steps: [
       {
         title: "Créer la lettre en ligne",
@@ -104,7 +104,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
       "Adresse complète du destinataire en Suisse",
       "Objet et demande clairs",
       "Date et signature",
-      "Éventuelles annexes au format PDF",
+      "Annexes réunies dans un seul PDF de 5 Mo maximum",
       "Choix du mode « Recommandé » lors de l’envoi",
     ],
     notes: [
@@ -226,7 +226,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
       "Résilier un abonnement de streaming, à un magazine ou à une association : vérifiez délai, durée et preuve. episto rédige et envoie votre résiliation.",
     h1: "Résilier un abonnement : mettre fin au contrat à temps et de manière traçable",
     quickAnswer:
-      "Pour résilier un abonnement, vérifiez d’abord la durée, le délai de résiliation et la forme exigée dans le contrat ou les CG. Indiquez votre numéro de client et la date de fin souhaitée et demandez une confirmation. En Suisse, il n’existe pas de droit général de rétractation pour les contrats conclus en ligne. Le droit de révocation légal ne vaut que dans certains cas, par exemple pour une offre faite à domicile ou par téléphone, si la prestation dépasse 100 CHF et que vous n’avez pas expressément demandé les négociations (art. 40a à 40c CO). episto formule votre résiliation et l’envoie pour vous.",
+      "Pour résilier un abonnement, vérifiez d’abord la durée, le délai de résiliation et la forme exigée dans le contrat ou les CG. Indiquez votre numéro de client et la date de fin souhaitée et demandez une confirmation. episto formule votre résiliation et l’envoie pour vous.",
     steps: [
       {
         title: "Vérifier le contrat et les CG",
@@ -271,7 +271,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
       {
         question: "Puis-je me rétracter d’un abonnement conclu en ligne ?",
         answer:
-          "En Suisse, il n’existe pas de droit général de rétractation pour les contrats conclus en ligne. C’est le prestataire qui décide s’il accorde volontairement un droit de rétractation ou une période d’essai dans ses CG.",
+          "En Suisse, il n’existe pas de droit général de rétractation pour les contrats conclus en ligne. C’est le prestataire qui décide s’il accorde volontairement un droit de rétractation ou une période d’essai dans ses CG. Le droit de révocation légal ne vaut que dans certains cas, par exemple pour une offre faite à domicile ou par téléphone, si la prestation dépasse 100 CHF et que vous n’avez pas expressément demandé les négociations (art. 40a à 40c CO).",
       },
       {
         question: "Que se passe-t-il si je manque le délai de résiliation ?",
@@ -699,7 +699,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
     category: "Courrier soumis à un délai",
     metaTitle: "Faire opposition – délai & lettre pour la Suisse",
     metaDescription:
-      "Faire opposition à une facture ou une décision administrative : vérifiez délai, autorité compétente, motifs et preuves. episto rédige et envoie la lettre.",
+      "Opposition à une facture ou une décision. Vérifiez délai, forme et preuves. episto rédige correctement la lettre selon vos indications et l’envoie.",
     h1: "Faire opposition : réagir dans les délais et de manière compréhensible",
     quickAnswer:
       "Pour faire opposition, vérifiez d’abord quel moyen de droit est admissible, quelle autorité est compétente et quand le délai expire. Désignez précisément la décision attaquée, formulez une demande claire et motivez-la avec des preuves. Pour les factures, une contestation écrite suffit souvent. episto formule et envoie votre courrier.",
@@ -908,7 +908,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
     category: "Envoi",
     metaTitle: "Envoyer une lettre en ligne – impression & envoi",
     metaDescription:
-      "Envoyer une lettre en ligne par La Poste Suisse, sans imprimante ni passage au guichet. episto prend en charge la rédaction, l’impression et l’envoi.",
+      "Envoyez une lettre en ligne sans imprimante ni passage au guichet. episto la rédige, ePost l’imprime et la remet à la Poste suisse.",
     h1: "Envoyer une lettre en ligne – sans imprimante ni passage au bureau de poste",
     quickAnswer:
       "Pour envoyer une lettre en ligne, vous saisissez le contenu et le destinataire de manière numérique, vérifiez le courrier finalisé et mandatez l’impression, la mise sous enveloppe et le dépôt postal. Selon la demande, choisissez le courrier standard ou le recommandé. Vous économisez ainsi l’imprimante et le déplacement au guichet. Avec episto, vous faites tout en ligne en quelques minutes.",
@@ -934,7 +934,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
       "Adresse complète de l’expéditeur",
       "Adresse correcte du destinataire en Suisse",
       "Objet clair et contenu de la lettre vérifié",
-      "Éventuelles annexes au format PDF",
+      "Annexes réunies dans un seul PDF de 5 Mo maximum",
       "Mode d’envoi adapté : standard ou recommandé",
     ],
     notes: [
@@ -966,7 +966,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
       {
         question: "Puis-je joindre des annexes ?",
         answer:
-          "Oui. Vous pouvez en principe ajouter les annexes pertinentes au format PDF. Vérifiez avant validation que toutes les pages sont complètes et bien lisibles.",
+          "Pour un envoi via ePost, vous pouvez joindre un seul PDF de 5 Mo maximum. Regroupez vos documents ou images (PNG, JPEG) dans ce PDF avant de le charger. Vérifiez avant validation que toutes les pages sont complètes et bien lisibles.",
       },
     ],
     related: ["einschreiben-online", "brief-an-behoerde", "beschwerde-schreiben"],

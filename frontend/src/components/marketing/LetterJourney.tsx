@@ -21,7 +21,7 @@ export function LetterJourney({
   const journey = buildLetterJourney((key) => t(key));
 
   return (
-    <MarketingSection contentClassName="max-w-6xl" muted={muted}>
+    <MarketingSection contentClassName="max-w-6xl" muted={muted} spacing="tight">
       <div id="letter-journey" className="scroll-mt-24">
         <EditorialHeader
           eyebrow={journey.eyebrow}
@@ -29,47 +29,61 @@ export function LetterJourney({
           intro={journey.intro}
         />
 
-        <ol className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-          {journey.steps.map((step, index) => (
-            <li key={step.id} className="hairline border-t-2 border-[var(--app-fg)] pt-4">
-              <span
-                aria-hidden="true"
-                className="numeral font-serif text-3xl font-normal leading-none text-[var(--app-fg)] sm:text-4xl"
+        <details className="hairline mt-5 border-y">
+          <summary className="cursor-pointer py-4 text-sm font-semibold underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4">
+            {t("details")}
+          </summary>
+          <ol className="mt-4 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+            {journey.steps.map((step, index) => (
+              <li
+                key={step.id}
+                className="hairline border-t-2 border-[var(--app-fg)] pt-4"
               >
-                {index + 1}
-              </span>
-              <MarketingHeading
-                as="h3"
-                className="mt-3 text-base font-semibold tracking-[-0.01em] sm:text-lg"
-              >
-                {step.title}
-              </MarketingHeading>
-              <MarketingBody className="mt-1.5 text-sm leading-6">{step.body}</MarketingBody>
-            </li>
-          ))}
-        </ol>
-
-        <MarketingHeading
-          as="h3"
-          className="mt-14 text-lg font-semibold tracking-[-0.02em] sm:text-xl"
-        >
-          {journey.evidenceTitle}
-        </MarketingHeading>
-        <dl className="mt-5 grid gap-x-8 gap-y-6 sm:grid-cols-3">
-          {journey.evidence.map((item) => (
-            <div key={item.id} className="hairline border-t pt-4">
-              <dt>
-                <MarketingBody as="span" tone="emphasis" className="text-sm font-semibold">
-                  {item.title}
+                <span
+                  aria-hidden="true"
+                  className="numeral font-serif text-3xl font-normal leading-none text-[var(--app-fg)] sm:text-4xl"
+                >
+                  {index + 1}
+                </span>
+                <MarketingHeading
+                  as="h3"
+                  className="mt-3 text-base font-semibold tracking-[-0.01em] sm:text-lg"
+                >
+                  {step.title}
+                </MarketingHeading>
+                <MarketingBody className="mt-1.5 text-sm leading-6">
+                  {step.body}
                 </MarketingBody>
-              </dt>
-              <dd className="mt-1.5">
-                <MarketingBody className="text-sm leading-6">{item.body}</MarketingBody>
-              </dd>
-            </div>
-          ))}
-        </dl>
-        {action ? <div className="mt-12">{action}</div> : null}
+              </li>
+            ))}
+          </ol>
+
+          <MarketingHeading
+            as="h3"
+            className="mt-8 text-lg font-semibold tracking-[-0.02em] sm:text-xl"
+          >
+            {journey.evidenceTitle}
+          </MarketingHeading>
+          <dl className="my-5 grid gap-x-8 gap-y-6 sm:grid-cols-3">
+            {journey.evidence.map((item) => (
+              <div key={item.id} className="hairline border-t pt-4">
+                <dt>
+                  <MarketingBody
+                    as="span"
+                    tone="emphasis"
+                    className="text-sm font-semibold"
+                  >
+                    {item.title}
+                  </MarketingBody>
+                </dt>
+                <dd className="mt-1.5">
+                  <MarketingBody className="text-sm leading-6">{item.body}</MarketingBody>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </details>
+        {action ? <div className="mt-6">{action}</div> : null}
       </div>
     </MarketingSection>
   );

@@ -42,6 +42,7 @@ export function PricingBreakdownSection({
   return (
     <>
       <PricingTiersSection
+        syncedOn={pricing?.sync.lastSyncedAt.slice(0, 10)}
         loading={false}
         provider={provider}
         registered={registered}

@@ -1,4 +1,5 @@
 import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import { MarketingBody } from "./typography";
 
 // The homepage's one reassurance group (it used to be repeated as a checklist in
@@ -24,7 +25,13 @@ export function TrustStrip() {
               className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--action-primary-bg)]"
             />
             <MarketingBody as="span" className="text-sm">
-              {t(key)}
+              {key === "homepage.trustStrip.privacy" ? (
+                <Link href="/privacy#retention" className="underline underline-offset-4">
+                  {t(key)}
+                </Link>
+              ) : (
+                t(key)
+              )}
             </MarketingBody>
           </div>
         ))}

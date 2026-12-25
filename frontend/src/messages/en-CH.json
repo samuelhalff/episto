@@ -75,7 +75,8 @@
           "review": "Review the draft",
           "send": "Send when you're ready"
         },
-        "priceReassurance": "postage included, exact total before you pay"
+        "priceReassurance": "postage included, exact total before you pay",
+        "registeredFrom": "Registered from {price}"
       },
       "trustStrip": {
         "postal": "No post office, printer, or stamps",
@@ -149,6 +150,7 @@
     "subtitle": "Prices shown upfront",
     "priceUnavailable": "Price unavailable",
     "pricingUnavailableBody": "Pricing information is temporarily unavailable. Please try again shortly.",
+    "tariffDate": "Rates as of",
     "summaryCardTitle": "Choose your delivery",
     "standardOptionTitle": "Standard",
     "registeredOptionTitle": "Registered",
@@ -514,7 +516,7 @@
     "summaryTitle": "Selected options",
     "reviewReadOnly": "This step is read-only. Confirm the letter and continue to payment when everything looks right.",
     "letterPreviewTitle": "Final letter preview",
-    "letterPreviewBody": "This is the final reading view before payment.",
+    "letterPreviewBody": "Choosing “Checkout” approves this preview. episto then creates the final dispatch PDF and shows the total before you pay.",
     "senderDetails": "Sender details",
     "recipientDetails": "Recipient details",
     "signature": "Signature",
@@ -533,7 +535,7 @@
     "noAttachments": "No attachments",
     "attachmentCount": "{count} attachment(s)",
     "requiredBeforeSending": "Complete every required section before you continue to payment.",
-    "pricingPending": "Final pricing will appear as soon as the PDF preview has finished rendering.",
+    "pricingPending": "The total appears as soon as the dispatch PDF is ready.",
     "pricingLoading": "Fetching live postal pricing.",
     "calculatingPriceDetail": "We're calculating the live postal price for this letter.",
     "signatureMissingHelp": "No signature is fine for most correspondence, but it is recommended for formal notices.",
@@ -593,7 +595,7 @@
     "total": "Total",
     "livePricingTitle": "Live postal pricing",
     "priceUnavailable": "Price unavailable",
-    "pricingPending": "Final pricing will appear as soon as the PDF preview has finished rendering.",
+    "pricingPending": "The total appears as soon as the dispatch PDF is ready.",
     "pricingLoading": "Fetching live postal pricing.",
     "pricingBlockedBody": "We can't create a live postal quote for this draft right now, so payment is blocked until pricing is available again.",
     "pricingBlockedEnvironmentBody": "This runtime is not connected to a live postal provider. Configure ePost before using checkout here.",
@@ -894,6 +896,7 @@
         "intro": "Some matters have formal signing requirements set by law, by contract, or by the recipient. episto does not decide those requirements for you.",
         "disclaimer": "For contracts, official filings, or time-sensitive disputes, confirm the required signature format with the recipient or a lawyer before sending.",
         "writtenForm": "Where the law requires written form, for example for a tenant's termination of a residential lease (Art. 266l CO), the signature must in principle be handwritten (Art. 14 CO). The typed or drawn signature that episto prints on the letter does not meet this requirement: a residential lease termination sent this way is void (Art. 266o CO). For such letters, send a paper letter that you sign by hand yourself. Where only a contract requires written form, check what the contract allows.",
+        "updated": "Last updated",
         "writtenFormSource": "Art. 14 CO on Fedlex"
       },
       "contact": {
@@ -1060,7 +1063,7 @@
     "subtitle": "Answers and contact",
     "faqTitle": "Frequently asked questions",
     "faq1q": "How do I write a letter?",
-    "faq1a": "Click 'Write your letter', describe your situation, and review the draft section by section before checkout. You can edit the text until you pay.",
+    "faq1a": "Choose “Write your letter” and describe your situation. Edit the text before approving the preview. Continuing to payment creates the final dispatch PDF from that version.",
     "faq6q": "Can I get a refund?",
     "faq6a": "If ePost does not accept the letter, the amount is refunded automatically. If our service caused another problem before handover, we may provide the service again or refund the amount. Once ePost has accepted the letter, there is no refund for a change of mind or for postal issues after handover. Refunds go back to the original payment method.",
     "faq7q": "What does the price cover?",
@@ -1068,11 +1071,11 @@
     "faq8q": "Can I edit or cancel after checkout?",
     "faq8a": "No. Once checkout is completed, the content is locked for dispatch processing. If acceptance for dispatch has already happened, we cannot cancel the order. If something looks wrong before acceptance, contact support immediately and we will review what is still possible.",
     "faq9q": "What files can I attach?",
-    "faq9a": "You can attach PDF, PNG, and JPEG files. The current limit is 5 MB per file, up to 5 attachments in total.",
+    "faq9a": "For dispatch through ePost, you can enclose one PDF up to 5 MB. Combine multiple documents or images (PNG, JPEG) into one PDF before uploading.",
     "faq10q": "Do I need an account?",
-    "faq10a": "No. You can draft and send a letter as a guest. We give you a secure resume link if you leave before checkout.",
+    "faq10a": "No. Choose “Write your letter” in the same browser to resume an unfinished draft while your session is active. That access ends when the session expires or you clear cookies. Checkout requires an email address for your receipt and dispatch confirmation.",
     "faq11q": "How long do you keep my data and files?",
-    "faq11a": "We keep session, order, and file data only for as long as our configured retention rules, support needs, and legal obligations require. Uploads are not kept forever, and retained data is deleted according to those rules.",
+    "faq11a": "When a session expires, files from unfinished drafts are queued for deletion. After submission to ePost, the next cleanup removes text extracted from attachments. Deletion periods for the dispatch PDF, attachments and signature start at submission. Pending retries can delay deletion. Accounting obligations may require longer retention of payment records.",
     "faq12q": "What if the address is wrong or delivery runs into problems?",
     "faq12a": "Check the recipient address carefully before checkout. If an address issue is caught before acceptance for dispatch, you may need to correct and resubmit the letter. After Swiss Post has accepted the letter, delivery problems, returns, and address-based exceptions depend on Swiss Post handling and the address provided.",
     "ctaEyebrow": "Ready to start?",
@@ -1089,7 +1092,8 @@
   "letterJourney": {
     "eyebrow": "From draft to letterbox",
     "title": "How your letter is sent",
-    "intro": "What happens after you write your letter, step by step, and what you receive at each stage.",
+    "intro": "You approve the preview. episto then creates the dispatch PDF and shows the total. You pay before episto submits the letter to ePost. Allow at least one day for printing and posting.",
+    "details": "See dispatch steps, receipts and tracking",
     "steps": {
       "draft": {
         "title": "You write the draft",
@@ -1097,11 +1101,11 @@
       },
       "review": {
         "title": "You check the letter",
-        "body": "Check the text, addresses and attachments in the preview, then choose a typed or drawn signature and standard or registered mail. When you continue to payment, episto fixes this version and creates the PDF that will be sent; the exact price follows from it."
+        "body": "Choose standard or registered mail. Check the text, addresses, PDF attachments and typed or drawn signature in the preview. Continuing to payment approves this version. episto locks it and creates the final dispatch PDF. There is no separate PDF approval step."
       },
       "pay": {
         "title": "You pay",
-        "body": "You see the full price including postage and pay by card, TWINT or a supported wallet. The payment is taken at checkout and you receive a payment receipt by email. If ePost does not accept the letter, the amount is refunded automatically."
+        "body": "Confirm the total including postage and pay by card, TWINT or a supported wallet. Your payment method is charged before submission to ePost. You receive a payment receipt by email. If ePost rejects the letter, you get an automatic refund."
       },
       "submit": {
         "title": "We submit the letter to ePost",
@@ -1109,7 +1113,7 @@
       },
       "accepted": {
         "title": "ePost prints and posts it",
-        "body": "Once ePost accepts the letter, you get one dispatch confirmation by email: the ePost reference, for registered mail the Swiss Post tracking number and link if ePost reports it with its acceptance, and a time-limited link to download episto's dispatch statement with your letter (PDF). The PDF is also attached when it is small enough to send by email. ePost prints the letter in Switzerland, envelopes it, and hands it to Swiss Post. ePost decides when; episto guarantees no date. Allow at least one day for printing and handover to Swiss Post."
+        "body": "When ePost accepts your letter, you get one dispatch confirmation by email with the ePost reference and a temporary download link for the dispatch statement and letter. The PDF is also attached when it is small enough. For registered mail, the email includes a tracking number and link if ePost reports the number at acceptance. ePost prints and envelopes your letter in Switzerland and hands it to Swiss Post. Allow at least one day. ePost sets the timing. episto guarantees no date."
       },
       "delivery": {
         "title": "Swiss Post delivers it",
@@ -1134,7 +1138,7 @@
     "faq": {
       "paymentTiming": {
         "question": "When is my payment actually charged?",
-        "answer": "When you complete payment at checkout. If ePost does not accept the letter, the full amount is refunded automatically to the payment method you used."
+        "answer": "Your payment method is charged when you confirm payment, before episto submits the letter to ePost. If ePost rejects the letter, the full amount is automatically refunded to your original payment method."
       },
       "dispatchTiming": {
         "question": "When is my letter actually sent?",

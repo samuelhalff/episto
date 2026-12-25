@@ -1,9 +1,10 @@
+import { contentRevision } from "./content-revisions";
 import type { Metadata } from "next";
 import { routing } from "../i18n/routing";
 import { BRAND_NAME } from "./brand";
 import { LEGAL_OPERATOR } from "./legal-config";
 import { env } from "./env";
-import { getPricingCopy } from "./pricing-copy";
+import { describeDeliveryPrice, getPricingCopy } from "./pricing-copy";
 import {
   centsToDecimal,
   DELIVERY_KINDS,
@@ -182,7 +183,7 @@ export function buildDeliveryOffers({
     return {
       "@type": "Offer",
       name: copy.deliveryLabel[kind],
-      description: copy.offerDescription(facts.maxPages),
+      description: `${describeDeliveryPrice(locale, facts)} (${copy.included(pricing.vatIncluded)})`,
       url,
       price: centsToDecimal(facts.firstPageCents),
       priceCurrency: pricing.currency,
@@ -262,9 +263,11 @@ export function buildArticleJsonLd({
 }) {
   const url = buildLocaleUrl(locale, pathname);
   const orgId = `${getSiteUrl()}/#organization`;
+  const dateModified = contentRevision(locale, pathname);
   return {
     "@context": "https://schema.org",
     "@type": "Article",
+    ...(dateModified ? { dateModified } : {}),
     headline,
     description,
     inLanguage: locale,

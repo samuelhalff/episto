@@ -81,7 +81,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
       "Invii una raccomandata online in pochi minuti, senza sportello. Prova di recapito della Posta. Numero d'invio se ePost lo fornisce.",
     h1: "Spedire una raccomandata online – senza recarsi all'ufficio postale",
     quickAnswer:
-      "Scrive la lettera online e controlla testo e indirizzo nell’anteprima. Scelga «Raccomandata» e verifichi il prezzo totale prima di pagare. ePost stampa la lettera e la consegna alla Posta svizzera come raccomandata. Se ePost comunica il numero d'invio con l'accettazione della lettera, figura con il link nella conferma di spedizione per e-mail e segue il recapito nel tracciamento della Posta. Per una raccomandata, le ricevute della Posta valgono come prova dell'impostazione e del recapito.",
+      "Verifichi l’anteprima e confermi la modalità di spedizione. ePost stampa la lettera e la consegna alla Posta svizzera come raccomandata. Per una raccomandata, le ricevute della Posta valgono come prova dell'impostazione e del recapito. Se ePost comunica il numero d'invio all'accettazione, riceve il link per e-mail.",
     steps: [
       {
         title: "Creare la lettera in digitale",
@@ -104,7 +104,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
       "Indirizzo completo del destinatario in Svizzera",
       "Oggetto e richiesta chiari",
       "Data e firma",
-      "Eventuali allegati in PDF",
+      "Allegati in un unico PDF di massimo 5 MB",
       "Selezione «Raccomandata» al momento dell'invio",
     ],
     notes: [
@@ -217,7 +217,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
       "Disdire un abbonamento streaming, a una rivista o associazione: verificare termine, durata e prova. episto redige e invia la disdetta in modo sicuro.",
     h1: "Disdire un abbonamento: terminare il contratto per tempo e con prova",
     quickAnswer:
-      "Per disdire un abbonamento, verifichi innanzitutto durata, termine di disdetta e forma richiesta nel contratto o nelle CGC. Indichi il numero cliente e la data di fine desiderata e chieda una conferma. In Svizzera non esiste un diritto generale di revoca per i contratti conclusi online. Il diritto di revoca legale vale solo in determinati casi, ad esempio per un'offerta fatta a domicilio o per telefono, se la prestazione supera 100 franchi e Lei non ha chiesto espressamente le trattative (art. 40a–40c CO). episto formula la Sua disdetta e La invia per Lei.",
+      "Per disdire un abbonamento, verifichi innanzitutto durata, termine di disdetta e forma richiesta nel contratto o nelle CGC. Indichi il numero cliente e la data di fine desiderata e chieda una conferma. episto formula la Sua disdetta e la invia per Lei.",
     steps: [
       {
         title: "Verificare contratto e CGC",
@@ -262,7 +262,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
       {
         question: "Posso revocare un abbonamento concluso online?",
         answer:
-          "In Svizzera non esiste un diritto generale di revoca per i contratti conclusi online. Determinante è se il fornitore concede volontariamente un diritto di recesso o un periodo di prova nelle CGC.",
+          "In Svizzera non esiste un diritto generale di revoca per i contratti conclusi online. Determinante è se il fornitore concede volontariamente un diritto di recesso o un periodo di prova nelle CGC. Il diritto di revoca legale vale solo in determinati casi, ad esempio per un'offerta fatta a domicilio o per telefono, se la prestazione supera 100 franchi e Lei non ha chiesto espressamente le trattative (art. 40a–40c CO).",
       },
       {
         question: "Cosa succede se supero il termine di disdetta?",
@@ -421,7 +421,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
       "Disdire un abbonamento mobile o internet: verificare durata, termine, numero e costi dispositivo. episto redige e invia la disdetta in modo sicuro.",
     h1: "Disdire un abbonamento mobile: termine, numero e cambio sotto controllo",
     quickAnswer:
-      "Per disdire un abbonamento mobile, verifichi durata minima, termine di disdetta ed eventuali costi residui per dispositivi o sconti. Indichi numero cliente e di telefono e la data di fine desiderata. In caso di cambio operatore, la portabilità del numero va coordinata. episto formula la Sua disdetta e La invia per Lei.",
+      "Per disdire un abbonamento mobile, verifichi durata minima, termine di disdetta ed eventuali costi residui per dispositivi o sconti. Indichi numero cliente e di telefono e la data di fine desiderata. In caso di cambio operatore, la portabilità del numero va coordinata. episto formula la Sua disdetta e la invia per Lei.",
     steps: [
       {
         title: "Verificare la durata contrattuale",
@@ -690,7 +690,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
     category: "Lettera soggetta a termine",
     metaTitle: "Fare opposizione – termine e lettera",
     metaDescription:
-      "Fare opposizione contro una fattura, una decisione o un provvedimento: verificare termine, autorità competente, motivazione e prove. episto redige la lettera.",
+      "Opposizione a una fattura o decisione. Verifichi termine, forma e prove. episto redige correttamente la lettera secondo le Sue indicazioni.",
     h1: "Fare opposizione: reagire entro i termini e in modo comprensibile",
     quickAnswer:
       "Per fare opposizione, verifichi innanzitutto quale rimedio giuridico è ammesso, quale autorità è competente e quando scade il termine. Designi con precisione la decisione impugnata, formuli una richiesta chiara e la motivi con le prove. Per le fatture, spesso è sufficiente un'obiezione scritta. episto formula e invia la Sua lettera.",
@@ -899,7 +899,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
     category: "Invio",
     metaTitle: "Spedire una lettera online – stampa e invio",
     metaDescription:
-      "Scrivere una lettera online e spedirla tramite Posta Svizzera, senza stampante né ufficio postale. episto la scrive, la stampa e la spedisce.",
+      "Invii una lettera online senza stampante né sportello. episto la redige, ePost la stampa e la consegna alla Posta svizzera.",
     h1: "Spedire una lettera online – senza stampante né ufficio postale",
     quickAnswer:
       "Chi desidera spedire una lettera online inserisce contenuto e destinatario in formato digitale, verifica la lettera finale e incarica stampa, imbustamento e consegna alla Posta. A seconda della richiesta, si sceglie posta standard o raccomandata. Così si risparmiano stampante e viaggio all'ufficio postale. Con episto si fa tutto online in pochi minuti.",
@@ -925,7 +925,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
       "Indirizzo completo del mittente",
       "Indirizzo corretto del destinatario in Svizzera",
       "Oggetto chiaro e contenuto della lettera verificato",
-      "Eventuali allegati in PDF",
+      "Allegati in un unico PDF di massimo 5 MB",
       "Modalità di invio adatta: standard o raccomandata",
     ],
     notes: [
@@ -957,7 +957,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
       {
         question: "Posso includere allegati?",
         answer:
-          "Sì. Gli allegati pertinenti possono di regola essere aggiunti come PDF. Prima del via libera, verifichi che tutte le pagine siano complete e ben leggibili.",
+          "Per la spedizione tramite ePost può allegare un solo PDF di massimo 5 MB. Riunisca documenti o immagini (PNG, JPEG) in un unico PDF prima di caricarlo. Prima del via libera, verifichi che tutte le pagine siano complete e ben leggibili.",
       },
     ],
     related: ["einschreiben-online", "brief-an-behoerde", "beschwerde-schreiben"],

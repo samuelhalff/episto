@@ -75,7 +75,8 @@
           "review": "Entwurf prüfen",
           "send": "Versenden, wenn alles stimmt"
         },
-        "priceReassurance": "inkl. Porto, genauer Gesamtpreis vor der Zahlung"
+        "priceReassurance": "inkl. Porto, genauer Gesamtpreis vor der Zahlung",
+        "registeredFrom": "Einschreiben ab {price}"
       },
       "trustStrip": {
         "postal": "Ohne Poststelle, Drucker oder Briefmarken",
@@ -149,6 +150,7 @@
     "subtitle": "Preise vorab sichtbar",
     "priceUnavailable": "Preis nicht verfügbar",
     "pricingUnavailableBody": "Preisinformationen sind vorübergehend nicht verfügbar. Bitte versuchen Sie es in Kürze erneut.",
+    "tariffDate": "Tarifstand",
     "summaryCardTitle": "Versand wählen",
     "standardOptionTitle": "Standard",
     "registeredOptionTitle": "Eingeschrieben",
@@ -514,7 +516,7 @@
     "summaryTitle": "Gewählte Angaben",
     "reviewReadOnly": "Dieser Schritt ist schreibgeschützt. Prüfen Sie den Brief und fahren Sie erst zur Zahlung weiter, wenn alles stimmt.",
     "letterPreviewTitle": "Letzte Briefvorschau",
-    "letterPreviewBody": "Dies ist die letzte Leseansicht vor der Zahlung.",
+    "letterPreviewBody": "Mit «Kasse» bestätigen Sie diese Vorschau. Daraus erstellt episto das endgültige Versand-PDF. Sie sehen den Gesamtpreis, bevor Sie bezahlen.",
     "senderDetails": "Angaben zum Absender",
     "recipientDetails": "Angaben zum Empfänger",
     "signature": "Unterschrift",
@@ -533,7 +535,7 @@
     "noAttachments": "Keine Beilagen",
     "attachmentCount": "{count} Beilage(n)",
     "requiredBeforeSending": "Vervollständigen Sie alle Pflichtangaben, bevor Sie zur Zahlung weitergehen.",
-    "pricingPending": "Der finale Preis erscheint, sobald die PDF-Vorschau fertig erstellt ist.",
+    "pricingPending": "Der Gesamtpreis erscheint, sobald das Versand-PDF bereit ist.",
     "pricingLoading": "Der aktuelle Postpreis wird geladen.",
     "calculatingPriceDetail": "Wir berechnen den aktuellen Postpreis für diesen Brief.",
     "signatureMissingHelp": "Ohne Unterschrift sind die meisten Schreiben möglich, für formelle Mitteilungen ist sie jedoch empfohlen.",
@@ -593,7 +595,7 @@
     "total": "Total",
     "livePricingTitle": "Aktueller Postpreis",
     "priceUnavailable": "Preis nicht verfügbar",
-    "pricingPending": "Der finale Preis erscheint, sobald die PDF-Vorschau fertig erstellt ist.",
+    "pricingPending": "Der Gesamtpreis erscheint, sobald das Versand-PDF bereit ist.",
     "pricingLoading": "Der aktuelle Postpreis wird geladen.",
     "pricingBlockedBody": "Für diesen Entwurf kann im Moment kein aktueller Postpreis erstellt werden. Die Zahlung bleibt gesperrt, bis der Preis wieder verfügbar ist.",
     "pricingBlockedEnvironmentBody": "Diese Umgebung ist nicht mit einem Live-Postanbieter verbunden. Konfigurieren Sie ePost, bevor Sie die Zahlung hier verwenden.",
@@ -691,6 +693,7 @@
     "unfinishedTitle": "Sie haben einen unvollendeten Brief",
     "unfinishedBody": "Fahren Sie dort fort, wo Sie aufgehört haben, oder verfassen Sie einen neuen Brief, ohne den bisherigen Entwurf zu verlieren.",
     "lastUpdated": "Zuletzt aktualisiert {value}",
+    "untitled": "Unbenannter Brief",
     "continueDraft": "Meinen Brief fortsetzen",
     "startFresh": "Neu beginnen",
     "startFreshLink": "oder einen neuen Brief verfassen",
@@ -893,6 +896,7 @@
         "intro": "Bei manchen Anliegen ergeben sich Formerfordernisse aus Gesetz, Vertrag oder Vorgaben des Empfängers. episto entscheidet diese Anforderungen nicht für Sie.",
         "disclaimer": "Klären Sie bei Verträgen, amtlichen Eingaben oder fristkritischen Streitigkeiten vor dem Versand mit dem Empfänger oder einer Fachperson, welche Unterschriftsform verlangt wird.",
         "writtenForm": "Verlangt das Gesetz die Schriftform, etwa für die Kündigung einer Wohnung durch die Mieterschaft (Art. 266l OR), muss die Unterschrift grundsätzlich eigenhändig geschrieben sein (Art. 14 OR). Die getippte oder gezeichnete Unterschrift, die episto auf den Brief druckt, erfüllt diese Form nicht: Eine so versandte Kündigung einer Wohnung ist nichtig (Art. 266o OR). Senden Sie solche Briefe auf Papier und unterschreiben Sie sie selbst von Hand. Verlangt nur ein Vertrag die Schriftform, prüfen Sie, was der Vertrag zulässt.",
+        "updated": "Stand der Hinweise",
         "writtenFormSource": "Art. 14 OR auf Fedlex"
       },
       "contact": {
@@ -1059,7 +1063,7 @@
     "subtitle": "Antworten und Kontakt",
     "faqTitle": "Häufige Fragen",
     "faq1q": "Wie verfasse ich einen Brief?",
-    "faq1a": "Klicken Sie auf «Brief verfassen», beschreiben Sie Ihre Situation und prüfen Sie den Entwurf Abschnitt für Abschnitt vor der Zahlung. Bis zur Zahlung können Sie den Text bearbeiten.",
+    "faq1a": "Wählen Sie «Brief verfassen» und beschreiben Sie Ihr Anliegen. Bearbeiten Sie den Text vor der Freigabe in der Vorschau. episto erstellt aus dieser Fassung das endgültige Versand-PDF, sobald Sie zur Zahlung weitergehen.",
     "faq6q": "Kann ich eine Rückerstattung erhalten?",
     "faq6a": "Nimmt ePost den Brief nicht an, erstatten wir den Betrag automatisch. Hat unser Service vor der Übergabe ein anderes Problem verursacht, können wir die Leistung erneut erbringen oder den Betrag zurückerstatten. Nach der Annahme durch ePost gibt es keine Rückerstattung wegen Meinungsänderung oder für postalische Probleme nach der Übergabe. Rückerstattungen gehen auf das ursprüngliche Zahlungsmittel zurück.",
     "faq7q": "Was deckt der Preis ab?",
@@ -1067,11 +1071,11 @@
     "faq8q": "Kann ich meinen Brief nach der Zahlung noch ändern oder stornieren?",
     "faq8a": "Nein. Nach Abschluss der Zahlung ist der Inhalt für die weitere Verarbeitung gesperrt. Wenn die Annahme für den Versand bereits erfolgt ist, können wir den Auftrag nicht mehr stornieren. Wenn Ihnen vor der Annahme etwas falsch erscheint, kontaktieren Sie den Support sofort. Wir prüfen dann, was noch möglich ist.",
     "faq9q": "Welche Dateien kann ich anhängen?",
-    "faq9a": "Sie können PDF-, PNG- und JPEG-Dateien anhängen. Aktuell gilt ein Limit von 5 MB pro Datei und insgesamt höchstens 5 Beilagen.",
+    "faq9a": "Für den Versand über ePost können Sie ein PDF bis 5 MB beilegen. Fassen Sie mehrere Dokumente oder Bilder (PNG, JPEG) vor dem Hochladen in einem PDF zusammen.",
     "faq10q": "Brauche ich ein Konto?",
-    "faq10a": "Nein. Sie können Ihren Brief als Gast verfassen und versenden. Wenn Sie vor der Zahlung abbrechen, erhalten Sie einen sicheren Link, um den Entwurf fortzusetzen.",
+    "faq10a": "Nein. Öffnen Sie «Brief verfassen» im selben Browser, solange Ihre Sitzung aktiv ist. Sie können einen vorhandenen Entwurf fortsetzen. Nach Ablauf der Sitzung oder dem Löschen der Cookies ist dieser Zugriff nicht mehr möglich. Für die Zahlung benötigen Sie eine E-Mail-Adresse für Quittung und Versandbestätigung.",
     "faq11q": "Wie lange behalten Sie meine Daten und Dateien?",
-    "faq11a": "Wir speichern Sitzungs-, Auftrags- und Dateidaten nur so lange, wie es unsere konfigurierten Aufbewahrungsregeln, Supportfälle und rechtlichen Pflichten erfordern. Uploads bleiben nicht unbegrenzt gespeichert, und aufbewahrte Daten werden gemäss diesen Regeln wieder gelöscht.",
+    "faq11a": "Nach Ablauf der Sitzung werden Dateien unvollendeter Entwürfe zur Löschung vorgemerkt. Nach der Übermittlung an ePost löscht episto den aus Beilagen gelesenen Text beim nächsten Bereinigungslauf. Für Versand-PDF, Beilagen und Unterschrift beginnen die Löschfristen mit der Übermittlung. Ausstehende Versandversuche können die Löschung verzögern. Für Zahlungs- und Buchhaltungsdaten gelten längere gesetzliche Fristen.",
     "faq12q": "Was passiert bei einer falschen Adresse oder bei Zustellproblemen?",
     "faq12a": "Prüfen Sie die Empfängeradresse vor der Zahlung sorgfältig. Wird vor der Annahme für den Versand ein Adressproblem erkannt, müssen Sie den Brief unter Umständen korrigieren und erneut einreichen. Nach der Annahme durch Die Post hängen Zustellprobleme, Retouren und adressbedingte Ausnahmen von der Bearbeitung durch Die Post und von der verwendeten Adresse ab.",
     "ctaEyebrow": "Bereit zum Start?",
@@ -1088,7 +1092,8 @@
   "letterJourney": {
     "eyebrow": "Vom Entwurf bis zum Briefkasten",
     "title": "So wird Ihr Brief versendet",
-    "intro": "Was nach dem Schreiben passiert, Schritt für Schritt, und was Sie dabei jeweils erhalten.",
+    "intro": "Sie geben die Vorschau frei. Daraus erstellt episto das Versand-PDF und zeigt den Gesamtpreis. Sie bezahlen vor der Übermittlung an ePost. Planen Sie mindestens einen Tag für Druck und Postaufgabe ein.",
+    "details": "Versand, Belege und Sendungsverfolgung im Detail",
     "steps": {
       "draft": {
         "title": "Sie erstellen den Entwurf",
@@ -1096,11 +1101,11 @@
       },
       "review": {
         "title": "Sie prüfen den Brief",
-        "body": "Sie prüfen Text, Adressen und Beilagen in der Vorschau und wählen eine getippte oder gezeichnete Unterschrift sowie Standardbrief oder Einschreiben. Wenn Sie zur Zahlung weitergehen, hält episto diese Fassung fest und erstellt daraus das PDF für den Versand; daraus ergibt sich der genaue Preis."
+        "body": "Wählen Sie Standardbrief oder Einschreiben. Prüfen Sie Text, Adressen, PDF-Beilagen und Ihre getippte oder gezeichnete Unterschrift in der Vorschau. Mit dem Schritt zur Zahlung geben Sie diese Fassung frei. episto hält sie fest und erstellt das endgültige Versand-PDF. Eine separate PDF-Freigabe gibt es nicht."
       },
       "pay": {
         "title": "Sie bezahlen",
-        "body": "Sie sehen den Gesamtpreis inklusive Porto und bezahlen mit Karte, TWINT oder einer unterstützten Wallet. Die Zahlung wird beim Abschluss belastet, und Sie erhalten eine Zahlungsquittung per E-Mail. Nimmt ePost den Brief nicht an, erstatten wir den Betrag automatisch."
+        "body": "An der Kasse bestätigen Sie den Gesamtpreis inklusive Porto und bezahlen mit Karte, TWINT oder einer unterstützten Wallet. Der Betrag wird vor der Übermittlung an ePost abgebucht. Sie erhalten eine Zahlungsquittung per E-Mail. Lehnt ePost den Brief ab, erstatten wir den Betrag automatisch."
       },
       "submit": {
         "title": "Wir übermitteln den Brief an ePost",
@@ -1108,7 +1113,7 @@
       },
       "accepted": {
         "title": "ePost druckt und gibt ihn auf",
-        "body": "Sobald ePost den Brief annimmt, erhalten Sie eine einzige Versandbestätigung per E-Mail: die ePost-Referenz, bei Einschreiben die Sendungsnummer der Post mit Link, falls ePost sie mit der Annahme meldet, und einen befristeten Link zum Herunterladen des Versandnachweises von episto mit Ihrem Brief (PDF). Ist das PDF klein genug für den E-Mail-Versand, liegt es zusätzlich bei. ePost druckt den Brief in der Schweiz, kuvertiert ihn und übergibt ihn der Schweizerischen Post. Wann das geschieht, bestimmt ePost; episto garantiert keinen Termin. Planen Sie für Druck und Übergabe an die Schweizerische Post mindestens einen Tag ein."
+        "body": "Bei Annahme durch ePost erhalten Sie eine einzige Versandbestätigung per E-Mail mit der ePost-Referenz und einem befristeten Downloadlink zum Versandnachweis samt Brief. Ist das PDF klein genug für den E-Mail-Versand, liegt es auch bei. Beim Einschreiben finden Sie darin die Sendungsnummer mit Link, falls ePost sie bei der Annahme meldet. ePost druckt den Brief in der Schweiz, kuvertiert ihn und übergibt ihn der Schweizerischen Post. Planen Sie dafür mindestens einen Tag ein. ePost bestimmt den Zeitpunkt. episto garantiert keinen Termin."
       },
       "delivery": {
         "title": "Die Post stellt ihn zu",
@@ -1133,7 +1138,7 @@
     "faq": {
       "paymentTiming": {
         "question": "Wann wird meine Zahlung tatsächlich belastet?",
-        "answer": "Beim Abschluss der Zahlung im Checkout. Nimmt ePost den Brief nicht an, erstatten wir den vollen Betrag automatisch auf das verwendete Zahlungsmittel."
+        "answer": "Der Betrag wird abgebucht, sobald Sie die Zahlung an der Kasse bestätigen, noch bevor episto den Brief an ePost übermittelt. Lehnt ePost den Brief ab, erstatten wir den vollen Betrag automatisch auf das verwendete Zahlungsmittel."
       },
       "dispatchTiming": {
         "question": "Wann wird mein Brief tatsächlich versendet?",

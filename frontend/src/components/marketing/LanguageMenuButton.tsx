@@ -6,7 +6,7 @@ import { usePathname } from "../../i18n/navigation";
 import { routing } from "../../i18n/routing";
 import { useNativeUntilHydrated } from "../../lib/use-native-until-hydrated";
 import {
-  getLocaleName,
+  languageOptionLabel,
   getMenuTriggerClassName,
   LanguageMenuTrigger,
   LanguageTriggerContent,
@@ -99,7 +99,7 @@ export function LanguageMenuButton({
                 aria-current={nextLocale === currentLocale ? "true" : undefined}
                 className="flex min-h-11 items-center rounded-2xl px-3 text-sm text-[var(--app-fg)] hover:bg-[var(--app-surface-soft)]"
               >
-                {getLocaleName(nextLocale)}
+                {languageOptionLabel(pathname, nextLocale)}
               </a>
             </li>
           ))}

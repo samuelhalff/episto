@@ -1,3 +1,4 @@
+import { contentRevision } from "../lib/content-revisions";
 import type { MetadataRoute } from "next";
 import { routing } from "../i18n/routing";
 import { LANDING_LOCALES, LANDING_SLUGS } from "../lib/landing-content";
@@ -15,11 +16,10 @@ const STATIC_ROUTES = [
   "/signature-requirements",
 ] as const;
 
-// No `lastModified`: the site keeps no per-page revision record, and one shared
-// date on every URL is an unverifiable freshness claim (and `new Date()` would
-// advertise every URL as "just changed" on every crawl). Add a date here only
-// from a genuine per-page revision source; crawler-consistency.test.ts fails
-// on any shared or build-time date.
+function revision(locale: (typeof LOCALES)[number], route: string) {
+  const lastModified = contentRevision(locale, route);
+  return lastModified ? { lastModified } : {};
+}
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = getSiteUrl();
@@ -29,6 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     for (const locale of LOCALES) {
       entries.push({
         url: `${baseUrl}/${locale}${route}`,
+        ...revision(locale, route),
         changeFrequency: route === "" ? "weekly" : "monthly",
         priority: route === "" ? 1.0 : 0.7,
       });
@@ -39,12 +40,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const landingLocale of LANDING_LOCALES) {
     entries.push({
       url: `${baseUrl}/${landingLocale}/vorlagen`,
+      ...revision(landingLocale, "/vorlagen"),
       changeFrequency: "weekly",
       priority: 0.8,
     });
     for (const slug of LANDING_SLUGS) {
       entries.push({
         url: `${baseUrl}/${landingLocale}/vorlagen/${slug}`,
+        ...revision(landingLocale, `/vorlagen/${slug}`),
         changeFrequency: "monthly",
         priority: 0.8,
       });

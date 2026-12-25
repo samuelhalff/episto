@@ -19,6 +19,9 @@ import {
   LANDING_UI,
 } from "@/lib/landing-content";
 import { isServiceGuideSlug } from "@/lib/landing-routes";
+import { getPricingFacts } from "@/lib/server-pricing";
+import { DELIVERY_KINDS } from "@/lib/pricing-facts";
+import { PriceFactsBlock } from "@/components/marketing/PriceFactsBlock";
 import { getDraftingHref } from "@/lib/drafting-url";
 
 // The hub only exists for landing locales; other locales get a genuine 404 from
@@ -78,6 +81,7 @@ export default async function VorlagenHubPage({
   const serviceGuides = pages.filter((page) => isServiceGuideSlug(page.slug));
   const categories = [...new Set(templatePages.map((page) => page.category))];
   const draftHref = getDraftingHref();
+  const pricing = await getPricingFacts();
 
   return (
     <>
@@ -89,30 +93,33 @@ export default async function VorlagenHubPage({
       />
       <MarketingLayout>
         <MarketingSection spacing="compact">
-          <div className="max-w-3xl">
-            <p className="section-label">{ui.hubEyebrow}</p>
-            <MarketingHeading
-              as="h1"
-              tone="hero"
-              className="mt-4 text-3xl font-semibold leading-[1.05] tracking-[-0.04em] sm:text-4xl md:text-5xl"
-            >
-              {ui.hubTitle}
-            </MarketingHeading>
-            <MarketingBody
-              tone="hero"
-              className="mt-5 text-base leading-7 md:text-lg md:leading-8"
-            >
-              {ui.hubIntro}
-            </MarketingBody>
-            <div className="mt-7">
-              <Link href={draftHref} className="btn-primary">
+          <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_26rem] lg:gap-14">
+            <div className="max-w-3xl">
+              <p className="section-label">{ui.hubEyebrow}</p>
+              <MarketingHeading
+                as="h1"
+                tone="hero"
+                className="mt-4 text-3xl font-semibold leading-[1.05] tracking-[-0.04em] sm:text-4xl md:text-5xl"
+              >
+                {ui.hubTitle}
+              </MarketingHeading>
+              <MarketingBody
+                tone="hero"
+                className="mt-5 text-base leading-7 md:text-lg md:leading-8"
+              >
+                {ui.hubIntro}
+              </MarketingBody>
+            </div>
+            <div className="hairline border-t pt-4">
+              <PriceFactsBlock locale={locale} facts={pricing} kinds={DELIVERY_KINDS} />
+              <Link href={draftHref} className="btn-primary mt-4 w-full sm:w-auto">
                 {ui.ctaLabel}
               </Link>
             </div>
           </div>
 
           {/* Shortcuts: every topic and the dispatch guides, one tap away. */}
-          <nav aria-label={ui.hubJumpLabel} className="mt-10">
+          <nav aria-label={ui.hubJumpLabel} className="mt-6">
             <ul className="flex flex-wrap gap-2">
               {categories.map((category) => (
                 <li key={category}>

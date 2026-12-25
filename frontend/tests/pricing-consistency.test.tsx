@@ -244,6 +244,9 @@ describe.each(Object.entries(TRUSTED))("%s snapshot", (_name, pricing) => {
         expect(schema.offers).toHaveLength(offerKinds.length);
         offerKinds.forEach((kind, index) => {
           const offer = must(must(schema.offers)[index]);
+          for (const phrase of expectedPhrases(facts, kind)) {
+            expect(offer.description).toContain(phrase);
+          }
           expect(offer.price).toBe(centsToDecimal(facts[kind].firstPageCents));
           expect(offer.priceSpecification.minPrice).toBe(
             centsToDecimal(facts[kind].firstPageCents),

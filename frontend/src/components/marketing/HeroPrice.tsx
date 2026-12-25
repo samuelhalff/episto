@@ -15,7 +15,18 @@ export function HeroPrice({ pricing }: { pricing: PublicPricingResponse | null }
 
   return (
     <MarketingBody as="p" className="mt-6 text-sm">
-      <span className="font-semibold text-[var(--app-fg)]">{label}</span>
+      <span className="font-semibold text-[var(--app-fg)]">
+        {label}
+        {pricing ? (
+          <>
+            {" "}
+            ·{" "}
+            {t("homepage.hero.registeredFrom", {
+              price: formatChf(pricing.registered.totalCents),
+            })}
+          </>
+        ) : null}
+      </span>
       <span className="text-[var(--app-muted)]">
         {" · "}
         {t("homepage.hero.priceReassurance")}

@@ -18,6 +18,7 @@ export type SiteLocale = (typeof routing.locales)[number];
 
 interface PricingCopy {
   blockTitle: string;
+  payment: string;
   deliveryLabel: Record<DeliveryKind, string>;
   firstPage: (price: string) => string;
   perPage: (price: string, maxPages: number) => string;
@@ -26,24 +27,22 @@ interface PricingCopy {
   included: (vatIncluded: boolean) => string;
   /** Prefix of the sentence appended to cost FAQs. */
   faqPrefix: string;
-  unavailable: string;
-  offerDescription: (maxPages: number) => string;
 }
 
 const COPY: Record<SiteLocale, PricingCopy> = {
   "de-CH": {
-    blockTitle: "Preis pro Brief, Porto inbegriffen",
+    payment: "Nach der Vorschau sehen Sie den Gesamtpreis. Sie bezahlen vor der Übermittlung an ePost.",
+    blockTitle: "Preis pro Brief",
     deliveryLabel: { standard: "Standardbrief", registered: "Einschreiben" },
     firstPage: (price) => `${price} für 1 Seite`,
     perPage: (price, maxPages) => `+${price} je weitere Seite, bis ${maxPages} Seiten`,
     range: (min, max, maxPages) => `${min} bis ${max} für 1 bis ${maxPages} Seiten`,
     included: (vat) => (vat ? "Druck, Porto und MWST inbegriffen" : "Druck und Porto inbegriffen"),
     faqPrefix: "Aktueller Preis",
-    unavailable: "Den genauen Preis sehen Sie vor der Zahlung.",
-    offerDescription: (maxPages) => `Briefe mit 1 bis ${maxPages} Seiten, Druck und Porto inbegriffen`,
   },
   "fr-CH": {
-    blockTitle: "Prix par courrier, affranchissement compris",
+    payment: "Le total s’affiche après validation de l’aperçu. Vous payez avant la transmission à ePost.",
+    blockTitle: "Prix par courrier",
     deliveryLabel: { standard: "Lettre standard", registered: "Recommandé" },
     firstPage: (price) => `${price} pour 1 page`,
     perPage: (price, maxPages) =>
@@ -52,12 +51,10 @@ const COPY: Record<SiteLocale, PricingCopy> = {
     included: (vat) =>
       vat ? "impression, affranchissement et TVA compris" : "impression et affranchissement compris",
     faqPrefix: "Prix actuel",
-    unavailable: "Vous voyez le prix exact avant de payer.",
-    offerDescription: (maxPages) =>
-      `Courriers de 1 à ${maxPages} pages, impression et affranchissement compris`,
   },
   "it-CH": {
-    blockTitle: "Prezzo per lettera, affrancatura inclusa",
+    payment: "Dopo la conferma dell’anteprima vede il totale. Il pagamento precede la trasmissione a ePost.",
+    blockTitle: "Prezzo per lettera",
     deliveryLabel: { standard: "Lettera standard", registered: "Raccomandata" },
     firstPage: (price) => `${price} per 1 pagina`,
     perPage: (price, maxPages) =>
@@ -66,12 +63,10 @@ const COPY: Record<SiteLocale, PricingCopy> = {
     included: (vat) =>
       vat ? "stampa, affrancatura e IVA incluse" : "stampa e affrancatura incluse",
     faqPrefix: "Prezzo attuale",
-    unavailable: "Il prezzo esatto è visibile prima del pagamento.",
-    offerDescription: (maxPages) =>
-      `Lettere da 1 a ${maxPages} pagine, stampa e affrancatura incluse`,
   },
   "en-CH": {
-    blockTitle: "Price per letter, postage included",
+    payment: "See the total after approving the preview. You pay before submission to ePost.",
+    blockTitle: "Price per letter",
     deliveryLabel: { standard: "Standard letter", registered: "Registered letter" },
     firstPage: (price) => `${price} for 1 page`,
     perPage: (price, maxPages) => `+${price} per additional page, up to ${maxPages} pages`,
@@ -79,9 +74,6 @@ const COPY: Record<SiteLocale, PricingCopy> = {
     included: (vat) =>
       vat ? "printing, postage and VAT included" : "printing and postage included",
     faqPrefix: "Current price",
-    unavailable: "You see the exact price before you pay.",
-    offerDescription: (maxPages) =>
-      `Letters of 1 to ${maxPages} pages, printing and postage included`,
   },
 };
 

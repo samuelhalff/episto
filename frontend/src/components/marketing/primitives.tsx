@@ -301,7 +301,7 @@ export function MarketingActionLink({
     <Link
       {...props}
       className={cx(
-        "inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl px-6 py-3.5 text-sm font-semibold transition-all duration-200 active:scale-[0.98]",
+        "inline-flex min-h-12 items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold transition-all duration-200 active:scale-[0.98]",
         variantClassName,
         className,
       )}

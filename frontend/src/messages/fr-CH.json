@@ -75,7 +75,8 @@
           "review": "Relisez le projet",
           "send": "Envoyez quand tout vous convient"
         },
-        "priceReassurance": "affranchissement inclus, total exact avant le paiement"
+        "priceReassurance": "affranchissement inclus, total exact avant le paiement",
+        "registeredFrom": "Recommandé dès {price}"
       },
       "trustStrip": {
         "postal": "Sans poste, imprimante ni timbres",
@@ -149,6 +150,7 @@
     "subtitle": "Prix affichés d’avance",
     "priceUnavailable": "Prix indisponible",
     "pricingUnavailableBody": "Les informations tarifaires sont momentanément indisponibles. Veuillez réessayer dans un instant.",
+    "tariffDate": "Tarifs au",
     "summaryCardTitle": "Choisissez votre envoi",
     "standardOptionTitle": "Standard",
     "registeredOptionTitle": "Pli recommandé",
@@ -514,7 +516,7 @@
     "summaryTitle": "Options choisies",
     "reviewReadOnly": "Cette étape est en lecture seule. Confirmez le courrier et poursuivez vers le paiement lorsque tout vous convient.",
     "letterPreviewTitle": "Aperçu final du courrier",
-    "letterPreviewBody": "Voici la dernière vue de lecture avant le paiement.",
+    "letterPreviewBody": "En passant au paiement, vous validez cet aperçu. episto crée le PDF définitif et affiche le prix total avant que vous ne payiez.",
     "senderDetails": "Coordonnées de l’expéditeur",
     "recipientDetails": "Coordonnées du destinataire",
     "signature": "Signature",
@@ -533,7 +535,7 @@
     "noAttachments": "Aucune pièce jointe",
     "attachmentCount": "{count} pièce(s) jointe(s)",
     "requiredBeforeSending": "Complétez chaque section obligatoire avant de poursuivre vers le paiement.",
-    "pricingPending": "Le prix final apparaîtra dès que l’aperçu PDF aura terminé son rendu.",
+    "pricingPending": "Le prix total s’affiche dès que le PDF d’envoi est prêt.",
     "pricingLoading": "Récupération du tarif postal en direct.",
     "calculatingPriceDetail": "Nous calculons le tarif postal en direct pour ce courrier.",
     "signatureMissingHelp": "L’absence de signature convient à la plupart des courriers, mais elle reste recommandée pour les avis formels.",
@@ -593,7 +595,7 @@
     "total": "Total",
     "livePricingTitle": "Tarif postal en direct",
     "priceUnavailable": "Prix indisponible",
-    "pricingPending": "Le prix final apparaîtra dès que l’aperçu PDF aura terminé son rendu.",
+    "pricingPending": "Le prix total s’affiche dès que le PDF d’envoi est prêt.",
     "pricingLoading": "Récupération du tarif postal en direct.",
     "pricingBlockedBody": "Nous ne pouvons pas établir de tarif postal en direct pour ce brouillon pour le moment. Le paiement reste bloqué tant que le prix n’est pas de nouveau disponible.",
     "pricingBlockedEnvironmentBody": "Cet environnement n’est pas connecté à un prestataire postal en direct. Configurez ePost avant d’utiliser le paiement ici.",
@@ -691,6 +693,7 @@
     "unfinishedTitle": "Vous avez un courrier inachevé",
     "unfinishedBody": "Reprenez là où vous vous êtes arrêté ou démarrez un nouveau courrier sans perdre l’ancien brouillon.",
     "lastUpdated": "Dernière mise à jour {value}",
+    "untitled": "Lettre sans titre",
     "continueDraft": "Reprendre mon courrier",
     "startFresh": "Repartir de zéro",
     "startFreshLink": "ou rédiger un nouveau courrier",
@@ -893,6 +896,7 @@
         "intro": "Certaines démarches peuvent avoir des exigences de forme fixées par la loi, un contrat ou le destinataire. episto ne détermine pas ces exigences à votre place.",
         "disclaimer": "Pour les contrats, démarches officielles ou litiges soumis à délai, confirmez le format de signature requis auprès du destinataire ou d’un juriste avant l’envoi.",
         "writtenForm": "Lorsque la loi exige la forme écrite, par exemple pour la résiliation du bail d’un logement par le locataire (art. 266l CO), la signature doit en principe être écrite à la main (art. 14 CO). La signature dactylographiée ou dessinée qu’episto imprime sur la lettre ne remplit pas cette exigence : une résiliation de bail d’habitation envoyée ainsi est nulle (art. 266o CO). Pour ces courriers, envoyez une lettre papier que vous signez vous-même à la main. Lorsque seul un contrat exige la forme écrite, vérifiez ce que le contrat admet.",
+        "updated": "Mise à jour",
         "writtenFormSource": "Art. 14 CO sur Fedlex"
       },
       "contact": {
@@ -1059,7 +1063,7 @@
     "subtitle": "Réponses et contact",
     "faqTitle": "Questions fréquentes",
     "faq1q": "Comment rédiger un courrier ?",
-    "faq1a": "Cliquez sur « Rédiger votre courrier », décrivez votre situation, puis relisez le projet étape par étape avant le paiement. Vous pouvez modifier le texte jusqu’au paiement.",
+    "faq1a": "Choisissez « Rédiger votre courrier » et décrivez votre situation. Modifiez le texte avant de valider l’aperçu. Au passage au paiement, episto crée le PDF définitif à partir de cette version.",
     "faq6q": "Puis-je obtenir un remboursement ?",
     "faq6a": "Si ePost n’accepte pas la lettre, le montant est remboursé automatiquement. Si notre service a causé un autre problème avant la remise, nous pouvons fournir à nouveau la prestation ou rembourser le montant. Une fois la lettre acceptée par ePost, il n’y a pas de remboursement pour un changement d’avis ni pour des problèmes postaux après la remise. Les remboursements sont versés sur le moyen de paiement d’origine.",
     "faq7q": "Que couvre le prix ?",
@@ -1067,11 +1071,11 @@
     "faq8q": "Puis-je modifier ou annuler après le paiement ?",
     "faq8a": "Non. Une fois le paiement effectué, le contenu est verrouillé pour le traitement de l’envoi. Si l’acceptation pour l’envoi a déjà eu lieu, nous ne pouvons plus annuler la commande. Si quelque chose vous paraît incorrect avant cette acceptation, contactez immédiatement l’assistance et nous vérifierons ce qui reste possible.",
     "faq9q": "Quels fichiers puis-je joindre ?",
-    "faq9a": "Vous pouvez joindre des fichiers PDF, PNG et JPEG. La limite actuelle est de 5 Mo par fichier, avec un maximum de 5 pièces jointes au total.",
+    "faq9a": "Pour un envoi via ePost, vous pouvez joindre un seul PDF de 5 Mo maximum. Regroupez vos documents ou images (PNG, JPEG) dans ce PDF avant de le charger.",
     "faq10q": "Ai-je besoin d’un compte ?",
-    "faq10a": "Non. Vous pouvez rédiger et envoyer un courrier en tant qu’invité. Si vous quittez avant le paiement, nous vous donnons un lien sécurisé pour reprendre votre brouillon.",
+    "faq10a": "Non. Pour reprendre un brouillon, revenez dans le même navigateur et commencez une lettre pendant que la session est active. Ce lien avec le brouillon disparaît à l’expiration de la session ou si vous effacez les cookies. Au paiement, indiquez une adresse e-mail pour le reçu et la confirmation d’envoi.",
     "faq11q": "Combien de temps gardez-vous mes données et mes fichiers ?",
-    "faq11a": "Nous conservons les données de session, de commande et de fichiers uniquement aussi longtemps que l’exigent nos règles de conservation configurées, les besoins d’assistance et les obligations légales. Les téléversements ne sont pas conservés indéfiniment et les données sont supprimées selon ces règles.",
+    "faq11a": "À l’expiration de la session, les fichiers des brouillons inachevés sont mis en attente de suppression. Après transmission à ePost, le prochain nettoyage supprime le texte extrait des annexes. Les délais de suppression du PDF, des annexes et de la signature courent dès la transmission. Un nouvel essai d’envoi en attente peut retarder la suppression. Les obligations comptables peuvent prolonger la conservation des données de paiement.",
     "faq12q": "Que se passe-t-il si l’adresse est fausse ou s’il y a un problème de distribution ?",
     "faq12a": "Vérifiez soigneusement l’adresse du destinataire avant le paiement. Si un problème d’adresse est détecté avant l’acceptation pour l’envoi, vous devrez peut-être corriger le courrier et le soumettre à nouveau. Après l’acceptation par La Poste, les problèmes de distribution, les retours et les exceptions liées à l’adresse dépendent du traitement de La Poste et de l’adresse fournie.",
     "ctaEyebrow": "Prêt à commencer ?",
@@ -1088,7 +1092,8 @@
   "letterJourney": {
     "eyebrow": "Du brouillon à la boîte aux lettres",
     "title": "Comment votre lettre est envoyée",
-    "intro": "Ce qui se passe après la rédaction, étape par étape, et ce que vous recevez à chaque étape.",
+    "intro": "Vous validez l’aperçu. episto crée alors le PDF d’envoi et affiche le prix total. Vous payez avant la transmission à ePost. Prévoyez au moins un jour pour l’impression et le dépôt à la Poste.",
+    "details": "Envoi, justificatifs et suivi en détail",
     "steps": {
       "draft": {
         "title": "Vous rédigez le projet",
@@ -1096,11 +1101,11 @@
       },
       "review": {
         "title": "Vous vérifiez la lettre",
-        "body": "Vous vérifiez le texte, les adresses et les annexes dans l’aperçu, puis choisissez une signature dactylographiée ou dessinée et une lettre standard ou un recommandé. Lorsque vous passez au paiement, episto fige cette version et en crée le PDF destiné à l’envoi ; le prix exact en découle."
+        "body": "Choisissez l’envoi standard ou recommandé. Vérifiez le texte, les adresses, les annexes PDF et votre signature saisie ou dessinée dans l’aperçu. En passant au paiement, vous validez cette version. episto la fige et crée le PDF définitif, sans seconde validation du PDF."
       },
       "pay": {
         "title": "Vous payez",
-        "body": "Vous voyez le prix total, affranchissement compris, et payez par carte, TWINT ou un wallet pris en charge. Le paiement est débité lors de la validation et vous recevez un reçu de paiement par e-mail. Si ePost n’accepte pas la lettre, le montant est remboursé automatiquement."
+        "body": "Vous confirmez le total, affranchissement compris, et payez par carte, TWINT ou un portefeuille numérique compatible. Le montant est débité avant la transmission à ePost. Vous recevez un reçu de paiement par e-mail. Si ePost refuse la lettre, le remboursement est automatique."
       },
       "submit": {
         "title": "Nous transmettons la lettre à ePost",
@@ -1108,7 +1113,7 @@
       },
       "accepted": {
         "title": "ePost l’imprime et la dépose",
-        "body": "Dès qu’ePost accepte la lettre, vous recevez une seule confirmation d’envoi par e-mail : la référence ePost, pour un recommandé le numéro de suivi de la Poste et son lien si ePost le communique avec l’acceptation, et un lien à durée limitée pour télécharger le justificatif d’envoi d’episto avec votre lettre (PDF). Le PDF est aussi joint lorsqu’il est assez léger pour l’e-mail. ePost imprime la lettre en Suisse, la met sous enveloppe et la remet à la Poste suisse. Le moment est fixé par ePost ; episto ne garantit aucune date. Comptez au moins un jour pour l’impression et la remise à la Poste suisse."
+        "body": "À l’acceptation par ePost, vous recevez une seule confirmation d’envoi par e-mail avec la référence ePost et un lien temporaire vers le justificatif d’envoi avec votre lettre. Le PDF est aussi joint lorsqu’il est assez léger. Pour un recommandé, le numéro de suivi et son lien figurent dans l’e-mail si ePost communique ce numéro à l’acceptation. ePost imprime la lettre en Suisse, la met sous enveloppe et la remet à la Poste suisse. Comptez au moins un jour. ePost fixe le moment de la remise. episto ne garantit aucune date."
       },
       "delivery": {
         "title": "La Poste la distribue",
@@ -1133,7 +1138,7 @@
     "faq": {
       "paymentTiming": {
         "question": "Quand mon paiement est-il réellement débité ?",
-        "answer": "Lorsque vous validez le paiement au checkout. Si ePost n’accepte pas la lettre, le montant total est remboursé automatiquement sur le moyen de paiement utilisé."
+        "answer": "Le montant est débité quand vous confirmez le paiement, avant la transmission à ePost. Si ePost refuse la lettre, le montant total est remboursé automatiquement sur le moyen de paiement utilisé."
       },
       "dispatchTiming": {
         "question": "Quand mon courrier est-il réellement envoyé ?",

@@ -113,6 +113,7 @@ function PricingTariff({
 }
 
 export function PricingTiersSection({
+  syncedOn,
   loading,
   provider,
   registered,
@@ -124,6 +125,7 @@ export function PricingTiersSection({
   loading: boolean;
   provider: PricingProvider | null;
   registered: PricingTier | null;
+  syncedOn?: string | undefined;
   showMissingPricingNotice: boolean;
   showPriceSections: boolean;
   standard: PricingTier | null;
@@ -140,13 +142,24 @@ export function PricingTiersSection({
 
         {showPriceSections ? (
           <>
-            <PricingTariff
-              loading={loading}
-              provider={provider}
-              registered={registered}
-              standard={standard}
-              t={t}
-            />
+            <div>
+              <PricingTariff
+                loading={loading}
+                provider={provider}
+                registered={registered}
+                standard={standard}
+                t={t}
+              />
+
+              {syncedOn ? (
+                <MarketingBody className="mt-3 text-sm" tone="muted">
+                  {t("tariffDate")}{" "}
+                  <time dateTime={syncedOn}>
+                    {syncedOn.split("-").reverse().join(".")}
+                  </time>
+                </MarketingBody>
+              ) : null}
+            </div>
 
             {provider ? (
               <PricingSimulator loading={loading} provider={provider} t={t} />

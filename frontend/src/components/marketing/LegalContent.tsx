@@ -49,16 +49,18 @@ export function LegalCallout({
  * reader can tell a list from a paragraph at a glance.
  */
 export function LegalSection({
+  id,
   title,
   children,
   className = "",
 }: {
+  id?: string;
   title: string;
   children: ReactNode;
   className?: string;
 }) {
   return (
-    <section className={`hairline border-t pt-6 sm:pt-8 ${className}`}>
+    <section id={id} className={`hairline border-t pt-6 sm:pt-8 ${className}`}>
       <MarketingHeading as="h2" className="text-base font-semibold">
         {title}
       </MarketingHeading>

@@ -6,7 +6,11 @@ import {
   getDraftingHrefForPathname,
   getTemplateSlugFromPathname,
 } from "../src/lib/drafting-url";
-import { LANDING_SLUGS, SELF_SEND_SLUGS, SERVICE_GUIDE_SLUGS } from "../src/lib/landing-routes";
+import {
+  LANDING_SLUGS,
+  SELF_SEND_SLUGS,
+  SERVICE_GUIDE_SLUGS,
+} from "../src/lib/landing-routes";
 import { srcRoot } from "../test/helpers/marketing-graph";
 
 function listSources(dir: string): string[] {
@@ -25,11 +29,15 @@ describe("template-aware drafting URL", () => {
     // never seeds the send flow (OR 266l/266o).
     expect(getDraftingHref("wohnung-kuendigen")).toBe("/draft/new");
     for (const slug of SERVICE_GUIDE_SLUGS)
-      expect(getDraftingHref(slug)).toBe("/draft/new");
+      expect(getDraftingHref(slug)).toBe(
+        slug === "einschreiben-online" ? "/draft/new?delivery=registered" : "/draft/new",
+      );
     expect(getDraftingHref("not-a-template")).toBe("/draft/new");
     for (const slug of LANDING_SLUGS) {
       const unseeded = [...SERVICE_GUIDE_SLUGS, ...SELF_SEND_SLUGS] as readonly string[];
-      expect(getDraftingHref(slug).includes(`template=${slug}`)).toBe(!unseeded.includes(slug));
+      expect(getDraftingHref(slug).includes(`template=${slug}`)).toBe(
+        !unseeded.includes(slug),
+      );
     }
   });
 
@@ -42,7 +50,7 @@ describe("template-aware drafting URL", () => {
       "/draft/new?template=abo-kuendigen",
     );
     expect(getDraftingHrefForPathname("/vorlagen/einschreiben-online")).toBe(
-      "/draft/new",
+      "/draft/new?delivery=registered",
     );
   });
 

@@ -33,6 +33,13 @@ export function languageSwitchTarget(pathname: string, nextLocale: string) {
   return landingPath && nextLocale === "en-CH" ? "/" : pathname;
 }
 
+export function languageOptionLabel(pathname: string, nextLocale: string) {
+  const name = getLocaleName(nextLocale);
+  return languageSwitchTarget(pathname, nextLocale) === pathname
+    ? name
+    : `${name} (homepage only)`;
+}
+
 /** Plain href of the same page in `nextLocale` (works without JavaScript). */
 export function languageSwitchHref(pathname: string, nextLocale: string) {
   const target = languageSwitchTarget(pathname, nextLocale);

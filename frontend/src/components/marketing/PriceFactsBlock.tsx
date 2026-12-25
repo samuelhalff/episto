@@ -1,5 +1,9 @@
-import { describeDeliveryPrice, getPricingCopy, type SiteLocale } from "@/lib/pricing-copy";
-import type { DeliveryKind, PricingFacts } from "@/lib/pricing-facts";
+import {
+  describeDeliveryPrice,
+  getPricingCopy,
+  type SiteLocale,
+} from "@/lib/pricing-copy";
+import { formatChf, type DeliveryKind, type PricingFacts } from "@/lib/pricing-facts";
 import { MarketingBody, MarketingMeta } from "./typography";
 
 /**
@@ -24,30 +28,44 @@ export function PriceFactsBlock({
   if (!facts) {
     return (
       <MarketingMeta as="p" className={className ?? ""} data-price-facts="unavailable">
-        {copy.unavailable}
+        {copy.payment}
       </MarketingMeta>
     );
   }
 
+  const sharedIncrement =
+    kinds.length === 2 &&
+    facts.standard.maxPages === facts.registered.maxPages &&
+    facts.standard.perPageCents === facts.registered.perPageCents
+      ? facts.standard.perPageCents
+      : null;
+
   return (
     <div className={className} data-price-facts="available">
       <MarketingBody as="p" tone="emphasis" className="text-sm font-semibold">
-        {copy.blockTitle}
+        {copy.blockTitle} · {copy.included(facts.vatIncluded)}
       </MarketingBody>
       <dl className="mt-2 space-y-1 text-sm leading-6">
         {kinds.map((kind) => (
-          <div key={kind} className="flex flex-wrap gap-x-2">
+          <div key={kind} className="flex flex-wrap justify-between gap-x-2">
             <MarketingBody as="dt" tone="emphasis" className="font-medium">
               {copy.deliveryLabel[kind]}:
             </MarketingBody>
             <MarketingBody as="dd" className="numeral">
-              {describeDeliveryPrice(locale, facts[kind])}
+              {sharedIncrement === null
+                ? describeDeliveryPrice(locale, facts[kind])
+                : copy.firstPage(formatChf(facts[kind].firstPageCents))}
             </MarketingBody>
           </div>
         ))}
       </dl>
-      <MarketingMeta as="p" className="mt-1 text-xs leading-5">
-        {copy.included(facts.vatIncluded)}
+      {sharedIncrement !== null ? (
+        <MarketingBody className="mt-1 text-sm leading-5">
+          {copy.perPage(formatChf(sharedIncrement), facts.standard.maxPages)}
+        </MarketingBody>
+      ) : null}
+      <MarketingMeta as="p" className="mt-2 text-sm leading-5">
+        {copy.payment}
       </MarketingMeta>
     </div>
   );

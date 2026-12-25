@@ -9,7 +9,7 @@ import { isLandingLocale, LANDING_UI } from "../../lib/landing-ui";
 import { Logo } from "../branding/Logo";
 import { MenuTriggerButton } from "../layout/MenuTriggerButton";
 import { LanguageMenuButton } from "./LanguageMenuButton";
-import { getLocaleName, languageSwitchHref } from "./LanguageMenuTrigger";
+import { languageOptionLabel, languageSwitchHref } from "./LanguageMenuTrigger";
 import { MobileNavFallback } from "./MobileNavFallback";
 import { routing } from "../../i18n/routing";
 import { useNativeUntilHydrated } from "../../lib/use-native-until-hydrated";
@@ -107,7 +107,7 @@ export function Header() {
               languageLabel={tc("language")}
               languages={routing.locales.map((nextLocale) => ({
                 href: languageSwitchHref(pathname, nextLocale),
-                label: getLocaleName(nextLocale),
+                label: languageOptionLabel(pathname, nextLocale),
                 hrefLang: nextLocale,
                 current: nextLocale === locale,
               }))}

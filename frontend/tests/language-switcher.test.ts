@@ -34,7 +34,7 @@ vi.mock("../src/i18n/routing", () => ({
 
 import { LanguageSwitcher } from "../src/components/marketing/LanguageSwitcher";
 import { LanguageMenuButton } from "../src/components/marketing/LanguageMenuButton";
-import { languageSwitchHref } from "../src/components/marketing/LanguageMenuTrigger";
+import { languageOptionLabel, languageSwitchHref } from "../src/components/marketing/LanguageMenuTrigger";
 import { act } from "react";
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
@@ -111,6 +111,8 @@ describe("language switcher", () => {
     ]) {
       expect(html).toContain(`href="${href}"`);
     }
+    expect(languageOptionLabel("/vorlagen/abo-kuendigen", "en-CH")).toContain("homepage");
+    expect(languageOptionLabel("/pricing", "en-CH")).toBe("English");
     expect(languageSwitchHref("/vorlagen/abo-kuendigen", "en-CH")).toBe("/en-CH");
     expect(languageSwitchHref("/vorlagen/abo-kuendigen", "fr-CH")).toBe(
       "/fr-CH/vorlagen/abo-kuendigen",

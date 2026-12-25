@@ -116,6 +116,7 @@ export default function NewDraftPage() {
   const forceFreshEntry = shouldForceFreshEntry(searchParams);
   const isStartingDraft = pendingStartAction !== null;
 
+  const preferRegistered = searchParams.get("delivery") === "registered";
   const suggestedPrompt = useMemo(() => {
     const requestedUseCase = searchParams.get("useCase");
     if (!requestedUseCase) {
@@ -271,12 +272,16 @@ export default function NewDraftPage() {
         if (seedTemplateContext) {
           workspacePatch.templateContext = seedTemplateContext;
         }
-        if (Object.keys(workspacePatch).length > 0) {
+        const hasWorkspacePatch = Object.keys(workspacePatch).length > 0;
+        if (hasWorkspacePatch || preferRegistered) {
           const { draft: updatedDraft } = await apiFetch<{ draft: DraftLetter }>(
             `/v1/drafts/${draft.id}`,
             {
               method: "PATCH",
-              body: JSON.stringify({ workspacePatch }),
+              body: JSON.stringify({
+                ...(hasWorkspacePatch ? { workspacePatch } : {}),
+                ...(preferRegistered ? { deliveryType: "registered" } : {}),
+              }),
             },
           );
 
@@ -327,6 +332,7 @@ export default function NewDraftPage() {
     [
       forceFreshEntry,
       isStartingDraft,
+      preferRegistered,
       queryClient,
       router,
       sessionLocale,

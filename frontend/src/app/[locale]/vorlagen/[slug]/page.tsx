@@ -199,8 +199,12 @@ function LandingHero({
 }) {
   const draftHref = getDraftingHref(page.slug);
   const selfSend = isSelfSendSlug(page.slug);
+  const references = GUIDE_REFERENCE_UI[locale];
+  const needsSignatureCheck =
+    page.slug === "einsprache-erheben" ||
+    page.checklist.some((item) => mentionsSignature(locale, item));
   return (
-    <MarketingSection spacing="compact">
+    <MarketingSection spacing="tight">
       <nav aria-label={ui.breadcrumbLabel}>
         <MarketingMeta as="ol" className="flex flex-wrap items-center gap-2 text-xs">
           {breadcrumbs.map((crumb, index) => {
@@ -223,42 +227,48 @@ function LandingHero({
         </MarketingMeta>
       </nav>
 
-      <div className="mt-6 max-w-3xl">
-        <p className="section-label">{page.category}</p>
-        <MarketingHeading
-          as="h1"
-          tone="hero"
-          className="mt-3 text-3xl font-semibold leading-[1.05] tracking-[-0.04em] sm:text-4xl md:text-5xl"
-        >
-          {page.h1}
-        </MarketingHeading>
-
-        {/* Definition-first quick answer (above the fold) for GEO. */}
-        <div className="letter-sheet mt-6 rounded-[1.5rem] p-6 sm:p-7">
-          <p className="section-label">{ui.quickAnswerLabel}</p>
-          <MarketingBody className="mt-2 text-base leading-7">
-            {page.quickAnswer}
-          </MarketingBody>
+      <div className="mt-5 grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_26rem] lg:gap-x-14">
+        <div className="min-w-0">
+          <p className="section-label">{page.category}</p>
+          <MarketingHeading
+            as="h1"
+            tone="hero"
+            className="mt-3 text-balance break-words text-3xl font-semibold leading-[1.1] tracking-[-0.04em] sm:text-4xl md:text-5xl"
+          >
+            {page.h1}
+          </MarketingHeading>
         </div>
-
-        <div className="mt-7">
+        <div className="hairline border-t pt-4 lg:col-start-2 lg:row-span-2 lg:row-start-1">
           {selfSend ? (
             <Link href={SIGNATURE_HREF} className="btn-primary">
               {ui.selfSendCtaLabel}
             </Link>
           ) : (
             <>
-              <Link href={draftHref} className="btn-primary">
-                {ui.ctaLabel}
-              </Link>
               <PriceFactsBlock
-                className="mt-5 max-w-xl"
                 locale={locale}
                 facts={pricing}
                 kinds={getLandingPriceBlockKinds(page.slug)}
               />
+              {needsSignatureCheck ? (
+                <MarketingBody className="mt-4 border-l-2 border-amber-400 pl-3 text-sm leading-6">
+                  {references.signatureWarning}{" "}
+                  <Link href={SIGNATURE_HREF} className="underline underline-offset-4">
+                    {references.signatureLink}
+                  </Link>
+                </MarketingBody>
+              ) : null}
+              <Link href={draftHref} className="btn-primary mt-4 w-full sm:w-auto">
+                {ui.ctaLabel}
+              </Link>
             </>
           )}
+        </div>
+        <div className="max-w-prose lg:col-start-1">
+          <p className="section-label">{ui.quickAnswerLabel}</p>
+          <MarketingBody className="mt-2 text-base leading-7">
+            {page.quickAnswer}
+          </MarketingBody>
         </div>
       </div>
     </MarketingSection>
@@ -268,7 +278,7 @@ function LandingHero({
 function LandingSteps({ page, ui }: { page: LandingPage; ui: LandingUi }) {
   return (
     <MarketingSection contentClassName="max-w-6xl" spacing="tight">
-      <div className="grid gap-10 lg:grid-cols-[minmax(0,18rem)_1fr] lg:gap-16">
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,18rem)_1fr] lg:gap-16">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <p className="section-label">{ui.stepsEyebrow}</p>
           <MarketingHeading
@@ -278,33 +288,35 @@ function LandingSteps({ page, ui }: { page: LandingPage; ui: LandingUi }) {
             {ui.stepsTitle}
           </MarketingHeading>
         </div>
-        <ol className="relative pl-7 sm:pl-9">
+        <div className="relative pl-5 sm:pl-9">
           <span
             aria-hidden="true"
             className="route-rail absolute bottom-3 left-0 top-3 w-[3px] rounded-full"
           />
-          {page.steps.map((step, index) => (
-            <li
-              key={step.title}
-              className="hairline grid grid-cols-[auto_1fr] gap-x-5 border-t py-7 first:border-t-0 first:pt-0 sm:gap-x-7"
-            >
-              <span className="numeral text-3xl font-semibold text-[var(--action-choice-active-fg)] sm:text-4xl dark:text-amber-200/90">
-                {index + 1}
-              </span>
-              <div className="pt-1">
-                <MarketingHeading
-                  as="h3"
-                  className="text-lg font-semibold tracking-[-0.02em] sm:text-xl"
-                >
-                  {step.title}
-                </MarketingHeading>
-                <MarketingBody className="mt-2 text-sm leading-6 sm:text-base sm:leading-7">
-                  {step.text}
-                </MarketingBody>
-              </div>
-            </li>
-          ))}
-        </ol>
+          <ol>
+            {page.steps.map((step, index) => (
+              <li
+                key={step.title}
+                className="hairline grid grid-cols-[auto_1fr] gap-x-4 border-t py-5 first:border-t-0 first:pt-0 sm:gap-x-7"
+              >
+                <span className="numeral text-3xl font-semibold text-[var(--action-choice-active-fg)] sm:text-4xl dark:text-amber-200/90">
+                  {index + 1}
+                </span>
+                <div className="pt-1">
+                  <MarketingHeading
+                    as="h3"
+                    className="text-lg font-semibold tracking-[-0.02em] sm:text-xl"
+                  >
+                    {step.title}
+                  </MarketingHeading>
+                  <MarketingBody className="mt-2 text-sm leading-6 sm:text-base sm:leading-7">
+                    {step.text}
+                  </MarketingBody>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
     </MarketingSection>
   );
@@ -323,7 +335,7 @@ function LandingChecklistAndNotes({
   const sources = getGuideLegalSources(page.slug, locale);
   return (
     <MarketingSection contentClassName="max-w-6xl" muted spacing="tight">
-      <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
+      <div className="grid gap-6 lg:grid-cols-2 lg:gap-16">
         <div>
           <p className="section-label">{ui.checklistEyebrow}</p>
           <MarketingHeading
@@ -360,6 +372,14 @@ function LandingChecklistAndNotes({
               </li>
             ))}
           </ul>
+          {isSelfSendSlug(page.slug) ? null : (
+            <Link
+              href={getDraftingHref(page.slug)}
+              className="btn-primary mt-5 w-full sm:w-auto"
+            >
+              {ui.ctaLabel}
+            </Link>
+          )}
         </div>
 
         <div>

@@ -14,6 +14,7 @@ import {
 import { LegalPageHeader, LegalPageLayout } from "@/components/marketing/LegalPageLayout";
 import { LEGAL_OPERATOR, LEGAL_SERVICE_NAME } from "@/lib/legal-config";
 import { fedlexUrl, legalReferenceLabel } from "@/lib/landing/legal-sources";
+import { contentRevision } from "@/lib/content-revisions";
 import { buildMarketingMetadata } from "@/lib/marketing-seo";
 
 export async function generateMetadata({
@@ -39,7 +40,9 @@ export default async function SignatureRequirementsPage({
 }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "signatureRequirements" });
-  const fedlexLanguage = locale === "en-CH" ? "en" : (locale.slice(0, 2) as "de" | "fr" | "it");
+  const fedlexLanguage =
+    locale === "en-CH" ? "en" : (locale.slice(0, 2) as "de" | "fr" | "it");
+  const revision = contentRevision(locale, "/signature-requirements");
   const isEnglishReference = locale === "en-CH";
 
   return (
@@ -106,6 +109,12 @@ export default async function SignatureRequirementsPage({
             ))}
           </LegalParagraph>
           <LegalMutedText>{t("sections.whenRequired.disclaimer")}</LegalMutedText>
+          {revision ? (
+            <LegalMutedText>
+              {t("sections.whenRequired.updated")}{" "}
+              <time dateTime={revision}>{revision.split("-").reverse().join(".")}</time>
+            </LegalMutedText>
+          ) : null}
         </LegalSection>
 
         <LegalSection title={t("sections.contact.title")}>
