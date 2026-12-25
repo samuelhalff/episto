@@ -61,7 +61,8 @@ describe("acquisition attribution capture", () => {
     });
   });
 
-  it("persists nothing and sends nothing before consent is granted", () => {
+  it("persists nothing and sends nothing after « Ablehnen »", () => {
+    window.localStorage.setItem("analytics_consent", "denied");
     captureAttribution(AD_LANDING);
 
     expect(window.sessionStorage.length).toBe(0);

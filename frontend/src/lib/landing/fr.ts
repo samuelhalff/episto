@@ -58,7 +58,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
       {
         question: "Dois-je envoyer la résiliation en recommandé ?",
         answer:
-          "La loi ne prescrit aucun mode d’envoi particulier, mais elle exige la forme écrite (art. 266l CO). Un recommandé est conseillé, car il vous permet de prouver la réception dans les délais.",
+          "Non. La loi ne prescrit aucun mode d’envoi particulier, mais elle exige la forme écrite (art. 266l CO). Un recommandé est conseillé, car il vous permet de prouver la réception dans les délais.",
       },
       {
         question: "Puis-je résilier le bail de manière anticipée ?",
@@ -68,7 +68,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
       {
         question: "episto peut-il envoyer la résiliation à ma place ?",
         answer:
-          "Pas valablement pour un logement : la signature qu’episto imprime sur la lettre ne remplit pas la forme écrite, et une résiliation envoyée ainsi est nulle (art. 266l et 266o CO). Signez la résiliation à la main sur papier ou avec une signature électronique qualifiée avec horodatage qualifié, et envoyez-la vous-même.",
+          "Non, pas valablement pour un logement : la signature qu’episto imprime sur la lettre ne remplit pas la forme écrite, et une résiliation envoyée ainsi est nulle (art. 266l et 266o CO). Signez la résiliation à la main sur papier ou avec une signature électronique qualifiée avec horodatage qualifié, et envoyez-la vous-même.",
       },
     ],
     related: ["abo-kuendigen", "mietmangel-melden", "mietzins-senken"],
@@ -203,7 +203,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
       {
         question: "Dois-je résilier par envoi recommandé ?",
         answer:
-          "Un recommandé n’est pas obligatoire, mais il est conseillé. En raison du délai serré de fin novembre, la preuve de réception est particulièrement importante.",
+          "Non, un recommandé n’est pas obligatoire, mais il est conseillé. En raison du délai serré de fin novembre, la preuve de réception est particulièrement importante.",
       },
       {
         question: "Puis-je changer de caisse en cours d’année ?",
@@ -271,7 +271,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
       {
         question: "Puis-je me rétracter d’un abonnement conclu en ligne ?",
         answer:
-          "En Suisse, il n’existe pas de droit général de rétractation pour les contrats conclus en ligne. C’est le prestataire qui décide s’il accorde volontairement un droit de rétractation ou une période d’essai dans ses CG. Le droit de révocation légal ne vaut que dans certains cas, par exemple pour une offre faite à domicile ou par téléphone, si la prestation dépasse 100 CHF et que vous n’avez pas expressément demandé les négociations (art. 40a à 40c CO).",
+          "Pas de manière générale : en Suisse, il n’existe pas de droit général de rétractation pour les contrats conclus en ligne. C’est le prestataire qui décide s’il accorde volontairement un droit de rétractation ou une période d’essai dans ses CG. Le droit de révocation légal ne vaut que dans certains cas, par exemple pour une offre faite à domicile ou par téléphone, si la prestation dépasse 100 CHF et que vous n’avez pas expressément demandé les négociations (art. 40a à 40c CO).",
       },
       {
         question: "Que se passe-t-il si je manque le délai de résiliation ?",
@@ -344,7 +344,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
       {
         question: "Dois-je motiver ma démission ?",
         answer:
-          "En cas de résiliation ordinaire, les travailleurs n’ont normalement pas à indiquer de motif. Un bref remerciement peut préserver un ton professionnel, mais reste facultatif.",
+          "Non, en cas de résiliation ordinaire, les travailleurs n’ont normalement pas à indiquer de motif. Un bref remerciement peut préserver un ton professionnel, mais reste facultatif.",
       },
       {
         question: "episto peut-il aussi demander un certificat de travail ?",
@@ -417,7 +417,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
       {
         question: "Dois-je avoir une nouvelle assurance avant de résilier ?",
         answer:
-          "Si vous avez toujours besoin de la protection, c’est vivement recommandé. En particulier pour les assurances complémentaires, une nouvelle admission n’est pas garantie ; évitez donc une lacune de couverture involontaire.",
+          "Pas obligatoirement, mais si vous avez toujours besoin de la protection, c’est vivement recommandé. En particulier pour les assurances complémentaires, une nouvelle admission n’est pas garantie ; évitez donc une lacune de couverture involontaire.",
       },
     ],
     related: ["krankenkasse-kuendigen", "abo-kuendigen", "einschreiben-online"],
@@ -548,7 +548,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
       {
         question: "Puis-je résilier en cas de déménagement ?",
         answer:
-          "Un déménagement ne donne pas automatiquement droit à la résiliation. Vérifiez si les CG contiennent une clause de distance et, dans le cas contraire, demandez un geste commercial avec une attestation de domicile.",
+          "Pas automatiquement : un déménagement seul ne donne pas droit à la résiliation. Vérifiez si les CG contiennent une clause de distance et, dans le cas contraire, demandez un geste commercial avec une attestation de domicile.",
       },
       {
         question: "Que faire si le studio ne confirme pas la résiliation ?",
@@ -684,7 +684,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
       {
         question: "Puis-je exiger des frais de rappel et des intérêts moratoires ?",
         answer:
-          "Cela n’est pas automatiquement admissible dans n’importe quelle mesure. Vérifiez le contrat, les CG et la situation juridique concrète et n’indiquez que des montants justifiés de manière compréhensible.",
+          "Pas automatiquement, ni dans n’importe quelle mesure. Vérifiez le contrat, les CG et la situation juridique concrète et n’indiquez que des montants justifiés de manière compréhensible.",
       },
       {
         question: "Quand dois-je envoyer un rappel en recommandé ?",
@@ -894,7 +894,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
       {
         question: "Un courrier aux autorités nécessite-t-il une signature ?",
         answer:
-          "Pour les demandes formelles et les moyens de droit, une signature est souvent requise. Respectez les prescriptions concrètes de procédure ou de formulaire du service compétent.",
+          "Souvent oui : pour les demandes formelles et les moyens de droit, une signature est souvent requise. Respectez les prescriptions concrètes de procédure ou de formulaire du service compétent.",
       },
       {
         question: "Dois-je envoyer le courrier à l’office en recommandé ?",
@@ -967,7 +967,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
       {
         question: "Puis-je joindre des annexes ?",
         answer:
-          "Pour un envoi via ePost, vous pouvez joindre un seul PDF de 5 Mo maximum. Regroupez vos documents ou images (PNG, JPEG) dans ce PDF avant de le charger. Vérifiez avant validation que toutes les pages sont complètes et bien lisibles.",
+          "Oui, pour un envoi via ePost, vous pouvez joindre un seul PDF de 5 Mo maximum. Regroupez vos documents ou images (PNG, JPEG) dans ce PDF avant de le charger. Vérifiez avant validation que toutes les pages sont complètes et bien lisibles.",
       },
     ],
     related: ["einschreiben-online", "brief-an-behoerde", "beschwerde-schreiben"],

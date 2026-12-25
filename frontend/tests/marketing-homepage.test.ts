@@ -306,12 +306,12 @@ describe("marketing homepage shared visual primitives", () => {
     expect(primitivesSource).toContain("export function MarketingInfoPill");
   });
 
-  it("supports richer icon tones for landing-page pills and feature cards", () => {
+  it("keeps icon tones inside the palette (zinc, amber accent, emerald for success)", () => {
     expect(marketingIconTokenSource).toContain("export type MarketingIconTone");
-    expect(marketingIconTokenSource).toContain("text-sky-700");
     expect(marketingIconTokenSource).toContain("text-emerald-700");
     expect(marketingIconTokenSource).toContain("text-amber-700");
-    expect(marketingIconTokenSource).toContain("text-rose-700");
+    // One-off pill colours outside the palette are not allowed (unity, 25.12.2026).
+    expect(marketingIconTokenSource).not.toMatch(/\b(?:sky|rose|blue|violet|purple|pink|teal|cyan|indigo)-\d/);
   });
 
   it("keeps the hero as a left-aligned split anchored by a letter specimen", () => {

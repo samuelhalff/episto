@@ -61,7 +61,14 @@ describe("analytics → Google Analytics forwarding (default sink)", () => {
     expect(gtag).not.toHaveBeenCalled();
   });
 
-  it("does not forward before a consent decision is made", () => {
+  it("forwards by default, before any decision (stats unless « Ablehnen », 25.12.2026)", () => {
+    trackEvent({ event: "draft_entry_started", locale: "de-CH", source: "test" });
+
+    expect(gtag).toHaveBeenCalled();
+  });
+
+  it("does not forward after « Ablehnen »", () => {
+    localStorage.setItem("analytics_consent", "denied");
     trackEvent({ event: "draft_entry_started", locale: "de-CH", source: "test" });
 
     expect(gtag).not.toHaveBeenCalled();

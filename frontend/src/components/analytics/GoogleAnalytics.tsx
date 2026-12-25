@@ -67,8 +67,10 @@ export function GoogleAnalytics({ nonce }: { nonce?: string | undefined }) {
   useEffect(() => {
     if (!GA_ID) return;
 
-    // Interaction (including pointerdown on the banner) only opens the
-    // performance gate. Always check the stored decision before loading GA.
+    // GA runs by default (no decision yet) and after « Akzeptieren »; only
+    // « Ablehnen » keeps it off (Sam, 25.12.2026). An interaction opens the
+    // performance gate, except one on the privacy banner: pressing « Ablehnen »
+    // must not load gtag.js before the click stores the refusal.
     let ready = false;
     const syncConsent = () => {
       if (!hasAnalyticsConsent()) {
@@ -77,15 +79,18 @@ export function GoogleAnalytics({ nonce }: { nonce?: string | undefined }) {
         startAnalytics(nonce);
       }
     };
-    const start = () => {
+    const start = (event?: Event) => {
+      const target = event?.target;
+      if (target instanceof Element && target.closest("[data-consent-banner]")) return;
       ready = true;
+      for (const name of INTERACTION_EVENTS) window.removeEventListener(name, start);
       syncConsent();
     };
     const unsubscribe = subscribeConsent(syncConsent);
     syncConsent();
     const timer = window.setTimeout(start, LOAD_DELAY_MS);
     for (const name of INTERACTION_EVENTS) {
-      window.addEventListener(name, start, { once: true, passive: true });
+      window.addEventListener(name, start, { passive: true });
     }
     return () => {
       unsubscribe();

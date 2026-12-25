@@ -1,4 +1,5 @@
-import { Check, ChevronDown, Minus } from "lucide-react";
+import { Check, Minus } from "lucide-react";
+import { FaqAccordion } from "./FaqAccordion";
 import { useTranslations } from "next-intl";
 import type { MarketingFaqItem } from "./faq-content";
 import { MarketingActionLink, MarketingSection } from "./primitives";
@@ -89,29 +90,7 @@ export function PricingFaqSection({ pricingFaqs }: { pricingFaqs: MarketingFaqIt
 
           <div>
             <div>
-              {pricingFaqs.map((faq) => (
-                <details
-                  key={faq.id}
-                  className="hairline group border-t py-4 first:border-t-0 first:pt-0"
-                >
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/60">
-                    <MarketingBody
-                      as="span"
-                      tone="emphasis"
-                      className="text-base font-semibold tracking-[-0.01em]"
-                    >
-                      {faq.question}
-                    </MarketingBody>
-                    <ChevronDown
-                      aria-hidden="true"
-                      className="h-4 w-4 shrink-0 text-[var(--app-muted)] transition-transform duration-200 group-open:rotate-180"
-                    />
-                  </summary>
-                  <MarketingBody className="mt-3 max-w-2xl text-sm leading-7">
-                    {faq.answer}
-                  </MarketingBody>
-                </details>
-              ))}
+              <FaqAccordion items={pricingFaqs} />
             </div>
 
             <div className="hairline mt-8 flex flex-col gap-4 border-t pt-8 sm:flex-row sm:items-center sm:justify-between">

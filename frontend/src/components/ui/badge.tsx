@@ -15,7 +15,7 @@ const badgeVariants = cva(
         success: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
         warning: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
         danger: "bg-red-500/10 text-red-600 dark:text-red-400",
-        info: "bg-sky-500/10 text-sky-600 dark:text-sky-400",
+        info: "bg-zinc-500/10 text-zinc-700 dark:text-zinc-300",
       },
     },
     defaultVariants: {

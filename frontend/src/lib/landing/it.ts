@@ -58,7 +58,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
       {
         question: "Devo inviare la disdetta per raccomandata?",
         answer:
-          "La legge non prescrive una modalità di invio specifica, ma esige la forma scritta (art. 266l CO). La raccomandata è consigliata perché Le permette di comprovare il ricevimento entro i termini.",
+          "No. La legge non prescrive una modalità di invio specifica, ma esige la forma scritta (art. 266l CO). La raccomandata è consigliata perché Le permette di comprovare il ricevimento entro i termini.",
       },
       {
         question: "Posso recedere anticipatamente dal contratto di locazione?",
@@ -68,7 +68,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
       {
         question: "episto può inviare la disdetta al posto mio?",
         answer:
-          "Non validamente per un'abitazione: la firma che episto stampa sulla lettera non soddisfa la forma scritta e una disdetta inviata così è nulla (art. 266l e 266o CO). Firmi la disdetta a mano su carta o con una firma elettronica qualificata con marca temporale qualificata e la invii Lei stesso.",
+          "No, non validamente per un'abitazione: la firma che episto stampa sulla lettera non soddisfa la forma scritta e una disdetta inviata così è nulla (art. 266l e 266o CO). Firmi la disdetta a mano su carta o con una firma elettronica qualificata con marca temporale qualificata e la invii Lei stesso.",
       },
     ],
     related: ["abo-kuendigen", "mietmangel-melden", "mietzins-senken"],
@@ -194,7 +194,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
       {
         question: "Devo disdire per raccomandata?",
         answer:
-          "La raccomandata non è obbligatoria, ma è consigliata. A causa del termine ristretto di fine novembre, la prova di ricezione è particolarmente importante.",
+          "No, la raccomandata non è obbligatoria, ma è consigliata. A causa del termine ristretto di fine novembre, la prova di ricezione è particolarmente importante.",
       },
       {
         question: "Posso cambiare durante l'anno?",
@@ -262,7 +262,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
       {
         question: "Posso revocare un abbonamento concluso online?",
         answer:
-          "In Svizzera non esiste un diritto generale di revoca per i contratti conclusi online. Determinante è se il fornitore concede volontariamente un diritto di recesso o un periodo di prova nelle CGC. Il diritto di revoca legale vale solo in determinati casi, ad esempio per un'offerta fatta a domicilio o per telefono, se la prestazione supera 100 franchi e Lei non ha chiesto espressamente le trattative (art. 40a–40c CO).",
+          "Non in generale: in Svizzera non esiste un diritto generale di revoca per i contratti conclusi online. Determinante è se il fornitore concede volontariamente un diritto di recesso o un periodo di prova nelle CGC. Il diritto di revoca legale vale solo in determinati casi, ad esempio per un'offerta fatta a domicilio o per telefono, se la prestazione supera 100 franchi e Lei non ha chiesto espressamente le trattative (art. 40a–40c CO).",
       },
       {
         question: "Cosa succede se supero il termine di disdetta?",
@@ -335,7 +335,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
       {
         question: "Devo motivare le mie dimissioni?",
         answer:
-          "In caso di disdetta ordinaria, i lavoratori non devono di regola indicare un motivo. Un breve ringraziamento può mantenere un tono professionale, ma è facoltativo.",
+          "No, in caso di disdetta ordinaria i lavoratori non devono di regola indicare un motivo. Un breve ringraziamento può mantenere un tono professionale, ma è facoltativo.",
       },
       {
         question: "episto può anche richiedere un certificato di lavoro?",
@@ -408,7 +408,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
       {
         question: "Devo avere una nuova assicurazione prima della disdetta?",
         answer:
-          "Se necessita ancora della protezione, è fortemente consigliato. Soprattutto per le assicurazioni complementari, una nuova ammissione non è garantita; eviti pertanto una lacuna di copertura involontaria.",
+          "Non è obbligatorio, ma se necessita ancora della protezione è fortemente consigliato. Soprattutto per le assicurazioni complementari, una nuova ammissione non è garantita; eviti pertanto una lacuna di copertura involontaria.",
       },
     ],
     related: ["krankenkasse-kuendigen", "abo-kuendigen", "einschreiben-online"],
@@ -539,7 +539,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
       {
         question: "Posso recedere dal contratto in caso di trasloco?",
         answer:
-          "Un trasloco non autorizza automaticamente alla disdetta. Verifichi se le CGC contengono una regola sulla distanza e, in caso contrario, chieda una soluzione di cortesia con un certificato di domicilio.",
+          "Non automaticamente: un trasloco da solo non autorizza alla disdetta. Verifichi se le CGC contengono una regola sulla distanza e, in caso contrario, chieda una soluzione di cortesia con un certificato di domicilio.",
       },
       {
         question: "Cosa fare se il centro non conferma la disdetta?",
@@ -675,7 +675,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
       {
         question: "Posso esigere spese di sollecito e interessi di mora?",
         answer:
-          "Non è automaticamente ammesso in qualsiasi misura. Verifichi contratto, CGC e la situazione giuridica concreta e indichi solo importi motivati in modo comprensibile.",
+          "Non automaticamente, né in qualsiasi misura. Verifichi contratto, CGC e la situazione giuridica concreta e indichi solo importi motivati in modo comprensibile.",
       },
       {
         question: "Quando dovrei inviare un sollecito per raccomandata?",
@@ -885,7 +885,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
       {
         question: "Una lettera alle autorità richiede la firma?",
         answer:
-          "Per domande formali e rimedi giuridici, la firma è spesso necessaria. Osservi la prescrizione concreta di procedura o di modulo dell'ufficio competente.",
+          "Spesso sì: per domande formali e rimedi giuridici la firma è spesso necessaria. Osservi la prescrizione concreta di procedura o di modulo dell'ufficio competente.",
       },
       {
         question: "Devo inviare la lettera all'ufficio per raccomandata?",
@@ -958,7 +958,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
       {
         question: "Posso includere allegati?",
         answer:
-          "Per la spedizione tramite ePost può allegare un solo PDF di massimo 5 MB. Riunisca documenti o immagini (PNG, JPEG) in un unico PDF prima di caricarlo. Prima del via libera, verifichi che tutte le pagine siano complete e ben leggibili.",
+          "Sì, per la spedizione tramite ePost può allegare un solo PDF di massimo 5 MB. Riunisca documenti o immagini (PNG, JPEG) in un unico PDF prima di caricarlo. Prima del via libera, verifichi che tutte le pagine siano complete e ben leggibili.",
       },
     ],
     related: ["einschreiben-online", "brief-an-behoerde", "beschwerde-schreiben"],

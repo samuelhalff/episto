@@ -2,12 +2,12 @@
  * Lower sections of a /vorlagen guide page (FAQ and related guides), split out
  * of page.tsx to keep the route under the file-size limit. Server-only.
  */
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { FaqAccordion } from "@/components/marketing/FaqAccordion";
+import { ArrowRight } from "lucide-react";
 import type { Locale } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
 import { MarketingSection } from "@/components/marketing/primitives";
 import {
-  MarketingBody,
   MarketingHeading,
   MarketingMeta,
 } from "@/components/marketing/typography";
@@ -32,29 +32,7 @@ export function LandingFaq({
           </MarketingHeading>
         </div>
         <div>
-          {faqs.map((faq) => (
-            <details
-              key={faq.question}
-              className="hairline group border-t py-4 first:border-t-0 first:pt-0"
-            >
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/60">
-                <MarketingBody
-                  as="span"
-                  tone="emphasis"
-                  className="text-base font-semibold tracking-[-0.01em]"
-                >
-                  {faq.question}
-                </MarketingBody>
-                <ChevronDown
-                  aria-hidden="true"
-                  className="h-4 w-4 shrink-0 text-[var(--app-muted)] transition-transform duration-200 group-open:rotate-180"
-                />
-              </summary>
-              <MarketingBody className="mt-3 max-w-2xl text-sm leading-7">
-                {faq.answer}
-              </MarketingBody>
-            </details>
-          ))}
+          <FaqAccordion items={faqs} />
         </div>
       </div>
     </MarketingSection>

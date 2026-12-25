@@ -12,7 +12,7 @@ const TONE_CLASS_NAMES: Record<StatusBadgeTone, string> = {
   success:
     "bg-emerald-50 text-emerald-700 outline outline-1 outline-emerald-100 dark:bg-emerald-500/15 dark:text-emerald-300 dark:outline-emerald-500/20",
   danger: "bg-destructive/10 text-destructive outline outline-1 outline-destructive/15",
-  info: "bg-sky-50 text-sky-700 outline outline-1 outline-sky-100 dark:bg-sky-500/15 dark:text-sky-200 dark:outline-sky-500/20",
+  info: "bg-zinc-50 text-zinc-700 outline outline-1 outline-zinc-200 dark:bg-zinc-500/15 dark:text-zinc-200 dark:outline-zinc-500/20",
 };
 
 export function StatusBadge({
