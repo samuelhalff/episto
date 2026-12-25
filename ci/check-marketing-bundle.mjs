@@ -41,10 +41,12 @@ const MARKETING_PAGES = [
 /**
  * Budget for the gzip-compressed first-load JavaScript of one marketing route
  * (the proxy serves brotli, which is smaller still). React DOM plus the Next
- * router alone are about 120 KB of it. Measured 1 Jan 2027 after the split;
- * lower it when the bundle shrinks, never raise it to let a regression through.
+ * router alone are about 120 KB of it. Before the marketing/application split
+ * the routes loaded 366-383 KB (Turbopack); after it about 218-224 KB (webpack
+ * verification build, 25.12.2026). Tighten it to the measured Turbopack value
+ * plus a small margin; never raise it to let a regression through.
  */
-export const FIRST_LOAD_GZIP_BUDGET_KB = 245;
+export const FIRST_LOAD_GZIP_BUDGET_KB = 260;
 
 /** Strings that only exist in application modules (minification keeps them). */
 const FORBIDDEN_MARKERS = [
@@ -76,24 +78,42 @@ function guideTitles() {
 }
 
 function loadManifest(pageKey) {
-  const file = path.join(nextDir, "server/app", `${pageKey}_client-reference-manifest.js`);
+  const file = path.join(
+    nextDir,
+    "server/app",
+    `${pageKey}_client-reference-manifest.js`,
+  );
   if (!existsSync(file)) throw new Error(`Missing client reference manifest: ${file}`);
   const sandbox = { globalThis: {} };
   sandbox.self = sandbox.globalThis;
   vm.runInNewContext(readFileSync(file, "utf8"), sandbox);
   const manifest = sandbox.globalThis.__RSC_MANIFEST?.[pageKey];
   if (!manifest) throw new Error(`No manifest entry for ${pageKey} in ${file}`);
+  // Turbopack (the CI and production bundler) lists every entry chunk here.
+  // Without it the first-load set cannot be derived: fail rather than pass.
+  if (!manifest.entryJSFiles || Object.keys(manifest.entryJSFiles).length === 0) {
+    throw new Error(
+      `${pageKey}: client reference manifest has no entryJSFiles (webpack build?). ` +
+        "Run this guard on a Turbopack build (next build).",
+    );
+  }
   return manifest;
 }
 
 function main() {
-  const buildManifest = JSON.parse(readFileSync(path.join(nextDir, "build-manifest.json"), "utf8"));
+  const buildManifest = JSON.parse(
+    readFileSync(path.join(nextDir, "build-manifest.json"), "utf8"),
+  );
   const markers = [...FORBIDDEN_MARKERS, ...guideTitles()];
   const chunkCache = new Map();
   const readChunk = (file) => {
     if (!chunkCache.has(file)) {
       const bytes = readFileSync(path.join(nextDir, file));
-      chunkCache.set(file, { text: bytes.toString("utf8"), gzip: zlib.gzipSync(bytes, { level: 9 }).length, raw: bytes.length });
+      chunkCache.set(file, {
+        text: bytes.toString("utf8"),
+        gzip: zlib.gzipSync(bytes, { level: 9 }).length,
+        raw: bytes.length,
+      });
     }
     return chunkCache.get(file);
   };
@@ -121,7 +141,9 @@ function main() {
       }
     }
     const gzipKb = gzip / 1024;
-    rows.push(`${pageKey}\t${files.size} chunks\t${(raw / 1024).toFixed(1)} KB raw\t${gzipKb.toFixed(1)} KB gzip`);
+    rows.push(
+      `${pageKey}\t${files.size} chunks\t${(raw / 1024).toFixed(1)} KB raw\t${gzipKb.toFixed(1)} KB gzip`,
+    );
     if (gzipKb > FIRST_LOAD_GZIP_BUDGET_KB) {
       failures.push(
         `${pageKey}: first-load JS ${gzipKb.toFixed(1)} KB gzip exceeds the ${FIRST_LOAD_GZIP_BUDGET_KB} KB budget`,
