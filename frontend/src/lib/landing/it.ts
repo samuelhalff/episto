@@ -66,13 +66,12 @@ export const IT_LANDING_PAGES: LandingPage[] = [
           "Sì. Può disdire fuori termine se propone un subentrante idoneo, disposto e solvibile, che riprenda il contratto alle condizioni esistenti.",
       },
       {
-        question: "Quanto costa l'invio con episto?",
-        priceFacts: ["standard", "registered"],
+        question: "episto può inviare la disdetta al posto mio?",
         answer:
-          "Il prezzo esatto è visibile prima del pagamento. È composto dall'affrancatura e da una tariffa di servizio trasparente; un invio raccomandato costa leggermente più di una lettera standard.",
+          "Non validamente per un'abitazione: la firma che episto stampa sulla lettera non soddisfa la forma scritta e una disdetta inviata così è nulla (art. 266l e 266o CO). Firmi la disdetta a mano su carta o con una firma elettronica qualificata con marca temporale qualificata e la invii Lei stesso.",
       },
     ],
-    related: ["abo-kuendigen", "einschreiben-online", "mietzins-senken"],
+    related: ["abo-kuendigen", "mietmangel-melden", "mietzins-senken"],
   },
   {
     slug: "einschreiben-online",
@@ -82,7 +81,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
       "Invii una raccomandata online, senza andare allo sportello. episto trasmette la lettera a ePost; riceve il numero d'invio se ePost lo fornisce.",
     h1: "Spedire una raccomandata online – senza recarsi all'ufficio postale",
     quickAnswer:
-      "Scrive la lettera online e controlla testo e indirizzo nell’anteprima. Scelga «Raccomandata» e verifichi il prezzo totale prima di pagare. ePost stampa la lettera e la consegna alla Posta svizzera come raccomandata. Se ePost fornisce il numero d'invio entro l'accettazione della lettera, figura con il link nella conferma di spedizione per e-mail e segue il recapito nel tracciamento della Posta.",
+      "Scrive la lettera online e controlla testo e indirizzo nell’anteprima. Scelga «Raccomandata» e verifichi il prezzo totale prima di pagare. ePost stampa la lettera e la consegna alla Posta svizzera come raccomandata. Se ePost comunica il numero d'invio con l'accettazione della lettera, figura con il link nella conferma di spedizione per e-mail e segue il recapito nel tracciamento della Posta.",
     steps: [
       {
         title: "Creare la lettera in digitale",
@@ -98,7 +97,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
       },
       {
         title: "Seguire il recapito",
-        text: "Nella conferma di spedizione per e-mail riceve l'attestazione di spedizione di episto e il numero d'invio della Posta, se ePost lo ha fornito entro quel momento. Lo stato del recapito è indicato nel tracciamento della Posta.",
+        text: "Nella conferma di spedizione per e-mail riceve l'attestazione di spedizione di episto e il numero d'invio della Posta, se ePost lo comunica con l'accettazione della lettera. Lo stato del recapito è indicato nel tracciamento della Posta.",
       },
     ],
     checklist: [
@@ -179,7 +178,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
     notes: [
       {
         title: "Termine: 30 novembre",
-        body: "La cassa deve comunicare il nuovo premio almeno due mesi prima della sua entrata in vigore, quindi al più tardi a fine ottobre per il 1° gennaio. Dopo questa comunicazione, la disdetta dell'assicurazione di base deve pervenire alla cassa malati entro il 30 novembre (art. 7 cpv. 2 LAMal). Determinante è il ricevimento, non il timbro postale; invii pertanto per tempo, idealmente entro metà novembre. Inoltre può cambiare cassa con un preavviso di tre mesi per la fine di giugno o di dicembre (art. 7 cpv. 1 LAMal); per la fine di giugno solo nell'assicurazione ordinaria con franchigia ordinaria, quindi non con una franchigia opzionale, non nell'assicurazione con bonus e non da un modello con scelta limitata dei fornitori di prestazioni (art. 94 cpv. 2 OAMal, art. 97 cpv. 2 OAMal, art. 100 cpv. 3 OAMal).",
+        body: "La cassa deve comunicare il nuovo premio almeno due mesi prima della sua entrata in vigore, quindi al più tardi a fine ottobre per il 1° gennaio. Dopo questa comunicazione, la disdetta dell'assicurazione di base deve pervenire alla cassa malati entro il 30 novembre (art. 7 cpv. 2 LAMal). Invii pertanto per tempo, idealmente entro metà novembre. Inoltre può cambiare cassa con un preavviso di tre mesi per la fine di giugno o di dicembre (art. 7 cpv. 1 LAMal); per la fine di giugno solo nell'assicurazione ordinaria con franchigia ordinaria, quindi non con una franchigia opzionale, non nell'assicurazione con bonus e non da un modello con scelta limitata dei fornitori di prestazioni (art. 94 cpv. 2 OAMal, art. 97 cpv. 2 OAMal, art. 100 cpv. 3 OAMal).",
       },
       {
         title: "Iscriversi contemporaneamente – non attendere la conferma",
@@ -190,7 +189,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
       {
         question: "Entro quando devo disdire la cassa malati?",
         answer:
-          "Dopo la comunicazione del nuovo premio, la disdetta deve pervenire alla cassa entro il 30 novembre; l'assicurazione termina al 31 dicembre (art. 7 cpv. 2 LAMal). Determinante è il ricevimento, non il timbro postale. Si iscriva contemporaneamente presso la nuova cassa.",
+          "Dopo la comunicazione del nuovo premio, la disdetta deve pervenire alla cassa entro il 30 novembre; l'assicurazione termina al 31 dicembre (art. 7 cpv. 2 LAMal). Si iscriva contemporaneamente presso la nuova cassa.",
       },
       {
         question: "Devo disdire per raccomandata?",
@@ -218,7 +217,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
       "Disdire un abbonamento streaming, a una rivista o associazione: verificare termine, durata e prova. episto redige e invia la disdetta in modo sicuro.",
     h1: "Disdire un abbonamento: terminare il contratto per tempo e con prova",
     quickAnswer:
-      "Per disdire un abbonamento, verifichi innanzitutto durata, termine di disdetta e forma richiesta nel contratto o nelle CGC. Indichi il numero cliente e la data di fine desiderata e chieda una conferma. In Svizzera non esiste un diritto generale di revoca per i contratti conclusi online. episto formula la Sua disdetta e La invia per Lei.",
+      "Per disdire un abbonamento, verifichi innanzitutto durata, termine di disdetta e forma richiesta nel contratto o nelle CGC. Indichi il numero cliente e la data di fine desiderata e chieda una conferma. In Svizzera non esiste un diritto generale di revoca per i contratti conclusi online. Il diritto di revoca legale vale solo in determinati casi, ad esempio se l'offerta Le è stata fatta a domicilio o per telefono (art. 40b CO). episto formula la Sua disdetta e La invia per Lei.",
     steps: [
       {
         title: "Verificare contratto e CGC",
@@ -932,7 +931,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
     notes: [
       {
         title: "Raccomandata per termini importanti",
-        body: "Per disdette, opposizioni o altre dichiarazioni importanti, la raccomandata è spesso utile. A differenza della lettera standard, una raccomandata ha un numero d'invio della Posta; lo riceve se ePost lo fornisce e vede allora lo stato del recapito nel tracciamento della Posta.",
+        body: "Per disdette, opposizioni o altre dichiarazioni importanti, la raccomandata è spesso utile. A differenza della lettera standard, per una raccomandata riceve il numero d'invio della Posta se ePost lo fornisce, e vede allora lo stato del recapito nel tracciamento della Posta.",
       },
       {
         title: "Verificare l'indirizzo prima del via libera",
@@ -1055,7 +1054,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
       },
       {
         title: "Inoltrare nel termine",
-        text: "L'opposizione deve pervenire all'ufficio d'esecuzione o essere consegnata alla Posta svizzera al più tardi l'ultimo giorno del termine, preferibilmente come raccomandata. Con episto la consegna alla Posta avviene al più presto un giorno dopo il pagamento; se il termine è stretto, dichiari l'opposizione direttamente all'ufficio d'esecuzione.",
+        text: "L'opposizione deve pervenire all'ufficio d'esecuzione o essere consegnata alla Posta svizzera al più tardi l'ultimo giorno del termine, preferibilmente come raccomandata. Con episto è ePost a determinare quando la lettera è consegnata alla Posta; episto non garantisce alcuna data. Se il termine è stretto, dichiari l'opposizione direttamente all'ufficio d'esecuzione.",
       },
     ],
     checklist: [
@@ -1084,7 +1083,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
       {
         question: "Quanto tempo ho a disposizione?",
         answer:
-          "Il termine è di 10 giorni dalla notificazione del precetto esecutivo (art. 74 LEF). È rispettato se la Sua lettera perviene all'ufficio o è consegnata alla Posta svizzera al più tardi l'ultimo giorno (art. 31 LEF con art. 143 CPC). Con episto la consegna alla Posta è possibile al più presto un giorno dopo il pagamento.",
+          "Il termine è di 10 giorni dalla notificazione del precetto esecutivo (art. 74 LEF). È rispettato se la Sua lettera perviene all'ufficio o è consegnata alla Posta svizzera al più tardi l'ultimo giorno (art. 31 LEF con art. 143 CPC). Con episto è ePost a determinare quando la lettera è consegnata alla Posta; episto non garantisce alcuna data.",
       },
       {
         question: "Devo motivare l’opposizione?",

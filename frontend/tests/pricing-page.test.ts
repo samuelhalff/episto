@@ -132,7 +132,7 @@ const localeMessages = {
 
 const expectedSeoPricingDescriptions = {
   "de-CH":
-    "Transparente Preise für Standard- und Einschreiben-Briefe, mit einem Preisrechner und dem genauen Total vor der Zahlung.",
+    "Transparente Preise für Standard- und Einschreiben-Briefe, mit einem Preisrechner und dem genauen Gesamtpreis vor der Zahlung.",
   "en-CH":
     "Transparent pricing for standard and registered letters, with a live simulator and the exact total before payment.",
   "fr-CH":
@@ -143,7 +143,7 @@ const expectedSeoPricingDescriptions = {
 
 const expectedMarketingPricingNotes = {
   "de-CH":
-    "Basierend auf einem 1-seitigen Brief. Der genaue Total erscheint vor der Zahlung.",
+    "Basierend auf einem 1-seitigen Brief. Der genaue Gesamtpreis erscheint vor der Zahlung.",
   "en-CH": "Based on a 1-page letter. Exact total before payment.",
   "fr-CH": "Basé sur une lettre d’une page. Le total exact apparaît avant le paiement.",
   "it-CH":
@@ -151,7 +151,7 @@ const expectedMarketingPricingNotes = {
 } as const;
 
 const expectedMarketingPricingNotesFallback = {
-  "de-CH": "Der genaue Total erscheint vor der Zahlung.",
+  "de-CH": "Der genaue Gesamtpreis erscheint vor der Zahlung.",
   "en-CH": "Exact total shown before payment.",
   "fr-CH": "Le total exact apparaît avant le paiement.",
   "it-CH": "Il totale esatto appare prima del pagamento.",

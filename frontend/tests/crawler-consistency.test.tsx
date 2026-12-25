@@ -206,7 +206,7 @@ describe("template-page breadcrumbs", () => {
       });
       const markup = renderToStaticMarkup(element);
 
-      const nav = markup.match(/<nav aria-label="Breadcrumb">([\s\S]*?)<\/nav>/)?.[1] ?? "";
+      const nav = markup.match(/<nav aria-label="[^"]+">([\s\S]*?)<\/nav>/)?.[1] ?? "";
       const visible = [...nav.matchAll(/<(?:a|span)[^>]*>([^<]+)<\/(?:a|span)>/g)]
         .map((match) => must(match[1]).trim())
         .filter((name) => name !== "/");
@@ -223,6 +223,38 @@ describe("template-page breadcrumbs", () => {
       expect(visible.map(decode)).toEqual(list.itemListElement.map((item) => item.name));
       expect(must(list.itemListElement.at(-1)).item).toBe(`${SITE}/${locale}/vorlagen/${slug}`);
       expect(nav).toContain('aria-current="page"');
+    },
+  );
+});
+
+// Conservative default (25.12.2026): the residential lease guide never links
+// into the send flow and shows no send price; every other drafting guide does.
+describe("self-send guide rendering", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it.each(LANDING_LOCALES.flatMap((locale) => [[locale, "wohnung-kuendigen"], [locale, "abo-kuendigen"]]))(
+    "%s/%s: send-flow links only on guides users may send through episto",
+    async (locale, slug) => {
+      vi.stubGlobal(
+        "fetch",
+        vi.fn().mockResolvedValue({ ok: true, json: async () => liveFixture }),
+      );
+      const { default: LandingPageRoute } = await import(
+        "../src/app/[locale]/vorlagen/[slug]/page"
+      );
+      const markup = renderToStaticMarkup(
+        await LandingPageRoute({ params: Promise.resolve({ locale: locale as never, slug }) }),
+      );
+      const sendLinks = markup.match(/href="[^"]*\/draft\/new[^"]*"/g) ?? [];
+      if (slug === "wohnung-kuendigen") {
+        expect(sendLinks).toEqual([]);
+        expect(markup).not.toMatch(/CHF\s?\d/);
+        expect(markup).toMatch(/href="[^"]*\/signature-requirements"/);
+      } else {
+        expect(sendLinks.length).toBeGreaterThan(0);
+      }
     },
   );
 });

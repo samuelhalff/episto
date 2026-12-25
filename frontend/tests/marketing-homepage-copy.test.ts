@@ -104,10 +104,10 @@ describe("marketing homepage locale copy", () => {
         "marketing.homepage.hero.subtitle":
           "Sie schreiben online – wir übermitteln den Brief an ePost, die ihn druckt und der Schweizerischen Post zur Zustellung übergibt. Kein Drucker, keine Briefmarken.",
         "marketing.homepage.hero.proof.noAccount": "Kein Konto nötig",
-        "marketing.homepage.hero.proof.exactTotal": "Genauer Total vor der Zahlung",
+        "marketing.homepage.hero.proof.exactTotal": "Genauer Gesamtpreis vor der Zahlung",
         "marketing.homepage.hero.proof.privacy": "Ihre Angaben bleiben privat",
         "marketing.homepage.howItWorks.steps.send.body":
-          "Prüfen Sie den Total und bezahlen Sie sicher. Wir übermitteln den Brief an ePost, die ihn druckt und der Post übergibt.",
+          "Prüfen Sie den Gesamtpreis und bezahlen Sie sicher. Wir übermitteln den Brief an ePost, die ihn druckt und der Post übergibt.",
         "marketing.homepage.confidence.cards.review.body":
           "Prüfen Sie Formulierungen, Adressen und Beilagen, bevor Sie bezahlen oder den Brief versenden.",
       },

@@ -43,6 +43,18 @@ export const SERVICE_GUIDE_SLUGS = [
   "brief-online-versenden",
 ] as const;
 
+/**
+ * Drafting templates whose letter the user must sign and send themselves: a
+ * tenant's residential lease termination sent through episto carries a
+ * printed signature and is void (OR 266l/266o). Their guide stays, but no CTA
+ * opens the episto send flow seeded with them.
+ */
+export const SELF_SEND_SLUGS = ["wohnung-kuendigen"] as const;
+
+export function isSelfSendSlug(slug: string): boolean {
+  return (SELF_SEND_SLUGS as readonly string[]).includes(slug);
+}
+
 export type LandingPageType = "draft_template" | "service_guide";
 
 /** Type of a landing slug, or undefined when the slug is not a landing page. */
