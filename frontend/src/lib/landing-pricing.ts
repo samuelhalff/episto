@@ -6,7 +6,12 @@
 import type { LandingFaq } from "./landing/types";
 import type { LandingLocale } from "./landing-routes";
 import { buildFaqPriceSentence, orderDeliveryKinds } from "./pricing-copy";
-import { DELIVERY_KINDS, type DeliveryKind, type PricingFacts } from "./pricing-facts";
+import {
+  formatChf,
+  DELIVERY_KINDS,
+  type DeliveryKind,
+  type PricingFacts,
+} from "./pricing-facts";
 
 /** Pages dedicated to one delivery type; every other page sells both. */
 const DELIVERY_FOCUS: Partial<Record<string, DeliveryKind>> = {
@@ -28,6 +33,17 @@ export function getLandingPriceBlockKinds(slug: string): DeliveryKind[] {
   return orderDeliveryKinds(getLandingDeliveryFocus(slug));
 }
 
+const registeredDifference: Record<LandingLocale, (price: string) => string> = {
+  "de-CH": (amount) =>
+    `Bei einer Seite kostet das Einschreiben ${amount} mehr als ein Standardbrief.`,
+  "fr-CH": (amount) =>
+    `Pour une page, le recommandé coûte ${amount} de plus que la lettre standard.`,
+  "it-CH": (amount) =>
+    `Per una pagina, la raccomandata costa ${amount} in più della lettera standard.`,
+  "en-CH": (amount) =>
+    `For one page, registered mail costs ${amount} more than standard mail.`,
+};
+
 export function resolveLandingFaqs(
   locale: LandingLocale,
   faqs: readonly LandingFaq[],
@@ -35,6 +51,12 @@ export function resolveLandingFaqs(
 ): Array<{ question: string; answer: string }> {
   return faqs.map(({ question, answer, priceFacts }) => {
     const sentence = priceFacts ? buildFaqPriceSentence(locale, facts, priceFacts) : null;
-    return { question, answer: sentence ? `${answer} ${sentence}` : answer };
+    if (!sentence || !facts) return { question, answer };
+    const difference = facts.registered.firstPageCents - facts.standard.firstPageCents;
+    const comparison =
+      priceFacts?.length === 1 && priceFacts[0] === "registered" && difference > 0
+        ? registeredDifference[locale](formatChf(difference))
+        : null;
+    return { question, answer: [sentence, comparison, answer].filter(Boolean).join(" ") };
   });
 }

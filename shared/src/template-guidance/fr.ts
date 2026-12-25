@@ -179,7 +179,7 @@ export const templateGuidance: Record<string, TemplateGuidanceEntry> = {
       "Adresse complète et coordonnées de la personne poursuivie",
       "Office des poursuites compétent et numéro de poursuite",
       "Date de notification du commandement de payer",
-      "Déclaration que vous formez opposition (totale ou partielle)",
+      "Déclaration d’opposition et, si elle est partielle, montant exact contesté",
       "Date et signature",
     ],
     considerations: [

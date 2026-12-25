@@ -1,3 +1,7 @@
+import { Link } from "@/i18n/navigation";
+import { getLandingPage, guideAction } from "@/lib/landing-content";
+import { isSelfSendSlug } from "@/lib/landing-routes";
+import { getDraftingHref } from "@/lib/drafting-url";
 import { getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
 import {
@@ -35,10 +39,16 @@ export async function generateMetadata({
 
 export default async function SignatureRequirementsPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ locale: Locale }>;
+  searchParams?: Promise<{ guide?: string | string[] }>;
 }) {
   const { locale } = await params;
+  const slug = (await searchParams)?.guide;
+  const guide = typeof slug === "string" ? getLandingPage(locale, slug) : undefined;
+  const draftHref =
+    guide && !isSelfSendSlug(guide.slug) ? getDraftingHref(guide.slug) : undefined;
   const t = await getTranslations({ locale, namespace: "signatureRequirements" });
   const fedlexLanguage =
     locale === "en-CH" ? "en" : (locale.slice(0, 2) as "de" | "fr" | "it");
@@ -46,7 +56,15 @@ export default async function SignatureRequirementsPage({
   const isEnglishReference = locale === "en-CH";
 
   return (
-    <LegalPageLayout>
+    <LegalPageLayout draftHref={draftHref} originGuide={guide?.slug}>
+      {guide ? (
+        <Link
+          className="mb-4 inline-block underline underline-offset-4"
+          href={`/vorlagen/${guide.slug}`}
+        >
+          ← {t("backToGuide")} · {guide.h1}
+        </Link>
+      ) : null}
       <LegalPageHeader
         title={t("pageTitle")}
         description={t("pageIntro", { service: LEGAL_SERVICE_NAME })}
@@ -123,6 +141,21 @@ export default async function SignatureRequirementsPage({
             <LegalMailLink email={LEGAL_OPERATOR.supportEmail} />
           </LegalParagraph>
         </LegalSection>
+        {guide ? (
+          <div className="flex flex-wrap items-center gap-4">
+            <Link
+              className="underline underline-offset-4"
+              href={`/vorlagen/${guide.slug}`}
+            >
+              ← {t("backToGuide")}
+            </Link>
+            {draftHref ? (
+              <Link href={draftHref} className="btn-primary">
+                {guideAction(locale, guide.slug)}
+              </Link>
+            ) : null}
+          </div>
+        ) : null}
       </LegalPageStack>
     </LegalPageLayout>
   );

@@ -45,7 +45,7 @@ export function PriceFactsBlock({
       <MarketingBody as="p" tone="emphasis" className="text-sm font-semibold">
         {copy.blockTitle} · {copy.included(facts.vatIncluded)}
       </MarketingBody>
-      <dl className="mt-2 space-y-1 text-sm leading-6">
+      <dl className="mt-1 text-sm leading-5">
         {kinds.map((kind) => (
           <div key={kind} className="flex flex-wrap justify-between gap-x-2">
             <MarketingBody as="dt" tone="emphasis" className="font-medium">
@@ -64,7 +64,7 @@ export function PriceFactsBlock({
           {copy.perPage(formatChf(sharedIncrement), facts.standard.maxPages)}
         </MarketingBody>
       ) : null}
-      <MarketingMeta as="p" className="mt-2 text-sm leading-5">
+      <MarketingMeta as="p" className="mt-1 text-sm leading-5">
         {copy.payment}
       </MarketingMeta>
     </div>

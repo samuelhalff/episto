@@ -231,10 +231,10 @@ describe("the empty-composer guidance slot", () => {
   };
 
   it("keeps naming and offering to stop the template in a locale with no copy", () => {
-    localeForTest = "en-CH";
+    localeForTest = "es-ES";
     render(<IntakeGuidanceSlot slug={SLUG} guidance={idleGuidance} />);
 
-    // en-CH has no landing content. Hiding the surface there would leave
+    // An unsupported locale has no landing content. Hiding the surface there would leave
     // guidance reaching the model with nothing on screen and no way to stop it.
     expect(screen.getByText("templateChipLabelGeneric")).toBeTruthy();
     expect(screen.getByRole("button", { name: "templateTurnOff" })).toBeTruthy();
@@ -245,6 +245,18 @@ describe("the empty-composer guidance slot", () => {
 
     expect(screen.getByText("Wohnung kündigen")).toBeTruthy();
     expect(screen.getByText("Der Mietvertrag")).toBeTruthy();
+  });
+
+  it("localizes subscription guidance when the draft switches to English", () => {
+    const props = { slug: "abo-kuendigen", guidance: idleGuidance } as const;
+    const { rerender } = render(<IntakeGuidanceSlot {...props} />);
+    expect(screen.getByRole("heading", { name: "Abo kündigen" })).toBeTruthy();
+
+    localeForTest = "en-CH";
+    rerender(<IntakeGuidanceSlot {...props} />);
+    expect(screen.getByRole("heading", { name: "Cancel a subscription" })).toBeTruthy();
+    expect(screen.getByText("A recent invoice")).toBeTruthy();
+    expect(screen.getByRole("button", { name: "templateTurnOff" })).toBeTruthy();
   });
 
   it("never reports guidance as off while the template is still present", () => {

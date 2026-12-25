@@ -78,6 +78,7 @@ vi.mock("../src/components/marketing/JsonLd", async () => {
 });
 
 import { routing } from "../src/i18n/routing";
+import { getPricingCopy } from "../src/lib/pricing-copy";
 import { derivePricingFacts, formatChf } from "../src/lib/pricing-facts";
 
 globalThis.React = React;
@@ -212,6 +213,15 @@ describe("live snapshot", () => {
         stubBackend(clone());
         const markup = await renderRoute(route, locale);
         const text = textOf(markup);
+        if (route === "home") {
+          const hero = textOf(markup.split("</section>")[0]?.split("</h1>")[1] ?? "");
+          expect(hero).toContain(formatChf(facts.registered.firstPageCents));
+          const increment = facts.standard.perPageCents;
+          if (increment === null) throw new Error("Expected a linear fixture");
+          expect(hero).toContain(getPricingCopy(locale).perPage(formatChf(increment), facts.standard.maxPages));
+          expect(markup).toContain('href="/vorlagen/brief-an-behoerde"');
+          expect(markup).toContain("#art_7");
+        }
         if (route === "pricing") {
           const opening = textOf((markup.split("</h1>")[1] ?? "").split('href="/draft/new"')[0] ?? "");
           expect(opening).toContain(formatChf(facts.standard.firstPageCents));

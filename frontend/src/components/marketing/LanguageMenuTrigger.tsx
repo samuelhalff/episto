@@ -1,6 +1,4 @@
 import React from "react";
-import { getDraftingHref, getTemplateSlugFromPathname } from "../../lib/drafting-url";
-import { getLandingPageType, isSelfSendSlug } from "../../lib/landing-routes";
 import { ChevronDown, Globe } from "lucide-react";
 
 /**
@@ -24,32 +22,14 @@ export function getLocaleName(value: string) {
   return LOCALE_LABELS[value]?.name ?? value;
 }
 
-/**
- * Path (without locale prefix) to open in `nextLocale`. The /vorlagen landing
- * guides have no English translation. Offer the corresponding draft or
- * signature guidance explicitly in both the native and hydrated menus.
- */
-export function languageSwitchTarget(pathname: string, nextLocale: string) {
-  if (nextLocale !== "en-CH") return pathname;
-  const slug = getTemplateSlugFromPathname(pathname);
-  if (slug && getLandingPageType(slug)) {
-    return isSelfSendSlug(slug) ? "/signature-requirements" : getDraftingHref(slug);
-  }
-  return pathname === "/vorlagen" || pathname.startsWith("/vorlagen/") ? "/" : pathname;
-}
-
-export function languageOptionLabel(pathname: string, nextLocale: string) {
-  const name = getLocaleName(nextLocale);
-  const target = languageSwitchTarget(pathname, nextLocale);
-  if (target === pathname) return name;
-  if (target === "/signature-requirements") return `${name} (signature guide)`;
-  return target === "/" ? `${name} (homepage)` : `${name} (start draft)`;
-}
-
 /** Plain href of the same page in `nextLocale` (works without JavaScript). */
-export function languageSwitchHref(pathname: string, nextLocale: string) {
-  const target = languageSwitchTarget(pathname, nextLocale);
-  return `/${nextLocale}${target === "/" ? "" : target}`;
+export function languageSwitchHref(
+  pathname: string,
+  nextLocale: string,
+  originGuide?: string,
+) {
+  const query = originGuide ? `?guide=${encodeURIComponent(originGuide)}` : "";
+  return `/${nextLocale}${pathname === "/" ? "" : pathname}${query}`;
 }
 
 function cx(...classNames: Array<string | false | null | undefined>) {

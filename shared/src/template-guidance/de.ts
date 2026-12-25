@@ -178,7 +178,7 @@ export const templateGuidance: Record<string, TemplateGuidanceEntry> = {
       "Vollständige Adresse und Angaben der betriebenen Person",
       "Zuständiges Betreibungsamt und Betreibungsnummer",
       "Zustelldatum des Zahlungsbefehls",
-      "Erklärung, dass Rechtsvorschlag erhoben wird (ganz oder teilweise)",
+      "Rechtsvorschlag erklären und bei Teilbestreitung den bestrittenen Betrag genau angeben",
       "Datum und Unterschrift",
     ],
     considerations: [

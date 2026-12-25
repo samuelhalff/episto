@@ -108,7 +108,7 @@ function DeliveryTypeSelector({
             disabled={disabled}
             onClick={() => setSelectedType(option.value)}
             className={cx(
-              "w-full rounded-2.5xl px-4 py-3 text-left text-sm transition active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60",
+              "w-full rounded-lg px-4 py-3 text-left text-sm transition active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60",
               selected
                 ? cx(
                     "bg-zinc-950 shadow-lg dark:bg-amber-400",
@@ -190,7 +190,7 @@ export function PricingSimulator({
   return (
     <div
       id="calculator"
-      className="hairline min-w-0 scroll-mt-24 rounded-[1.5rem] border bg-[var(--app-surface-muted)]/50 p-4 sm:p-6"
+      className="hairline min-w-0 scroll-mt-24 rounded-xl border bg-[var(--app-surface-muted)]/50 p-4 sm:p-6"
     >
       <MarketingHeading as="h2" className="text-2xl font-semibold tracking-[-0.03em]">
         {t("simulatorTitle")}
@@ -250,7 +250,7 @@ export function PricingSimulator({
           <div
             role="status"
             aria-atomic="true"
-            className="mt-6 rounded-3xl border border-zinc-200/80 bg-white px-5 py-4 dark:border-zinc-800 dark:bg-zinc-950/30"
+            className="mt-6 rounded-lg border border-zinc-200/80 bg-white px-5 py-4 dark:border-zinc-800 dark:bg-zinc-950/30"
           >
             <PricingValueRow
               label={summary}

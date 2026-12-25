@@ -17,8 +17,7 @@ import { getLandingPages, LANDING_LOCALES } from "@/lib/landing-content";
  * has drifted.
  *
  * The locales come from the landing registry, not a list retyped here, because
- * the failure mode of a missed locale is silent: it resolves through the
- * en-CH fallback and answers in the wrong language.
+ * otherwise a new language could silently lose the template guidance.
  */
 describe("template guidance registry", () => {
   it.each(LANDING_LOCALES)("matches the %s landing content", (locale) => {
@@ -39,7 +38,6 @@ describe("template guidance registry", () => {
     }
   });
 
-  /** The fallback is for en-CH only; anything else missing should be visible. */
   it("returns nothing for a locale it has no content for", () => {
     expect(getTemplateGuidance("es-ES", DRAFT_TEMPLATE_SLUGS[0])).toBeNull();
     expect(getTemplateGuidance("en-CH", DRAFT_TEMPLATE_SLUGS[0])).not.toBeNull();

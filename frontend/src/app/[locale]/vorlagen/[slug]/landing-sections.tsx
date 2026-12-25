@@ -2,7 +2,7 @@
  * Lower sections of a /vorlagen guide page (FAQ and related guides), split out
  * of page.tsx to keep the route under the file-size limit. Server-only.
  */
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import type { Locale } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
 import { MarketingSection } from "@/components/marketing/primitives";
@@ -22,7 +22,7 @@ export function LandingFaq({
 }) {
   return (
     <MarketingSection contentClassName="max-w-6xl" spacing="tight">
-      <div className="grid gap-10 lg:grid-cols-[minmax(0,20rem)_1fr] lg:gap-16">
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,20rem)_1fr] lg:gap-16">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <MarketingHeading
             as="h2"
@@ -45,12 +45,10 @@ export function LandingFaq({
                 >
                   {faq.question}
                 </MarketingBody>
-                <span
+                <ChevronDown
                   aria-hidden="true"
-                  className="text-[var(--app-muted)] transition-transform duration-200 group-open:rotate-45"
-                >
-                  +
-                </span>
+                  className="h-4 w-4 shrink-0 text-[var(--app-muted)] transition-transform duration-200 group-open:rotate-180"
+                />
               </summary>
               <MarketingBody className="mt-3 max-w-2xl text-sm leading-7">
                 {faq.answer}
@@ -79,7 +77,7 @@ export function LandingRelated({
   if (related.length === 0) return null;
 
   return (
-    <MarketingSection contentClassName="max-w-6xl" muted spacing="tight">
+    <MarketingSection contentClassName="max-w-6xl" muted spacing="tight" trimTop>
       <p className="section-label">{ui.relatedEyebrow}</p>
       <MarketingHeading
         as="h2"
@@ -87,10 +85,10 @@ export function LandingRelated({
       >
         {ui.relatedTitle}
       </MarketingHeading>
-      <ul className="mt-8 grid gap-x-12 sm:grid-cols-2">
+      <ul className="mt-4 grid gap-x-12 sm:grid-cols-2">
         {related.map((entry) => (
           <li key={entry.slug} className="hairline border-t">
-            <Link href={`/vorlagen/${entry.slug}`} className="group block py-5">
+            <Link href={`/vorlagen/${entry.slug}`} className="group block py-3">
               <MarketingMeta as="span" className="block text-xs tracking-normal">
                 {entry.category}
               </MarketingMeta>

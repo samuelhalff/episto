@@ -178,7 +178,7 @@ export const templateGuidance: Record<string, TemplateGuidanceEntry> = {
       "Indirizzo completo e dati della persona escussa",
       "Ufficio d’esecuzione competente e numero d’esecuzione",
       "Data di notificazione del precetto esecutivo",
-      "Dichiarazione di interporre opposizione (totale o parziale)",
+      "Dichiarazione di opposizione e, se parziale, importo esatto contestato",
       "Data e firma",
     ],
     considerations: [

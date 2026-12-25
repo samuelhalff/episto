@@ -26,13 +26,17 @@ const LLMS_TEMPLATE = `# episto
 
 {{JOURNEY}}
 
+## Start a letter
+Open the composer directly in [German](https://episto.ch/de-CH/draft/new), [French](https://episto.ch/fr-CH/draft/new), [Italian](https://episto.ch/it-CH/draft/new) or [English](https://episto.ch/en-CH/draft/new).
+
 ## Guides and templates
 Letter guides with Swiss deadlines, general legal context (with links to the statutes on Fedlex where they cite the law), checklists and prefilled drafts for eligible templates. They are general information, not legal advice. Hubs:
 - [Vorlagen & Ratgeber (DE)](https://episto.ch/de-CH/vorlagen)
 - [Modèles & guides (FR)](https://episto.ch/fr-CH/vorlagen)
 - [Modelli e guide (IT)](https://episto.ch/it-CH/vorlagen)
+- [Templates and guides (EN)](https://episto.ch/en-CH/vorlagen)
 
-Popular guides (German URLs; French and Italian versions exist under the same slugs at /fr-CH/ and /it-CH/):
+Popular guides (German URLs, with the same slugs under /fr-CH/, /it-CH/ and /en-CH/):
 - [Einschreiben online senden](https://episto.ch/de-CH/vorlagen/einschreiben-online)
 - [Krankenkasse kündigen](https://episto.ch/de-CH/vorlagen/krankenkasse-kuendigen)
 - [Abo kündigen](https://episto.ch/de-CH/vorlagen/abo-kuendigen)

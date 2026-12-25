@@ -1,16 +1,4 @@
-/**
- * Localized UI chrome for the landing template + hub (labels, hub copy).
- *
- * Deliberately free of guide content: client components (header, mobile menu)
- * import it, and anything they import ships to every marketing page. The guide
- * datasets stay in ./landing/*.ts behind ./landing-content (server only);
- * `marketing-bundle.test.ts` fails if a client module reaches them.
- */
-import { LANDING_LOCALES, type LandingLocale } from "./landing-routes";
-
-export function isLandingLocale(locale: string): locale is LandingLocale {
-  return (LANDING_LOCALES as readonly string[]).includes(locale);
-}
+import type { LandingLocale } from "./landing-routes";
 
 // Localized UI chrome for the landing template + hub.
 export interface LandingUi {
@@ -24,6 +12,7 @@ export interface LandingUi {
   checklistTitle: string;
   notesEyebrow: string;
   notesTitle: string;
+  sampleLabel: string;
   faqTitle: string;
   relatedEyebrow: string;
   relatedTitle: string;
@@ -53,6 +42,43 @@ export interface LandingUi {
 }
 
 export const LANDING_UI: Record<LandingLocale, LandingUi> = {
+  "en-CH": {
+    breadcrumbHome: "Home",
+    breadcrumbHub: "Templates",
+    quickAnswerLabel: "At a glance",
+    ctaLabel: "Write a letter",
+    stepsEyebrow: "How it works",
+    stepsTitle: "Step by step",
+    checklistEyebrow: "What to include",
+    checklistTitle: "Letter checklist",
+    notesEyebrow: "In Switzerland",
+    notesTitle: "What to check",
+    sampleLabel: "Sample wording",
+    faqTitle: "Frequently asked questions",
+    relatedEyebrow: "More help",
+    relatedTitle: "Related letters",
+    disclaimer:
+      "This guide provides general information for Switzerland. For legal advice about your situation, consult a qualified adviser. Check your contract and applicable law.",
+    ctaBandTitle: "Ready to write your letter?",
+    ctaBandBody:
+      "Describe your situation, check the draft and choose standard or registered delivery.",
+    hubEyebrow: "Templates and guides",
+    hubTitle: "Letter templates for Switzerland",
+    hubIntro:
+      "Choose a topic to see what to include, which deadlines to check and how to send your letter.",
+    hubMetaTitle: "Swiss letter templates and writing guides | episto",
+    hubMetaDescription:
+      "Find Swiss letter templates for cancellations, complaints, objections and payment reminders. Check what to include and how to send each letter.",
+    hubGuidesTitle: "Delivery guides",
+    hubJumpLabel: "Browse by topic",
+    popularEyebrow: "Common requests",
+    popularTitle: "Popular templates",
+    breadcrumbLabel: "Breadcrumbs",
+    selfSendCtaLabel: "Check signature requirements",
+    selfSendBandTitle: "Sign and send this notice yourself",
+    selfSendBandBody:
+      "A residential lease termination needs a handwritten signature on paper or a qualified electronic signature with a qualified timestamp. A printed signature is not sufficient.",
+  },
   "de-CH": {
     breadcrumbHome: "Start",
     breadcrumbHub: "Vorlagen",
@@ -64,6 +90,7 @@ export const LANDING_UI: Record<LandingLocale, LandingUi> = {
     checklistTitle: "Checkliste",
     notesEyebrow: "Wichtig in der Schweiz",
     notesTitle: "Gut zu wissen",
+    sampleLabel: "Beispielformulierung",
     faqTitle: "Häufige Fragen",
     relatedEyebrow: "Auch hilfreich",
     relatedTitle: "Verwandte Briefe",
@@ -75,7 +102,7 @@ export const LANDING_UI: Record<LandingLocale, LandingUi> = {
     hubEyebrow: "Vorlagen & Anleitungen",
     hubTitle: "Offizielle Briefe schreiben – mit Schweizer Fristen",
     hubIntro:
-      "Anleitungen für die häufigsten Anliegen – von der Kündigung bis zur Einsprache. Beschreiben Sie Ihre Situation, und episto schreibt den Brief und versendet ihn, auf Wunsch als Einschreiben.",
+      "Wählen Sie Ihr Anliegen. Die Anleitung zeigt, welche Angaben, Fristen und Formvorschriften wichtig sind.",
     hubMetaTitle: "Vorlagen & Anleitungen für offizielle Briefe | episto",
     hubMetaDescription:
       "Anleitungen für Kündigungen, Beschwerden, Einsprachen und mehr – mit Schweizer Fristen und Formvorschriften. Brief schreiben lassen und versenden mit episto.",
@@ -100,6 +127,7 @@ export const LANDING_UI: Record<LandingLocale, LandingUi> = {
     checklistTitle: "Checklist",
     notesEyebrow: "Important en Suisse",
     notesTitle: "Bon à savoir",
+    sampleLabel: "Exemple de formulation",
     faqTitle: "Questions fréquentes",
     relatedEyebrow: "Également utile",
     relatedTitle: "Lettres similaires",
@@ -111,7 +139,7 @@ export const LANDING_UI: Record<LandingLocale, LandingUi> = {
     hubEyebrow: "Modèles & guides",
     hubTitle: "Rédiger des lettres officielles – avec les délais suisses",
     hubIntro:
-      "Des guides pour les démarches les plus courantes – de la résiliation à l'opposition. Décrivez votre situation et episto rédige la lettre et l'envoie, en recommandé si vous le souhaitez.",
+      "Choisissez votre démarche pour connaître les informations à inclure, les délais et la forme à respecter.",
     hubMetaTitle: "Modèles & guides pour lettres officielles | episto",
     hubMetaDescription:
       "Guides pour résiliations, réclamations, oppositions et plus – avec les délais et formes suisses. Faites rédiger et envoyer votre lettre avec episto.",
@@ -136,6 +164,7 @@ export const LANDING_UI: Record<LandingLocale, LandingUi> = {
     checklistTitle: "Checklist",
     notesEyebrow: "Importante in Svizzera",
     notesTitle: "Da sapere",
+    sampleLabel: "Esempio di testo",
     faqTitle: "Domande frequenti",
     relatedEyebrow: "Utile anche",
     relatedTitle: "Lettere correlate",
@@ -147,7 +176,7 @@ export const LANDING_UI: Record<LandingLocale, LandingUi> = {
     hubEyebrow: "Modelli e guide",
     hubTitle: "Scrivere lettere ufficiali – con i termini svizzeri",
     hubIntro:
-      "Guide per le pratiche più frequenti – dalla disdetta all'opposizione. Descriva la Sua situazione ed episto scrive la lettera e la invia, se desidera come raccomandata.",
+      "Scelga la Sua pratica per conoscere i dati da includere, i termini e i requisiti di forma.",
     hubMetaTitle: "Modelli e guide per lettere ufficiali | episto",
     hubMetaDescription:
       "Guide per disdette, reclami, opposizioni e altro – con termini e forme svizzere. Faccia scrivere e inviare la Sua lettera con episto.",

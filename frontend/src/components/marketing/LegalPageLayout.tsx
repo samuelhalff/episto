@@ -9,14 +9,22 @@ import {
   LEGAL_PAGE_MAIN_CLASS_NAME,
 } from "../layout/page-spacing";
 
-export function LegalPageLayout({ children }: { children: ReactNode }) {
+export function LegalPageLayout({
+  children,
+  draftHref,
+  originGuide,
+}: {
+  children: ReactNode;
+  draftHref?: string | undefined;
+  originGuide?: string | undefined;
+}) {
   return (
     <>
-      <Header />
+      <Header draftHref={draftHref} originGuide={originGuide} />
       <main id="main-content" className={LEGAL_PAGE_MAIN_CLASS_NAME}>
         <article className={LEGAL_PAGE_ARTICLE_CLASS_NAME}>{children}</article>
       </main>
-      <Footer />
+      <Footer originGuide={originGuide} />
     </>
   );
 }

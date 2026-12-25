@@ -30,8 +30,7 @@ import { routing } from "@/i18n/routing";
 import { seedCurrentSession } from "@/hooks/use-session";
 import { ApiError, apiFetch } from "@/lib/api";
 import { findRecoverableDraft, shouldForceFreshEntry } from "@/lib/new-draft-entry";
-import { getLandingPage } from "@/lib/landing-content";
-import { isDraftTemplateSlug } from "@/lib/landing-routes";
+import { isDraftTemplateSlug, isSelfSendSlug } from "@/lib/landing-routes";
 import { getDraftStarter } from "@/lib/landing-starters";
 
 type BootstrapState =
@@ -154,14 +153,12 @@ export default function NewDraftPage() {
   // template's topic (drafting templates only; service guides never seed).
   const templateSeed = useMemo(() => {
     const slug = searchParams.get("template");
-    if (!slug || !isDraftTemplateSlug(slug)) return null;
+    if (!slug || !isDraftTemplateSlug(slug) || isSelfSendSlug(slug)) return null;
     const starter = getDraftStarter(slug, sessionLocale);
     // Only the slug is sent: the panel's copy and the assistant's guidance are
     // both looked up from it, so they cannot be made to describe two different
-    // templates. English has editable starters but no localized guide panel.
-    const context: TemplateContext | null = getLandingPage(sessionLocale, slug)
-      ? { slug }
-      : null;
+    // templates. Every supported locale has guidance for every template.
+    const context: TemplateContext = { slug };
     return { starter, context };
   }, [searchParams, sessionLocale]);
 

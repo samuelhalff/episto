@@ -92,14 +92,9 @@ describe("buildTemplateGuidanceFromMetadata", () => {
     ).toBe("");
   });
 
-  /**
-   * en-CH has no authored copy. Guidance is framing for the model rather than
-   * text the user sees, so a seeded draft switched to English keeps being
-   * steered instead of quietly losing its template.
-   */
-  it("falls back to German for a locale with no authored copy", () => {
+  it("uses the English checklist for an English draft", () => {
     expect(
       buildTemplateGuidanceFromMetadata(metadata({ slug: "wohnung-kuendigen" }), "en-CH"),
-    ).toContain("Mietobjekt");
+    ).toContain("Address of the rented property");
   });
 });

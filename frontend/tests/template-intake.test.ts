@@ -13,6 +13,8 @@ const intakeStepSource = readFileSync(
 
 /** Words that would turn "have this ready" into a legal assertion. */
 const DEADLINE_WORDS = [
+  "deadline",
+  "notice period",
   "Frist",
   "fristgerecht",
   "Kündigungsfrist",
@@ -55,7 +57,7 @@ describe("template intake registry", () => {
   });
 
   it("returns null for unknown slugs and for locales without landing content", () => {
-    expect(getTemplateIntake("wohnung-kuendigen", "en-CH")).toBeNull();
+    expect(getTemplateIntake("wohnung-kuendigen", "es-ES")).toBeNull();
     expect(getTemplateIntake("einschreiben-online", "de-CH")).toBeNull();
     expect(getTemplateIntake("../de-CH", "de-CH")).toBeNull();
   });

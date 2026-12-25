@@ -31,7 +31,7 @@
   },
   "home": {
     "title": "Send formal letters without the post office",
-    "subtitle": "Write it online — we submit it to ePost, which prints it and hands it to Swiss Post for delivery. No printer, no stamps."
+    "subtitle": "Describe your situation. episto drafts the letter for you to review. Once you approve and pay, ePost prints it and hands it to Swiss Post. No printer or stamps needed."
   },
   "marketing": {
     "pricingFrom": "From {price} per letter",
@@ -41,6 +41,7 @@
     "ctaTitle": "Ready to write your letter?",
     "ctaButton": "Write your letter",
     "nav": {
+      "templates": "Templates",
       "howItWorks": "How it works",
       "pricing": "Pricing",
       "help": "Help",
@@ -62,7 +63,7 @@
       "hero": {
         "badge": "Built for important letters",
         "title": "Send formal letters without the post office",
-        "subtitle": "Write it online — we submit it to ePost, which prints it and hands it to Swiss Post for delivery. No printer, no stamps.",
+        "subtitle": "Describe your situation. episto drafts the letter for you to review. Once you approve and pay, ePost prints it and hands it to Swiss Post. No printer or stamps needed.",
         "primaryCta": "Write your letter",
         "secondaryCta": "See how it works",
         "proof": {
@@ -110,7 +111,7 @@
         "cards": {
           "structured": {
             "title": "Reads like a proper letter",
-            "body": "Your notes become a formal letter. A payment reminder, for example, sets out the invoice number, outstanding balance and payment deadline."
+            "body": "“The invoice is still unpaid” becomes “Please pay the outstanding balance of [amount] for invoice [number] by [date].”"
           },
           "review": {
             "title": "You check every detail",
@@ -156,7 +157,7 @@
     "registeredOptionTitle": "Registered",
     "priceCaption": "1-page letter",
     "standardEvidence": "ePost reference and dispatch statement, without postal tracking.",
-    "registeredEvidence": "Swiss Post provides proof of delivery. You get a tracking link if ePost supplies a number when it accepts the letter.",
+    "registeredEvidence": "For registered mail, Swiss Post records provide proof of posting and delivery. You get a tracking link if ePost supplies a number when it accepts the letter.",
     "standardAdditionalPageLabel": "Each additional page",
     "registeredAdditionalPageLabel": "Each additional page",
     "simulatorTitle": "Pricing simulator",
@@ -830,7 +831,7 @@
   "seo": {
     "home": {
       "title": "episto — Prepare and send serious letters online",
-      "description": "Write and review a letter online for any Swiss address. ePost prints it and hands it to Swiss Post for standard or registered delivery. No account needed."
+      "description": "Describe your situation and review the letter episto drafts. ePost prints it and hands it to Swiss Post for standard or registered delivery. No account needed."
     },
     "pricing": {
       "title": "Pricing — Send letters by Swiss Post | episto",
@@ -874,6 +875,7 @@
     }
   },
   "signatureRequirements": {
+    "backToGuide": "Back to the guide",
     "pageTitle": "Signature choices",
     "pageIntro": "{service} prints both typed and drawn signatures. If you need to sign by hand, a printed signature is insufficient.",
     "informationalEyebrow": "Informational — not legal advice",
@@ -1076,7 +1078,7 @@
     "faq9a": "For dispatch through ePost, you can enclose one PDF up to 5 MB. Combine multiple documents or images (PNG, JPEG) into one PDF before uploading.",
     "faq10q": "Do I need an account?",
     "faq10a": "No. Choose “Write your letter” in the same browser to resume an unfinished draft while your session is active. That access ends when the session expires or you clear cookies. Checkout requires an email address for your receipt and dispatch confirmation.",
-    "faq11q": "How do you protect my data and how long do you keep it?",
+    "faq11q": "How do you protect my data and when does deletion start?",
     "faq11a": "episto stores drafts in encrypted form. A draft link works only in the session where you created the draft. When a session expires, files from unfinished drafts are queued for deletion. After submission to ePost, text extracted from attachments is deleted during scheduled cleanup. Deletion periods for the dispatch PDF, attachments and signature start at submission. Pending retries can delay deletion. Accounting obligations may require longer retention of payment records.",
     "faq12q": "What if the address is wrong or delivery runs into problems?",
     "faq12a": "Check the recipient address carefully before checkout. If an address issue is caught before acceptance for dispatch, you may need to correct and resubmit the letter. After Swiss Post has accepted the letter, delivery problems, returns, and address-based exceptions depend on Swiss Post handling and the address provided.",
@@ -1094,7 +1096,7 @@
   "letterJourney": {
     "eyebrow": "From draft to letterbox",
     "title": "How your letter is sent",
-    "intro": "You review and approve the letter in the preview. episto uses that version to create the dispatch PDF and shows the total. You pay before episto submits the letter to ePost. If ePost rejects it, you get an automatic refund. Allow at least one day for printing and posting.",
+    "intro": "When you continue to checkout, you approve the preview. episto creates the dispatch PDF without a second approval and shows the total. You pay before episto submits the letter to ePost. If ePost rejects it, you get an automatic refund. Allow at least one day for printing and posting.",
     "details": "See dispatch steps, receipts and tracking",
     "steps": {
       "draft": {

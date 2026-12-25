@@ -31,7 +31,7 @@
   },
   "home": {
     "title": "Invii lettere formali senza andare alla posta",
-    "subtitle": "Lei scrive online — trasmettiamo la lettera a ePost, che la stampa e la consegna alla Posta svizzera per il recapito. Senza stampante, senza francobolli."
+    "subtitle": "Descriva la Sua situazione. episto redige la lettera e Lei la controlla. Dopo la conferma e il pagamento, ePost la stampa e la consegna alla Posta svizzera. Senza stampante né francobolli."
   },
   "marketing": {
     "pricingFrom": "Da {price} per lettera",
@@ -41,6 +41,7 @@
     "ctaTitle": "Pronto a scrivere la Sua lettera?",
     "ctaButton": "Scrivere la lettera",
     "nav": {
+      "templates": "Modelli",
       "howItWorks": "Come funziona",
       "pricing": "Prezzi",
       "help": "Aiuto",
@@ -62,7 +63,7 @@
       "hero": {
         "badge": "Pensato per lettere importanti",
         "title": "Invii lettere formali senza andare alla posta",
-        "subtitle": "Lei scrive online — trasmettiamo la lettera a ePost, che la stampa e la consegna alla Posta svizzera per il recapito. Senza stampante, senza francobolli.",
+        "subtitle": "Descriva la Sua situazione. episto redige la lettera e Lei la controlla. Dopo la conferma e il pagamento, ePost la stampa e la consegna alla Posta svizzera. Senza stampante né francobolli.",
         "primaryCta": "Scrivere la lettera",
         "secondaryCta": "Vedere come funziona",
         "proof": {
@@ -110,7 +111,7 @@
         "cards": {
           "structured": {
             "title": "Una lettera vera e ben impostata",
-            "body": "Dai Suoi appunti nasce una lettera formale. In un sollecito, per esempio, il testo indica il numero della fattura, l’importo dovuto e il termine di pagamento."
+            "body": "«La fattura è ancora aperta» diventa ad esempio «La prego di versare il saldo di [importo] per la fattura [numero] entro il [data].»"
           },
           "review": {
             "title": "Può controllare ogni dettaglio",
@@ -830,7 +831,7 @@
   "seo": {
     "home": {
       "title": "episto — Preparare e spedire online lettere importanti",
-      "description": "Scriva e controlli online la Sua lettera per un indirizzo in Svizzera. ePost la stampa e la affida alla Posta, su richiesta come raccomandata."
+      "description": "Descriva la richiesta. episto redige la lettera e Lei la verifica. ePost la stampa e la consegna alla Posta svizzera, anche come raccomandata."
     },
     "pricing": {
       "title": "Prezzi — Spedire lettere per posta | episto",
@@ -874,6 +875,7 @@
     }
   },
   "signatureRequirements": {
+    "backToGuide": "Tornare alla guida",
     "pageTitle": "Scelte di firma",
     "pageIntro": "{service} stampa sia la firma digitata sia quella disegnata. Se è richiesta una firma autografa, la firma stampata non basta.",
     "informationalEyebrow": "Informativo — non consulenza legale",
@@ -1076,7 +1078,7 @@
     "faq9a": "Per la spedizione tramite ePost può allegare un solo PDF di massimo 5 MB. Riunisca documenti o immagini (PNG, JPEG) in un unico PDF prima di caricarlo.",
     "faq10q": "Ho bisogno di un account?",
     "faq10a": "No. Per riprendere una bozza, apra una lettera nello stesso browser durante la sessione attiva. Se la sessione scade o cancella i cookie, perde questo accesso. Al pagamento è necessario un indirizzo e-mail per la ricevuta e la conferma di spedizione.",
-    "faq11q": "Come proteggete i miei dati e per quanto tempo li conservate?",
+    "faq11q": "Come proteggete i miei dati e quando inizia la cancellazione?",
     "faq11a": "episto conserva le bozze in forma cifrata. Il link alla bozza funziona solo nella sessione in cui l’ha creata. Alla scadenza della sessione i file delle bozze incomplete vengono messi in coda per la cancellazione. Dopo la trasmissione a ePost, il testo estratto dagli allegati viene eliminato durante la pulizia programmata. I termini di cancellazione del PDF, degli allegati e della firma decorrono dalla trasmissione. Un nuovo tentativo di invio in sospeso può ritardare la cancellazione. Gli obblighi contabili possono richiedere di conservare più a lungo i dati di pagamento.",
     "faq12q": "Che cosa succede se l'indirizzo è sbagliato o se ci sono problemi di recapito?",
     "faq12a": "Controlli con attenzione l'indirizzo del destinatario prima del pagamento. Se un problema di indirizzo viene rilevato prima dell'accettazione per la spedizione, potrebbe essere necessario correggere la lettera e inviarla di nuovo. Dopo l'accettazione da parte di La Posta, problemi di recapito, resi ed eccezioni legate all'indirizzo dipendono dalla gestione di La Posta e dall'indirizzo fornito.",
@@ -1094,7 +1096,7 @@
   "letterJourney": {
     "eyebrow": "Dalla bozza alla cassetta",
     "title": "Come viene spedita la Sua lettera",
-    "intro": "Controlli e confermi la lettera nell’anteprima. episto genera il PDF per la spedizione e mostra il totale. Il pagamento precede la trasmissione a ePost. Se ePost rifiuta la lettera, riceve automaticamente un rimborso. Calcoli almeno un giorno per la stampa e la consegna alla Posta.",
+    "intro": "Passando al pagamento conferma l’anteprima. episto genera il PDF da spedire senza un’altra conferma e mostra il totale. Il pagamento precede la trasmissione a ePost. Se ePost rifiuta la lettera, il rimborso è automatico. Calcoli almeno un giorno per la stampa e la consegna alla Posta.",
     "details": "Spedizione, ricevute e tracciamento in dettaglio",
     "steps": {
       "draft": {

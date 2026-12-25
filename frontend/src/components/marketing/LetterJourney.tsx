@@ -1,3 +1,4 @@
+import { ChevronDown } from "lucide-react";
 import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { buildLetterJourney, LETTER_JOURNEY_NAMESPACE } from "@/lib/letter-journey";
@@ -33,14 +34,18 @@ export function LetterJourney({
               {journey.title}
             </MarketingHeading>
           </div>
-          <MarketingBody className="max-w-prose text-base leading-7">
+          <MarketingBody className="max-w-prose text-sm leading-6 sm:text-base sm:leading-7">
             {journey.intro}
           </MarketingBody>
         </div>
 
-        <details className="hairline mt-5 border-y">
-          <summary className="cursor-pointer py-4 text-sm font-semibold underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4">
+        <details className="hairline group mt-4 border-y">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-sm font-semibold underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4">
             {t("details")}
+            <ChevronDown
+              aria-hidden="true"
+              className="h-4 w-4 shrink-0 text-[var(--app-muted)] transition-transform duration-200 group-open:rotate-180"
+            />
           </summary>
           <ol className="mt-4 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
             {journey.steps.map((step, index) => (

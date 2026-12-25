@@ -78,10 +78,10 @@ export const FR_LANDING_PAGES: LandingPage[] = [
     category: "Envoi",
     metaTitle: "Envoyer un recommandé en ligne – sans guichet",
     metaDescription:
-      "Envoyez un recommandé en ligne en quelques minutes, sans guichet. Preuve de distribution par la Poste. Numéro de suivi si ePost le fournit.",
+      "Préparez un recommandé en quelques minutes. Comptez au moins un jour pour l’impression et le dépôt à la Poste. Preuve de distribution par la Poste.",
     h1: "Envoyer un recommandé en ligne – sans passer par le bureau de poste",
     quickAnswer:
-      "Vérifiez l’aperçu et confirmez le mode d’envoi. ePost imprime la lettre et la remet à la Poste suisse en recommandé. Pour un recommandé, les justificatifs de la Poste servent de preuve de dépôt et de distribution. Si ePost fournit un numéro de suivi à l’acceptation, vous recevez le lien par e-mail.",
+      "ePost imprime la lettre et la remet à la Poste suisse. Pour un recommandé, les justificatifs de la Poste servent de preuve de dépôt et de distribution. Vous recevez le lien de suivi si ePost fournit le numéro.",
     steps: [
       {
         title: "Créer la lettre en ligne",
@@ -137,7 +137,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
         question: "Combien coûte un recommandé ?",
         priceFacts: ["registered"],
         answer:
-          "Le prix se compose de l’affranchissement recommandé et d’un forfait de service transparent. Vous voyez le total exact avant de payer. Un recommandé coûte un peu plus qu’une lettre standard.",
+          "Le total inclut l’affranchissement recommandé et le forfait de service. Il s’affiche avant le paiement.",
       },
     ],
     related: ["wohnung-kuendigen", "brief-online-versenden", "beschwerde-schreiben"],
@@ -147,7 +147,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
     category: "Résiliation",
     metaTitle: "Résilier sa caisse-maladie – lettre et délai",
     metaDescription:
-      "Pour changer de caisse en fin d’année, la résiliation doit lui parvenir au plus tard le 30 novembre. episto la rédige et l’envoie, aussi en recommandé.",
+      "Changer de caisse à la fin de l’année ? Après l’annonce de la prime de janvier, la résiliation de l’assurance de base doit arriver le 30 novembre au plus tard.",
     h1: "Résilier et changer de caisse-maladie – dans les délais pour la fin d’année",
     quickAnswer:
       "La caisse doit vous communiquer la nouvelle prime approuvée par l’OFSP au moins deux mois avant son entrée en vigueur, soit fin octobre au plus tard pour le 1er janvier. Après cette communication, vous pouvez changer d’assurance de base moyennant un préavis d’un mois : votre résiliation écrite doit parvenir à la caisse-maladie au plus tard le 30 novembre, l’assurance prend alors fin le 31 décembre (art. 7, al. 2, LAMal). Inscrivez-vous simultanément auprès d’une nouvelle assurance de base ; elle est tenue de vous accepter. Avec un recommandé envoyé par episto, vous recevez le numéro de suivi de la Poste si ePost le fournit. Le justificatif de la Poste vaut preuve de distribution.",
@@ -566,7 +566,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
       "Rédiger une réclamation objective, formuler clairement sa demande et joindre les preuves. episto formule et envoie votre lettre de réclamation – en recommandé.",
     h1: "Rédiger une réclamation claire, objective et convaincante",
     quickAnswer:
-      "Pour rédiger une réclamation, décrivez les faits de manière chronologique, mentionnez le contrat, la commande ou la facture et formulez une solution concrète. Appuyez votre exposé sur des documents pertinents et fixez, si nécessaire, un délai de réponse raisonnable. episto en fait une lettre de réclamation professionnelle et l’envoie pour vous.",
+      "Décrivez les faits, indiquez la référence de commande ou de facture et proposez une solution. Joignez les preuves et fixez un délai de réponse. episto rédige et envoie votre réclamation.",
     steps: [
       {
         title: "Ordonner les faits",
@@ -702,7 +702,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
       "Opposition à une facture ou une décision. Vérifiez délai, forme et preuves. episto rédige correctement la lettre selon vos indications et l’envoie.",
     h1: "Faire opposition : réagir dans les délais et de manière compréhensible",
     quickAnswer:
-      "Pour faire opposition, vérifiez d’abord quel moyen de droit est admissible, quelle autorité est compétente et quand le délai expire. Désignez précisément la décision attaquée, formulez une demande claire et motivez-la avec des preuves. Pour les factures, une contestation écrite suffit souvent. episto formule et envoie votre courrier.",
+      "Vérifiez la voie de droit, le destinataire et le délai. Identifiez la décision, précisez la modification demandée et justifiez-la avec des pièces. episto rédige et envoie votre opposition.",
     steps: [
       {
         title: "Vérifier le moyen de droit et le délai",
@@ -912,7 +912,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
       "Envoyez une lettre en ligne sans imprimante ni passage au guichet. episto la rédige, ePost l’imprime et la remet à la Poste suisse.",
     h1: "Envoyer une lettre en ligne – sans imprimante ni passage au bureau de poste",
     quickAnswer:
-      "Pour envoyer une lettre en ligne, vous saisissez le contenu et le destinataire de manière numérique, vérifiez le courrier finalisé et mandatez l’impression, la mise sous enveloppe et le dépôt postal. Selon la demande, choisissez le courrier standard ou le recommandé. Vous économisez ainsi l’imprimante et le déplacement au guichet. Avec episto, vous faites tout en ligne en quelques minutes.",
+      "Décrivez votre situation et indiquez le destinataire. episto rédige la lettre en quelques minutes. Relisez-la et choisissez l’envoi standard ou recommandé. ePost l’imprime et la remet à la Poste.",
     steps: [
       {
         title: "Saisir la demande",
@@ -1045,7 +1045,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
     category: "Poursuite",
     metaTitle: "Former opposition – délai et lettre",
     metaDescription:
-      "Former opposition à un commandement de payer : délai de 10 jours, forme et effet à vérifier. episto rédige votre opposition et l’envoie par la poste.",
+      "Vous avez 10 jours dès la notification du commandement de payer pour former opposition. Comment la rédiger et la déposer à temps.",
     h1: "Former opposition à un commandement de payer",
     quickAnswer:
       "Qui reçoit un commandement de payer de l’office des poursuites et ne reconnaît pas la créance peut former opposition dans les 10 jours dès la notification. L’opposition n’a pas à être motivée et suspend la poursuite. Le créancier doit alors passer par la mainlevée ou une action en justice. episto rédige votre opposition.",
@@ -1056,7 +1056,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
       },
       {
         title: "Choisir la forme",
-        text: "L’opposition peut être déclarée oralement ou par écrit à l’office des poursuites. L’écrit avec preuve est le plus sûr; une opposition partielle doit être chiffrée.",
+        text: "L’opposition peut être déclarée oralement ou par écrit à l’office des poursuites. L’écrit avec preuve est le plus sûr. En cas d’opposition partielle, vous devez indiquer précisément le montant contesté.",
       },
       {
         title: "Rédiger l’opposition",
@@ -1071,7 +1071,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
       "Adresse complète et coordonnées de la personne poursuivie",
       "Office des poursuites compétent et numéro de poursuite",
       "Date de notification du commandement de payer",
-      "Déclaration que vous formez opposition (totale ou partielle)",
+      "Déclaration d’opposition et, si elle est partielle, montant exact contesté",
       "Date et signature",
     ],
     notes: [
@@ -1098,7 +1098,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
       {
         question: "Dois-je motiver l’opposition ?",
         answer:
-          "Non. L’opposition n’a pas à être motivée. Vous pouvez la former en totalité ou – en indiquant le montant reconnu – partiellement.",
+          "Non. L’opposition n’a pas à être motivée. Si vous ne contestez qu’une partie de la créance, vous devez indiquer précisément le montant contesté (art. 74, al. 2, LP).",
       },
       {
         question: "Que se passe-t-il après l’opposition ?",

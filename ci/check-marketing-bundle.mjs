@@ -85,7 +85,7 @@ const FORBIDDEN_MARKERS = [
 
 function guideTitles() {
   const titles = [];
-  for (const locale of ["de", "fr", "it"]) {
+  for (const locale of ["de", "fr", "it", "en", "en-requests", "en-postal"]) {
     const source = readFileSync(
       path.join(repoRoot, `frontend/src/lib/landing/${locale}.ts`),
       "utf8",
@@ -94,7 +94,7 @@ function guideTitles() {
       titles.push([match[1], `guide content (${locale})`]);
     }
   }
-  if (titles.length < 3 * 10) {
+  if (titles.length < 4 * 10) {
     throw new Error(`Expected guide titles in lib/landing/*.ts, found ${titles.length}`);
   }
   return titles;

@@ -25,8 +25,8 @@ const languageMenuTriggerSource = readFileSync(
 
 describe("shared site preference controls", () => {
   it("keeps footer and menu language switching on the roomier shared menu trigger while the header stays compact", () => {
-    expect(footerSource).toContain(
-      '<LanguageMenuButton className="w-full sm:w-auto" placement="above" />',
+    expect(footerSource.replace(/\s+/g, " ")).toContain(
+      '<LanguageMenuButton originGuide={originGuide} className="w-full sm:w-auto" placement="above" />',
     );
     expect(siteMenuPanelSource).toContain(
       '<LanguageSwitcher variant="menu" className="w-full" />',
@@ -58,7 +58,7 @@ describe("shared site preference controls", () => {
   it("wraps the footer language switcher in Suspense because menu switching reads search params", () => {
     expect(footerSource).toContain('import { Suspense } from "react";');
     const suspenseRegex =
-      /<Suspense[^>]*>[\s\S]*<LanguageMenuButton\s+className="w-full sm:w-auto"\s+placement="above"\s*\/>[\s\S]*<\/Suspense>/;
+      /<Suspense[^>]*>[\s\S]*<LanguageMenuButton\s+originGuide=\{originGuide\}\s+className="w-full sm:w-auto"\s+placement="above"\s*\/>[\s\S]*<\/Suspense>/;
     expect(footerSource).toMatch(suspenseRegex);
   });
 });

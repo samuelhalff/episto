@@ -60,6 +60,11 @@ vi.mock("../src/i18n/navigation", async () => {
   };
 });
 
+vi.mock("../src/components/marketing/LegalPageLayout", () => ({
+  LegalPageLayout: ({ children }: { children: React.ReactNode }) => <main>{children}</main>,
+  LegalPageHeader: ({ title }: { title: string }) => <h1>{title}</h1>,
+}));
+
 vi.mock("../src/components/marketing/MarketingLayout", async () => {
   const React = await import("react");
   return {
@@ -265,7 +270,7 @@ describe("self-send guide rendering", () => {
       if (slug === "wohnung-kuendigen") {
         expect(sendLinks).toEqual([]);
         expect(markup).not.toMatch(/CHF\s?\d/);
-        expect(markup).toMatch(/href="[^"]*\/signature-requirements"/);
+        expect(markup).toMatch(/href="[^"]*\/signature-requirements\?guide=wohnung-kuendigen"/);
       } else {
         expect(sendLinks.length).toBeGreaterThan(0);
       }
@@ -282,6 +287,9 @@ describe("first drafting action", () => {
     const { default: guide } = await import("../src/app/[locale]/vorlagen/[slug]/page");
     const hubHtml = renderToStaticMarkup(await hub({ params: Promise.resolve({ locale }) }));
     const beforeAction = hubHtml.split('href="/draft/new"')[0] ?? "";
+    expect(beforeAction.indexOf('href="/vorlagen/abo-kuendigen"')).toBeGreaterThan(0);
+    expect(beforeAction.indexOf('href="/vorlagen/abo-kuendigen"')).toBeLessThan(beforeAction.indexOf("data-price-facts"));
+    expect(beforeAction).toContain("#art_74");
     expect(beforeAction).toContain(liveFixture.standard.displayPrice);
     expect(beforeAction).toContain(liveFixture.registered.displayPrice);
 
@@ -290,7 +298,7 @@ describe("first drafting action", () => {
     const objection = await renderGuide("einsprache-erheben");
     const actions = objection.split('href="/draft/new?template=einsprache-erheben"');
     expect(actions).toHaveLength(4);
-    expect(actions[0]).toContain('href="/signature-requirements"');
+    expect(actions[0]).toContain('href="/signature-requirements?guide=einsprache-erheben"');
     expect(actions[0]).toContain('data-price-facts="available"');
     const { dispatchNotice, getLandingPage, guideAction, LANDING_UI } = await import("../src/lib/landing-content");
     expect(hubHtml).toMatch(new RegExp(`<h2[^>]*>${LANDING_UI[locale].hubGuidesTitle}</h2>`));
@@ -303,11 +311,41 @@ describe("first drafting action", () => {
       expect(decoded.indexOf(answer)).toBeLessThan(decoded.indexOf("data-price-facts"));
       expect(decoded).toContain(dispatchNotice[locale]);
       expect(html).toContain(must(guideAction(locale, slug)));
+      if (slug !== "einschreiben-online") {
+        expect(html).toMatch(/<blockquote[^>]*>[^<]+<\/blockquote><\/figure><a href="\/draft\/new\?template=/);
+      }
       if (slug === "einsprache-erheben" || slug === "beschwerde-schreiben") {
         expect(html).toMatch(/PDF[^<]*5 M[Bo]/);
       }
     }
     const registered = await renderGuide("einschreiben-online");
     expect(registered.match(/href="\/draft\/new\?delivery=registered"/g)).toHaveLength(3);
+  });
+});
+
+describe("signature detour", () => {
+  it.each(LANDING_LOCALES)("returns to the originating %s guide and preserves eligible draft options", async (locale) => {
+    const { default: signature } = await import("../src/app/[locale]/signature-requirements/page");
+    const render = async (guide: string | string[]) => {
+      const page = await signature({
+        params: Promise.resolve({ locale }),
+        searchParams: Promise.resolve({ guide }),
+      });
+      return renderToStaticMarkup(page);
+    };
+    for (const [slug, query] of [
+      ["einsprache-erheben", "template=einsprache-erheben"],
+      ["einschreiben-online", "delivery=registered"],
+    ] as const) {
+      const html = await render(slug);
+      expect(html).toContain(`href="/vorlagen/${slug}"`);
+      expect(html).toContain(`href="/draft/new?${query}"`);
+    }
+    const lease = await render("wohnung-kuendigen");
+    expect(lease).toContain('href="/vorlagen/wohnung-kuendigen"');
+    expect(lease).not.toContain("/draft/new");
+    for (const invalid of ["https://example.invalid", ["abo-kuendigen", "einschreiben-online"]]) {
+      expect(await render(invalid)).not.toMatch(/example\.invalid|\/vorlagen\/|\/draft\/new/);
+    }
   });
 });

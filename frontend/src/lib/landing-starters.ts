@@ -5,13 +5,11 @@ import type { LandingLocale } from "./landing-routes";
  * when a user arrives from a template CTA (?template=<slug>). Explicit strings
  * (not derived from the SEO h1) so the composer opens with a natural request
  * the assistant can act on. Only draft-template slugs appear here; service
- * guides never seed. English visitors can start a letter without a translated guide.
+ * guides never seed.
  */
-export const DRAFT_STARTERS: Record<
-  string,
-  Record<LandingLocale, string> & { "en-CH"?: string }
-> = {
+export const DRAFT_STARTERS: Record<string, Record<LandingLocale, string>> = {
   "wohnung-kuendigen": {
+    "en-CH": "I want to give notice on my residential lease.",
     "de-CH": "Ich möchte den Mietvertrag für meine Wohnung kündigen.",
     "fr-CH": "Je souhaite résilier le bail de mon appartement.",
     "it-CH": "Desidero disdire il contratto di locazione del mio appartamento.",
@@ -109,7 +107,7 @@ export const DRAFT_STARTERS: Record<
 };
 
 export function getDraftStarter(slug: string, locale: string): string | null {
-  return DRAFT_STARTERS[slug]?.[locale as LandingLocale | "en-CH"] ?? null;
+  return DRAFT_STARTERS[slug]?.[locale as LandingLocale] ?? null;
 }
 
 /**

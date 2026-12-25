@@ -6,7 +6,7 @@ import { usePathname } from "../../i18n/navigation";
 import { routing } from "../../i18n/routing";
 import { useNativeUntilHydrated } from "../../lib/use-native-until-hydrated";
 import {
-  languageOptionLabel,
+  getLocaleName,
   getMenuTriggerClassName,
   LanguageMenuTrigger,
   LanguageTriggerContent,
@@ -39,11 +39,13 @@ export function LanguageMenuButton({
   compact = false,
   className,
   placement = "below",
+  originGuide,
 }: {
   compact?: boolean;
   className?: string | undefined;
   /** Where the native fallback list opens (the footer opens it upwards). */
   placement?: "below" | "above";
+  originGuide?: string | undefined;
 }) {
   const locale = useLocale();
   const pathname = usePathname();
@@ -93,13 +95,13 @@ export function LanguageMenuButton({
           {routing.locales.map((nextLocale) => (
             <li key={nextLocale}>
               <a
-                href={languageSwitchHref(pathname, nextLocale)}
+                href={languageSwitchHref(pathname, nextLocale, originGuide)}
                 hrefLang={nextLocale}
                 lang={nextLocale}
                 aria-current={nextLocale === currentLocale ? "true" : undefined}
                 className="flex min-h-11 items-center rounded-2xl px-3 text-sm text-[var(--app-fg)] hover:bg-[var(--app-surface-soft)]"
               >
-                {languageOptionLabel(pathname, nextLocale)}
+                {getLocaleName(nextLocale)}
               </a>
             </li>
           ))}
