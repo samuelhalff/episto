@@ -58,12 +58,21 @@ describe("homepage and visual details", () => {
   });
 
   it("gives every specimen a text alternative, intrinsic size and an enlarge link", () => {
+    const letterDetails = {
+      "de-CH": ["24. Juli 2026", "ordentlich und fristgerecht"],
+      "fr-CH": ["24 juillet 2026", "dans les délais ordinaires"],
+      "it-CH": ["24 luglio 2026", "nei termini ordinari"],
+      "en-CH": ["24 July 2026", "with ordinary notice"],
+    };
     for (const locale of routing.locales) {
       const markup = renderToStaticMarkup(<LetterSpecimen locale={locale} />);
       const document = new DOMParser().parseFromString(markup, "text/html");
       const image = document.querySelector("img");
       expect(image?.getAttribute("aria-hidden"), locale).toBeNull();
-      expect((image?.getAttribute("alt") ?? "").length, locale).toBeGreaterThan(80);
+      const alt = image?.getAttribute("alt");
+      for (const detail of ["84-229-100", ...letterDetails[locale]]) {
+        expect(alt, locale).toContain(detail);
+      }
       expect(image?.getAttribute("width"), locale).toBeTruthy();
       expect(image?.getAttribute("height"), locale).toBeTruthy();
       expect(image?.closest("a")?.getAttribute("href"), locale).toBe(

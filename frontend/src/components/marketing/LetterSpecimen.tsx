@@ -28,13 +28,13 @@ const HERO_CAPTION: Record<Locale, string> = {
 // just that there is one. Keep in sync with /public/hero/letter-<locale>.png.
 const HERO_ALT: Record<Locale, string> = {
   "de-CH":
-    "Beispiel eines unterschriebenen Einschreibens an eine Versicherung mit unkenntlich gemachter Adresse. Die Zusatzversicherung wird auf den nächstmöglichen Termin, spätestens per 31. Dezember 2026, gekündigt. Der Absender bittet um schriftliche Bestätigung der Kündigung und des genauen Vertragsendes.",
+    "Beispiel eines unterschriebenen Einschreibens vom 24. Juli 2026 an eine Versicherung mit unkenntlich gemachter Adresse. Die Zusatzversicherung (Police-Nr. 84-229-100) wird ordentlich und fristgerecht auf den nächstmöglichen Termin, spätestens per 31. Dezember 2026, gekündigt. Der Absender bittet um schriftliche Bestätigung der Kündigung und des genauen Vertragsendes.",
   "fr-CH":
-    "Exemple de lettre recommandée signée à une assurance dont l’adresse est floutée. L’expéditeur résilie son assurance complémentaire à la prochaine échéance, au plus tard le 31 décembre 2026. Il demande une confirmation écrite de la résiliation et de la date exacte de fin du contrat.",
+    "Exemple de lettre recommandée signée, datée du 24 juillet 2026 et adressée à une assurance dont l’adresse est floutée. L’expéditeur résilie son assurance complémentaire (police n° 84-229-100) dans les délais ordinaires pour la prochaine échéance possible, au plus tard le 31 décembre 2026. Il demande une confirmation écrite de la résiliation et de la date exacte de fin du contrat.",
   "it-CH":
-    "Esempio di raccomandata firmata a un’assicurazione con indirizzo oscurato. Il mittente disdice l’assicurazione complementare alla prima scadenza utile, al più tardi il 31 dicembre 2026. Chiede conferma scritta della disdetta e della data esatta di fine del contratto.",
+    "Esempio di raccomandata firmata, datata 24 luglio 2026 e indirizzata a un’assicurazione con indirizzo oscurato. Il mittente disdice l’assicurazione complementare (polizza n. 84-229-100) nei termini ordinari per la prima scadenza utile, al più tardi il 31 dicembre 2026. Chiede conferma scritta della disdetta e della data esatta di fine del contratto.",
   "en-CH":
-    "Example of a signed registered letter to an insurer whose address is blurred. The sender cancels supplementary insurance at the next possible date, no later than 31 December 2026, and asks for written confirmation of the cancellation and the exact contract end date.",
+    "Example of a signed registered letter dated 24 July 2026 to an insurer whose address is blurred. The sender cancels supplementary insurance (policy no. 84-229-100) with ordinary notice, effective at the next possible date and no later than 31 December 2026. The sender asks for written confirmation of the cancellation and the exact contract end date.",
 };
 
 const HERO_ENLARGE: Record<Locale, string> = {

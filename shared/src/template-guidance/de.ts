@@ -130,7 +130,7 @@ export const templateGuidance: Record<string, TemplateGuidanceEntry> = {
     ],
     considerations: [
       "Verzug hängt von der Fälligkeit ab: Eine fällige Forderung setzt die Schuldnerin oder den Schuldner grundsätzlich erst mit der Mahnung in Verzug. War ein bestimmter Verfalltag vereinbart, tritt der Verzug bereits mit Ablauf dieses Tages ein (Art. 102 OR). Prüfen Sie den Einzelfall.",
-      "Gebühren und Zinsen nicht pauschal erfinden: Mahngebühren sollten vertraglich vereinbart und angemessen sein. Bei Zahlungsverzug beträgt der gesetzliche Verzugszins 5 Prozent pro Jahr, sofern vertraglich nicht mehr vereinbart ist (Art. 104 OR). Führen Sie nur nachvollziehbare Beträge auf. Die übrigen Kosten richten sich nach der Vereinbarung und der Rechtslage.",
+      "Gebühren und Zinsen nicht pauschal erfinden: Mahngebühren müssen vertraglich vereinbart und angemessen sein. Bei Zahlungsverzug beträgt der gesetzliche Verzugszins 5 Prozent pro Jahr, sofern vertraglich nicht mehr vereinbart ist (Art. 104 OR). Führen Sie nur nachvollziehbare Beträge auf. Die übrigen Kosten richten sich nach der Vereinbarung und der Rechtslage.",
     ],
   },
   "mietmangel-melden": {

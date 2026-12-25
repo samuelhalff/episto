@@ -659,7 +659,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
       },
       {
         title: "Gebühren und Zinsen nicht pauschal erfinden",
-        body: "Mahngebühren sollten vertraglich vereinbart und angemessen sein. Bei Zahlungsverzug beträgt der gesetzliche Verzugszins 5 Prozent pro Jahr, sofern vertraglich nicht mehr vereinbart ist (Art. 104 OR). Führen Sie nur nachvollziehbare Beträge auf. Die übrigen Kosten richten sich nach der Vereinbarung und der Rechtslage.",
+        body: "Mahngebühren müssen vertraglich vereinbart und angemessen sein. Bei Zahlungsverzug beträgt der gesetzliche Verzugszins 5 Prozent pro Jahr, sofern vertraglich nicht mehr vereinbart ist (Art. 104 OR). Führen Sie nur nachvollziehbare Beträge auf. Die übrigen Kosten richten sich nach der Vereinbarung und der Rechtslage.",
       },
     ],
     faqs: [

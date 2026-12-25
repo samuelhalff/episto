@@ -658,7 +658,7 @@ export const IT_LANDING_PAGES: LandingPage[] = [
       },
       {
         title: "Non inventare spese e interessi in modo forfettario",
-        body: "Le spese di sollecito dovrebbero essere pattuite contrattualmente e adeguate. In caso di mora, l'interesse moratorio legale è del 5 per cento all'anno, salvo sia stato pattuito un tasso più elevato (art. 104 CO). Indichi solo importi comprensibili. Gli altri costi dipendono dagli accordi e dalla situazione giuridica.",
+        body: "Le spese di sollecito devono essere pattuite contrattualmente e adeguate. In caso di mora, l'interesse moratorio legale è del 5 per cento all'anno, salvo sia stato pattuito un tasso più elevato (art. 104 CO). Indichi solo importi comprensibili. Gli altri costi dipendono dagli accordi e dalla situazione giuridica.",
       },
     ],
     faqs: [

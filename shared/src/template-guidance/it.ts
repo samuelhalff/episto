@@ -130,7 +130,7 @@ export const templateGuidance: Record<string, TemplateGuidanceEntry> = {
     ],
     considerations: [
       "La mora dipende dalla scadenza: Per un credito esigibile, il debitore è di principio costituito in mora solo con l'interpellazione del creditore. Se per l'adempimento è stato pattuito un giorno determinato, la mora subentra già alla scadenza di quel giorno (art. 102 CO). Verifichi il caso concreto.",
-      "Non inventare spese e interessi in modo forfettario: Le spese di sollecito dovrebbero essere pattuite contrattualmente e adeguate. In caso di mora, l'interesse moratorio legale è del 5 per cento all'anno, salvo sia stato pattuito un tasso più elevato (art. 104 CO). Indichi solo importi comprensibili. Gli altri costi dipendono dagli accordi e dalla situazione giuridica.",
+      "Non inventare spese e interessi in modo forfettario: Le spese di sollecito devono essere pattuite contrattualmente e adeguate. In caso di mora, l'interesse moratorio legale è del 5 per cento all'anno, salvo sia stato pattuito un tasso più elevato (art. 104 CO). Indichi solo importi comprensibili. Gli altri costi dipendono dagli accordi e dalla situazione giuridica.",
     ],
   },
   "mietmangel-melden": {

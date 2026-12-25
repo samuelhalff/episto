@@ -1075,7 +1075,7 @@
     "faq10q": "Do I need an account?",
     "faq10a": "No. Choose “Write your letter” in the same browser to resume an unfinished draft while your session is active. That access ends when the session expires or you clear cookies. Checkout requires an email address for your receipt and dispatch confirmation.",
     "faq11q": "How long do you keep my data and files?",
-    "faq11a": "When a session expires, files from unfinished drafts are queued for deletion. After submission to ePost, the next cleanup removes text extracted from attachments. Deletion periods for the dispatch PDF, attachments and signature start at submission. Pending retries can delay deletion. Accounting obligations may require longer retention of payment records.",
+    "faq11a": "When a session expires, files from unfinished drafts are queued for deletion. After submission to ePost, text extracted from attachments is deleted during scheduled cleanup. Deletion periods for the dispatch PDF, attachments and signature start at submission. Pending retries can delay deletion. Accounting obligations may require longer retention of payment records.",
     "faq12q": "What if the address is wrong or delivery runs into problems?",
     "faq12a": "Check the recipient address carefully before checkout. If an address issue is caught before acceptance for dispatch, you may need to correct and resubmit the letter. After Swiss Post has accepted the letter, delivery problems, returns, and address-based exceptions depend on Swiss Post handling and the address provided.",
     "ctaEyebrow": "Ready to start?",
