@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Check, ChevronDown, Globe } from "lucide-react";
+import { Check } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { AppToggleGroup } from "../ui/app-toggle-group";
@@ -20,26 +20,13 @@ import {
   MarketingMeta,
   getMarketingBodyToneClassName,
 } from "./typography";
+import { getLocaleCode, getLocaleName, LanguageMenuTrigger } from "./LanguageMenuTrigger";
 
 function cx(...classNames: Array<string | false | null | undefined>) {
   return classNames.filter(Boolean).join(" ");
 }
 
-const LOCALE_LABELS: Readonly<Record<string, { code: string; name: string }>> = {
-  "de-CH": { code: "DE", name: "Deutsch" },
-  "fr-CH": { code: "FR", name: "Français" },
-  "it-CH": { code: "IT", name: "Italiano" },
-  "en-CH": { code: "EN", name: "English" },
-};
 type AppLocale = (typeof routing.locales)[number];
-
-function getLocaleCode(value: string) {
-  return LOCALE_LABELS[value]?.code ?? value.split("-")[0]?.toUpperCase() ?? value;
-}
-
-function getLocaleName(value: string) {
-  return LOCALE_LABELS[value]?.name ?? value;
-}
 
 function buildLocalizedRoute(pathname: string, searchParams: URLSearchParams) {
   const search = searchParams.toString();
@@ -52,6 +39,8 @@ interface LanguageSwitcherProps {
   variant?: "segmented" | "menu";
   compact?: boolean | undefined;
   className?: string | undefined;
+  /** Menu variant only: open on mount (LanguageMenuButton loads it on a click). */
+  defaultOpen?: boolean | undefined;
 }
 
 interface SharedLanguageSwitcherProps {
@@ -61,23 +50,15 @@ interface SharedLanguageSwitcherProps {
   className?: string | undefined;
 }
 
-function getMenuTriggerClassName(compact: boolean) {
-  return compact
-    ? "app-toolbar-button inline-flex min-h-11 items-center gap-2 rounded-2xl px-3.5 py-0 text-sm font-semibold shadow-none"
-    : "group app-list-item inline-flex min-h-12 min-w-[10.5rem] max-w-full items-center justify-between gap-3 rounded-full px-4 py-3 text-sm font-semibold text-[var(--app-muted-strong)] shadow-none transition-all duration-300 hover:-translate-y-0.5 hover:text-[var(--app-fg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/60";
-}
-
 function MenuLanguageSwitcher({
   locale,
   languageLabel,
   onSelect,
   compact = false,
   className,
-}: SharedLanguageSwitcherProps & Pick<LanguageSwitcherProps, "compact">) {
-  const [open, setOpen] = useState(false);
-  const activeLabel = getLocaleCode(locale);
-  const activeLocaleName = getLocaleName(locale);
-  const triggerLabel = compact ? activeLabel : activeLocaleName;
+  defaultOpen = false,
+}: SharedLanguageSwitcherProps & Pick<LanguageSwitcherProps, "compact" | "defaultOpen">) {
+  const [open, setOpen] = useState(defaultOpen);
 
   function handleSelect(nextLocale: string) {
     setOpen(false);
@@ -92,31 +73,13 @@ function MenuLanguageSwitcher({
   return (
     <DropdownMenu modal={false} open={open} onOpenChange={setOpen}>
       <DropdownMenuTrigger asChild>
-        <button
-          type="button"
-          // The accessible name must contain the visible text (WCAG 2.5.3): the
-          // compact trigger shows only the code, so it leads the name.
-          aria-label={
-            compact
-              ? `${activeLabel}, ${languageLabel}: ${activeLocaleName}`
-              : `${languageLabel}, ${activeLocaleName}`
-          }
-          className={cx(getMenuTriggerClassName(compact), className)}
-        >
-          <Globe className="h-4 w-4 shrink-0" />
-          <span
-            className={
-              compact
-                ? "text-sm font-medium"
-                : "min-w-0 flex-1 truncate text-left text-sm font-semibold"
-            }
-          >
-            {triggerLabel}
-          </span>
-          <ChevronDown
-            className={`h-4 w-4 shrink-0 transition-transform ${open ? "rotate-180" : ""}`}
-          />
-        </button>
+        <LanguageMenuTrigger
+          locale={locale}
+          languageLabel={languageLabel}
+          compact={compact}
+          open={open}
+          className={className}
+        />
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-[220px]" align="end">
         <DropdownMenuRadioGroup value={locale} onValueChange={handleSelect}>
@@ -185,6 +148,7 @@ export function LanguageSwitcher({
   variant = "segmented",
   compact = false,
   className,
+  defaultOpen,
 }: LanguageSwitcherProps) {
   const locale = useLocale();
   const pathname = usePathname();
@@ -218,6 +182,7 @@ export function LanguageSwitcher({
         onSelect={handleSelect}
         compact={compact}
         className={className}
+        defaultOpen={defaultOpen}
       />
     );
   }

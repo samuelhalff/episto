@@ -29,10 +29,11 @@ vi.mock("next/navigation", () => ({
 }));
 
 vi.mock("../src/i18n/routing", () => ({
-  routing: { locales: ["de-CH", "fr-CH", "it-CH", "en-CH"] },
+  routing: { locales: ["de-CH", "fr-CH", "it-CH", "en-CH"], defaultLocale: "de-CH" },
 }));
 
 import { LanguageSwitcher } from "../src/components/marketing/LanguageSwitcher";
+import { LanguageMenuButton } from "../src/components/marketing/LanguageMenuButton";
 
 describe("language switcher", () => {
   beforeEach(() => {
@@ -73,6 +74,22 @@ describe("language switcher", () => {
 
     expect(replaceSpy).toHaveBeenCalledWith("/pricing?section=faq#footer", {
       locale: "fr-CH",
+    });
+  });
+
+  it("marketing button: renders only the trigger, loads the menu on click and opens it", async () => {
+    const user = userEvent.setup();
+
+    render(React.createElement(LanguageMenuButton, { className: "w-full" }));
+
+    expect(screen.queryByRole("menu")).toBeNull();
+    await user.click(screen.getByRole("button", { name: "Language, Deutsch" }));
+
+    expect(await screen.findByRole("menu")).toBeTruthy();
+    await user.click(screen.getByRole("menuitemradio", { name: /Italiano/i }));
+
+    expect(replaceSpy).toHaveBeenCalledWith("/pricing?section=faq#footer", {
+      locale: "it-CH",
     });
   });
 });
