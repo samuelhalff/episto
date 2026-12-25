@@ -1,4 +1,5 @@
 /** Landing-page content types. */
+import type { DeliveryKind } from "../pricing-facts";
 
 export interface LandingStep {
   title: string;
@@ -8,6 +9,11 @@ export interface LandingStep {
 export interface LandingFaq {
   question: string;
   answer: string;
+  /**
+   * Cost question: the current tariff for these delivery types is appended to
+   * the answer at render time from the pricing snapshot (never written here).
+   */
+  priceFacts?: DeliveryKind[];
 }
 
 export interface LandingNote {

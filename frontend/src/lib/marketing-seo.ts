@@ -1,9 +1,16 @@
+import { contentRevision } from "./content-revisions";
 import type { Metadata } from "next";
 import { routing } from "../i18n/routing";
 import { BRAND_NAME } from "./brand";
 import { LEGAL_OPERATOR } from "./legal-config";
 import { env } from "./env";
-import type { ServicePriceBand } from "./server-pricing";
+import { describeDeliveryPrice, getPricingCopy } from "./pricing-copy";
+import {
+  centsToDecimal,
+  DELIVERY_KINDS,
+  type DeliveryKind,
+  type PricingFacts,
+} from "./pricing-facts";
 
 type Locale = (typeof routing.locales)[number];
 
@@ -154,30 +161,74 @@ export function buildWebsiteJsonLd() {
   };
 }
 
+/**
+ * One schema.org Offer per delivery type, priced from the derived tariff facts:
+ * `price` is the one-page total and the PriceSpecification states the page
+ * range, so a registered offer never starts at the standard price.
+ */
+export function buildDeliveryOffers({
+  locale,
+  pricing,
+  deliveryKinds = DELIVERY_KINDS,
+  url,
+}: {
+  locale: Locale;
+  pricing: PricingFacts;
+  deliveryKinds?: readonly DeliveryKind[] | undefined;
+  url: string;
+}) {
+  const copy = getPricingCopy(locale);
+  return deliveryKinds.map((kind) => {
+    const facts = pricing[kind];
+    return {
+      "@type": "Offer",
+      name: copy.deliveryLabel[kind],
+      description: `${describeDeliveryPrice(locale, facts)} (${copy.included(pricing.vatIncluded)})`,
+      url,
+      price: centsToDecimal(facts.firstPageCents),
+      priceCurrency: pricing.currency,
+      availability: "https://schema.org/InStock",
+      eligibleRegion: { "@type": "Country", name: "CH" },
+      priceSpecification: {
+        "@type": "PriceSpecification",
+        price: centsToDecimal(facts.firstPageCents),
+        minPrice: centsToDecimal(facts.firstPageCents),
+        maxPrice: centsToDecimal(facts.maxPagesCents),
+        priceCurrency: pricing.currency,
+        valueAddedTaxIncluded: pricing.vatIncluded,
+      },
+    };
+  });
+}
+
 export function buildServiceJsonLd({
   locale,
   title,
   description,
   pathname = "",
-  priceBand,
+  pricing,
+  deliveryKinds,
 }: {
   locale: Locale;
   title: string;
   description: string;
   pathname?: string | undefined;
   /**
-   * Postage-inclusive price band sourced from the cached rate matrix
-   * (see getServicePriceBand). Omitted when unavailable so a stale/wrong price
-   * is never advertised in structured data.
+   * Tariff facts derived from the cached rate matrix (see getPricingFacts).
+   * Offers are omitted when unavailable so a stale/wrong price is never
+   * advertised in structured data.
    */
-  priceBand?: ServicePriceBand | null | undefined;
+  pricing?: PricingFacts | null | undefined;
+  /** Delivery types this page sells; defaults to both. */
+  deliveryKinds?: readonly DeliveryKind[] | undefined;
 }) {
+  const url = buildLocaleUrl(locale, pathname);
   return {
     "@context": "https://schema.org",
     "@type": "Service",
     name: title,
     description,
-    url: buildLocaleUrl(locale, pathname),
+    url,
     areaServed: "CH",
     availableLanguage: locale,
     provider: {
@@ -186,17 +237,8 @@ export function buildServiceJsonLd({
       name: BRAND_NAME,
       url: getSiteUrl(),
     },
-    ...(priceBand
-      ? {
-          offers: {
-            "@type": "AggregateOffer",
-            priceCurrency: priceBand.currency,
-            lowPrice: priceBand.lowPrice,
-            highPrice: priceBand.highPrice,
-            offerCount: 2,
-            availability: "https://schema.org/InStock",
-          },
-        }
+    ...(pricing
+      ? { offers: buildDeliveryOffers({ locale, pricing, deliveryKinds, url }) }
       : {}),
   };
 }
@@ -221,9 +263,11 @@ export function buildArticleJsonLd({
 }) {
   const url = buildLocaleUrl(locale, pathname);
   const orgId = `${getSiteUrl()}/#organization`;
+  const dateModified = contentRevision(locale, pathname);
   return {
     "@context": "https://schema.org",
     "@type": "Article",
+    ...(dateModified ? { dateModified } : {}),
     headline,
     description,
     inLanguage: locale,

@@ -11,15 +11,12 @@
     "close": "Fermer",
     "done": "Terminé",
     "hide": "Masquer",
-    "hideKeyboard": "Masquer le clavier",
     "openMenu": "Ouvrir le menu",
     "closeMenu": "Fermer le menu",
     "language": "Langue",
     "theme": "Thème",
     "themeLight": "Clair",
     "themeDark": "Sombre",
-    "switchToLight": "Passer au mode clair",
-    "switchToDark": "Passer au mode sombre",
     "startNewLetter": "Rédiger un nouveau courrier",
     "draftUnavailableTitle": "Ce brouillon n’est plus disponible",
     "draftUnavailableBody": "Le lien a peut-être expiré ou appartient à une autre session. Rédigez un nouveau courrier ou revenez à l’accueil.",
@@ -30,38 +27,13 @@
     "cancel": "Annuler",
     "showPreview": "Afficher l’aperçu",
     "hidePreview": "Masquer l’aperçu",
-    "refresh": "Actualiser",
-    "privacyNoticeBody": "episto utilise un seul cookie essentiel pour votre session. Aucun suivi, aucune analyse tierce.",
-    "privacyPolicy": "Politique de confidentialité",
-    "dismissPrivacyNotice": "Fermer l’avis de confidentialité"
+    "refresh": "Actualiser"
   },
   "home": {
     "title": "Envoyez des lettres formelles sans passer à la poste",
     "subtitle": "Rédigez, relisez et préparez votre courrier pour l’envoi postal en Suisse."
   },
   "marketing": {
-    "heroTitle": "Envoyez des lettres formelles sans passer à la poste",
-    "heroSubtitle": "Rédigez, relisez et préparez votre courrier pour l’envoi postal en Suisse.",
-    "heroPanelBadge": "Prêt en quelques minutes",
-    "heroCta": "Rédiger votre courrier",
-    "faqCta": "FAQ",
-    "howItWorksTitle": "Comment cela fonctionne",
-    "step1Title": "Rédiger",
-    "step1Desc": "Expliquez votre situation. Nous la transformons en projet de courrier correctement structuré.",
-    "step2Title": "Relire",
-    "step2Desc": "Relisez la formulation et les détails. Vous pouvez tout modifier avant l’envoi.",
-    "step3Title": "Envoyer",
-    "step3Desc": "Payez en toute sécurité. Nous préparons le PDF final et soumettons votre commande au traitement postal.",
-    "useCasesTitle": "Pour chaque courrier important",
-    "useCaseCancel": "Résilier un abonnement",
-    "useCaseLease": "Mettre fin à un bail",
-    "useCaseComplaint": "Déposer une réclamation formelle",
-    "useCaseAuthority": "Écrire à une autorité",
-    "trustTitle": "Pourquoi episto",
-    "trustSwissPost": "Remis à La Poste",
-    "trustSecure": "Sécurisé et chiffré",
-    "trustNoAccount": "Sans compte",
-    "pricingTitle": "Des tarifs simples et transparents",
     "pricingFrom": "Dès {price} par courrier",
     "pricingFromFallback": "Tarification claire par courrier",
     "pricingNotes": "Basé sur une lettre d’une page. Le total exact apparaît avant le paiement.",
@@ -72,22 +44,25 @@
       "howItWorks": "Fonctionnement",
       "pricing": "Tarifs",
       "help": "Aide",
-      "writeLetter": "Rédiger votre courrier"
+      "writeLetter": "Rédiger votre courrier",
+      "mainLabel": "Navigation principale",
+      "mobileMenuLabel": "Menu de navigation"
     },
     "footer": {
       "privacy": "Confidentialité",
       "terms": "Conditions",
       "imprint": "Mentions légales",
       "help": "Aide",
-      "copyright": "© 2025 episto. Tous droits réservés.",
-      "madeBy": "Site réalisé par"
+      "copyright": "© {year} episto. Tous droits réservés.",
+      "madeBy": "Site réalisé par",
+      "navLabel": "Navigation du pied de page"
     },
     "appName": "episto",
     "homepage": {
       "hero": {
         "badge": "Pensé pour les courriers importants",
         "title": "Envoyez des lettres formelles sans passer à la poste",
-        "subtitle": "Vous écrivez en ligne — nous transmettons la lettre à la Poste suisse, qui l’imprime et la distribue. Sans imprimante, sans timbres.",
+        "subtitle": "Vous écrivez en ligne — nous transmettons la lettre à ePost, qui l’imprime et la remet à la Poste suisse pour distribution. Sans imprimante, sans timbres.",
         "primaryCta": "Rédiger votre courrier",
         "secondaryCta": "Voir comment cela fonctionne",
         "proof": {
@@ -100,7 +75,8 @@
           "review": "Relisez le projet",
           "send": "Envoyez quand tout vous convient"
         },
-        "priceReassurance": "envoi inclus, payez seulement à l’envoi"
+        "priceReassurance": "affranchissement inclus, total exact avant le paiement",
+        "registeredFrom": "Recommandé dès {price}"
       },
       "trustStrip": {
         "postal": "Sans poste, imprimante ni timbres",
@@ -123,7 +99,7 @@
           },
           "send": {
             "title": "Envoyez quand tout vous convient",
-            "body": "Validez le montant, payez en toute sécurité, puis nous transmettons votre courrier à la Poste suisse."
+            "body": "Vérifiez le total et payez en toute sécurité. Nous transmettons votre courrier à ePost, qui l’imprime et le remet à la Poste suisse."
           }
         }
       },
@@ -154,9 +130,9 @@
           "title": "Résilier un abonnement",
           "description": "Mettez fin à un abonnement ou à un contrat de service au moyen d’un courrier clair et en bonne forme."
         },
-        "lease": {
-          "title": "Mettre fin à un bail",
-          "description": "Rédigez un avis formel à votre bailleur ou à votre régie sans partir d’une page blanche."
+        "reminder": {
+          "title": "Réclamer un paiement",
+          "description": "Relancez une facture impayée clairement et avec un délai, pour que votre demande soit consignée par écrit."
         },
         "complaint": {
           "title": "Déposer une réclamation",
@@ -166,55 +142,15 @@
           "title": "Écrire à une autorité",
           "description": "Préparez un courrier officiel, structuré, respectueux et complet dès la première version."
         }
-      },
-      "journey": {
-        "eyebrow": "Du brouillon à la boîte aux lettres",
-        "title": "Nous nous occupons de l’envoi",
-        "intro": "Après votre validation, nous transmettons la lettre à la Poste suisse. Elle l’imprime, la met sous pli et la distribue en Suisse.",
-        "steps": {
-          "draft": {
-            "title": "Vous validez",
-            "body": "Vérifiez le brouillon et validez-le."
-          },
-          "printed": {
-            "title": "Imprimé en Suisse",
-            "body": "La Poste suisse imprime votre lettre et la met sous pli."
-          },
-          "sent": {
-            "title": "Expédié par la Poste",
-            "body": "En courrier A ou recommandé avec suivi."
-          },
-          "delivered": {
-            "title": "Dans la boîte aux lettres",
-            "body": "Distribué au destinataire, sans passer à la poste."
-          }
-        }
       }
     }
-  },
-  "howItWorks": {
-    "title": "Comment fonctionne episto",
-    "subtitle": "Trois étapes claires pour préparer et envoyer un courrier professionnel.",
-    "stepLabel": "Étape {number}",
-    "step1Detail": "Indiquez le type de courrier dont vous avez besoin. Nous vous guidons dans la structure et préparons un courrier formel au format suisse approprié.",
-    "step2Detail": "Relisez chaque partie de votre courrier. Modifiez l’expéditeur, le destinataire, le texte et les pièces jointes. Ajoutez votre signature si nécessaire.",
-    "step3Detail": "Choisissez un envoi standard ou un pli recommandé. Payez en toute sécurité par carte ou TWINT. Nous préparons le PDF final pour la soumission postale. L’impression et la remise à La Poste demandent au minimum un jour, au plus tôt.",
-    "faqTitle": "Questions fréquentes",
-    "faq1q": "Combien de temps prend l’acheminement ?",
-    "faq1a": "Il faut compter au minimum un jour, au plus tôt, avant l’impression du PDF et sa remise à La Poste. Ensuite, le délai dépend de La Poste et du type d’envoi choisi.",
-    "faq2q": "Puis-je suivre mon courrier ?",
-    "faq2a": "Les plis recommandés incluent généralement un suivi de La Poste. Les envois standard n’en ont pas. Si un suivi est disponible, nous affichons le numéro après acceptation pour l’envoi, puis vous suivez l’acheminement auprès de La Poste.",
-    "faq3q": "Ai-je besoin d’un compte ?",
-    "faq3a": "Non. Vous pouvez rédiger et envoyer un courrier en tant qu’invité. Si vous quittez avant le paiement, nous vous donnons un lien sécurisé pour reprendre votre brouillon.",
-    "faq4q": "Quand mon paiement est-il réellement débité ?",
-    "faq4a": "Seulement après que le prestataire postal a accepté votre courrier pour l’envoi. Si le courrier est rejeté avant cela, vous n’êtes pas débité.",
-    "cta": "Rédiger votre courrier"
   },
   "pricing": {
     "title": "Des tarifs simples et honnêtes",
     "subtitle": "Prix affichés d’avance",
     "priceUnavailable": "Prix indisponible",
     "pricingUnavailableBody": "Les informations tarifaires sont momentanément indisponibles. Veuillez réessayer dans un instant.",
+    "tariffDate": "Tarifs au",
     "summaryCardTitle": "Choisissez votre envoi",
     "standardOptionTitle": "Standard",
     "registeredOptionTitle": "Pli recommandé",
@@ -247,44 +183,19 @@
     "ctaEyebrow": "Essayer",
     "ctaBandTitle": "Essayez. Vous ne payez que lorsque vous êtes prêt à envoyer.",
     "ctaBandBody": "Rédigez, relisez, puis passez au paiement uniquement lorsque votre courrier est prêt à l’envoi.",
-    "cta": "Rédiger votre courrier",
-    "postageLabels": {
-      "A_POST": "Courrier A",
-      "B_POST": "Courrier B",
-      "B_POST_LARGEVOLUME": "Courrier B en nombre",
-      "A_PLUS": "Courrier A Plus",
-      "REGISTERED": "Pli recommandé"
-    }
+    "cta": "Rédiger votre courrier"
   },
   "legal": {
     "privacyTitle": "Politique de confidentialité",
     "privacyLastUpdated": "Dernière mise à jour : janvier 2025",
-    "privacyIntro": "Cette politique de confidentialité explique comment episto collecte, utilise et protège vos données personnelles lorsque vous utilisez notre service.",
-    "dataCollectionTitle": "Collecte des données",
-    "dataUsageTitle": "Utilisation des données",
-    "dataStorageTitle": "Stockage et sécurité des données",
-    "dataRetentionTitle": "Conservation des données",
-    "yourRightsTitle": "Vos droits",
     "contactTitle": "Contact",
     "addressAssistTitle": "Source de l’autocomplétion d’adresse",
     "addressAssistBody": "Si vous utilisez l’autocomplétion d’adresse, le texte que vous saisissez est envoyé à geo.admin.ch pour obtenir des suggestions d’adresses suisses. Source : Office fédéral de topographie (swisstopo). Vous pouvez toujours ignorer cette recherche et saisir l’adresse manuellement.",
-    "legalReviewNote": "Contenu à finaliser après examen juridique.",
     "termsTitle": "Conditions générales d'utilisation",
     "termsLastUpdated": "Dernière mise à jour : janvier 2025",
-    "termsIntro": "Les présentes conditions générales régissent votre utilisation du service d'envoi de courrier episto.",
-    "serviceDescTitle": "Description du service",
-    "userObligationsTitle": "Obligations de l'utilisateur",
-    "paymentTermsTitle": "Conditions de paiement",
-    "liabilityTitle": "Responsabilité",
-    "applicableLawTitle": "Droit applicable et for juridique",
-    "amendmentsTitle": "Modifications",
     "imprintTitle": "Mentions légales",
-    "operatedBy": "Ce service est exploité par :",
     "companyName": "episto",
     "contactEmail": "E-mail",
-    "commercialRegister": "Registre du commerce",
-    "vatNumber": "Numéro de TVA",
-    "disputeResolution": "Résolution des litiges",
     "privacy": {
       "pageDescription": "Comment {companyName} traite vos données personnelles lorsque vous utilisez {serviceName}.",
       "referenceNotice": "English reference version. L'anglais est la langue de référence. Cette traduction est fournie uniquement à titre indicatif. En cas de divergence, la version anglaise prévaut. The English version prevails.",
@@ -369,38 +280,24 @@
     "title": "Rédiger votre courrier",
     "entryTitle": "Décrivez le courrier que vous devez envoyer",
     "entrySubtitle": "Décrivez votre situation",
-    "entryStart": "Commencer votre brouillon",
-    "entryCommonTypes": "Points de départ fréquents",
-    "entryAttachmentsHint": "Vous pourrez ajouter les pièces jointes, les modalités d’envoi et l’adresse du destinataire aux prochaines étapes.",
-    "entrySessionNotice": "Les brouillons invités restent liés à cette session du navigateur. Si vous revenez plus tard, utilisez votre lien de reprise pour rouvrir ce même brouillon en toute sécurité.",
     "sendMessage": "Envoyer",
     "messagePlaceholder": "Écrivez ou dictez votre message…",
     "preview": "Aperçu",
     "saved": "Enregistré",
     "saving": "Enregistrement…",
-    "notSaved": "Non enregistré",
     "stepDraft": "Brouillon",
     "stepReview": "Relecture",
     "stepPay": "Paiement",
     "stepDone": "Terminé",
     "phaseProgress": "Étape {current} sur {total}",
     "stepMenuLabel": "Ouvrir les étapes",
-    "stepLocked": "Verrouillé",
     "senderLabel": "Expéditeur",
     "senderPlaceholder": "Adresse de l’expéditeur…",
     "recipientLabel": "Destinataire",
     "recipientPlaceholder": "Adresse du destinataire…",
-    "zone_sender": "Expéditeur",
-    "zone_recipient": "Destinataire",
-    "zone_subject": "Objet",
-    "zone_body": "Texte",
     "subjectPlaceholder": "Objet…",
     "bodyPlaceholder": "Texte du courrier…",
     "signatureLabel": "Signature",
-    "signatureTyped": "Saisie",
-    "signatureTypedDesc": "Votre nom composé dans une écriture classique",
-    "signatureDrawn": "Dessiner",
-    "signatureDrawnDesc": "Signez directement à l’écran",
     "signatureDrawHint": "Signez avec le doigt ou un stylet",
     "signatureClear": "Effacer",
     "signatureUploading": "Enregistrement de la signature…",
@@ -408,13 +305,6 @@
     "signatureRedraw": "Recommencer",
     "startDictation": "Démarrer la dictée",
     "stopDictation": "Arrêter la dictée",
-    "voicePrimary": "Dicter votre courrier",
-    "voicePrimaryHint": "Parlez naturellement, nous le transcrivons pour vous",
-    "typePrimary": "Saisir au clavier",
-    "typePrimaryHint": "Vous préférez le clavier ? Vous pouvez changer à tout moment",
-    "switchToKeyboard": "Passer au clavier",
-    "switchToVoice": "Passer à la dictée",
-    "inputPrompt": "Dites-nous ce dont vous avez besoin — à l’oral ou par écrit",
     "dictationError": "La saisie vocale n’est pas disponible. Veuillez réessayer ou taper votre texte.",
     "dictationUnavailableTooltip": "La dictée n’est pas disponible dans ce navigateur. Essayez Chrome, Safari, Edge ou Firefox.",
     "dictationPanelRetry": "Réessayer",
@@ -429,29 +319,17 @@
     "dictationPermissionHelpSafari": "Safari : menu Safari → Réglages → Sites web → Microphone → Autoriser pour ce site.",
     "dictationPermissionHelpFirefox": "Firefox : cliquez sur le cadenas → Effacer l’autorisation, puis réessayez et autorisez l’invite.",
     "dictationPermissionHelpEdge": "Edge : cliquez sur le cadenas → Autorisations pour ce site → Microphone → Autoriser.",
-    "languageDeCH": "allemand",
-    "languageFrCH": "français",
-    "languageItCH": "italien",
-    "languageEnCH": "anglais",
-    "workspaceTab": "Rédaction",
     "previewSheetHint": "La mise en page papier se met à jour à mesure que votre brouillon évolue.",
-    "previewReadyToast": "Votre courrier est prêt à être prévisualisé.",
     "closePreview": "Fermer l’aperçu",
     "expandPreview": "Aperçu plein écran",
-    "welcomeHint": "Commencez par quelques points, puis affinez-les.",
-    "scrollToBottom": "Aller en bas de page",
     "showPreview": "Afficher l’aperçu",
     "hidePreview": "Masquer l’aperçu",
     "continueToReview": "Suivant",
-    "continueToReviewHint": "Complétez les éléments de votre courrier pour continuer.",
-    "reviewReadyHint": "Votre brouillon est prêt pour la relecture finale.",
     "previewUnavailableRetry": "L’aperçu n’est pas disponible pour le moment. Votre contenu est enregistré — veuillez réessayer.",
-    "estimatedTotal": "Total estimé",
     "priceUnavailable": "Prix indisponible",
     "intakeTitle": "Description générale",
     "intakeSubtitle": "Décrivez votre situation",
     "intakeComposerPlaceholder": "p. ex. Je souhaite résilier mon abonnement internet Swisscom…",
-    "generateDraft": "Générer le brouillon",
     "manualFlowBadge": "Saisir les informations manuellement",
     "intakeThreadActionTitle": "Prêt pour l’étape suivante ?",
     "intakeThreadActionHint": "Vous pouvez encore préciser la situation ici, ou passer aux coordonnées de l’expéditeur lorsque cela vous convient.",
@@ -476,7 +354,6 @@
     "zipCode": "NPA",
     "city": "Localité",
     "cityLabel": "Localité",
-    "letterHeaderPreview": "Aperçu de l’en-tête",
     "nextRecipient": "Suivant : destinataire",
     "recipientDetailsTitle": "Coordonnées du destinataire",
     "recipientDetailsSubtitle": "Adresse postale du destinataire",
@@ -513,21 +390,12 @@
     "backToAttachments": "Retour",
     "backToSubject": "Retour",
     "stepSaveFailed": "Nous n’avons pas pu enregistrer cette étape. Veuillez vérifier les champs et réessayer.",
-    "senderSaved": "Coordonnées de l’expéditeur enregistrées",
-    "recipientSaved": "Coordonnées du destinataire enregistrées",
-    "confirmRecipient": "Confirmer le destinataire",
     "continueToContent": "Suivant",
     "bodyContentTitle": "Contenu",
-    "bodyContentSubtitle": "Travaillez ici sur le message principal. La formule d’appel et la formule de politesse sont gérées séparément.",
-    "bodyEditingSubtitle": "Modifiez directement le message principal. La formule d’appel et la formule de politesse restent séparées.",
     "modeAi": "Assistant IA",
     "modeManual": "Manuel",
-    "bodyDraftCardLabel": "Projet actuel",
-    "bodyDraftCardTitle": "Concentrez-vous sur le message lui-même",
-    "bodyDraftCardHint": "Utilisez l’invite ci-dessous pour ajuster le ton et la formulation. La formule d’appel et la formule de politesse sont ajoutées séparément dans la mise en page du courrier.",
     "bodyDraftEmptyTitle": "Aucun contenu pour le moment",
     "bodyDraftEmptyHint": "Nous rédigeons le message principal à partir des éléments que vous avez déjà donnés.",
-    "bodyManualEditHint": "Modifiez ici directement le message principal. La formule d’appel et la formule de politesse sont gérées séparément dans la mise en page finale.",
     "firstDraftReadyTitle": "Votre premier brouillon est prêt",
     "firstDraftReadyBody": "Relisez le projet proposé et modifiez-le comme vous le souhaitez, manuellement ou avec l’assistant.",
     "firstDraftReadyDismiss": "Compris",
@@ -536,9 +404,6 @@
     "attachmentsChangedUpdate": "Mettre à jour le brouillon",
     "attachmentsChangedKeep": "Garder le texte",
     "attachmentsChangedRefineInstruction": "Merci de mettre à jour le brouillon avec les documents joints actuels.",
-    "bodyCoachmarkTitle": "Vous modifiez uniquement le message principal",
-    "bodyCoachmarkBody": "La formule d’appel et la formule de politesse sont gérées séparément dans la mise en page du courrier. Concentrez-vous ici sur le message que vous souhaitez envoyer.",
-    "bodyCoachmarkAction": "Compris",
     "bodyGenerationLoadingTitle": "Nous rédigeons votre contenu",
     "bodyGenerationLoadingDescription": "Nous transformons les informations déjà confirmées en une première version de votre courrier. Cela ne devrait prendre qu’un instant.",
     "bodyGenerationLoadingLabel": "Rédaction",
@@ -546,19 +411,12 @@
     "bodyGenerationErrorDescription": "Veuillez actualiser cette étape pour réessayer, ou fermer ce panneau pour continuer manuellement. Si le problème persiste, contactez l’assistance.",
     "bodyGenerationRefreshAction": "Actualiser le brouillon",
     "bodyGenerationSupportAction": "Contacter l’assistance",
-    "letterBodyLabel": "Texte du courrier",
-    "doneEditing": "Terminer la modification",
     "confirmContent": "Confirmer le contenu",
     "continueToAttachments": "Suivant",
-    "editBodyManuallyBadge": "Modifier le texte manuellement",
-    "editWithAssistant": "Modifier avec l’assistant",
     "openDraftPreview": "Ouvrir l’aperçu du brouillon",
-    "bodyThreadActionTitle": "Prêt à conserver cette version ?",
-    "bodyThreadActionHint": "Si ce projet vous convient, vous pouvez passer à l’objet.",
     "refinementHistoryToggle": "{count, plural, one {# amélioration} other {# améliorations}}",
     "refinementHistoryLabel": "Historique des améliorations",
     "refinementAppliedLabel": "Projet mis à jour",
-    "bodyQuickActionsLabel": "Améliorations fréquentes",
     "bodyQuickActionsMore": "Plus",
     "intakeQuickActionsMore": "Plus",
     "intakeShortcutSheetTitle": "Des façons de démarrer plus vite",
@@ -569,8 +427,6 @@
     "intakeQuickActionInvoicePrompt": "Je dois contester une facture.",
     "intakeQuickActionComplaint": "Réclamation de service",
     "intakeQuickActionComplaintPrompt": "Je souhaite envoyer une réclamation formelle à propos d’un mauvais service.",
-    "intakeQuickActionLease": "Mettre fin à un bail",
-    "intakeQuickActionLeasePrompt": "Je dois mettre fin à une location ou à un bail.",
     "intakeQuickActionReminder": "Rappel de paiement",
     "intakeQuickActionReminderPrompt": "Je dois relancer quelqu’un au sujet d’une facture impayée.",
     "intakeQuickActionAuthority": "Écrire à une autorité",
@@ -599,22 +455,16 @@
     "bodyQuickActionConfirmationPrompt": "Demandez une confirmation écrite si cela convient au projet actuel.",
     "bodyQuickActionAttachments": "Mentionner les pièces jointes",
     "bodyQuickActionAttachmentsPrompt": "Mentionnez les documents joints comme pièces justificatives si cela convient au projet actuel.",
-    "bodyAttachmentsTitle": "Pièces justificatives",
-    "bodyAttachmentsHint": "Ajoutez des reçus, contrats ou autres justificatifs avant la relecture. Ils accompagnent le courrier, mais ne modifient pas automatiquement le texte.",
     "refineComposerPlaceholder": "p. ex. Rendez le texte plus formel…",
     "professionalPreview": "Aperçu professionnel",
-    "bodyPreviewSheetHint": "Relisez le projet actuel, puis choisissez si vous souhaitez continuer avec l’assistant ou passer à la modification manuelle.",
-    "backToEditor": "Retour à l’éditeur",
     "attachmentsStepTitle": "Pièces jointes",
     "attachmentsStepSubtitle": "Ajoutez des justificatifs",
-    "attachmentsOptionalBadge": "Facultatif",
     "attachmentsUploadingHint": "Attendez la fin du téléversement en cours avant de continuer.",
     "attachmentsReadingHint": "Attendez que nous ayons fini de lire les documents joints avant de continuer.",
     "continueToSubject": "Suivant",
     "subjectLineTitle": "Objet",
     "subjectLineSubtitle": "Ajoutez un objet",
     "subjectLineLabel": "Objet",
-    "confirmSubject": "Confirmer l’objet",
     "continueToLogistics": "Suivant",
     "subjectSuggestedHint": "Nous avons proposé un objet à partir de votre brouillon. Ajustez-le si vous le souhaitez.",
     "subjectInputPlaceholder": "p. ex. Résiliation de l’abonnement internet",
@@ -622,24 +472,17 @@
     "logisticsSubtitle": "Envoi et signature",
     "deliveryMethodLabel": "Mode d’envoi",
     "registeredMail": "Pli recommandé",
-    "registeredMailDesc": "Preuve postale de remise. Recommandé.",
+    "registeredMailDesc": "Le justificatif de la Poste vaut preuve de distribution. Numéro de suivi de la Poste si ePost le fournit. Conseillé en cas de délai.",
     "standardMail": "Envoi standard",
     "standardMailDesc": "Rapide, sans suivi.",
     "attachmentsLabel": "Pièces jointes",
-    "attachmentsHint": "Téléversez des reçus, contrats ou autres documents utiles à votre courrier.",
     "attachmentsLogisticsHint": "Vous pouvez encore ajouter ou retirer des pièces jointes avant la relecture.",
-    "attachmentsEmptyState": "Aucune pièce jointe pour le moment",
     "streetPlaceholder": "Rue et numéro",
     "addAttachment": "Ajouter",
     "manageAttachments": "Gérer",
     "hideAttachmentsManager": "Terminé",
     "remove": "Supprimer",
-    "reviewAndPay": "Relire et payer",
     "stepNeedsAttentionTitle": "Complétez d’abord les éléments suivants",
-    "reviewMissingSender": "Ajoutez les coordonnées de l’expéditeur pour continuer",
-    "reviewMissingRecipient": "Ajoutez les coordonnées du destinataire pour continuer",
-    "reviewMissingBody": "Ajoutez le texte du courrier pour continuer",
-    "reviewMissingSubject": "Ajoutez un objet pour continuer",
     "stepsTitle": "Étapes",
     "stepsProgressOverview": "Aperçu de la progression",
     "stepIntake": "Description",
@@ -651,7 +494,6 @@
     "stepLogistics": "Envoi",
     "zipPlaceholder": "1000",
     "cityPlaceholder": "Lausanne",
-    "bodyEmptyHint": "Aucun contenu pour le moment. Utilisez l’invite de l’assistant ci-dessous pour le générer.",
     "signatureImageAlt": "Signature dessinée",
     "signatureFallbackName": "Votre nom",
     "templateEyebrow": "Modèle actif",
@@ -674,11 +516,9 @@
     "summaryTitle": "Options choisies",
     "reviewReadOnly": "Cette étape est en lecture seule. Confirmez le courrier et poursuivez vers le paiement lorsque tout vous convient.",
     "letterPreviewTitle": "Aperçu final du courrier",
-    "letterPreviewBody": "Voici la dernière vue de lecture avant le paiement.",
+    "letterPreviewBody": "En passant au paiement, vous validez cet aperçu. episto crée le PDF définitif et affiche le prix total avant que vous ne payiez.",
     "senderDetails": "Coordonnées de l’expéditeur",
     "recipientDetails": "Coordonnées du destinataire",
-    "letterBody": "Texte du courrier",
-    "subjectLine": "Objet",
     "signature": "Signature",
     "attachments": "Pièces jointes",
     "deliveryTypeLabel": "Type d’envoi",
@@ -695,7 +535,7 @@
     "noAttachments": "Aucune pièce jointe",
     "attachmentCount": "{count} pièce(s) jointe(s)",
     "requiredBeforeSending": "Complétez chaque section obligatoire avant de poursuivre vers le paiement.",
-    "pricingPending": "Le prix final apparaîtra dès que l’aperçu PDF aura terminé son rendu.",
+    "pricingPending": "Le prix total s’affiche dès que le PDF d’envoi est prêt.",
     "pricingLoading": "Récupération du tarif postal en direct.",
     "calculatingPriceDetail": "Nous calculons le tarif postal en direct pour ce courrier.",
     "signatureMissingHelp": "L’absence de signature convient à la plupart des courriers, mais elle reste recommandée pour les avis formels.",
@@ -736,8 +576,6 @@
     "verifyPhoneCode": "Vérifier le code",
     "phoneVerified": "Vérifié",
     "phoneVerificationRequired": "Vérifiez votre numéro mobile avant de passer au paiement.",
-    "paymentMethod": "Moyen de paiement",
-    "paymentPending": "Chargement du formulaire de paiement…",
     "paymentConfigError": "Le système de paiement n’est pas configuré. Veuillez réessayer plus tard.",
     "consentRequired": "Vous devez accepter les conditions pour continuer.",
     "legalConsent": "J’ai lu et j’accepte les <terms>conditions d’utilisation</terms>, je comprends qu’il ne s’agit pas d’un service juridique et je ne compterai pas sur une commande confirmée le jour même pour respecter une échéance qui expire ce même jour.",
@@ -757,12 +595,11 @@
     "total": "Total",
     "livePricingTitle": "Tarif postal en direct",
     "priceUnavailable": "Prix indisponible",
-    "pricingPending": "Le prix final apparaîtra dès que l’aperçu PDF aura terminé son rendu.",
+    "pricingPending": "Le prix total s’affiche dès que le PDF d’envoi est prêt.",
     "pricingLoading": "Récupération du tarif postal en direct.",
     "pricingBlockedBody": "Nous ne pouvons pas établir de tarif postal en direct pour ce brouillon pour le moment. Le paiement reste bloqué tant que le prix n’est pas de nouveau disponible.",
     "pricingBlockedEnvironmentBody": "Cet environnement n’est pas connecté à un prestataire postal en direct. Configurez ePost avant d’utiliser le paiement ici.",
     "paymentBlockedEnvironmentBody": "Cet environnement n’est pas connecté à Stripe avec de vraies clés. Configurez Stripe avant d’utiliser le paiement ici.",
-    "stripeIntegrationPending": "Intégration du paiement Stripe en attente",
     "paymentConfirming": "Traitement du paiement…",
     "paymentError": "Le paiement a échoué. Veuillez réessayer.",
     "paymentSessionExpired": "Votre précédente session de paiement a expiré. Continuez pour charger un nouveau formulaire de paiement.",
@@ -781,11 +618,6 @@
   },
   "attachments": {
     "title": "Pièces jointes",
-    "uploadLabel": "Ajouter une pièce jointe",
-    "uploadHint": "PDF, PNG ou JPEG — max. 5 Mo par fichier, jusqu’à 5 fichiers",
-    "maxReached": "Nombre maximal de pièces jointes atteint",
-    "tooLarge": "Le fichier dépasse la limite de 5 Mo",
-    "invalidType": "Seuls les fichiers PDF, PNG et JPEG sont acceptés",
     "uploading": "Téléversement…",
     "remove": "Supprimer",
     "empty": "Aucune pièce jointe ajoutée"
@@ -806,14 +638,10 @@
       "label": "Aperçu dans le courrier",
       "placeholder": "Votre nom"
     },
-    "imageAlt": "Image de signature",
     "remove": "Supprimer",
     "uploading": "Téléversement…",
-    "uploadPrompt": "Téléverser une image de signature",
-    "uploadHint": "PNG ou JPEG · max. 2 Mo",
     "error": {
-      "unsupportedType": "Seules les images PNG et JPEG sont acceptées.",
-      "tooLarge": "L’image de signature dépasse la limite de 2 Mo."
+      "unsupportedType": "Seules les images PNG et JPEG sont acceptées."
     }
   },
   "confirmation": {
@@ -846,7 +674,6 @@
     "stepUpdates": "Les mises à jour ultérieures dépendent de la confirmation du prestataire",
     "stepUpdatesDetail": "Si le statut change, nous vous en informerons par e-mail.",
     "downloadReceipt": "Télécharger le reçu",
-    "viewLetter": "Voir le document de confirmation signé",
     "sendAnother": "Rédiger un autre courrier",
     "stateQueued": "Votre courrier est en attente d’envoi",
     "stateSubmitted": "Soumis à l’envoi",
@@ -856,7 +683,6 @@
     "emailNoticeEyebrow": "Reçu de paiement",
     "emailNotice": "Un reçu de paiement a été envoyé à votre adresse e-mail",
     "emailNoticeDetail": "Vous recevrez aussi un e-mail d'envoi si le statut change.",
-    "stickyCtaLabel": "Rédiger un autre courrier",
     "downloadLetter": "Télécharger la confirmation",
     "downloadUnavailable": "Le document de confirmation n’est plus disponible."
   },
@@ -867,6 +693,7 @@
     "unfinishedTitle": "Vous avez un courrier inachevé",
     "unfinishedBody": "Reprenez là où vous vous êtes arrêté ou démarrez un nouveau courrier sans perdre l’ancien brouillon.",
     "lastUpdated": "Dernière mise à jour {value}",
+    "untitled": "Lettre sans titre",
     "continueDraft": "Reprendre mon courrier",
     "startFresh": "Repartir de zéro",
     "startFreshLink": "ou rédiger un nouveau courrier",
@@ -888,21 +715,10 @@
     "title": "Statut du courrier",
     "orderReference": "Référence de commande",
     "dispatchState": "Statut de l’envoi",
-    "estimatedDelivery": "Livraison estimée",
     "sendAnother": "Rédiger un autre courrier",
     "recipient": "Destinataire",
-    "paymentAmount": "Montant payé",
-    "paidAt": "Date de paiement",
     "downloadLetter": "Télécharger la confirmation",
-    "downloadUnavailable": "Le document de confirmation n’est plus disponible.",
-    "revokeLinks": "Révoquer ce lien et en recevoir un nouveau",
-    "revokeLinksConfirmTitle": "Révoquer ce lien ?",
-    "revokeLinksConfirmBody": "Tous les liens existants vers cette commande cessent immédiatement de fonctionner, y compris celui que vous utilisez actuellement. Un nouveau lien est envoyé à l’adresse e-mail de cette commande. Vous devrez rouvrir cette page depuis cet e-mail.",
-    "revokeLinksConfirmCta": "Révoquer et envoyer un nouveau lien",
-    "revokeLinksDoneTitle": "Ce lien a été révoqué",
-    "revokeLinksDoneBody": "Nous avons envoyé un nouveau lien à l’adresse e-mail de cette commande. Cette page ne fonctionne plus — ouvrez votre lettre depuis cet e-mail.",
-    "revokeLinksRateLimited": "Trop de demandes depuis cette connexion. Veuillez patienter une heure et réessayer.",
-    "revokeLinksError": "Le lien n’a pas pu être révoqué. Veuillez réessayer."
+    "downloadUnavailable": "Le document de confirmation n’est plus disponible."
   },
   "files": {
     "addMore": "Ajouter des fichiers",
@@ -965,12 +781,10 @@
       "company": "Société",
       "street": "Rue et numéro",
       "postalCode": "Code postal",
-      "city": "Ville",
-      "postalAndCity": "Code postal et ville"
+      "city": "Ville"
     },
     "validation": {
-      "required": "Champ obligatoire",
-      "nameOrCompanyRequired": "Prénom ou société requis"
+      "required": "Champ obligatoire"
     },
     "action": {
       "save": "Enregistrer",
@@ -1022,7 +836,7 @@
     },
     "help": {
       "title": "Aide & FAQ — Rédiger et envoyer un courrier | episto",
-      "description": "Réponses sur la rédaction, le paiement, l’envoi, les pièces jointes et l’assistance episto."
+      "description": "Aide episto sur la rédaction, le paiement, les pièces jointes, les délais d’envoi, le suivi, les remboursements, le compte, les données et l’assistance."
     },
     "privacy": {
       "title": "Confidentialité — episto",
@@ -1080,7 +894,10 @@
       "whenRequired": {
         "title": "Quand vérifier avant l’envoi",
         "intro": "Certaines démarches peuvent avoir des exigences de forme fixées par la loi, un contrat ou le destinataire. episto ne détermine pas ces exigences à votre place.",
-        "disclaimer": "Pour les contrats, démarches officielles ou litiges soumis à délai, confirmez le format de signature requis auprès du destinataire ou d’un juriste avant l’envoi."
+        "disclaimer": "Pour les contrats, démarches officielles ou litiges soumis à délai, confirmez le format de signature requis auprès du destinataire ou d’un juriste avant l’envoi.",
+        "writtenForm": "Lorsque la loi exige la forme écrite, par exemple pour la résiliation du bail d’un logement par le locataire (art. 266l CO), la signature doit en principe être écrite à la main (art. 14 CO). La signature dactylographiée ou dessinée qu’episto imprime sur la lettre ne remplit pas cette exigence : une résiliation de bail d’habitation envoyée ainsi est nulle (art. 266o CO). Pour ces courriers, envoyez une lettre papier que vous signez vous-même à la main. Lorsque seul un contrat exige la forme écrite, vérifiez ce que le contrat admet.",
+        "updated": "Mise à jour",
+        "writtenFormSource": "Art. 14 CO sur Fedlex"
       },
       "contact": {
         "title": "Questions",
@@ -1149,11 +966,7 @@
       "dispatchStates": "États d'envoi",
       "paymentStates": "États de paiement (30j)",
       "summary": {
-        "activeSessions": "Sessions actives",
-        "lettersSent": "Lettres envoyées",
-        "revenue": "Revenu",
-        "errorRate": "Taux d'erreur",
-        "errorRateAlert": "Au-dessus du seuil"
+        "revenue": "Revenu"
       },
       "active": {
         "title": "Sessions actives par étape",
@@ -1166,12 +979,7 @@
       "ai": {
         "title": "Qualité AI",
         "requests": "Demandes totales",
-        "latency": "Latence moy.",
-        "latencyAlert": "Latence élevée",
-        "regen": "Taux de regénération",
-        "regenAlert": "Taux de regénération élevé",
-        "refusal": "Taux de refus",
-        "refusalAlert": "Taux de refus élevé"
+        "refusal": "Taux de refus"
       },
       "errors": {
         "priority": "Impossible de charger les files prioritaires.",
@@ -1230,7 +1038,6 @@
       "signOutFailed": "La déconnexion a échoué. Veuillez réessayer."
     },
     "states": {
-      "browsing": "Entrée",
       "drafting": "Brouillon",
       "review": "Relecture",
       "checkout": "Paiement",
@@ -1256,27 +1063,19 @@
     "subtitle": "Réponses et contact",
     "faqTitle": "Questions fréquentes",
     "faq1q": "Comment rédiger un courrier ?",
-    "faq1a": "Cliquez sur « Rédiger votre courrier », décrivez votre situation, puis relisez le projet étape par étape avant le paiement. Vous pouvez modifier le texte jusqu’à ce que le courrier soit soumis à l’envoi.",
-    "faq2q": "Quand mon courrier est-il réellement envoyé ?",
-    "faq2a": "Après le paiement, nous préparons le PDF final et soumettons la commande dans le flux du prestataire. L’impression et la remise à La Poste demandent au minimum un jour, au plus tôt. L’acceptation pour l’envoi signifie la remise à La Poste, pas la distribution au destinataire.",
-    "faq3q": "Puis-je suivre mon courrier ?",
-    "faq3a": "Seulement si La Poste fournit un suivi pour cet envoi, ce qui est généralement le cas pour les plis recommandés. Si un suivi est disponible, nous l’affichons après acceptation pour l’envoi, puis vous suivez l’acheminement via La Poste.",
-    "faq4q": "Qui est responsable après l’acceptation par La Poste ?",
-    "faq4a": "Après la prise en charge par La Poste, celle-ci gère l’impression, le transport, le suivi et la distribution. Si un suivi est disponible, il faut vous référer au suivi de La Poste. Nous ne maîtrisons pas les retards ni les problèmes de distribution après la remise.",
-    "faq5q": "Quand mon paiement est-il réellement débité ?",
-    "faq5a": "Nous ne débitons le paiement qu’après que le prestataire postal a accepté votre courrier pour l’envoi. Si la soumission est rejetée avant cette acceptation, vous n’êtes pas débité.",
+    "faq1a": "Choisissez « Rédiger votre courrier » et décrivez votre situation. Modifiez le texte avant de valider l’aperçu. Au passage au paiement, episto crée le PDF définitif à partir de cette version.",
     "faq6q": "Puis-je obtenir un remboursement ?",
-    "faq6a": "Oui, si le problème provient de notre service avant ou pendant la soumission à l’envoi. Une fois que La Poste a accepté le courrier, il n’y a pas de remboursement pour un changement d’avis ni pour des problèmes postaux après la remise. Tout remboursement approuvé est retourné sur le moyen de paiement d’origine.",
+    "faq6a": "Si ePost n’accepte pas la lettre, le montant est remboursé automatiquement. Si notre service a causé un autre problème avant la remise, nous pouvons fournir à nouveau la prestation ou rembourser le montant. Une fois la lettre acceptée par ePost, il n’y a pas de remboursement pour un changement d’avis ni pour des problèmes postaux après la remise. Les remboursements sont versés sur le moyen de paiement d’origine.",
     "faq7q": "Que couvre le prix ?",
     "faq7a": "Le prix couvre un courrier : aide à la rédaction, création du PDF final, impression côté prestataire et frais d’envoi postal pour cette commande, traitement de la soumission à l’envoi et paiement. La tarification est par courrier et chaque commande est facturée séparément.",
     "faq8q": "Puis-je modifier ou annuler après le paiement ?",
     "faq8a": "Non. Une fois le paiement effectué, le contenu est verrouillé pour le traitement de l’envoi. Si l’acceptation pour l’envoi a déjà eu lieu, nous ne pouvons plus annuler la commande. Si quelque chose vous paraît incorrect avant cette acceptation, contactez immédiatement l’assistance et nous vérifierons ce qui reste possible.",
     "faq9q": "Quels fichiers puis-je joindre ?",
-    "faq9a": "Vous pouvez joindre des fichiers PDF, PNG et JPEG. La limite actuelle est de 5 Mo par fichier, avec un maximum de 5 pièces jointes au total.",
+    "faq9a": "Pour un envoi via ePost, vous pouvez joindre un seul PDF de 5 Mo maximum. Regroupez vos documents ou images (PNG, JPEG) dans ce PDF avant de le charger.",
     "faq10q": "Ai-je besoin d’un compte ?",
-    "faq10a": "Non. Vous pouvez rédiger et envoyer un courrier en tant qu’invité. Si vous quittez avant le paiement, nous vous donnons un lien sécurisé pour reprendre votre brouillon.",
+    "faq10a": "Non. Pour reprendre un brouillon, revenez dans le même navigateur et commencez une lettre pendant que la session est active. Ce lien avec le brouillon disparaît à l’expiration de la session ou si vous effacez les cookies. Au paiement, indiquez une adresse e-mail pour le reçu et la confirmation d’envoi.",
     "faq11q": "Combien de temps gardez-vous mes données et mes fichiers ?",
-    "faq11a": "Nous conservons les données de session, de commande et de fichiers uniquement aussi longtemps que l’exigent nos règles de conservation configurées, les besoins d’assistance et les obligations légales. Les téléversements ne sont pas conservés indéfiniment et les données sont supprimées selon ces règles.",
+    "faq11a": "À l’expiration de la session, les fichiers des brouillons inachevés sont mis en attente de suppression. Après transmission à ePost, le texte extrait des annexes est supprimé lors d’un nettoyage planifié. Les délais de suppression du PDF, des annexes et de la signature courent dès la transmission. Un nouvel essai d’envoi en attente peut retarder la suppression. Les obligations comptables peuvent prolonger la conservation des données de paiement.",
     "faq12q": "Que se passe-t-il si l’adresse est fausse ou s’il y a un problème de distribution ?",
     "faq12a": "Vérifiez soigneusement l’adresse du destinataire avant le paiement. Si un problème d’adresse est détecté avant l’acceptation pour l’envoi, vous devrez peut-être corriger le courrier et le soumettre à nouveau. Après l’acceptation par La Poste, les problèmes de distribution, les retours et les exceptions liées à l’adresse dépendent du traitement de La Poste et de l’adresse fournie.",
     "ctaEyebrow": "Prêt à commencer ?",
@@ -1284,8 +1083,75 @@
     "ctaBody": "Vous pouvez rédiger en tant qu’invité, relire chaque section, puis passer au paiement uniquement lorsque vous êtes prêt à soumettre le courrier à l’envoi.",
     "contactTitle": "Besoin d’aide supplémentaire ?",
     "contactDescription": "Si votre question ne trouve pas de réponse ci-dessus, contactez-nous.",
-    "contactEmailLabel": "E-mail",
     "contactEmail": "contact@episto.ch",
-    "contactResponseTime": "Nous vous répondons en principe dans un délai d’un jour ouvrable."
+    "contactResponseTime": "Nous vous répondons en principe dans un délai d’un jour ouvrable.",
+    "signatureTitle": "Signature sur la lettre",
+    "signatureBody": "episto place une signature dactylographiée ou dessinée sur la lettre imprimée. La page sur les options de signature explique quand cela suffit et quand une signature manuscrite peut être exigée.",
+    "signatureLink": "Voir les options de signature"
+  },
+  "letterJourney": {
+    "eyebrow": "Du brouillon à la boîte aux lettres",
+    "title": "Comment votre lettre est envoyée",
+    "intro": "Vous validez l’aperçu. episto crée alors le PDF d’envoi et affiche le prix total. Vous payez avant la transmission à ePost. Prévoyez au moins un jour pour l’impression et le dépôt à la Poste.",
+    "details": "Envoi, justificatifs et suivi en détail",
+    "steps": {
+      "draft": {
+        "title": "Vous rédigez le projet",
+        "body": "Décrivez votre situation. En quelques minutes, episto rédige une lettre au format suisse que vous pouvez modifier librement."
+      },
+      "review": {
+        "title": "Vous vérifiez la lettre",
+        "body": "Choisissez l’envoi standard ou recommandé. Vérifiez le texte, les adresses, les annexes PDF et votre signature saisie ou dessinée dans l’aperçu. En passant au paiement, vous validez cette version. episto la fige et crée le PDF définitif, sans seconde validation du PDF."
+      },
+      "pay": {
+        "title": "Vous payez",
+        "body": "Vous confirmez le total, affranchissement compris, et payez par carte, TWINT ou un portefeuille numérique compatible. Le montant est débité avant la transmission à ePost. Vous recevez un reçu de paiement par e-mail. Si ePost refuse la lettre, le remboursement est automatique."
+      },
+      "submit": {
+        "title": "Nous transmettons la lettre à ePost",
+        "body": "Après le paiement, episto transmet le PDF via l’interface d’ePost (KLARA). Aucun e-mail n’est envoyé à cette étape ; le suivant part lorsqu’ePost accepte la lettre."
+      },
+      "accepted": {
+        "title": "ePost l’imprime et la dépose",
+        "body": "À l’acceptation par ePost, vous recevez une seule confirmation d’envoi par e-mail avec la référence ePost et un lien temporaire vers le justificatif d’envoi avec votre lettre. Le PDF est aussi joint lorsqu’il est assez léger. Pour un recommandé, le numéro de suivi et son lien figurent dans l’e-mail si ePost communique ce numéro à l’acceptation. ePost imprime la lettre en Suisse, la met sous enveloppe et la remet à la Poste suisse. Comptez au moins un jour. ePost fixe le moment de la remise. episto ne garantit aucune date."
+      },
+      "delivery": {
+        "title": "La Poste la distribue",
+        "body": "La Poste suisse distribue la lettre en Suisse. episto ne reçoit aucune confirmation de distribution et ne promet ni date de distribution ni respect d’un délai."
+      }
+    },
+    "evidenceTitle": "Ce que vous recevez comme justificatif",
+    "evidence": {
+      "standard": {
+        "title": "Lettre standard (Courrier A par défaut)",
+        "body": "Une référence ePost et le justificatif d’envoi d’episto avec la date de transmission, depuis la confirmation d’envoi par e-mail (téléchargement à durée limitée, en pièce jointe s’il est assez léger). Les lettres standard n’ont pas de suivi."
+      },
+      "registered": {
+        "title": "Recommandé",
+        "body": "Pour un recommandé, les justificatifs de la Poste servent de preuve de dépôt et de distribution. Si ePost communique un numéro de suivi à l’acceptation de la lettre, la confirmation d’envoi contient ce numéro et un lien vers le suivi de la Poste."
+      },
+      "delivery": {
+        "title": "Distribution",
+        "body": "Seule la Poste indique si et quand la lettre a été distribuée, pour un recommandé dans son suivi des envois. Le justificatif d’envoi d’episto atteste la transmission et le contenu, pas la distribution."
+      }
+    },
+    "faq": {
+      "paymentTiming": {
+        "question": "Quand mon paiement est-il réellement débité ?",
+        "answer": "Le montant est débité quand vous confirmez le paiement, avant la transmission à ePost. Si ePost refuse la lettre, le montant total est remboursé automatiquement sur le moyen de paiement utilisé."
+      },
+      "dispatchTiming": {
+        "question": "Quand mon courrier est-il réellement envoyé ?",
+        "answer": "Après le paiement, episto transmet la lettre à ePost. Comptez au moins un jour pour l’impression et la remise à la Poste suisse. C’est ePost qui détermine quand la lettre est imprimée et remise à la Poste suisse ; episto ne garantit aucune date. La distribution dépend ensuite de la Poste et du mode d’envoi. L’acceptation par ePost signifie que la lettre a été prise en charge pour l’impression et l’envoi, pas qu’elle a été distribuée."
+      },
+      "tracking": {
+        "question": "Puis-je suivre mon courrier ?",
+        "answer": "Uniquement pour un recommandé. Si ePost communique un numéro de suivi à l’acceptation de la lettre, vous le recevez par e-mail avec un lien vers le suivi de la Poste. Si ePost ne communique pas de numéro, la confirmation contient la référence ePost et le justificatif d’envoi, mais pas de numéro de suivi. Les lettres standard ont une référence ePost, mais pas de suivi. Pour un recommandé, les justificatifs de la Poste servent de preuve de dépôt et de distribution."
+      },
+      "postHandoff": {
+        "question": "Qui imprime, envoie et distribue ma lettre ?",
+        "answer": "ePost (KLARA) imprime la lettre, la met sous enveloppe et la remet à la Poste suisse, qui la distribue. episto n’exploite ni imprimerie ni distribution propres. Après la remise, les retards, retours et problèmes de distribution relèvent de la Poste."
+      }
+    }
   }
 }

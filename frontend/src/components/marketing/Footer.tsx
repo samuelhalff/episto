@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { Link } from "../../i18n/navigation";
 import { isLandingLocale, LANDING_UI } from "../../lib/landing-content";
 import { FeedbackTrigger } from "../feedback/FeedbackTrigger";
-import { LanguageSwitcher } from "./LanguageSwitcher";
+import { LanguageMenuButton } from "./LanguageMenuButton";
 import { ThemeToggle } from "./ThemeToggle";
 import { MarketingMeta } from "./typography";
 
@@ -29,7 +29,7 @@ export function Footer() {
         <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
           <MarketingMeta
             as="nav"
-            aria-label="Footer navigation"
+            aria-label={t("footer.navLabel")}
             tone="muted"
             className="flex flex-wrap gap-x-6 gap-y-3 text-sm"
           >
@@ -72,7 +72,7 @@ export function Footer() {
             </FeedbackTrigger>
           </MarketingMeta>
 
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center md:shrink-0">
             <ThemeToggle className="w-full justify-between sm:w-auto" />
             <Suspense
               fallback={
@@ -82,13 +82,13 @@ export function Footer() {
                 />
               }
             >
-              <LanguageSwitcher variant="menu" className="w-full sm:w-auto" />
+              <LanguageMenuButton className="w-full sm:w-auto" placement="above" />
             </Suspense>
           </div>
         </div>
 
         <MarketingMeta className="flex flex-col items-center gap-2 text-center text-sm md:flex-row md:justify-between md:text-left">
-          <span>{t("footer.copyright")}</span>
+          <span>{t("footer.copyright", { year: new Date().getFullYear() })}</span>
           <a
             href={HOULE_URL[locale] ?? "https://houle.ai/en/"}
             className="inline-flex items-center gap-1.5 text-xs transition-colors hover:text-zinc-950 dark:hover:text-white"

@@ -1,4 +1,4 @@
-import { MarketingActionLink, MarketingCard } from "./primitives";
+import { MarketingActionLink } from "./primitives";
 import { MarketingBody, MarketingHeading } from "./typography";
 
 export function HelpPageCta({
@@ -13,7 +13,7 @@ export function HelpPageCta({
   actionLabel: string;
 }) {
   return (
-    <MarketingCard className="rounded-[2rem] p-6 sm:p-8">
+    <div className="rounded-lg border border-[var(--app-border)] border-t-[3px] border-t-[var(--action-primary-bg)] bg-[var(--app-surface-muted)] p-6 sm:p-8">
       <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-8">
         <div>
           <MarketingBody
@@ -42,6 +42,6 @@ export function HelpPageCta({
           </MarketingActionLink>
         </div>
       </div>
-    </MarketingCard>
+    </div>
   );
 }

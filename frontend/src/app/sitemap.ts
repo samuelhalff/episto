@@ -1,3 +1,4 @@
+import { contentRevision } from "../lib/content-revisions";
 import type { MetadataRoute } from "next";
 import { routing } from "../i18n/routing";
 import { LANDING_LOCALES, LANDING_SLUGS } from "../lib/landing-content";
@@ -15,11 +16,10 @@ const STATIC_ROUTES = [
   "/signature-requirements",
 ] as const;
 
-// Stable content-revision dates (not `new Date()`, which would advertise every
-// URL as "just changed" on every crawl and erode lastmod trust). Bump these
-// when the corresponding content is meaningfully updated.
-const MARKETING_LAST_MODIFIED = new Date("2026-07-22");
-const LANDING_LAST_MODIFIED = new Date("2026-07-22");
+function revision(locale: (typeof LOCALES)[number], route: string) {
+  const lastModified = contentRevision(locale, route);
+  return lastModified ? { lastModified } : {};
+}
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = getSiteUrl();
@@ -29,7 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     for (const locale of LOCALES) {
       entries.push({
         url: `${baseUrl}/${locale}${route}`,
-        lastModified: MARKETING_LAST_MODIFIED,
+        ...revision(locale, route),
         changeFrequency: route === "" ? "weekly" : "monthly",
         priority: route === "" ? 1.0 : 0.7,
       });
@@ -40,14 +40,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const landingLocale of LANDING_LOCALES) {
     entries.push({
       url: `${baseUrl}/${landingLocale}/vorlagen`,
-      lastModified: LANDING_LAST_MODIFIED,
+      ...revision(landingLocale, "/vorlagen"),
       changeFrequency: "weekly",
       priority: 0.8,
     });
     for (const slug of LANDING_SLUGS) {
       entries.push({
         url: `${baseUrl}/${landingLocale}/vorlagen/${slug}`,
-        lastModified: LANDING_LAST_MODIFIED,
+        ...revision(landingLocale, `/vorlagen/${slug}`),
         changeFrequency: "monthly",
         priority: 0.8,
       });

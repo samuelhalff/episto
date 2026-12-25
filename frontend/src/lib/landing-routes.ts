@@ -43,6 +43,18 @@ export const SERVICE_GUIDE_SLUGS = [
   "brief-online-versenden",
 ] as const;
 
+/**
+ * Drafting templates whose letter the user must sign and send themselves: a
+ * tenant's residential lease termination sent through episto carries a
+ * printed signature and is void (OR 266l/266o). Their guide stays, but no CTA
+ * opens the episto send flow seeded with them.
+ */
+export const SELF_SEND_SLUGS = ["wohnung-kuendigen"] as const;
+
+export function isSelfSendSlug(slug: string): boolean {
+  return (SELF_SEND_SLUGS as readonly string[]).includes(slug);
+}
+
 export type LandingPageType = "draft_template" | "service_guide";
 
 /** Type of a landing slug, or undefined when the slug is not a landing page. */
@@ -69,13 +81,15 @@ export function isDraftTemplateSlug(slug: string): slug is DraftTemplateSlug {
 /**
  * Highest-intent DRAFTING templates surfaced as internal links (homepage band +
  * 404 page). Must be a subset of LANDING_SLUGS and contain no service guides —
- * enforced by landing-routes.test.ts.
+ * enforced by landing-routes.test.ts. Never the residential lease guide: a
+ * tenant's termination sent through episto (printed signature) is void
+ * (OR 266l/266o), so it is not promoted as a common use.
  */
 export const POPULAR_LANDING_SLUGS = [
-  "wohnung-kuendigen",
   "krankenkasse-kuendigen",
   "abo-kuendigen",
   "versicherung-kuendigen",
   "beschwerde-schreiben",
   "mahnung-schreiben",
+  "einsprache-erheben",
 ] as const;

@@ -18,15 +18,15 @@ const headerLanguageMenuSource = readFileSync(
   path.join(repoRoot, "frontend/src/components/layout/HeaderLanguageMenu.tsx"),
   "utf8",
 );
-const languageSwitcherSource = readFileSync(
-  path.join(repoRoot, "frontend/src/components/marketing/LanguageSwitcher.tsx"),
+const languageMenuTriggerSource = readFileSync(
+  path.join(repoRoot, "frontend/src/components/marketing/LanguageMenuTrigger.tsx"),
   "utf8",
 );
 
 describe("shared site preference controls", () => {
   it("keeps footer and menu language switching on the roomier shared menu trigger while the header stays compact", () => {
     expect(footerSource).toContain(
-      '<LanguageSwitcher variant="menu" className="w-full sm:w-auto" />',
+      '<LanguageMenuButton className="w-full sm:w-auto" placement="above" />',
     );
     expect(siteMenuPanelSource).toContain(
       '<LanguageSwitcher variant="menu" className="w-full" />',
@@ -34,13 +34,13 @@ describe("shared site preference controls", () => {
     expect(headerLanguageMenuSource).toContain(
       '<LanguageSwitcher variant="menu" compact />',
     );
-    expect(languageSwitcherSource).toContain(
-      "const triggerLabel = compact ? activeLabel : activeLocaleName;",
+    expect(languageMenuTriggerSource).toContain(
+      "{compact ? getLocaleCode(locale) : getLocaleName(locale)}",
     );
-    expect(languageSwitcherSource).toContain(
+    expect(languageMenuTriggerSource).toContain(
       '"app-toolbar-button inline-flex min-h-11 items-center gap-2 rounded-2xl px-3.5 py-0 text-sm font-semibold shadow-none"',
     );
-    expect(languageSwitcherSource).toContain(
+    expect(languageMenuTriggerSource).toContain(
       '"group app-list-item inline-flex min-h-12 min-w-[10.5rem] max-w-full items-center justify-between gap-3 rounded-full px-4 py-3 text-sm font-semibold text-[var(--app-muted-strong)] shadow-none',
     );
   });
@@ -58,7 +58,7 @@ describe("shared site preference controls", () => {
   it("wraps the footer language switcher in Suspense because menu switching reads search params", () => {
     expect(footerSource).toContain('import { Suspense } from "react";');
     const suspenseRegex =
-      /<Suspense[^>]*>[\s\S]*<LanguageSwitcher\s+variant="menu"\s+className="w-full sm:w-auto"\s*\/>[\s\S]*<\/Suspense>/;
+      /<Suspense[^>]*>[\s\S]*<LanguageMenuButton\s+className="w-full sm:w-auto"\s+placement="above"\s*\/>[\s\S]*<\/Suspense>/;
     expect(footerSource).toMatch(suspenseRegex);
   });
 });

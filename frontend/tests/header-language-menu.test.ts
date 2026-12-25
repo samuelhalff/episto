@@ -46,9 +46,13 @@ describe("header language menu", () => {
   it("exposes the active locale in the compact trigger name", () => {
     render(React.createElement(HeaderLanguageMenu));
 
-    const trigger = screen.getByRole("button", { name: "Language, Deutsch" });
+    const trigger = screen.getByRole("button", { name: "DE, Language: Deutsch" });
 
     expect(trigger.textContent ?? "").toContain("DE");
+    // Label in name (WCAG 2.5.3, axe label-content-name-mismatch): the visible
+    // text must be part of the accessible name, ideally at its start.
+    const visible = (trigger.textContent ?? "").replace(/\s+/g, " ").trim();
+    expect(trigger.getAttribute("aria-label")?.startsWith(visible)).toBe(true);
     expect(trigger.getAttribute("aria-haspopup")).toBe("menu");
   });
 
@@ -57,7 +61,7 @@ describe("header language menu", () => {
 
     render(React.createElement(HeaderLanguageMenu));
 
-    const trigger = screen.getByRole("button", { name: "Language, Deutsch" });
+    const trigger = screen.getByRole("button", { name: "DE, Language: Deutsch" });
     await user.click(trigger);
 
     const menu = await screen.findByRole("menu");

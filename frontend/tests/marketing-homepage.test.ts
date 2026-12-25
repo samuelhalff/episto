@@ -242,8 +242,8 @@ const requiredHomepageKeys = [
   "marketing.homepage.useCases.intro",
   "marketing.homepage.useCases.cancellation.title",
   "marketing.homepage.useCases.cancellation.description",
-  "marketing.homepage.useCases.lease.title",
-  "marketing.homepage.useCases.lease.description",
+  "marketing.homepage.useCases.reminder.title",
+  "marketing.homepage.useCases.reminder.description",
   "marketing.homepage.useCases.complaint.title",
   "marketing.homepage.useCases.complaint.description",
   "marketing.homepage.useCases.authority.title",
@@ -461,11 +461,9 @@ describe("marketing homepage shared visual primitives", () => {
     expect(howItWorksIndex).toBeGreaterThan(trustStripIndex);
     expect(confidenceIndex).toBeGreaterThan(howItWorksIndex);
     expect(useCasesIndex).toBeGreaterThan(confidenceIndex);
-    expect(homepageSource).toContain("const initialStandardPrice = priceBand");
-    expect(homepageSource).toContain(
-      "<HomepageHero initialPrice={initialStandardPrice} />",
-    );
-    expect(homepageSource).toContain("initialPrice={initialStandardPrice}");
+    expect(homepageSource).toContain("const snapshot = await getTrustedPublicPricing();");
+    expect(homepageSource).toContain("<HomepageHero pricing={snapshot} />");
+    expect(homepageSource).toContain("pricing={snapshot}");
     expect(homepageSource).not.toContain("const steps = [");
     expect(homepageSource).not.toContain("const useCases = [");
     expect(homepageSource).not.toContain("const trustItems = [");
@@ -485,17 +483,16 @@ describe("marketing homepage shared visual primitives", () => {
           "marketing.homepage.hero.title",
           "marketing.homepage.hero.subtitle",
           "marketing.homepage.hero.secondaryCta",
-          "marketing.homepage.hero.proof.noAccount",
-          "marketing.homepage.hero.proof.exactTotal",
-          "marketing.homepage.hero.proof.privacy",
         ],
       },
       {
+        // The single reassurance group of the homepage.
         Component: TrustStrip,
         keys: [
-          "marketing.homepage.trustStrip.postal",
-          "marketing.homepage.trustStrip.privacy",
           "marketing.homepage.trustStrip.noAccount",
+          "marketing.homepage.hero.proof.exactTotal",
+          "marketing.homepage.trustStrip.privacy",
+          "marketing.homepage.trustStrip.encryption",
         ],
       },
       {
@@ -521,7 +518,7 @@ describe("marketing homepage shared visual primitives", () => {
         keys: [
           "marketing.homepage.useCases.title",
           "marketing.homepage.useCases.cancellation.title",
-          "marketing.homepage.useCases.lease.description",
+          "marketing.homepage.useCases.reminder.description",
           "marketing.homepage.useCases.authority.description",
         ],
       },
@@ -541,7 +538,7 @@ describe("marketing homepage shared visual primitives", () => {
     const markup = await renderHomePageWithMessages("en-CH", messages);
     const orderedCopy = [
       "marketing.homepage.hero.title",
-      "marketing.homepage.trustStrip.postal",
+      "marketing.homepage.trustStrip.encryption",
       "marketing.homepage.howItWorks.title",
       "marketing.homepage.confidence.title",
       "marketing.homepage.useCases.title",

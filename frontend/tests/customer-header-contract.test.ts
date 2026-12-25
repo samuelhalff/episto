@@ -35,10 +35,11 @@ const entryPageSource = readFileSync(
 
 describe("customer header contract", () => {
   it("routes customer-facing headers through the shared desktop language menu and mobile site menu", () => {
+    // Marketing header: same trigger, dropdown loaded on first use (first-load JS).
     expect(marketingHeaderSource).toContain(
-      'import { HeaderLanguageMenu } from "../layout/HeaderLanguageMenu";',
+      'import { LanguageMenuButton } from "./LanguageMenuButton";',
     );
-    expect(marketingHeaderSource).toContain("<HeaderLanguageMenu");
+    expect(marketingHeaderSource).toContain("<LanguageMenuButton compact />");
     expect(marketingHeaderSource).not.toContain(
       'import { LanguageSwitcher } from "./LanguageSwitcher";',
     );

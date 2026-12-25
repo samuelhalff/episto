@@ -1,9 +1,15 @@
 "use client";
 
-import { useCallback, useMemo } from "react";
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useCallback, useEffect, useMemo } from "react";
+import {
+  useQuery,
+  useMutation,
+  useQueryClient,
+  type QueryClient,
+} from "@tanstack/react-query";
 import { queryOptions } from "@tanstack/react-query";
-import { apiFetch } from "../lib/api";
+import { apiFetch, isApiErrorWithStatus } from "../lib/api";
+import { clearReturningVisitor, markReturningVisitor } from "../lib/returning-visitor";
 import type { Session } from "@episto/shared";
 import { type Locale, queryKeys } from "@episto/shared";
 
@@ -31,10 +37,31 @@ function currentSessionOptions() {
   return queryOptions({
     queryKey: queryKeys.session("current"),
     queryFn: () =>
-      apiFetch<{ session: Session }>("/v1/sessions/current").then((r) => r.session),
+      apiFetch<{ session: Session }>("/v1/sessions/current").then(
+        (r) => {
+          markReturningVisitor();
+          return r.session;
+        },
+        (error: unknown) => {
+          if (isApiErrorWithStatus(error, 401)) clearReturningVisitor();
+          throw error;
+        },
+      ),
     staleTime: 30_000,
     refetchOnWindowFocus: true,
   });
+}
+
+/**
+ * The one way to put a session into the cache by hand (after creating or
+ * reading it outside `useSession`, e.g. the /draft/new bootstrap). It also sets
+ * the returning-visitor hint, so marketing pages offer the resume prompt to a
+ * visitor who started a draft: React Query never runs the query function for a
+ * fresh seeded entry, so marking only there would miss this path.
+ */
+export function seedCurrentSession(queryClient: QueryClient, session: Session): void {
+  markReturningVisitor();
+  queryClient.setQueryData(currentSessionOptions().queryKey, session);
 }
 
 // ---------------------------------------------------------------------------
@@ -75,6 +102,12 @@ export function useSession(): UseSessionReturn {
   const queryClient = useQueryClient();
   const query = useQuery(currentSessionOptions());
 
+  // Any valid session this browser observes, fetched or read from the cache,
+  // makes it a returning visitor.
+  useEffect(() => {
+    if (query.data) markReturningVisitor();
+  }, [query.data]);
+
   const { isExpired, expiryWarningLevel } = useMemo(
     () => computeExpiryLevel(query.data),
     [query.data],
@@ -87,7 +120,7 @@ export function useSession(): UseSessionReturn {
         body: JSON.stringify({ locale }),
       }).then((r) => r.session),
     onSuccess: (data) => {
-      queryClient.setQueryData(currentSessionOptions().queryKey, data);
+      seedCurrentSession(queryClient, data);
     },
   });
 
@@ -98,7 +131,7 @@ export function useSession(): UseSessionReturn {
         body: JSON.stringify({ token }),
       }).then((r) => r.session),
     onSuccess: (data) => {
-      queryClient.setQueryData(currentSessionOptions().queryKey, data);
+      seedCurrentSession(queryClient, data);
     },
   });
 

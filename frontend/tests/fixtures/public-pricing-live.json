@@ -1,0 +1,130 @@
+{
+  "standard": {
+    "totalCents": 455,
+    "displayPrice": "CHF 4.55",
+    "currency": "CHF",
+    "providerQuotedCents": 165,
+    "providerQuotedDisplayPrice": "CHF 1.65",
+    "swissMailMarkupCents": 290,
+    "swissMailMarkupDisplayPrice": "CHF 2.90"
+  },
+  "registered": {
+    "totalCents": 915,
+    "displayPrice": "CHF 9.15",
+    "currency": "CHF",
+    "providerQuotedCents": 625,
+    "providerQuotedDisplayPrice": "CHF 6.25",
+    "swissMailMarkupCents": 290,
+    "swissMailMarkupDisplayPrice": "CHF 2.90"
+  },
+  "registeredSurchargeCents": 460,
+  "registeredSurchargeDisplayPrice": "CHF 4.60",
+  "sync": {
+    "sourceLabel": "ePost active rate matrix",
+    "lastSyncedAt": "2026-12-24T16:56:28.429Z",
+    "freshness": "fresh"
+  },
+  "providerBreakdown": {
+    "providerName": "ePost",
+    "note": "Public pricing examples come from the active stored provider rate matrix for Swiss domestic no-attachment letters.",
+    "sourceUrl": "https://api.epost.ch/epost/preview/delivery-prices",
+    "verifiedDate": "2026-12-24",
+    "referenceScenario": {
+      "shippingCountry": "CH",
+      "envelopeSize": "C5",
+      "windowLocation": "RIGHT",
+      "duplex": false,
+      "attachmentMode": "none",
+      "standardPostage": "A_POST",
+      "registeredPostage": "REGISTERED"
+    },
+    "pageCountExamples": {
+      "standard": [
+        {
+          "pageCount": 1,
+          "providerQuotedCents": 165,
+          "providerQuotedDisplayPrice": "CHF 1.65",
+          "totalCents": 455,
+          "displayPrice": "CHF 4.55",
+          "currency": "CHF"
+        },
+        {
+          "pageCount": 2,
+          "providerQuotedCents": 180,
+          "providerQuotedDisplayPrice": "CHF 1.80",
+          "totalCents": 470,
+          "displayPrice": "CHF 4.70",
+          "currency": "CHF"
+        },
+        {
+          "pageCount": 3,
+          "providerQuotedCents": 195,
+          "providerQuotedDisplayPrice": "CHF 1.95",
+          "totalCents": 485,
+          "displayPrice": "CHF 4.85",
+          "currency": "CHF"
+        },
+        {
+          "pageCount": 4,
+          "providerQuotedCents": 210,
+          "providerQuotedDisplayPrice": "CHF 2.10",
+          "totalCents": 500,
+          "displayPrice": "CHF 5.00",
+          "currency": "CHF"
+        },
+        {
+          "pageCount": 5,
+          "providerQuotedCents": 225,
+          "providerQuotedDisplayPrice": "CHF 2.25",
+          "totalCents": 515,
+          "displayPrice": "CHF 5.15",
+          "currency": "CHF"
+        }
+      ],
+      "registered": [
+        {
+          "pageCount": 1,
+          "providerQuotedCents": 625,
+          "providerQuotedDisplayPrice": "CHF 6.25",
+          "totalCents": 915,
+          "displayPrice": "CHF 9.15",
+          "currency": "CHF"
+        },
+        {
+          "pageCount": 2,
+          "providerQuotedCents": 640,
+          "providerQuotedDisplayPrice": "CHF 6.40",
+          "totalCents": 930,
+          "displayPrice": "CHF 9.30",
+          "currency": "CHF"
+        },
+        {
+          "pageCount": 3,
+          "providerQuotedCents": 655,
+          "providerQuotedDisplayPrice": "CHF 6.55",
+          "totalCents": 945,
+          "displayPrice": "CHF 9.45",
+          "currency": "CHF"
+        },
+        {
+          "pageCount": 4,
+          "providerQuotedCents": 670,
+          "providerQuotedDisplayPrice": "CHF 6.70",
+          "totalCents": 960,
+          "displayPrice": "CHF 9.60",
+          "currency": "CHF"
+        },
+        {
+          "pageCount": 5,
+          "providerQuotedCents": 685,
+          "providerQuotedDisplayPrice": "CHF 6.85",
+          "totalCents": 975,
+          "displayPrice": "CHF 9.75",
+          "currency": "CHF"
+        }
+      ]
+    },
+    "pricesExcludeVat": false,
+    "currency": "CHF"
+  }
+}

@@ -1,8 +1,9 @@
 import type { ReactNode } from "react";
 import { NO_INDEX_METADATA } from "@/lib/marketing-seo";
+import { ApplicationShell } from "@/components/layout/ApplicationShell";
 
 export const metadata = NO_INDEX_METADATA;
 
 export default function DraftLayout({ children }: { children: ReactNode }) {
-  return <>{children}</>;
+  return <ApplicationShell>{children}</ApplicationShell>;
 }

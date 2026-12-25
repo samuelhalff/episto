@@ -2,7 +2,7 @@ import { useTranslations } from "next-intl";
 import { EditorialHeader, MarketingSection } from "./primitives";
 import { MarketingBody, MarketingHeading } from "./typography";
 
-const useCaseKeys = ["cancellation", "lease", "complaint", "authority"] as const;
+const useCaseKeys = ["cancellation", "reminder", "complaint", "authority"] as const;
 
 export function UseCaseGrid() {
   const t = useTranslations("marketing");

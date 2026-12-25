@@ -17,7 +17,9 @@ import {
   buildServiceJsonLd,
   buildWebsiteJsonLd,
 } from "../../lib/marketing-seo";
-import { getServicePriceBand } from "../../lib/server-pricing";
+import { getTrustedPublicPricing } from "../../lib/server-pricing";
+import { derivePricingFacts } from "../../lib/pricing-facts";
+import { getDraftingHref } from "../../lib/drafting-url";
 import { MarketingSection } from "../../components/marketing/primitives";
 
 export async function generateMetadata({
@@ -44,10 +46,10 @@ export default async function HomePage({
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "marketing" });
   const seo = await getTranslations({ locale, namespace: "seo" });
-  const priceBand = await getServicePriceBand();
-  const initialStandardPrice = priceBand
-    ? `${priceBand.currency} ${priceBand.lowPrice}`
-    : undefined;
+  // One checked snapshot feeds the hero, the closing band and the offers; the
+  // browser receives the amounts in the HTML and fetches no pricing itself.
+  const snapshot = await getTrustedPublicPricing();
+  const pricing = derivePricingFacts(snapshot);
 
   return (
     <>
@@ -59,12 +61,12 @@ export default async function HomePage({
             locale,
             title: seo("home.title"),
             description: seo("home.description"),
-            priceBand,
+            pricing,
           }),
         ]}
       />
       <MarketingLayout mainClassName="transition-colors dark:text-zinc-50">
-        <HomepageHero initialPrice={initialStandardPrice} />
+        <HomepageHero pricing={snapshot} />
         <TrustStrip />
         <HowItWorksSteps />
         <DispatchJourney />
@@ -76,12 +78,12 @@ export default async function HomePage({
             title={t("ctaTitle")}
             body={
               <PricingFromText
-                initialPrice={initialStandardPrice}
+                pricing={snapshot}
                 titleClassName="text-4xl font-semibold tracking-[-0.05em] sm:text-5xl md:text-6xl"
-                noteClassName="mx-auto mt-3 max-w-lg text-sm leading-relaxed sm:mt-4 sm:text-base"
+                noteClassName="mt-3 max-w-lg text-sm leading-relaxed sm:mt-4 sm:text-base"
               />
             }
-            primaryAction={{ href: "/draft/new", label: t("ctaButton") }}
+            primaryAction={{ href: getDraftingHref(), label: t("ctaButton") }}
           />
         </MarketingSection>
       </MarketingLayout>

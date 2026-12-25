@@ -4,12 +4,12 @@ export const FR_LANDING_PAGES: LandingPage[] = [
   {
     slug: "wohnung-kuendigen",
     category: "Résiliation",
-    metaTitle: "Résilier son appartement en Suisse – lettre & envoi",
+    metaTitle: "Résilier son appartement en Suisse – délai & forme",
     metaDescription:
-      "Résiliez votre bail en Suisse dans les règles : vérifiez délai, terme et forme. episto rédige votre résiliation et l’envoie – en recommandé sur demande.",
+      "Résiliez votre bail en Suisse dans les règles : délai, terme et forme. episto vous aide à rédiger ; une signature imprimée ne suffit pas.",
     h1: "Résilier son appartement : mettre fin au bail correctement et dans les délais",
     quickAnswer:
-      "Pour résilier votre appartement en Suisse, adressez au bailleur une résiliation écrite qui parvient au plus tard le dernier jour avant le début du délai. Pour les baux de durée indéterminée, un délai de trois mois pour le terme usuel s’applique en règle générale. Un envoi recommandé fait office de preuve.",
+      "Pour résilier votre appartement en Suisse, adressez au bailleur une résiliation écrite qui lui parvient au plus tard le dernier jour avant le début du délai. Sauf accord contraire, le délai est de trois mois pour un terme fixé par l’usage local (art. 266c CO). La résiliation doit être signée à la main sur papier ou porter une signature électronique qualifiée avec horodatage qualifié (art. 266l et 14 CO) ; une signature imprimée ne suffit pas. Un recommandé déposé au guichet vous donne un numéro de suivi de la Poste. Le justificatif de la Poste permet de prouver que le recommandé est arrivé à temps.",
     steps: [
       {
         title: "Vérifier le délai et le terme",
@@ -21,11 +21,11 @@ export const FR_LANDING_PAGES: LandingPage[] = [
       },
       {
         title: "Rédiger la résiliation",
-        text: "Formulez un courrier clair avec l’objet, la date de résiliation et la signature. episto en fait une lettre soignée en quelques minutes.",
+        text: "Formulez un courrier clair avec l’objet, la date de résiliation et la référence au bail. episto vous aide à en rédiger le texte en quelques minutes.",
       },
       {
-        title: "Envoyer de manière traçable",
-        text: "Expédiez la résiliation en recommandé afin de pouvoir prouver sa réception dans les délais. episto transmet la lettre à La Poste suisse, qui l’imprime et l’envoie.",
+        title: "Signer valablement et envoyer à temps",
+        text: "Sur papier, tous les locataires signent la résiliation à la main ; envoyez-la vous-même suffisamment tôt, de préférence en recommandé. Une signature électronique qualifiée avec horodatage qualifié est assimilée à la signature manuscrite (art. 14, al. 2bis, CO). La signature imprimée qu’episto appose sur la lettre n’est ni l’une ni l’autre : une résiliation envoyée par episto est nulle pour un bail d’habitation (art. 266l et 266o CO).",
       },
     ],
     checklist: [
@@ -37,12 +37,16 @@ export const FR_LANDING_PAGES: LandingPage[] = [
     ],
     notes: [
       {
-        title: "Logement familial : signature des deux partenaires",
-        body: "Pour un logement familial occupé en commun, les deux conjoints ou partenaires enregistrés doivent signer la résiliation – même si une seule personne figure au bail.",
+        title: "Logement de la famille : accord du conjoint",
+        body: "Si l’appartement sert de logement de la famille, la résiliation requiert le consentement exprès du conjoint ou du partenaire enregistré, même si une seule personne figure dans le bail (art. 266m CO). Le plus simple est que les deux signent.",
       },
       {
         title: "C’est la réception dans les délais qui compte",
         body: "Ce n’est pas la date de la lettre qui fait foi, mais celle à laquelle la résiliation parvient au bailleur. Tenez compte du délai postal et envoyez suffisamment tôt.",
+      },
+      {
+        title: "Forme écrite : signature manuscrite",
+        body: "La résiliation d’un logement doit être faite par écrit (art. 266l CO), et la forme écrite exige en principe une signature écrite à la main (art. 14 CO). La signature dactylographiée ou dessinée qu’episto imprime sur la lettre ne remplit pas cette forme : une résiliation du logement envoyée ainsi est nulle (art. 266o CO). Ne comptez pas sur le fait que le bailleur l’accepte malgré tout. Envoyez donc vous-même la résiliation sur papier, signée à la main par tous les locataires, idéalement en recommandé.",
       },
     ],
     faqs: [
@@ -54,7 +58,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
       {
         question: "Dois-je envoyer la résiliation en recommandé ?",
         answer:
-          "La loi ne prescrit aucun mode d’envoi particulier. Un envoi recommandé est toutefois vivement conseillé, car il vous permet de prouver la réception dans les délais.",
+          "La loi ne prescrit aucun mode d’envoi particulier, mais elle exige la forme écrite (art. 266l CO). Un recommandé est conseillé, car il vous permet de prouver la réception dans les délais.",
       },
       {
         question: "Puis-je résilier le bail de manière anticipée ?",
@@ -62,22 +66,22 @@ export const FR_LANDING_PAGES: LandingPage[] = [
           "Oui. Vous pouvez résilier hors terme si vous proposez un locataire de remplacement solvable et disposé à reprendre le bail aux conditions existantes.",
       },
       {
-        question: "Combien coûte l’envoi avec episto ?",
+        question: "episto peut-il envoyer la résiliation à ma place ?",
         answer:
-          "Vous voyez le prix exact avant de payer. Il se compose de l’affranchissement et d’un forfait de service transparent ; un envoi recommandé coûte un peu plus qu’une lettre standard.",
+          "Pas valablement pour un logement : la signature qu’episto imprime sur la lettre ne remplit pas la forme écrite, et une résiliation envoyée ainsi est nulle (art. 266l et 266o CO). Signez la résiliation à la main sur papier ou avec une signature électronique qualifiée avec horodatage qualifié, et envoyez-la vous-même.",
       },
     ],
-    related: ["abo-kuendigen", "einschreiben-online", "mietzins-senken"],
+    related: ["abo-kuendigen", "mietmangel-melden", "mietzins-senken"],
   },
   {
     slug: "einschreiben-online",
     category: "Envoi",
     metaTitle: "Envoyer un recommandé en ligne – sans guichet",
     metaDescription:
-      "Rédiger et envoyer un recommandé en ligne, sans guichet postal. episto transmet votre lettre à La Poste suisse, qui l’imprime et la distribue – avec preuve.",
+      "Envoyez un recommandé en ligne en quelques minutes, sans guichet. Preuve de distribution par la Poste. Numéro de suivi si ePost le fournit.",
     h1: "Envoyer un recommandé en ligne – sans passer par le bureau de poste",
     quickAnswer:
-      "Envoyer un recommandé en ligne signifie que vous rédigez la lettre de manière numérique et qu’elle est imprimée puis remise à La Poste comme envoi recommandé. Vous obtenez ainsi une preuve de distribution sans vous rendre au guichet. Avec episto, c’est fait en quelques minutes.",
+      "Vérifiez l’aperçu et confirmez le mode d’envoi. ePost imprime la lettre et la remet à la Poste suisse en recommandé. Pour un recommandé, les justificatifs de la Poste servent de preuve de dépôt et de distribution. Si ePost fournit un numéro de suivi à l’acceptation, vous recevez le lien par e-mail.",
     steps: [
       {
         title: "Créer la lettre en ligne",
@@ -89,18 +93,18 @@ export const FR_LANDING_PAGES: LandingPage[] = [
       },
       {
         title: "Impression et remise",
-        text: "episto transmet la lettre à La Poste suisse, qui l’imprime et la distribue comme envoi recommandé.",
+        text: "episto transmet la lettre à ePost, qui l’imprime et la remet en recommandé à la Poste suisse.",
       },
       {
         title: "Suivre la distribution",
-        text: "Un recommandé inclut une preuve de dépôt et de distribution, ce qui vous permet de documenter l’envoi.",
+        text: "Pour un recommandé, les justificatifs de la Poste servent de preuve de dépôt et de distribution. Dans la confirmation d’envoi par e-mail, vous recevez le justificatif d’envoi d’episto et le numéro de suivi de la Poste si ePost le communique avec l’acceptation de la lettre. L’état de la distribution figure dans le suivi des envois de la Poste.",
       },
     ],
     checklist: [
       "Adresse complète du destinataire en Suisse",
       "Objet et demande clairs",
       "Date et signature",
-      "Éventuelles annexes au format PDF",
+      "Annexes réunies dans un seul PDF de 5 Mo maximum",
       "Choix du mode « Recommandé » lors de l’envoi",
     ],
     notes: [
@@ -117,22 +121,23 @@ export const FR_LANDING_PAGES: LandingPage[] = [
       {
         question: "Puis-je envoyer un recommandé sans aller à la poste ?",
         answer:
-          "Oui. Vous rédigez la lettre en ligne et episto la transmet à La Poste suisse, qui l’imprime et la distribue comme envoi recommandé. Aucun passage au guichet n’est nécessaire.",
+          "Oui. Vous rédigez la lettre en ligne, episto la transmet à ePost, qui l’imprime et la remet en recommandé à la Poste suisse. Aucun passage au guichet n’est nécessaire.",
       },
       {
-        question: "Est-ce que je reçois une preuve de distribution ?",
+        question: "Comment documenter l’envoi et la distribution ?",
         answer:
-          "Oui. Un recommandé comprend une preuve de dépôt et de distribution que vous pouvez conserver par sécurité.",
+          "Pour un recommandé, les justificatifs de la Poste servent de preuve de dépôt et de distribution. Conservez les justificatifs de la Poste. episto vous remet le justificatif d’envoi avec la date de transmission et le numéro de suivi de la Poste si ePost le fournit. Si et quand la lettre a été distribuée, c’est le suivi des envois de la Poste qui l’indique ; episto ne confirme pas lui-même la distribution.",
       },
       {
         question: "Ai-je besoin d’un compte ?",
         answer:
-          "Non. Vous pouvez commencer en tant qu’invité, vérifier la lettre et ne payer qu’au moment de l’envoi.",
+          "Non. Vous pouvez commencer en tant qu’invité, vérifier la lettre et ne payer qu’ensuite.",
       },
       {
         question: "Combien coûte un recommandé ?",
+        priceFacts: ["registered"],
         answer:
-          "Le prix se compose de l’affranchissement recommandé et d’un forfait de service transparent. Vous voyez le total exact avant de payer.",
+          "Le prix se compose de l’affranchissement recommandé et d’un forfait de service transparent. Vous voyez le total exact avant de payer. Un recommandé coûte un peu plus qu’une lettre standard.",
       },
     ],
     related: ["wohnung-kuendigen", "brief-online-versenden", "beschwerde-schreiben"],
@@ -145,7 +150,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
       "Résilier l’assurance de base avant le 30 novembre et changer de caisse. episto rédige et envoie votre résiliation – en recommandé si vous le souhaitez.",
     h1: "Résilier et changer de caisse-maladie – dans les délais pour la fin d’année",
     quickAnswer:
-      "Pour résilier votre assurance de base, adressez à votre caisse-maladie une résiliation écrite qui lui parvient au plus tard le 30 novembre ; l’assurance prend alors fin le 31 décembre. Inscrivez-vous simultanément auprès d’une nouvelle assurance de base – celle-ci est tenue de vous accepter. Un envoi recommandé assure la preuve.",
+      "La caisse doit vous communiquer la nouvelle prime approuvée par l’OFSP au moins deux mois avant son entrée en vigueur, soit fin octobre au plus tard pour le 1er janvier. Après cette communication, vous pouvez changer d’assurance de base moyennant un préavis d’un mois : votre résiliation écrite doit parvenir à la caisse-maladie au plus tard le 30 novembre, l’assurance prend alors fin le 31 décembre (art. 7, al. 2, LAMal). Inscrivez-vous simultanément auprès d’une nouvelle assurance de base ; elle est tenue de vous accepter. Avec un recommandé envoyé par episto, vous recevez le numéro de suivi de la Poste si ePost le fournit. Le justificatif de la Poste vaut preuve de distribution.",
     steps: [
       {
         title: "Choisir une nouvelle caisse en même temps",
@@ -174,7 +179,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
     notes: [
       {
         title: "Délai : 30 novembre",
-        body: "La résiliation de l’assurance de base doit parvenir à la caisse-maladie au plus tard le 30 novembre. C’est la réception qui fait foi, pas le cachet postal – envoyez donc à temps, idéalement d’ici mi-novembre.",
+        body: "La caisse doit communiquer la nouvelle prime au moins deux mois avant son entrée en vigueur, soit fin octobre au plus tard pour le 1er janvier. Après cette communication, la résiliation de l’assurance de base doit parvenir à la caisse-maladie au plus tard le 30 novembre (art. 7, al. 2, LAMal). C’est la réception qui fait foi, pas le cachet postal ; envoyez donc à temps, idéalement d’ici mi-novembre. Vous pouvez en outre changer de caisse moyennant un préavis de trois mois pour la fin juin ou la fin décembre (art. 7, al. 1, LAMal) ; pour la fin juin, seulement dans l’assurance ordinaire avec franchise ordinaire, donc ni avec une franchise à option, ni dans l’assurance avec bonus, ni depuis un modèle limitant le choix des fournisseurs de prestations (art. 94, al. 2, OAMal, art. 97, al. 2, OAMal, art. 100, al. 3, OAMal).",
       },
       {
         title: "S’inscrire simultanément – ne pas attendre de confirmation",
@@ -193,7 +198,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
       {
         question: "Jusqu’à quand dois-je résilier ma caisse-maladie ?",
         answer:
-          "La résiliation doit parvenir à la caisse au plus tard le 30 novembre ; l’assurance prend alors fin le 31 décembre. C’est la réception, et non le cachet postal, qui fait foi. Inscrivez-vous simultanément auprès de la nouvelle caisse.",
+          "Après la communication de la nouvelle prime, la résiliation doit parvenir à la caisse au plus tard le 30 novembre ; l’assurance prend alors fin le 31 décembre (art. 7, al. 2, LAMal). C’est la réception, et non le cachet postal, qui fait foi. Inscrivez-vous simultanément auprès de la nouvelle caisse.",
       },
       {
         question: "Dois-je résilier par envoi recommandé ?",
@@ -203,12 +208,12 @@ export const FR_LANDING_PAGES: LandingPage[] = [
       {
         question: "Puis-je changer de caisse en cours d’année ?",
         answer:
-          "En règle générale, un changement d’assurance de base n’est possible que pour la fin d’année. Dans certaines conditions, par exemple en cas de hausse de prime, des possibilités de résiliation supplémentaires existent.",
+          "Oui, pour la fin juin, si la résiliation parvient à la caisse moyennant un préavis de trois mois, soit au plus tard le 31 mars (art. 7, al. 1, LAMal). Cela ne vaut que pour l’assurance ordinaire avec franchise ordinaire : avec une franchise à option, dans l’assurance avec bonus ou dans un modèle limitant le choix des fournisseurs de prestations (par exemple médecin de famille ou HMO), le changement n’est possible, en règle générale, que pour la fin d’une année civile, moyennant les délais de l’art. 7, al. 1 et 2, LAMal (art. 94, al. 2, OAMal, art. 97, al. 2, OAMal, art. 100, al. 3, OAMal). Dans ces modèles aussi, vous pouvez donc résilier pour la fin de l’année jusqu’au 30 novembre après l’annonce de la nouvelle prime. Demeure réservé un changement en cours d’année lorsque la caisse annonce une modification de prime en cours d’année (art. 7, al. 2, LAMal), ainsi que dans les autres cas de l’art. 7 LAMal (art. 94, al. 3, OAMal, art. 97, al. 3, OAMal, art. 100, al. 4, OAMal).",
       },
       {
         question: "episto rédige-t-il la résiliation pour moi ?",
         answer:
-          "Oui. Vous saisissez vos données, episto formule la résiliation et l’envoie – en recommandé avec preuve de distribution si vous le souhaitez.",
+          "Oui. Vous saisissez vos données, episto formule la résiliation et l’envoie, en recommandé si vous le souhaitez ; vous recevez le numéro de suivi de la Poste si ePost le fournit. Le justificatif de la Poste vaut preuve de distribution.",
       },
     ],
     related: ["versicherung-kuendigen", "abo-kuendigen", "einschreiben-online"],
@@ -221,7 +226,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
       "Résilier un abonnement de streaming, à un magazine ou à une association : vérifiez délai, durée et preuve. episto rédige et envoie votre résiliation.",
     h1: "Résilier un abonnement : mettre fin au contrat à temps et de manière traçable",
     quickAnswer:
-      "Pour résilier un abonnement, vérifiez d’abord la durée, le délai de résiliation et la forme exigée dans le contrat ou les CG. Indiquez votre numéro de client et la date de fin souhaitée et demandez une confirmation. En Suisse, il n’existe pas de droit général de rétractation pour les contrats conclus en ligne. episto formule votre résiliation et l’envoie pour vous.",
+      "Pour résilier un abonnement, vérifiez d’abord la durée, le délai de résiliation et la forme exigée dans le contrat ou les CG. Indiquez votre numéro de client et la date de fin souhaitée et demandez une confirmation. episto formule votre résiliation et l’envoie pour vous.",
     steps: [
       {
         title: "Vérifier le contrat et les CG",
@@ -266,7 +271,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
       {
         question: "Puis-je me rétracter d’un abonnement conclu en ligne ?",
         answer:
-          "En Suisse, il n’existe pas de droit général de rétractation pour les contrats conclus en ligne. C’est le prestataire qui décide s’il accorde volontairement un droit de rétractation ou une période d’essai dans ses CG.",
+          "En Suisse, il n’existe pas de droit général de rétractation pour les contrats conclus en ligne. C’est le prestataire qui décide s’il accorde volontairement un droit de rétractation ou une période d’essai dans ses CG. Le droit de révocation légal ne vaut que dans certains cas, par exemple pour une offre faite à domicile ou par téléphone, si la prestation dépasse 100 CHF et que vous n’avez pas expressément demandé les négociations (art. 40a à 40c CO).",
       },
       {
         question: "Que se passe-t-il si je manque le délai de résiliation ?",
@@ -329,12 +334,12 @@ export const FR_LANDING_PAGES: LandingPage[] = [
       {
         question: "Comment dois-je résilier mon contrat de travail ?",
         answer:
-          "Résiliez clairement et dans les délais pour le terme contractuellement autorisé. Une résiliation écrite et signée avec preuve de distribution est particulièrement utile lorsque le contrat exige la forme écrite.",
+          "Résiliez clairement et dans les délais pour le terme contractuellement autorisé. Si le contrat exige la forme écrite, une résiliation signée à la main dont vous pouvez prouver la réception est utile. Le justificatif de la Poste vaut preuve de distribution.",
       },
       {
         question: "Quel délai de résiliation s’applique à mon emploi ?",
         answer:
-          "Consultez d’abord le contrat de travail, le règlement du personnel et la CCT. En l’absence de règle divergente, le délai dépend en principe de la période d’essai et de la durée des rapports de travail.",
+          "Vérifiez d’abord le contrat de travail, le règlement du personnel et la CCT. À défaut de règle différente, le délai après le temps d’essai est d’un mois pendant la première année de service, de deux mois de la deuxième à la neuvième année et de trois mois ensuite, chaque fois pour la fin d’un mois (art. 335c CO).",
       },
       {
         question: "Dois-je motiver ma démission ?",
@@ -357,7 +362,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
       "Résilier correctement une assurance complémentaire, ménage ou RC : police, délai et année d’assurance. episto rédige et envoie la lettre en toute sécurité.",
     h1: "Résilier une assurance : mettre fin à la police dans les délais",
     quickAnswer:
-      "Pour résilier une assurance, vérifiez la police et les conditions d’assurance quant à la durée, au délai de résiliation et à la fin de l’année d’assurance. Indiquez le numéro de police et le terme souhaité et faites-vous confirmer la résiliation. En cas de changement, la nouvelle couverture doit être assurée au préalable. episto formule votre résiliation et l’envoie de manière traçable.",
+      "Pour résilier une assurance, vérifiez la police et les conditions d’assurance quant à la durée, au délai de résiliation et à la fin de l’année d’assurance. Indiquez le numéro de police et le terme souhaité et faites-vous confirmer la résiliation. En cas de changement, la nouvelle couverture doit être assurée au préalable. episto formule votre résiliation et l’envoie, en recommandé si vous le souhaitez. Le justificatif de la Poste vaut preuve de distribution.",
     steps: [
       {
         title: "Lire la police et les conditions",
@@ -386,7 +391,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
     notes: [
       {
         title: "L’année d’assurance n’est pas toujours l’année civile",
-        body: "La fin du contrat peut varier d’une police à l’autre. Vérifiez donc l’année d’assurance concrète et le délai de résiliation plutôt que de partir systématiquement du 31 décembre.",
+        body: "La fin du contrat peut varier d’une police à l’autre. Vérifiez donc l’année d’assurance concrète et le délai de résiliation au lieu de partir du principe du 31 décembre. Selon la loi, un contrat peut en règle générale être résilié pour la fin de la troisième année ou de chacune des années suivantes moyennant un préavis de trois mois ; la police peut permettre une résiliation plus tôt (art. 35a LCA).",
       },
       {
         title: "Distinguer assurance complémentaire et assurance de base",
@@ -493,7 +498,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
       "Résilier son abonnement fitness : durée, reconduction, délai et cas particuliers. episto formule et envoie votre résiliation en toute sécurité par courrier.",
     h1: "Résilier son abonnement fitness : mettre fin à l’adhésion dans les délais",
     quickAnswer:
-      "Pour résilier un abonnement fitness, vérifiez le contrat et les CG quant à la durée minimale, la reconduction automatique, le délai de résiliation et la forme exigée. Indiquez le numéro de membre et le terme de fin souhaité. Une maladie ou un déménagement n’entraîne pas automatiquement la résiliation du contrat ; des conditions particulières s’appliquent souvent. episto formule votre résiliation et l’envoie de manière traçable.",
+      "Pour résilier un abonnement fitness, vérifiez le contrat et les CG quant à la durée minimale, la reconduction automatique, le délai de résiliation et la forme exigée. Indiquez le numéro de membre et le terme de fin souhaité. Une maladie ou un déménagement n’entraîne pas automatiquement la résiliation du contrat ; des conditions particulières s’appliquent souvent. episto formule votre résiliation et l’envoie, en recommandé si vous le souhaitez. Le justificatif de la Poste vaut preuve de distribution.",
     steps: [
       {
         title: "Vérifier la durée et le délai",
@@ -629,7 +634,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
       "Rédiger un rappel clair avec référence de facture, montant dû et nouveau délai de paiement. episto formule et envoie votre courrier – également en recommandé.",
     h1: "Rédiger un rappel de paiement : exiger un paiement ouvert de manière professionnelle",
     quickAnswer:
-      "Pour rédiger un rappel de paiement, mentionnez la facture, le montant dû, l’échéance initiale et un nouveau délai de paiement raisonnable. Formulez de manière objective, indiquez les coordonnées de paiement et n’annoncez d’autres démarches que si vous avez l’intention de les vérifier et de les mettre en œuvre. episto rédige votre rappel et l’envoie de manière traçable.",
+      "Pour rédiger un rappel de paiement, mentionnez la facture, le montant impayé, l’échéance initiale et un nouveau délai de paiement raisonnable. Restez factuel, indiquez les coordonnées de paiement et n’annoncez d’autres démarches que si vous comptez les examiner et les mettre en œuvre. episto rédige votre rappel et l’envoie, en recommandé si vous le souhaitez. Le justificatif de la Poste vaut preuve de distribution.",
     steps: [
       {
         title: "Vérifier la créance",
@@ -658,11 +663,11 @@ export const FR_LANDING_PAGES: LandingPage[] = [
     notes: [
       {
         title: "La demeure dépend de l’échéance",
-        body: "La nécessité d’un rappel pour constituer le débiteur en demeure dépend notamment de l’existence d’un terme de paiement convenu. Examinez le cas particulier.",
+        body: "Pour une créance exigible, le débiteur n’est en principe mis en demeure que par l’interpellation du créancier. Si un jour déterminé a été convenu pour l’exécution, la demeure intervient dès l’expiration de ce jour (art. 102 CO). Examinez le cas concret.",
       },
       {
         title: "Ne pas inventer des frais et intérêts sans base",
-        body: "Les frais de rappel doivent être convenus contractuellement et être raisonnables. Les intérêts moratoires et autres frais dépendent de la convention et de la situation juridique ; n’indiquez que des montants compréhensibles.",
+        body: "Les frais de rappel doivent être convenus contractuellement et raisonnables. En cas de demeure, l’intérêt moratoire légal est de 5 % l’an, sauf si un taux plus élevé a été convenu (art. 104 CO). N’indiquez que des montants justifiables. Les autres frais dépendent de la convention et de la situation juridique.",
       },
     ],
     faqs: [
@@ -694,7 +699,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
     category: "Courrier soumis à un délai",
     metaTitle: "Faire opposition – délai & lettre pour la Suisse",
     metaDescription:
-      "Faire opposition à une facture ou une décision administrative : vérifiez délai, autorité compétente, motifs et preuves. episto rédige et envoie la lettre.",
+      "Opposition à une facture ou une décision. Vérifiez délai, forme et preuves. episto rédige correctement la lettre selon vos indications et l’envoie.",
     h1: "Faire opposition : réagir dans les délais et de manière compréhensible",
     quickAnswer:
       "Pour faire opposition, vérifiez d’abord quel moyen de droit est admissible, quelle autorité est compétente et quand le délai expire. Désignez précisément la décision attaquée, formulez une demande claire et motivez-la avec des preuves. Pour les factures, une contestation écrite suffit souvent. episto formule et envoie votre courrier.",
@@ -798,7 +803,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
       },
       {
         title: "Respecter les délais de réponse et de conciliation",
-        body: "Le bailleur doit en principe répondre dans les 30 jours. En cas de refus ou d’absence de réponse, des délais brefs s’appliquent pour saisir l’autorité de conciliation ; vérifiez-les sans tarder.",
+        body: "Le bailleur doit se prononcer dans les 30 jours. S’il refuse totalement ou partiellement ou ne répond pas dans le délai, vous pouvez saisir l’autorité de conciliation dans les 30 jours (art. 270a, al. 2, CO).",
       },
     ],
     faqs: [
@@ -903,7 +908,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
     category: "Envoi",
     metaTitle: "Envoyer une lettre en ligne – impression & envoi",
     metaDescription:
-      "Envoyer une lettre en ligne par La Poste Suisse, sans imprimante ni passage au guichet. episto prend en charge la rédaction, l’impression et l’envoi.",
+      "Envoyez une lettre en ligne sans imprimante ni passage au guichet. episto la rédige, ePost l’imprime et la remet à la Poste suisse.",
     h1: "Envoyer une lettre en ligne – sans imprimante ni passage au bureau de poste",
     quickAnswer:
       "Pour envoyer une lettre en ligne, vous saisissez le contenu et le destinataire de manière numérique, vérifiez le courrier finalisé et mandatez l’impression, la mise sous enveloppe et le dépôt postal. Selon la demande, choisissez le courrier standard ou le recommandé. Vous économisez ainsi l’imprimante et le déplacement au guichet. Avec episto, vous faites tout en ligne en quelques minutes.",
@@ -922,20 +927,20 @@ export const FR_LANDING_PAGES: LandingPage[] = [
       },
       {
         title: "Confier l’impression et l’envoi",
-        text: "episto transmet votre courrier à La Poste suisse, qui l’imprime, le met sous pli et le distribue. Vous n’avez ni à imprimer ni à vous rendre au guichet.",
+        text: "episto transmet votre courrier à ePost, qui l’imprime, le met sous enveloppe et le remet à la Poste suisse pour distribution. Vous n’avez ni à imprimer ni à vous rendre au guichet.",
       },
     ],
     checklist: [
       "Adresse complète de l’expéditeur",
       "Adresse correcte du destinataire en Suisse",
       "Objet clair et contenu de la lettre vérifié",
-      "Éventuelles annexes au format PDF",
+      "Annexes réunies dans un seul PDF de 5 Mo maximum",
       "Mode d’envoi adapté : standard ou recommandé",
     ],
     notes: [
       {
         title: "Recommandé pour les délais importants",
-        body: "Pour les résiliations, les oppositions ou d’autres déclarations importantes, un recommandé est souvent utile. Il documente le dépôt et la distribution mieux qu’une lettre standard.",
+        body: "Pour les résiliations, les oppositions ou d’autres déclarations importantes, un recommandé est souvent utile. Contrairement à la lettre standard, vous recevez pour un recommandé le numéro de suivi de la Poste si ePost le fournit, et voyez alors l’état de la distribution dans le suivi des envois. Pour un recommandé, les justificatifs de la Poste servent de preuve de dépôt et de distribution.",
       },
       {
         title: "Vérifier l’adresse avant validation",
@@ -946,22 +951,22 @@ export const FR_LANDING_PAGES: LandingPage[] = [
       {
         question: "Comment puis-je envoyer une lettre en ligne ?",
         answer:
-          "Vous saisissez le contenu et l’adresse en ligne, vérifiez la lettre finalisée et choisissez le mode d’envoi. episto prend en charge l’impression, la mise sous enveloppe et la remise à La Poste Suisse.",
+          "Vous saisissez le contenu et l’adresse en ligne, vérifiez la lettre finalisée et choisissez le mode d’envoi. ePost se charge, pour episto, de l’impression, de la mise sous enveloppe et de la remise à la Poste suisse.",
       },
       {
         question: "Ai-je besoin d’une imprimante ou de timbres ?",
         answer:
-          "Non. Vous créez et payez la lettre en ligne ; episto s’occupe du papier, de l’impression, de l’enveloppe, de l’affranchissement et du dépôt postal.",
+          "Non. Vous créez et payez la lettre en ligne ; ePost se charge, pour episto, du papier, de l’impression, de l’enveloppe, de l’affranchissement et du dépôt postal.",
       },
       {
         question: "Puis-je envoyer la lettre en recommandé ?",
         answer:
-          "Oui. Choisissez l’option « Recommandé » avant le paiement si vous avez besoin d’une preuve de dépôt et de distribution.",
+          "Oui. Choisissez l’option « Recommandé » avant le paiement. Vous recevez le numéro de suivi de la Poste si ePost le fournit ; il permet de suivre la distribution. Pour un recommandé, les justificatifs de la Poste servent de preuve de dépôt et de distribution.",
       },
       {
         question: "Puis-je joindre des annexes ?",
         answer:
-          "Oui. Vous pouvez en principe ajouter les annexes pertinentes au format PDF. Vérifiez avant validation que toutes les pages sont complètes et bien lisibles.",
+          "Pour un envoi via ePost, vous pouvez joindre un seul PDF de 5 Mo maximum. Regroupez vos documents ou images (PNG, JPEG) dans ce PDF avant de le charger. Vérifiez avant validation que toutes les pages sont complètes et bien lisibles.",
       },
     ],
     related: ["einschreiben-online", "brief-an-behoerde", "beschwerde-schreiben"],
@@ -1003,11 +1008,11 @@ export const FR_LANDING_PAGES: LandingPage[] = [
     notes: [
       {
         title: "Seuls les frais accessoires convenus sont facturés séparément",
-        body: "Les frais accessoires doivent en principe être convenus concrètement dans le bail pour pouvoir être exigés en plus du loyer net. Les termes collectifs généraux peuvent soulever des questions.",
+        body: "Vous ne devez payer les frais accessoires que si vous en êtes spécialement convenu avec le bailleur (art. 257a, al. 2, CO). Des termes généraux dans le bail peuvent soulever des questions.",
       },
       {
         title: "La consultation des justificatifs apporte de la clarté",
-        body: "Les locataires peuvent en principe demander la consultation des justificatifs sur lesquels repose le décompte. Faites la demande rapidement et mentionnez les postes peu clairs.",
+        body: "Le bailleur doit vous permettre, sur demande, de consulter les pièces justificatives (art. 257b, al. 2, CO). Faites la demande rapidement et indiquez les postes peu clairs.",
       },
     ],
     faqs: [
@@ -1019,7 +1024,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
       {
         question: "Puis-je consulter les justificatifs du décompte de charges ?",
         answer:
-          "Oui, les locataires peuvent en principe demander la consultation des justificatifs sous-jacents. Convenez avec le bailleur ou la régie de la manière et du lieu de consultation.",
+          "Oui. Le bailleur doit, sur demande, permettre la consultation des pièces justificatives (art. 257b, al. 2, CO). Convenez de la manière et du lieu de la consultation.",
       },
       {
         question: "Quels frais accessoires le bailleur peut-il facturer ?",
@@ -1058,7 +1063,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
       },
       {
         title: "Déposer dans le délai",
-        text: "Envoyez l’opposition de sorte qu’elle parvienne à l’office dans le délai – de préférence en recommandé. Conservez la preuve d’envoi.",
+        text: "L’opposition doit parvenir à l’office des poursuites ou être remise à la Poste suisse au plus tard le dernier jour du délai, de préférence en recommandé. Avec episto, prévoyez au moins un jour après le paiement pour l’impression et la remise à la Poste. ePost détermine quand la lettre est remise à la Poste ; episto ne garantit aucune date. Si le délai est serré, déclarez l’opposition directement à l’office des poursuites. Conservez la preuve d’envoi.",
       },
     ],
     checklist: [
@@ -1087,7 +1092,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
       {
         question: "De combien de temps est-ce que je dispose ?",
         answer:
-          "Le délai est de 10 jours dès la notification du commandement de payer. C’est la réception par l’office qui compte, non la date de votre lettre.",
+          "Le délai est de 10 jours dès la notification du commandement de payer (art. 74 LP). Il est respecté si votre courrier parvient à l’office ou est remis à la Poste suisse au plus tard le dernier jour (art. 31 LP avec art. 143 CPC). Avec episto, prévoyez au moins un jour après le paiement pour l’impression et la remise à la Poste. ePost détermine quand la lettre est remise à la Poste ; episto ne garantit aucune date.",
       },
       {
         question: "Dois-je motiver l’opposition ?",
@@ -1207,7 +1212,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
     notes: [
       {
         title: "Droit à un certificat vrai et bienveillant (art. 330a CO)",
-        body: "Vous avez droit à un certificat portant sur la nature et la durée des rapports de travail et, à votre demande, sur la qualité du travail et le comportement. Il doit être vrai et bienveillant; les codes dévalorisants ne sont pas admis.",
+        body: "Vous pouvez demander en tout temps un certificat portant sur la nature et la durée des rapports de travail ainsi que sur la qualité du travail et la conduite ; à votre demande, il se limite à la nature et à la durée (art. 330a CO). Selon la jurisprudence, il doit être véridique et bienveillant ; les dévalorisations cachées ne sont pas admises.",
       },
       {
         title: "Ne pas trop attendre",
@@ -1223,7 +1228,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
       {
         question: "À quoi ai-je droit ?",
         answer:
-          "À un certificat vrai et bienveillant sur la nature et la durée de l’emploi et – sur demande – sur la qualité du travail et le comportement. Les dévalorisations cachées ne sont pas admises.",
+          "À un certificat portant sur la nature et la durée de l’emploi ainsi que sur la qualité du travail et la conduite ; à votre demande, uniquement sur la nature et la durée (art. 330a CO). Il doit être véridique et bienveillant ; les dévalorisations cachées ne sont pas admises.",
       },
       {
         question: "Dans quel délai puis-je demander une correction ?",

@@ -38,7 +38,7 @@ export const templateGuidance: Record<string, TemplateGuidanceEntry> = {
       "Termine adeguato, data e firma",
     ],
     considerations: [
-      "Diritto a un certificato veritiero e benevolo (art. 330a CO): Ha diritto a un certificato sulla natura e la durata del rapporto di lavoro e, su richiesta, sulla qualità del lavoro e sul comportamento. Deve essere veritiero e benevolo; codici svalutativi non sono ammessi.",
+      "Diritto a un certificato veritiero e benevolo (art. 330a CO): Può chiedere in ogni tempo un certificato sulla natura e la durata del rapporto di lavoro, sulle prestazioni e sulla condotta; su Sua richiesta si limita a natura e durata (art. 330a CO). Secondo la giurisprudenza deve essere veritiero e benevolo; svalutazioni nascoste non sono ammesse.",
       "Non attendere troppo: Chieda la correzione tempestivamente. Le pretese derivanti dal rapporto di lavoro possono prescriversi e una contestazione tardiva è più difficile da far valere.",
     ],
   },
@@ -116,7 +116,7 @@ export const templateGuidance: Record<string, TemplateGuidanceEntry> = {
       "Firma",
     ],
     considerations: [
-      "Termine: 30 novembre: La disdetta dell'assicurazione di base deve pervenire alla cassa malati entro il 30 novembre. Determinante è il ricevimento, non il timbro postale – invii pertanto con sufficiente anticipo, idealmente entro metà novembre.",
+      "Termine: 30 novembre: La cassa deve comunicare il nuovo premio almeno due mesi prima della sua entrata in vigore, quindi al più tardi a fine ottobre per il 1° gennaio. Dopo questa comunicazione, la disdetta dell'assicurazione di base deve pervenire alla cassa malati entro il 30 novembre (art. 7 cpv. 2 LAMal). Determinante è il ricevimento, non il timbro postale; invii pertanto per tempo, idealmente entro metà novembre. Inoltre può cambiare cassa con un preavviso di tre mesi per la fine di giugno o di dicembre (art. 7 cpv. 1 LAMal); per la fine di giugno solo nell'assicurazione ordinaria con franchigia ordinaria, quindi non con una franchigia opzionale, non nell'assicurazione con bonus e non da un modello con scelta limitata dei fornitori di prestazioni (art. 94 cpv. 2 OAMal, art. 97 cpv. 2 OAMal, art. 100 cpv. 3 OAMal).",
       "Iscriversi contemporaneamente – non attendere la conferma: Disdica entro i termini e si iscriva contemporaneamente presso la nuova cassa. Non attenda una conferma, altrimenti rischia di superare il termine. La vecchia assicurazione termina non appena è notificata la copertura ininterrotta da parte della nuova assicurazione di base.",
     ],
   },
@@ -129,8 +129,8 @@ export const templateGuidance: Record<string, TemplateGuidanceEntry> = {
       "IBAN o altre coordinate di pagamento univoche",
     ],
     considerations: [
-      "La mora dipende dalla scadenza: Se un sollecito sia necessario per costituire in mora la persona tenuta al pagamento dipende tra l'altro dal fatto che fosse stata concordata una data di pagamento precisa. Verifichi il caso concreto.",
-      "Non inventare spese e interessi in modo forfettario: Le spese di sollecito dovrebbero essere pattuite contrattualmente e adeguate. Interessi di mora e ulteriori costi dipendono dall'accordo e dalla situazione giuridica; indichi solo importi motivati in modo comprensibile.",
+      "La mora dipende dalla scadenza: Per un credito esigibile, il debitore è di principio costituito in mora solo con l'interpellazione del creditore. Se per l'adempimento è stato pattuito un giorno determinato, la mora subentra già alla scadenza di quel giorno (art. 102 CO). Verifichi il caso concreto.",
+      "Non inventare spese e interessi in modo forfettario: Le spese di sollecito devono essere pattuite contrattualmente e adeguate. In caso di mora, l'interesse moratorio legale è del 5 per cento all'anno, salvo sia stato pattuito un tasso più elevato (art. 104 CO). Indichi solo importi comprensibili. Gli altri costi dipendono dagli accordi e dalla situazione giuridica.",
     ],
   },
   "mietmangel-melden": {
@@ -156,7 +156,7 @@ export const templateGuidance: Record<string, TemplateGuidanceEntry> = {
     ],
     considerations: [
       "Il tasso d'interesse di riferimento è determinante: Per i rapporti di locazione in corso vale il tasso d'interesse di riferimento ipotecario, non direttamente il tasso guida della Banca nazionale. Il punto di partenza è di solito il livello al momento della stipula del contratto o dell'ultimo adeguamento.",
-      "Rispettare i termini di risposta e di conciliazione: Il locatore deve rispondere di regola entro 30 giorni. In caso di rifiuto o mancata risposta, valgono termini brevi per adire l'autorità di conciliazione; li verifichi immediatamente.",
+      "Rispettare i termini di risposta e di conciliazione: Il locatore deve pronunciarsi entro 30 giorni. Se rifiuta in tutto o in parte o non risponde entro il termine, può adire l'autorità di conciliazione entro 30 giorni (art. 270a cpv. 2 CO).",
     ],
   },
   "nebenkostenabrechnung-pruefen": {
@@ -168,8 +168,8 @@ export const templateGuidance: Record<string, TemplateGuidanceEntry> = {
       "Richiesta di consultazione dei giustificativi, spiegazione e conteggio corretto",
     ],
     considerations: [
-      "Solo spese accessorie pattuite separatamente: Le spese accessorie devono di regola essere pattuite concretamente nel contratto di locazione per poter essere richieste in aggiunta alla pigione netta. Termini collettivi generici possono sollevare questioni.",
-      "La consultazione dei giustificativi crea chiarezza: I locatari possono di regola chiedere la consultazione dei giustificativi alla base del conteggio. Presenti la richiesta tempestivamente e indichi le voci poco chiare.",
+      "Solo spese accessorie pattuite separatamente: Le spese accessorie sono dovute solo se sono state convenute in modo particolare con il locatore (art. 257a cpv. 2 CO). Termini generici nel contratto di locazione possono sollevare dubbi.",
+      "La consultazione dei giustificativi crea chiarezza: Su richiesta, il locatore deve permetterLe di consultare i giustificativi (art. 257b cpv. 2 CO). Faccia la richiesta tempestivamente e indichi le voci poco chiare.",
     ],
   },
   "rechtsvorschlag-erheben": {
@@ -194,7 +194,7 @@ export const templateGuidance: Record<string, TemplateGuidanceEntry> = {
       "Richiesta di conferma scritta",
     ],
     considerations: [
-      "L'anno assicurativo non coincide sempre con l'anno civile: La fine del contratto può variare da polizza a polizza. Verifichi pertanto l'anno assicurativo concreto e il termine di disdetta invece di supporre genericamente il 31 dicembre.",
+      "L'anno assicurativo non coincide sempre con l'anno civile: La fine del contratto può variare da polizza a polizza. Verifichi quindi l'anno assicurativo concreto e il termine di disdetta invece di partire dal 31 dicembre. Per legge un contratto è di regola disdicibile per la fine del terzo anno o di ciascuno degli anni successivi con un preavviso di tre mesi; la polizza può permettere una disdetta anteriore (art. 35a LCA).",
       "Separare assicurazione complementare e di base: Per le assicurazioni complementari malattia valgono regole diverse rispetto all'assicurazione di base obbligatoria. Disdica un'assicurazione complementare solo quando la nuova copertura desiderata è confermata.",
     ],
   },
@@ -207,8 +207,9 @@ export const templateGuidance: Record<string, TemplateGuidanceEntry> = {
       "Richiesta di conferma scritta",
     ],
     considerations: [
-      "Abitazione familiare: entrambi i partner devono firmare: Per un'abitazione familiare utilizzata in comune, entrambi i coniugi o partner registrati devono firmare la disdetta – anche se solo una persona figura nel contratto.",
+      "Abitazione familiare: consenso del coniuge: Se l'appartamento serve da abitazione familiare, la disdetta richiede il consenso espresso del coniuge o del partner registrato, anche se nel contratto figura una sola persona (art. 266m CO). La soluzione più semplice è che firmino entrambi.",
       "Fa stato il ricevimento entro i termini: Determinante non è la data della lettera, bensì il momento in cui la disdetta perviene al locatore. Consideri i tempi postali e invii con sufficiente anticipo.",
+      "Forma scritta: firma autografa: La disdetta di un'abitazione deve essere data per iscritto (art. 266l CO) e la forma scritta esige di principio una firma scritta a mano (art. 14 CO). La firma digitata o disegnata che episto stampa sulla lettera non soddisfa questa forma: una disdetta dell'abitazione inviata così è nulla (art. 266o CO). Non conti sul fatto che il locatore la accetti comunque. Invii quindi Lei stesso la disdetta su carta, firmata a mano da tutti i conduttori, idealmente per raccomandata.",
     ],
   },
 };

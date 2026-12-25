@@ -11,8 +11,6 @@ const REQUIRED_REVIEW_KEYS = [
   "checklist",
   "senderDetails",
   "recipientDetails",
-  "letterBody",
-  "subjectLine",
   "signature",
   "attachments",
   "deliveryTypeLabel",

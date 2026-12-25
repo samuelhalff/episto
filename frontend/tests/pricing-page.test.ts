@@ -1,4 +1,3 @@
-import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -6,9 +5,11 @@ import { fileURLToPath } from "node:url";
 import * as React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import type * as PricingHooks from "../src/hooks/use-pricing";
 
+import deCH from "../src/messages/de-CH.json";
 import enCH from "../src/messages/en-CH.json";
+import frCH from "../src/messages/fr-CH.json";
+import itCH from "../src/messages/it-CH.json";
 
 const { i18nState, pricingState } = vi.hoisted(() => ({
   i18nState: { messages: {} as Record<string, unknown> },
@@ -63,14 +64,6 @@ vi.mock("next-intl", () => {
   };
 });
 
-vi.mock("../src/hooks/use-pricing", async (importOriginal) => {
-  const actual = await importOriginal<typeof PricingHooks>();
-
-  return {
-    ...actual,
-    usePricing: () => pricingState.value,
-  };
-});
 
 vi.mock("../src/i18n/navigation", async () => {
   const React = await import("react");
@@ -86,15 +79,6 @@ vi.mock("../src/i18n/navigation", async () => {
 });
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
-
-function readJsonFromHead(relativePath: string) {
-  return JSON.parse(
-    execFileSync("git", ["show", `HEAD:${relativePath}`], {
-      cwd: repoRoot,
-      encoding: "utf8",
-    }),
-  ) as Record<string, unknown>;
-}
 
 const pricingHeroSource = readFileSync(
   path.join(repoRoot, "frontend/src/components/marketing/PricingHero.tsx"),
@@ -133,15 +117,15 @@ import {
 } from "../src/components/marketing/PricingPageClient";
 
 const localeMessages = {
-  "de-CH": readJsonFromHead("frontend/src/messages/de-CH.json"),
-  "en-CH": readJsonFromHead("frontend/src/messages/en-CH.json"),
-  "fr-CH": readJsonFromHead("frontend/src/messages/fr-CH.json"),
-  "it-CH": readJsonFromHead("frontend/src/messages/it-CH.json"),
+  "de-CH": deCH,
+  "en-CH": enCH,
+  "fr-CH": frCH,
+  "it-CH": itCH,
 } as const;
 
 const expectedSeoPricingDescriptions = {
   "de-CH":
-    "Transparente Preise für Standard- und Einschreiben-Briefe, mit einem Preisrechner und dem genauen Total vor der Zahlung.",
+    "Transparente Preise für Standard- und Einschreiben-Briefe, mit einem Preisrechner und dem genauen Gesamtpreis vor der Zahlung.",
   "en-CH":
     "Transparent pricing for standard and registered letters, with a live simulator and the exact total before payment.",
   "fr-CH":
@@ -152,7 +136,7 @@ const expectedSeoPricingDescriptions = {
 
 const expectedMarketingPricingNotes = {
   "de-CH":
-    "Basierend auf einem 1-seitigen Brief. Der genaue Total erscheint vor der Zahlung.",
+    "Basierend auf einem 1-seitigen Brief. Der genaue Gesamtpreis erscheint vor der Zahlung.",
   "en-CH": "Based on a 1-page letter. Exact total before payment.",
   "fr-CH": "Basé sur une lettre d’une page. Le total exact apparaît avant le paiement.",
   "it-CH":
@@ -160,7 +144,7 @@ const expectedMarketingPricingNotes = {
 } as const;
 
 const expectedMarketingPricingNotesFallback = {
-  "de-CH": "Der genaue Total erscheint vor der Zahlung.",
+  "de-CH": "Der genaue Gesamtpreis erscheint vor der Zahlung.",
   "en-CH": "Exact total shown before payment.",
   "fr-CH": "Le total exact apparaît avant le paiement.",
   "it-CH": "Il totale esatto appare prima del pagamento.",
@@ -380,7 +364,9 @@ function renderPricingSections() {
       React.Fragment,
       null,
       React.createElement(PricingHeroPanel),
-      React.createElement(PricingBreakdownSection),
+      React.createElement(PricingBreakdownSection, {
+        pricing: (pricingState.value.data ?? null) as never,
+      }),
     ),
   );
 }
@@ -465,8 +451,8 @@ describe("pricing page presentation", () => {
   it("renders pricing FAQs from the shared help namespace and links to the full help page", () => {
     const markup = renderPricingSections();
 
-    expect(markup).toContain(enCH.help.faq5q);
-    expect(markup).toContain(enCH.help.faq5a);
+    expect(markup).toContain(enCH.letterJourney.faq.paymentTiming.question);
+    expect(markup).toContain(enCH.letterJourney.faq.paymentTiming.answer);
     expect(markup).toContain(enCH.help.faq7q);
     expect(markup).toContain(enCH.help.faq8q);
     expect(markup).toContain(enCH.pricing.faqMoreTitle);
@@ -507,7 +493,8 @@ describe("pricing page source contract", () => {
     expect(pricingSimulatorSource).not.toContain(
       'className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-4"',
     );
-    expect(pricingPageClientSource).toContain('useTranslations("help")');
+    expect(pricingPageClientSource).not.toContain("useTranslations()");
+    expect(pricingPageClientSource).toContain('useTranslations("letterJourney")');
     expect(pricingPageClientSource).toContain("buildPricingFaqs");
     expect(pricingPageClientSource).not.toContain('t("faq1q")');
     expect(pricingPageClientSource).not.toContain('t("faq2q")');

@@ -121,7 +121,11 @@ export default async function PrivacyPage({
           </LegalParagraph>
         </LegalSection>
 
-        <LegalSection title={t("privacy.retentionTitle")}>
+        <LegalSection
+          id="retention"
+          className="scroll-mt-24"
+          title={t("privacy.retentionTitle")}
+        >
           <LegalParagraph>{t("privacy.retentionBody")}</LegalParagraph>
         </LegalSection>
 

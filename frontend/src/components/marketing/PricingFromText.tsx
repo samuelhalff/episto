@@ -1,34 +1,34 @@
-"use client";
-
 import { useTranslations } from "next-intl";
-import { usePricing } from "../../hooks/use-pricing";
+import type { PublicPricingResponse } from "@episto/shared";
+import { formatChf } from "../../lib/pricing-facts";
 import { MarketingBody, MarketingHeading } from "./typography";
 
+/**
+ * "From" price and its note for the closing band, from the snapshot the server
+ * already checked (getTrustedPublicPricing); no amount without one.
+ */
 export function PricingFromText({
-  initialPrice,
+  pricing,
   titleClassName,
   noteClassName,
 }: {
-  initialPrice?: string | undefined;
+  pricing: PublicPricingResponse | null;
   titleClassName: string;
   noteClassName: string;
 }) {
   const t = useTranslations("marketing");
-  const pricing = usePricing();
-  const standard = pricing.data?.standard ?? null;
-  const provider = pricing.data?.providerBreakdown ?? null;
+  const standard = pricing?.standard ?? null;
+  const provider = pricing?.providerBreakdown ?? null;
   const standardReferenceExample = provider?.pageCountExamples.standard[0] ?? null;
 
   const title = standard
-    ? t("pricingFrom", { price: standard.displayPrice })
-    : initialPrice
-      ? t("pricingFrom", { price: initialPrice })
-      : t("pricingFromFallback");
+    ? t("pricingFrom", { price: formatChf(standard.totalCents) })
+    : t("pricingFromFallback");
 
   const note =
     standard && provider && standardReferenceExample && standard.swissMailMarkupCents > 0
       ? t("pricingNotes", {
-          service: standard.swissMailMarkupDisplayPrice,
+          service: formatChf(standard.swissMailMarkupCents),
           printedPages: standardReferenceExample.pageCount,
           physicalSheets: standardReferenceExample.pageCount,
           envelopeFormat: provider.referenceScenario.envelopeSize,

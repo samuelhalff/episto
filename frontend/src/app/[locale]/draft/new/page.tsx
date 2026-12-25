@@ -27,6 +27,7 @@ import { ActionButton, ActionLink } from "@/components/product/ActionButton";
 import { ConfirmDialog } from "@/components/product/ConfirmDialog";
 import { Link, useRouter } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
+import { seedCurrentSession } from "@/hooks/use-session";
 import { ApiError, apiFetch } from "@/lib/api";
 import { findRecoverableDraft, shouldForceFreshEntry } from "@/lib/new-draft-entry";
 import { getLandingPage } from "@/lib/landing-content";
@@ -115,6 +116,7 @@ export default function NewDraftPage() {
   const forceFreshEntry = shouldForceFreshEntry(searchParams);
   const isStartingDraft = pendingStartAction !== null;
 
+  const preferRegistered = searchParams.get("delivery") === "registered";
   const suggestedPrompt = useMemo(() => {
     const requestedUseCase = searchParams.get("useCase");
     if (!requestedUseCase) {
@@ -126,11 +128,6 @@ export default function NewDraftPage() {
         slug: "contract-termination",
         aliases: ["insurance-cancellation", "subscription-cancellation"],
         prompt: td("intakeQuickActionCancelPrompt"),
-      },
-      {
-        slug: "lease-cancellation",
-        aliases: [],
-        prompt: td("intakeQuickActionLeasePrompt"),
       },
       {
         slug: "formal-complaint",
@@ -254,7 +251,7 @@ export default function NewDraftPage() {
             method: "POST",
             body: JSON.stringify({ locale: sessionLocale }),
           });
-          queryClient.setQueryData(queryKeys.session("current"), session);
+          seedCurrentSession(queryClient, session);
 
           if (state.kind === "ready") {
             setState({ kind: "ready", hasActiveSession: true });
@@ -275,12 +272,16 @@ export default function NewDraftPage() {
         if (seedTemplateContext) {
           workspacePatch.templateContext = seedTemplateContext;
         }
-        if (Object.keys(workspacePatch).length > 0) {
+        const hasWorkspacePatch = Object.keys(workspacePatch).length > 0;
+        if (hasWorkspacePatch || preferRegistered) {
           const { draft: updatedDraft } = await apiFetch<{ draft: DraftLetter }>(
             `/v1/drafts/${draft.id}`,
             {
               method: "PATCH",
-              body: JSON.stringify({ workspacePatch }),
+              body: JSON.stringify({
+                ...(hasWorkspacePatch ? { workspacePatch } : {}),
+                ...(preferRegistered ? { deliveryType: "registered" } : {}),
+              }),
             },
           );
 
@@ -331,6 +332,7 @@ export default function NewDraftPage() {
     [
       forceFreshEntry,
       isStartingDraft,
+      preferRegistered,
       queryClient,
       router,
       sessionLocale,
@@ -363,7 +365,7 @@ export default function NewDraftPage() {
           const { session } = await apiFetch<{ session: Session }>(
             "/v1/sessions/current",
           );
-          queryClient.setQueryData(queryKeys.session("current"), session);
+          seedCurrentSession(queryClient, session);
 
           if (!forceFreshEntry) {
             const existingDraft = await getRecoverableDraft();

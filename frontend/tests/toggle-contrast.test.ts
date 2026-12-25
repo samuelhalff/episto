@@ -61,9 +61,8 @@ describe("toggle contrast regressions", () => {
     expect(appToggleGroupSource).toContain(
       "dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]",
     );
-    expect(appToggleGroupSource).toContain(
-      '<span className={compact ? "whitespace-nowrap" : "min-w-0 truncate"}>',
-    );
+    // Theme labels never truncate (the footer once showed "Du…" for "Dunkel").
+    expect(appToggleGroupSource).toContain('<span className="whitespace-nowrap">');
   });
 
   it("gives the non-compact theme toggle roomier labeled buttons than the header-sized variant", () => {

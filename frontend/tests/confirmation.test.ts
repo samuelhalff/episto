@@ -79,7 +79,6 @@ const REQUIRED_CONFIRMATION_KEYS = [
   "stepUpdates",
   "stepUpdatesDetail",
   "downloadReceipt",
-  "viewLetter",
   "sendAnother",
   "stateQueued",
   "stateSubmitted",
@@ -89,7 +88,6 @@ const REQUIRED_CONFIRMATION_KEYS = [
   "emailNoticeEyebrow",
   "emailNotice",
   "emailNoticeDetail",
-  "stickyCtaLabel",
 ] as const;
 
 const locales = [

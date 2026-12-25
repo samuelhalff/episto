@@ -11,15 +11,12 @@
     "close": "Chiudere",
     "done": "Fine",
     "hide": "Nascondere",
-    "hideKeyboard": "Nascondere la tastiera",
     "openMenu": "Aprire il menu",
     "closeMenu": "Chiudere il menu",
     "language": "Lingua",
     "theme": "Tema",
     "themeLight": "Chiaro",
     "themeDark": "Scuro",
-    "switchToLight": "Passare al tema chiaro",
-    "switchToDark": "Passare al tema scuro",
     "startNewLetter": "Nuova lettera",
     "draftUnavailableTitle": "Questa bozza non è più disponibile",
     "draftUnavailableBody": "Il link potrebbe essere scaduto o appartenere a un'altra sessione. Può scrivere una nuova lettera oppure tornare alla pagina iniziale.",
@@ -30,38 +27,13 @@
     "cancel": "Annullare",
     "showPreview": "Mostrare l'anteprima",
     "hidePreview": "Nascondere l'anteprima",
-    "refresh": "Aggiornare",
-    "privacyNoticeBody": "episto utilizza un solo cookie essenziale per la sessione. Nessun tracciamento e nessuna analisi di terzi.",
-    "privacyPolicy": "Informativa sulla privacy",
-    "dismissPrivacyNotice": "Chiudere l'avviso sulla privacy"
+    "refresh": "Aggiornare"
   },
   "home": {
     "title": "Invii lettere formali senza andare alla posta",
-    "subtitle": "Lei scrive online — trasmettiamo la lettera alla Posta svizzera, che la stampa e la recapita. Senza stampante, senza francobolli."
+    "subtitle": "Lei scrive online — trasmettiamo la lettera a ePost, che la stampa e la consegna alla Posta svizzera per il recapito. Senza stampante, senza francobolli."
   },
   "marketing": {
-    "heroTitle": "Invii lettere formali senza andare alla posta",
-    "heroSubtitle": "Lei scrive online — trasmettiamo la lettera alla Posta svizzera, che la stampa e la recapita. Senza stampante, senza francobolli.",
-    "heroPanelBadge": "Pronta in pochi minuti",
-    "heroCta": "Scrivere la lettera",
-    "faqCta": "FAQ",
-    "howItWorksTitle": "Come funziona",
-    "step1Title": "Scrivere",
-    "step1Desc": "Descriva la Sua situazione. La trasformiamo in una bozza ben strutturata.",
-    "step2Title": "Verificare",
-    "step2Desc": "Verifichi testo e dettagli. Può modificare tutto prima della spedizione.",
-    "step3Title": "Spedire",
-    "step3Desc": "Paghi in modo sicuro. Prepariamo il PDF finale e inoltriamo l'ordine per l'elaborazione postale.",
-    "useCasesTitle": "Per ogni lettera importante",
-    "useCaseCancel": "Disdire un abbonamento",
-    "useCaseLease": "Disdire una locazione",
-    "useCaseComplaint": "Presentare un reclamo formale",
-    "useCaseAuthority": "Scrivere a un'autorità",
-    "trustTitle": "Perché episto",
-    "trustSwissPost": "Spedizione con La Posta",
-    "trustSecure": "Sicuro e cifrato",
-    "trustNoAccount": "Senza account",
-    "pricingTitle": "Prezzi semplici e trasparenti",
     "pricingFrom": "Da {price} per lettera",
     "pricingFromFallback": "Prezzo chiaro per lettera",
     "pricingNotes": "Basato su una lettera di una pagina. Il totale esatto appare prima del pagamento.",
@@ -72,22 +44,25 @@
       "howItWorks": "Come funziona",
       "pricing": "Prezzi",
       "help": "Aiuto",
-      "writeLetter": "Scrivere la lettera"
+      "writeLetter": "Scrivere la lettera",
+      "mainLabel": "Navigazione principale",
+      "mobileMenuLabel": "Menu di navigazione"
     },
     "footer": {
       "privacy": "Privacy",
       "terms": "Condizioni",
       "imprint": "Colofone",
       "help": "Aiuto",
-      "copyright": "© 2025 episto. Tutti i diritti riservati.",
-      "madeBy": "Sito realizzato da"
+      "copyright": "© {year} episto. Tutti i diritti riservati.",
+      "madeBy": "Sito realizzato da",
+      "navLabel": "Navigazione a piè di pagina"
     },
     "appName": "episto",
     "homepage": {
       "hero": {
         "badge": "Pensato per lettere importanti",
         "title": "Invii lettere formali senza andare alla posta",
-        "subtitle": "Lei scrive online — trasmettiamo la lettera alla Posta svizzera, che la stampa e la recapita. Senza stampante, senza francobolli.",
+        "subtitle": "Lei scrive online — trasmettiamo la lettera a ePost, che la stampa e la consegna alla Posta svizzera per il recapito. Senza stampante, senza francobolli.",
         "primaryCta": "Scrivere la lettera",
         "secondaryCta": "Vedere come funziona",
         "proof": {
@@ -100,7 +75,8 @@
           "review": "Verificare la bozza",
           "send": "Spedire quando è pronta"
         },
-        "priceReassurance": "spedizione inclusa, paghi solo all’invio"
+        "priceReassurance": "affrancatura inclusa, totale esatto prima del pagamento",
+        "registeredFrom": "Raccomandata da {price}"
       },
       "trustStrip": {
         "postal": "Senza posta, stampante o francobolli",
@@ -123,7 +99,7 @@
           },
           "send": {
             "title": "Spedire quando è pronta",
-            "body": "Confermi il totale, paghi in modo sicuro e trasmettiamo la Sua lettera alla Posta svizzera."
+            "body": "Verifichi il totale e paghi in modo sicuro. Trasmettiamo la lettera a ePost, che la stampa e la consegna alla Posta svizzera."
           }
         }
       },
@@ -154,9 +130,9 @@
           "title": "Disdire un abbonamento",
           "description": "Concluda un abbonamento o un contratto di servizio con una comunicazione scritta corretta."
         },
-        "lease": {
-          "title": "Disdire una locazione",
-          "description": "Prepari una comunicazione formale al locatore o all'amministrazione senza partire da una pagina vuota."
+        "reminder": {
+          "title": "Sollecitare un pagamento",
+          "description": "Solleciti una fattura non pagata in modo chiaro e con un termine, così la Sua richiesta resta per iscritto."
         },
         "complaint": {
           "title": "Presentare un reclamo",
@@ -166,55 +142,15 @@
           "title": "Scrivere a un'autorità",
           "description": "Prepari una lettera ufficiale ordinata, rispettosa e completa fin dall'inizio."
         }
-      },
-      "journey": {
-        "eyebrow": "Dalla bozza alla cassetta",
-        "title": "Alla spedizione pensiamo noi",
-        "intro": "Dopo la Sua approvazione, trasmettiamo la lettera alla Posta svizzera. La stampa, la imbusta e la recapita in Svizzera.",
-        "steps": {
-          "draft": {
-            "title": "Lei approva",
-            "body": "Controlli la bozza e la approvi."
-          },
-          "printed": {
-            "title": "Stampata in Svizzera",
-            "body": "La Posta svizzera stampa e imbusta la Sua lettera."
-          },
-          "sent": {
-            "title": "Spedita dalla Posta",
-            "body": "Come posta A o raccomandata con tracciabilità."
-          },
-          "delivered": {
-            "title": "Nella cassetta",
-            "body": "Recapitata al destinatario, senza andare alla posta."
-          }
-        }
       }
     }
-  },
-  "howItWorks": {
-    "title": "Come funziona episto",
-    "subtitle": "Tre passaggi chiari per preparare e spedire una lettera professionale.",
-    "stepLabel": "Passo {number}",
-    "step1Detail": "Indichi che tipo di lettera Le serve. La guidiamo nella struttura e prepariamo una lettera formale nel corretto formato svizzero.",
-    "step2Detail": "Verifichi ogni sezione della Sua lettera. Può modificare mittente, destinatario, contenuto e allegati. Aggiunga la firma se necessario.",
-    "step3Detail": "Scelga la spedizione standard o raccomandata. Paghi in modo sicuro con carta o TWINT. Prepariamo il PDF finale per l'inoltro postale. La stampa e la consegna a La Posta richiedono almeno un giorno, nel caso più rapido.",
-    "faqTitle": "Domande frequenti",
-    "faq1q": "Quanto tempo richiede la consegna?",
-    "faq1a": "Prima che il PDF venga stampato e consegnato a La Posta è necessario almeno un giorno, nel caso più rapido. Dopo la presa in carico da parte di La Posta, i tempi dipendono da La Posta e dal tipo di spedizione scelto.",
-    "faq2q": "Posso tracciare la mia lettera?",
-    "faq2a": "Le lettere raccomandate includono di norma il tracciamento di La Posta. Le lettere standard no. Se il tracciamento è disponibile, mostriamo il numero dopo l'accettazione per la spedizione; da quel momento segue l'invio tramite La Posta.",
-    "faq3q": "Ho bisogno di un account?",
-    "faq3a": "No. Può redigere e spedire una lettera come ospite. Se lascia il processo prima del pagamento, Le forniamo un link sicuro per riprendere la bozza.",
-    "faq4q": "Quando viene addebitato davvero il pagamento?",
-    "faq4a": "Solo dopo che il fornitore postale ha accettato la Sua lettera per la spedizione. Se la lettera viene rifiutata prima di quel momento, non viene addebitato nulla.",
-    "cta": "Scrivere la lettera"
   },
   "pricing": {
     "title": "Prezzi semplici e trasparenti",
     "subtitle": "Prezzo prima del pagamento",
     "priceUnavailable": "Prezzo non disponibile",
     "pricingUnavailableBody": "Le informazioni sui prezzi non sono al momento disponibili. Riprovi tra poco.",
+    "tariffDate": "Tariffe al",
     "summaryCardTitle": "Scegliere la spedizione",
     "standardOptionTitle": "Standard",
     "registeredOptionTitle": "Raccomandata",
@@ -247,44 +183,19 @@
     "ctaEyebrow": "Provare",
     "ctaBandTitle": "Provare il servizio. Si paga solo quando la lettera è pronta per la spedizione.",
     "ctaBandBody": "Prepari la bozza, la verifichi e passi al pagamento solo quando desidera spedirla.",
-    "cta": "Scrivere la lettera",
-    "postageLabels": {
-      "A_POST": "Posta A",
-      "B_POST": "Posta B",
-      "B_POST_LARGEVOLUME": "Invio in grande quantità Posta B",
-      "A_PLUS": "Posta A Plus",
-      "REGISTERED": "Raccomandata"
-    }
+    "cta": "Scrivere la lettera"
   },
   "legal": {
     "privacyTitle": "Informativa sulla privacy",
     "privacyLastUpdated": "Ultimo aggiornamento: gennaio 2025",
-    "privacyIntro": "La presente informativa sulla privacy spiega come episto raccoglie, utilizza e protegge i Suoi dati personali quando utilizza il nostro servizio.",
-    "dataCollectionTitle": "Raccolta dei dati",
-    "dataUsageTitle": "Utilizzo dei dati",
-    "dataStorageTitle": "Archiviazione e sicurezza dei dati",
-    "dataRetentionTitle": "Conservazione dei dati",
-    "yourRightsTitle": "I Suoi diritti",
     "contactTitle": "Contatto",
     "addressAssistTitle": "Fonte del completamento indirizzi",
     "addressAssistBody": "Se utilizza il completamento dell’indirizzo, il testo digitato viene inviato a geo.admin.ch per ottenere suggerimenti di indirizzi svizzeri. Fonte: Ufficio federale di topografia (swisstopo). Può sempre saltare questa ricerca e inserire l’indirizzo manualmente.",
-    "legalReviewNote": "Contenuto da finalizzare dopo revisione legale.",
     "termsTitle": "Condizioni generali di utilizzo",
     "termsLastUpdated": "Ultimo aggiornamento: gennaio 2025",
-    "termsIntro": "Le presenti condizioni generali disciplinano l'utilizzo del servizio di spedizione lettere episto.",
-    "serviceDescTitle": "Descrizione del servizio",
-    "userObligationsTitle": "Obblighi dell'utente",
-    "paymentTermsTitle": "Condizioni di pagamento",
-    "liabilityTitle": "Responsabilità",
-    "applicableLawTitle": "Diritto applicabile e foro competente",
-    "amendmentsTitle": "Modifiche",
     "imprintTitle": "Colofone",
-    "operatedBy": "Questo servizio è gestito da:",
     "companyName": "episto",
     "contactEmail": "E-mail",
-    "commercialRegister": "Registro di commercio",
-    "vatNumber": "Numero IVA",
-    "disputeResolution": "Risoluzione delle controversie",
     "privacy": {
       "pageDescription": "Come {companyName} tratta i Suoi dati personali quando Lei utilizza {serviceName}.",
       "referenceNotice": "English reference version. L'inglese è la lingua di riferimento. La presente traduzione è fornita unicamente a titolo indicativo. In caso di divergenze, prevale la versione inglese. The English version prevails.",
@@ -369,38 +280,24 @@
     "title": "Scrivere la lettera",
     "entryTitle": "Descriva la lettera da spedire",
     "entrySubtitle": "Descriva la Sua situazione",
-    "entryStart": "Avviare la bozza",
-    "entryCommonTypes": "Punti di partenza frequenti",
-    "entryAttachmentsHint": "Potrà aggiungere allegati, dettagli di spedizione e indirizzo del destinatario nei passaggi successivi.",
-    "entrySessionNotice": "Le bozze come ospite restano collegate a questa sessione del browser. Se torna più tardi, usi il link di ripresa per riaprire la stessa bozza in sicurezza.",
     "sendMessage": "Inviare",
     "messagePlaceholder": "Scriva o detti il Suo messaggio…",
     "preview": "Anteprima",
     "saved": "Salvato",
     "saving": "Salvataggio…",
-    "notSaved": "Non salvato",
     "stepDraft": "Bozza",
     "stepReview": "Verifica",
     "stepPay": "Pagamento",
     "stepDone": "Fine",
     "phaseProgress": "Fase {current} di {total}",
     "stepMenuLabel": "Aprire i passaggi",
-    "stepLocked": "Bloccato",
     "senderLabel": "Mittente",
     "senderPlaceholder": "Indirizzo del mittente…",
     "recipientLabel": "Destinatario",
     "recipientPlaceholder": "Indirizzo del destinatario…",
-    "zone_sender": "Mittente",
-    "zone_recipient": "Destinatario",
-    "zone_subject": "Oggetto",
-    "zone_body": "Testo",
     "subjectPlaceholder": "Oggetto…",
     "bodyPlaceholder": "Testo della lettera…",
     "signatureLabel": "Firma",
-    "signatureTyped": "Digitata",
-    "signatureTypedDesc": "Il Suo nome in un classico carattere corsivo",
-    "signatureDrawn": "Disegnata",
-    "signatureDrawnDesc": "Firmare direttamente sullo schermo",
     "signatureDrawHint": "Firmi con il dito o con un pennino",
     "signatureClear": "Cancellare",
     "signatureUploading": "Salvataggio della firma…",
@@ -408,13 +305,6 @@
     "signatureRedraw": "Ripetere la firma",
     "startDictation": "Avviare la dettatura",
     "stopDictation": "Interrompere la dettatura",
-    "voicePrimary": "Dettare la lettera",
-    "voicePrimaryHint": "Parli in modo naturale: trascriviamo noi.",
-    "typePrimary": "Scrivere con la tastiera",
-    "typePrimaryHint": "Preferisce la tastiera? Può passare in qualsiasi momento.",
-    "switchToKeyboard": "Passare alla tastiera",
-    "switchToVoice": "Passare alla dettatura",
-    "inputPrompt": "Indichi di che cosa ha bisogno: può parlare o scrivere.",
     "dictationError": "L'inserimento vocale non è disponibile. Riprovi oppure scriva il testo.",
     "dictationUnavailableTooltip": "La dettatura non è disponibile in questo browser. Provi Chrome, Safari, Edge o Firefox.",
     "dictationPanelRetry": "Riprova",
@@ -429,29 +319,17 @@
     "dictationPermissionHelpSafari": "Safari: menu Safari → Impostazioni → Siti web → Microfono → Consenti per questo sito.",
     "dictationPermissionHelpFirefox": "Firefox: clicchi sul lucchetto → Rimuovi autorizzazione, poi riprovi e accetti la richiesta.",
     "dictationPermissionHelpEdge": "Edge: clicchi sul lucchetto → Autorizzazioni per questo sito → Microfono → Consenti.",
-    "languageDeCH": "tedesco",
-    "languageFrCH": "francese",
-    "languageItCH": "italiano",
-    "languageEnCH": "inglese",
-    "workspaceTab": "Scrivere",
     "previewSheetHint": "L'impaginazione si aggiorna mentre la bozza cambia.",
-    "previewReadyToast": "La lettera è pronta per l'anteprima.",
     "closePreview": "Chiudere l'anteprima",
     "expandPreview": "Anteprima a schermo intero",
-    "welcomeHint": "Cominci con alcuni punti essenziali e poi rifinisca il testo.",
-    "scrollToBottom": "Scorrere in basso",
     "showPreview": "Mostrare l'anteprima",
     "hidePreview": "Nascondere l'anteprima",
     "continueToReview": "Avanti",
-    "continueToReviewHint": "Completi i dettagli della lettera per continuare.",
-    "reviewReadyHint": "La bozza è pronta per la verifica finale.",
     "previewUnavailableRetry": "L'anteprima non è disponibile al momento. Il contenuto è salvato: riprovi.",
-    "estimatedTotal": "Totale stimato",
     "priceUnavailable": "Prezzo non disponibile",
     "intakeTitle": "Descrizione generale",
     "intakeSubtitle": "Descriva la Sua situazione",
     "intakeComposerPlaceholder": "ad es. Voglio disdire il mio abbonamento internet Swisscom...",
-    "generateDraft": "Generare la bozza",
     "manualFlowBadge": "Inserire i dati manualmente",
     "intakeThreadActionTitle": "Pronto per il passo successivo?",
     "intakeThreadActionHint": "Può continuare ad aggiungere dettagli qui oppure passare ai dati del mittente quando il testo Le sembra pronto.",
@@ -476,7 +354,6 @@
     "zipCode": "NAP",
     "city": "Città",
     "cityLabel": "Città",
-    "letterHeaderPreview": "Anteprima dell'intestazione",
     "nextRecipient": "Avanti: destinatario",
     "recipientDetailsTitle": "Dati del destinatario",
     "recipientDetailsSubtitle": "Indirizzo postale del destinatario",
@@ -513,21 +390,12 @@
     "backToAttachments": "Indietro",
     "backToSubject": "Indietro",
     "stepSaveFailed": "Non è stato possibile salvare questo passaggio. Controlli i campi e riprovi.",
-    "senderSaved": "Dati del mittente salvati",
-    "recipientSaved": "Dati del destinatario salvati",
-    "confirmRecipient": "Confermare il destinatario",
     "continueToContent": "Avanti",
     "bodyContentTitle": "Contenuto",
-    "bodyContentSubtitle": "Qui lavora sul messaggio principale. Formula di saluto e formula di chiusura sono gestite separatamente.",
-    "bodyEditingSubtitle": "Modifichi qui direttamente il messaggio principale. Formula di saluto e formula di chiusura restano separate.",
     "modeAi": "Assistente",
     "modeManual": "Manuale",
-    "bodyDraftCardLabel": "Bozza attuale",
-    "bodyDraftCardTitle": "Si concentri sul messaggio",
-    "bodyDraftCardHint": "Usi il prompt qui sotto per adattare formulazione e tono. Formula di saluto e formula di chiusura vengono aggiunte separatamente nell'impaginazione della lettera.",
     "bodyDraftEmptyTitle": "Nessun contenuto finora",
     "bodyDraftEmptyHint": "Prepariamo il messaggio principale a partire da ciò che ha già indicato.",
-    "bodyManualEditHint": "Modifichi qui direttamente il messaggio principale. Formula di saluto e formula di chiusura sono gestite separatamente nell'impaginazione finale.",
     "firstDraftReadyTitle": "La prima bozza è pronta",
     "firstDraftReadyBody": "Verifichi la bozza proposta e modifichi tutto ciò che desidera, manualmente o con l'assistente.",
     "firstDraftReadyDismiss": "Capito",
@@ -536,9 +404,6 @@
     "attachmentsChangedUpdate": "Aggiorna la bozza",
     "attachmentsChangedKeep": "Mantieni il testo",
     "attachmentsChangedRefineInstruction": "Aggiorna la bozza con i documenti allegati attuali.",
-    "bodyCoachmarkTitle": "Qui modifica solo il messaggio principale",
-    "bodyCoachmarkBody": "Formula di saluto e formula di chiusura sono gestite separatamente nell'impaginazione della lettera. Qui si concentri sul messaggio che desidera inviare.",
-    "bodyCoachmarkAction": "Capito",
     "bodyGenerationLoadingTitle": "Stiamo preparando il contenuto",
     "bodyGenerationLoadingDescription": "Stiamo trasformando i dettagli già confermati in una prima versione della Sua lettera. Occorre solo un momento.",
     "bodyGenerationLoadingLabel": "Redazione",
@@ -546,19 +411,12 @@
     "bodyGenerationErrorDescription": "Aggiorni questo passaggio per riprovare oppure chiuda questo pannello per continuare a modificare manualmente. Se il problema persiste, contatti il supporto.",
     "bodyGenerationRefreshAction": "Aggiornare la bozza",
     "bodyGenerationSupportAction": "Contattare il supporto",
-    "letterBodyLabel": "Testo della lettera",
-    "doneEditing": "Terminare la modifica",
     "confirmContent": "Confermare il contenuto",
     "continueToAttachments": "Avanti",
-    "editBodyManuallyBadge": "Modificare il testo manualmente",
-    "editWithAssistant": "Modificare con l'assistente",
     "openDraftPreview": "Aprire l'anteprima della bozza",
-    "bodyThreadActionTitle": "Vuole mantenere questa versione?",
-    "bodyThreadActionHint": "Se la bozza Le sembra corretta, può continuare con l'oggetto.",
     "refinementHistoryToggle": "{count, plural, one {# revisione} other {# revisioni}}",
     "refinementHistoryLabel": "Cronologia delle revisioni",
     "refinementAppliedLabel": "Bozza aggiornata",
-    "bodyQuickActionsLabel": "Miglioramenti tipici",
     "bodyQuickActionsMore": "Altro",
     "intakeQuickActionsMore": "Altro",
     "intakeShortcutSheetTitle": "Modi per iniziare più rapidamente",
@@ -569,8 +427,6 @@
     "intakeQuickActionInvoicePrompt": "Devo contestare una fattura.",
     "intakeQuickActionComplaint": "Reclamo per un servizio",
     "intakeQuickActionComplaintPrompt": "Desidero inviare un reclamo formale per un servizio insoddisfacente.",
-    "intakeQuickActionLease": "Disdire una locazione",
-    "intakeQuickActionLeasePrompt": "Devo disdire una locazione o un contratto d'affitto.",
     "intakeQuickActionReminder": "Sollecito di pagamento",
     "intakeQuickActionReminderPrompt": "Devo ricordare a qualcuno una fattura non pagata.",
     "intakeQuickActionAuthority": "Scrivere a un'autorità",
@@ -599,22 +455,16 @@
     "bodyQuickActionConfirmationPrompt": "Chieda una conferma scritta se si adatta alla bozza attuale.",
     "bodyQuickActionAttachments": "Menzionare gli allegati",
     "bodyQuickActionAttachmentsPrompt": "Menzioni i documenti allegati come elementi di supporto, se si adatta alla bozza attuale.",
-    "bodyAttachmentsTitle": "Documenti di supporto",
-    "bodyAttachmentsHint": "Aggiunga ricevute, contratti o altri documenti di supporto prima della verifica. Accompagnano la lettera, ma non modificano automaticamente la bozza.",
     "refineComposerPlaceholder": "ad es. Renda il testo più formale...",
     "professionalPreview": "Anteprima professionale",
-    "bodyPreviewSheetHint": "Verifichi la bozza attuale, poi scelga se continuare con l'assistente o passare alla modifica manuale.",
-    "backToEditor": "Tornare all'editor",
     "attachmentsStepTitle": "Allegati",
     "attachmentsStepSubtitle": "Aggiungere documenti di supporto",
-    "attachmentsOptionalBadge": "Facoltativo",
     "attachmentsUploadingHint": "Attenda la fine del caricamento prima di continuare.",
     "attachmentsReadingHint": "Attenda la fine della lettura dei documenti allegati prima di continuare.",
     "continueToSubject": "Avanti",
     "subjectLineTitle": "Oggetto",
     "subjectLineSubtitle": "Aggiungere un oggetto",
     "subjectLineLabel": "Oggetto",
-    "confirmSubject": "Confermare l'oggetto",
     "continueToLogistics": "Avanti",
     "subjectSuggestedHint": "Abbiamo suggerito un oggetto a partire dalla bozza. Può modificarlo se desidera.",
     "subjectInputPlaceholder": "ad es. Disdetta dell'abbonamento internet",
@@ -622,24 +472,17 @@
     "logisticsSubtitle": "Scegliere spedizione e firma",
     "deliveryMethodLabel": "Tipo di spedizione",
     "registeredMail": "Raccomandata",
-    "registeredMailDesc": "Prova legale di recapito. Consigliata.",
+    "registeredMailDesc": "La ricevuta della Posta vale come prova di recapito. Numero d'invio della Posta se ePost lo fornisce. Consigliata in caso di termini.",
     "standardMail": "Standard",
     "standardMailDesc": "Recapito rapido, senza tracciamento.",
     "attachmentsLabel": "Allegati",
-    "attachmentsHint": "Carichi ricevute, contratti o altri documenti che supportano la Sua lettera.",
     "attachmentsLogisticsHint": "Se necessario, può ancora aggiungere o rimuovere allegati prima della verifica.",
-    "attachmentsEmptyState": "Nessun allegato aggiunto",
     "streetPlaceholder": "Via e numero",
     "addAttachment": "Aggiungere",
     "manageAttachments": "Gestire",
     "hideAttachmentsManager": "Fine",
     "remove": "Rimuovere",
-    "reviewAndPay": "Verificare e pagare",
     "stepNeedsAttentionTitle": "Completi prima questi dati",
-    "reviewMissingSender": "Aggiunga i dati del mittente per continuare",
-    "reviewMissingRecipient": "Aggiunga i dati del destinatario per continuare",
-    "reviewMissingBody": "Aggiunga il testo della lettera per continuare",
-    "reviewMissingSubject": "Aggiunga un oggetto per continuare",
     "stepsTitle": "Passaggi",
     "stepsProgressOverview": "Panoramica dell'avanzamento",
     "stepIntake": "Descrizione",
@@ -651,7 +494,6 @@
     "stepLogistics": "Spedizione",
     "zipPlaceholder": "6900",
     "cityPlaceholder": "Lugano",
-    "bodyEmptyHint": "Nessun contenuto finora. Usi il prompt qui sotto per generarlo.",
     "signatureImageAlt": "Firma disegnata",
     "signatureFallbackName": "Il Suo nome",
     "templateEyebrow": "Modello attivo",
@@ -674,11 +516,9 @@
     "summaryTitle": "Opzioni selezionate",
     "reviewReadOnly": "Questo passaggio è in sola lettura. Confermi la lettera e continui al pagamento quando tutto Le sembra corretto.",
     "letterPreviewTitle": "Anteprima finale della lettera",
-    "letterPreviewBody": "Questa è la vista finale di lettura prima del pagamento.",
+    "letterPreviewBody": "Passando alla cassa conferma questa anteprima. episto crea il PDF definitivo e mostra il prezzo totale prima del pagamento.",
     "senderDetails": "Dati del mittente",
     "recipientDetails": "Dati del destinatario",
-    "letterBody": "Testo della lettera",
-    "subjectLine": "Oggetto",
     "signature": "Firma",
     "attachments": "Allegati",
     "deliveryTypeLabel": "Tipo di spedizione",
@@ -695,7 +535,7 @@
     "noAttachments": "Nessun allegato",
     "attachmentCount": "{count} allegato/i",
     "requiredBeforeSending": "Completi tutte le sezioni obbligatorie prima di passare al pagamento.",
-    "pricingPending": "Il prezzo finale apparirà non appena l'anteprima PDF avrà terminato il rendering.",
+    "pricingPending": "Il prezzo totale appare appena il PDF per la spedizione è pronto.",
     "pricingLoading": "Recupero del prezzo postale in tempo reale.",
     "calculatingPriceDetail": "Stiamo calcolando il prezzo postale in tempo reale per questa lettera.",
     "signatureMissingHelp": "L'assenza della firma va bene per la maggior parte della corrispondenza, ma è consigliata per comunicazioni formali.",
@@ -736,8 +576,6 @@
     "verifyPhoneCode": "Verifica codice",
     "phoneVerified": "Verificato",
     "phoneVerificationRequired": "Verifichi il numero mobile prima di passare al pagamento.",
-    "paymentMethod": "Metodo di pagamento",
-    "paymentPending": "Caricamento del modulo di pagamento…",
     "paymentConfigError": "Il sistema di pagamento non è configurato. Riprovi più tardi.",
     "consentRequired": "È necessario accettare le condizioni per continuare.",
     "legalConsent": "Dichiaro di avere letto e accettato le <terms>Condizioni di servizio</terms>, di sapere che questo non è un servizio legale e di non fare affidamento su un ordine confermato nello stesso giorno per rispettare un termine che scade nello stesso giorno.",
@@ -757,12 +595,11 @@
     "total": "Totale",
     "livePricingTitle": "Prezzo postale in tempo reale",
     "priceUnavailable": "Prezzo non disponibile",
-    "pricingPending": "Il prezzo finale apparirà non appena l'anteprima PDF avrà terminato il rendering.",
+    "pricingPending": "Il prezzo totale appare appena il PDF per la spedizione è pronto.",
     "pricingLoading": "Recupero del prezzo postale in tempo reale.",
     "pricingBlockedBody": "Al momento non è possibile generare un prezzo postale in tempo reale per questa lettera. Il pagamento resta bloccato finché il prezzo non torna disponibile.",
     "pricingBlockedEnvironmentBody": "Questo ambiente non è collegato a un fornitore postale attivo. Configuri ePost prima di usare il pagamento qui.",
     "paymentBlockedEnvironmentBody": "Questo ambiente non è collegato a Stripe con chiavi reali. Configuri Stripe prima di usare il pagamento qui.",
-    "stripeIntegrationPending": "Integrazione di Stripe in sospeso",
     "paymentConfirming": "Elaborazione del pagamento…",
     "paymentError": "Pagamento non riuscito. Riprovi.",
     "paymentSessionExpired": "La sessione di pagamento precedente è scaduta. Continui per caricare un nuovo modulo di pagamento.",
@@ -781,11 +618,6 @@
   },
   "attachments": {
     "title": "Allegati",
-    "uploadLabel": "Aggiungere un allegato",
-    "uploadHint": "PDF, PNG o JPEG — max 5 MB per file, fino a 5 file",
-    "maxReached": "Numero massimo di allegati raggiunto",
-    "tooLarge": "Il file supera il limite di 5 MB",
-    "invalidType": "Sono accettati solo file PDF, PNG e JPEG",
     "uploading": "Caricamento…",
     "remove": "Rimuovere",
     "empty": "Nessun allegato aggiunto"
@@ -806,14 +638,10 @@
       "label": "Anteprima nella lettera",
       "placeholder": "Il Suo nome"
     },
-    "imageAlt": "Immagine della firma",
     "remove": "Rimuovere",
     "uploading": "Caricamento…",
-    "uploadPrompt": "Caricare l'immagine della firma",
-    "uploadHint": "PNG o JPEG · max 2 MB",
     "error": {
-      "unsupportedType": "Sono accettate solo immagini PNG e JPEG.",
-      "tooLarge": "L'immagine della firma supera il limite di 2 MB."
+      "unsupportedType": "Sono accettate solo immagini PNG e JPEG."
     }
   },
   "confirmation": {
@@ -846,7 +674,6 @@
     "stepUpdates": "Gli aggiornamenti successivi dipendono dalla conferma del fornitore",
     "stepUpdatesDetail": "Se lo stato cambia, Le invieremo un'e-mail.",
     "downloadReceipt": "Scaricare la ricevuta",
-    "viewLetter": "Visualizzare il documento di conferma firmato",
     "sendAnother": "Scrivere un'altra lettera",
     "stateQueued": "La Sua lettera è in coda per la spedizione",
     "stateSubmitted": "Inviata per la spedizione",
@@ -856,7 +683,6 @@
     "emailNoticeEyebrow": "Ricevuta di pagamento",
     "emailNotice": "Una ricevuta di pagamento è stata inviata al tuo indirizzo e-mail",
     "emailNoticeDetail": "Riceverai anche un'e-mail di spedizione se lo stato cambia.",
-    "stickyCtaLabel": "Scrivere un'altra lettera",
     "downloadLetter": "Scaricare la conferma",
     "downloadUnavailable": "Il documento di conferma non è più disponibile."
   },
@@ -867,6 +693,7 @@
     "unfinishedTitle": "Ha una lettera non completata",
     "unfinishedBody": "Può riprendere da dove aveva lasciato oppure iniziare una nuova lettera senza perdere la bozza precedente.",
     "lastUpdated": "Ultimo aggiornamento {value}",
+    "untitled": "Lettera senza titolo",
     "continueDraft": "Riprendere la lettera",
     "startFresh": "Iniziare da capo",
     "startFreshLink": "oppure scrivere una nuova lettera",
@@ -888,21 +715,10 @@
     "title": "Stato della lettera",
     "orderReference": "Riferimento dell'ordine",
     "dispatchState": "Stato della spedizione",
-    "estimatedDelivery": "Consegna stimata",
     "sendAnother": "Scrivere un'altra lettera",
     "recipient": "Destinatario",
-    "paymentAmount": "Importo pagato",
-    "paidAt": "Data di pagamento",
     "downloadLetter": "Scaricare la conferma",
-    "downloadUnavailable": "Il documento di conferma non è più disponibile.",
-    "revokeLinks": "Revocare questo link e riceverne uno nuovo",
-    "revokeLinksConfirmTitle": "Revocare questo link?",
-    "revokeLinksConfirmBody": "Tutti i link esistenti a questo ordine smettono immediatamente di funzionare, compreso quello che sta utilizzando ora. Un nuovo link viene inviato all’indirizzo e-mail di questo ordine. Dovrà riaprire questa pagina da quell’e-mail.",
-    "revokeLinksConfirmCta": "Revoca e invia un nuovo link",
-    "revokeLinksDoneTitle": "Questo link è stato revocato",
-    "revokeLinksDoneBody": "Abbiamo inviato un nuovo link all’indirizzo e-mail di questo ordine. Questa pagina non funziona più — apra la sua lettera da quell’e-mail.",
-    "revokeLinksRateLimited": "Troppe richieste da questa connessione. Attenda un’ora e riprovi.",
-    "revokeLinksError": "Non è stato possibile revocare il link. Riprovi."
+    "downloadUnavailable": "Il documento di conferma non è più disponibile."
   },
   "files": {
     "addMore": "Aggiungi file",
@@ -965,12 +781,10 @@
       "company": "Società",
       "street": "Via e numero",
       "postalCode": "NPA",
-      "city": "Città",
-      "postalAndCity": "NPA e città"
+      "city": "Città"
     },
     "validation": {
-      "required": "Campo obbligatorio",
-      "nameOrCompanyRequired": "Nome o società richiesti"
+      "required": "Campo obbligatorio"
     },
     "action": {
       "save": "Salva",
@@ -1022,7 +836,7 @@
     },
     "help": {
       "title": "Aiuto & FAQ — Redigere e spedire lettere | episto",
-      "description": "Risposte su redazione, pagamento, spedizione, allegati e supporto per episto."
+      "description": "Guida episto alla redazione, al pagamento, agli allegati, ai tempi di spedizione, al tracciamento, ai rimborsi, al conto, ai dati e all’assistenza."
     },
     "privacy": {
       "title": "Privacy — episto",
@@ -1073,18 +887,21 @@
         "title": "Scelte di firma mostrate",
         "intro": "Il prodotto offre due scelte di firma per le lettere stampate.",
         "typedName": "Firma con font",
-        "typedBody": "Il tuo nome viene reso con un font in stile firma. È adatta alla corrispondenza formale quotidiana quando basta un nome stampato in modo pulito.",
+        "typedBody": "Il Suo nome viene reso con un font in stile firma. È adatta alla corrispondenza formale quotidiana quando basta un nome stampato in modo pulito.",
         "drawnName": "Firma disegnata",
-        "drawnBody": "Disegni la firma sullo schermo e noi la inseriamo nella lettera. È la scelta predefinita perché sulla carta appare il tuo segno visibile."
+        "drawnBody": "Disegna la firma sullo schermo e noi la inseriamo nella lettera. È la scelta predefinita perché sulla carta appare il Suo segno visibile."
       },
       "whenRequired": {
         "title": "Quando verificare prima",
-        "intro": "Alcune pratiche possono avere requisiti di forma stabiliti dalla legge, da un contratto o dal destinatario. episto non decide questi requisiti al posto tuo.",
-        "disclaimer": "Per contratti, pratiche ufficiali o controversie con scadenze, conferma il formato di firma richiesto con il destinatario o un professionista legale prima dell’invio."
+        "intro": "Alcune pratiche possono avere requisiti di forma stabiliti dalla legge, da un contratto o dal destinatario. episto non decide questi requisiti al posto Suo.",
+        "disclaimer": "Per contratti, pratiche ufficiali o controversie con scadenze, conferma il formato di firma richiesto con il destinatario o un professionista legale prima dell’invio.",
+        "writtenForm": "Se la legge esige la forma scritta, ad esempio per la disdetta della locazione di un’abitazione da parte del conduttore (art. 266l CO), la firma deve di principio essere scritta a mano (art. 14 CO). La firma digitata o disegnata che episto stampa sulla lettera non soddisfa questo requisito: una disdetta di un’abitazione inviata così è nulla (art. 266o CO). Per queste lettere invii una lettera cartacea firmata da Lei a mano. Se solo un contratto esige la forma scritta, verifichi cosa ammette il contratto.",
+        "updated": "Ultimo aggiornamento",
+        "writtenFormSource": "Art. 14 CO su Fedlex"
       },
       "contact": {
         "title": "Domande",
-        "body": "Se non sai quale opzione sia adatta alla tua lettera, contatta il supporto {service} prima dell’invio."
+        "body": "Se non sa quale opzione sia adatta alla Sua lettera, contatti il supporto {service} prima dell’invio."
       }
     }
   },
@@ -1149,11 +966,7 @@
       "dispatchStates": "Stati di invio",
       "paymentStates": "Stati di pagamento (30g)",
       "summary": {
-        "activeSessions": "Sessioni attive",
-        "lettersSent": "Lettere inviate",
-        "revenue": "Ricavi",
-        "errorRate": "Tasso di errore",
-        "errorRateAlert": "Sopra soglia"
+        "revenue": "Ricavi"
       },
       "active": {
         "title": "Sessioni attive per fase",
@@ -1166,12 +979,7 @@
       "ai": {
         "title": "Qualità AI",
         "requests": "Richieste totali",
-        "latency": "Latenza media",
-        "latencyAlert": "Latenza alta",
-        "regen": "Tasso di rigenerazione",
-        "regenAlert": "Tasso di rigenerazione alto",
-        "refusal": "Tasso di rifiuto",
-        "refusalAlert": "Tasso di rifiuto alto"
+        "refusal": "Tasso di rifiuto"
       },
       "errors": {
         "priority": "Impossibile caricare le code prioritarie.",
@@ -1230,7 +1038,6 @@
       "signOutFailed": "Disconnessione non riuscita. Riprovi."
     },
     "states": {
-      "browsing": "Ingresso",
       "drafting": "Bozza",
       "review": "Revisione",
       "checkout": "Pagamento",
@@ -1256,27 +1063,19 @@
     "subtitle": "Risposte e contatti",
     "faqTitle": "Domande frequenti",
     "faq1q": "Come posso scrivere una lettera?",
-    "faq1a": "Clicchi su «Scrivere la lettera», descriva la Sua situazione e verifichi la bozza sezione per sezione prima del pagamento. Può modificare il testo fino a quando la lettera non viene inviata per la spedizione.",
-    "faq2q": "Quando la mia lettera viene davvero spedita?",
-    "faq2a": "Dopo il pagamento, prepariamo il PDF finale e inoltriamo l'ordine nel flusso del fornitore. La stampa e la consegna a La Posta richiedono almeno un giorno, nel caso più rapido. L'accettazione per la spedizione significa presa in carico da parte di La Posta, non recapito al destinatario.",
-    "faq3q": "Posso tracciare la mia lettera?",
-    "faq3a": "Solo se La Posta fornisce il tracciamento per quell'invio, come avviene di norma per le raccomandate. Se il tracciamento è disponibile, lo mostriamo dopo l'accettazione per la spedizione; da quel momento farà riferimento al tracciamento di La Posta.",
-    "faq4q": "Chi è responsabile dopo che La Posta ha accettato la lettera?",
-    "faq4a": "Dopo la presa in carico da parte di La Posta, La Posta gestisce stampa, trasporto, tracciamento e recapito. Se il tracciamento è disponibile, faccia riferimento al tracciamento di La Posta. Non controlliamo ritardi o problemi di recapito dopo la consegna.",
-    "faq5q": "Quando viene addebitato davvero il pagamento?",
-    "faq5a": "Addebitiamo il pagamento solo dopo che il fornitore postale ha accettato la Sua lettera per la spedizione. Se l'invio viene rifiutato prima di quel momento, non viene addebitato nulla.",
+    "faq1a": "Scelga di scrivere una lettera e descriva la Sua situazione. Modifichi il testo prima di confermare l’anteprima. Al passaggio al pagamento episto crea il PDF definitivo da questa versione.",
     "faq6q": "Posso ottenere un rimborso?",
-    "faq6a": "Sì, se il problema dipende dal nostro servizio prima o durante l'inoltro per la spedizione. Una volta che La Posta ha accettato la lettera, non è previsto alcun rimborso per un cambio di idea o per problemi postali dopo la presa in carico. Ogni rimborso approvato viene restituito sul metodo di pagamento originale.",
+    "faq6a": "Se ePost non accetta la lettera, l’importo viene rimborsato automaticamente. Se il nostro servizio ha causato un altro problema prima della consegna, possiamo fornire nuovamente la prestazione o rimborsare l’importo. Una volta che ePost ha accettato la lettera, non è previsto alcun rimborso per un cambio di idea o per problemi postali dopo la consegna. I rimborsi vengono restituiti sul mezzo di pagamento originale.",
     "faq7q": "Che cosa copre il prezzo?",
     "faq7a": "Il prezzo copre una lettera: supporto alla redazione, creazione del PDF finale, costi di stampa lato fornitore e costi di spedizione postale per quell'ordine, gestione dell'inoltro per la spedizione e pagamento. Il prezzo è per lettera e ogni ordine viene addebitato separatamente.",
     "faq8q": "Posso modificare o annullare dopo il pagamento?",
     "faq8a": "No. Una volta completato il pagamento, il contenuto viene bloccato per l'elaborazione della spedizione. Se l'accettazione per la spedizione è già avvenuta, non possiamo più annullare l'ordine. Se nota qualcosa di errato prima di quel momento, contatti subito il supporto e verificheremo che cosa è ancora possibile.",
     "faq9q": "Quali file posso allegare?",
-    "faq9a": "Può allegare file PDF, PNG e JPEG. Il limite attuale è di 5 MB per file, con un massimo di 5 allegati.",
+    "faq9a": "Per la spedizione tramite ePost può allegare un solo PDF di massimo 5 MB. Riunisca documenti o immagini (PNG, JPEG) in un unico PDF prima di caricarlo.",
     "faq10q": "Ho bisogno di un account?",
-    "faq10a": "No. Può scrivere e spedire una lettera come ospite. Se esce prima del pagamento, Le forniamo un link sicuro per riprendere la bozza.",
+    "faq10a": "No. Per riprendere una bozza, apra una lettera nello stesso browser durante la sessione attiva. Se la sessione scade o cancella i cookie, perde questo accesso. Al pagamento è necessario un indirizzo e-mail per la ricevuta e la conferma di spedizione.",
     "faq11q": "Per quanto tempo conservate i miei dati e i miei file?",
-    "faq11a": "Conserviamo i dati di sessione, ordine e file solo per il tempo richiesto dalle regole di conservazione configurate, dalle esigenze di supporto e dagli obblighi legali. I file caricati non vengono conservati per sempre e i dati vengono eliminati secondo tali regole.",
+    "faq11a": "Alla scadenza della sessione i file delle bozze incomplete vengono messi in coda per la cancellazione. Dopo la trasmissione a ePost, il testo estratto dagli allegati viene eliminato durante la pulizia programmata. I termini di cancellazione del PDF, degli allegati e della firma decorrono dalla trasmissione. Un nuovo tentativo di invio in sospeso può ritardare la cancellazione. Gli obblighi contabili possono richiedere di conservare più a lungo i dati di pagamento.",
     "faq12q": "Che cosa succede se l'indirizzo è sbagliato o se ci sono problemi di recapito?",
     "faq12a": "Controlli con attenzione l'indirizzo del destinatario prima del pagamento. Se un problema di indirizzo viene rilevato prima dell'accettazione per la spedizione, potrebbe essere necessario correggere la lettera e inviarla di nuovo. Dopo l'accettazione da parte di La Posta, problemi di recapito, resi ed eccezioni legate all'indirizzo dipendono dalla gestione di La Posta e dall'indirizzo fornito.",
     "ctaEyebrow": "Pronto a iniziare?",
@@ -1284,8 +1083,75 @@
     "ctaBody": "Può iniziare come ospite, verificare ogni sezione e passare al pagamento solo quando è pronto a inoltrarla per la spedizione.",
     "contactTitle": "Ha bisogno di altro aiuto?",
     "contactDescription": "Se non trova la risposta qui sopra, ci contatti.",
-    "contactEmailLabel": "E-mail",
     "contactEmail": "contact@episto.ch",
-    "contactResponseTime": "Rispondiamo di norma entro un giorno lavorativo."
+    "contactResponseTime": "Rispondiamo di norma entro un giorno lavorativo.",
+    "signatureTitle": "Firma sulla lettera",
+    "signatureBody": "episto appone una firma digitata o disegnata sulla lettera stampata. La pagina sulle opzioni di firma spiega quando è sufficiente e quando può essere richiesta una firma autografa.",
+    "signatureLink": "Vedere le opzioni di firma"
+  },
+  "letterJourney": {
+    "eyebrow": "Dalla bozza alla cassetta",
+    "title": "Come viene spedita la Sua lettera",
+    "intro": "Confermi l’anteprima. episto crea il PDF per la spedizione e mostra il prezzo totale. Il pagamento precede la trasmissione a ePost. Calcoli almeno un giorno per la stampa e la consegna alla Posta.",
+    "details": "Spedizione, ricevute e tracciamento in dettaglio",
+    "steps": {
+      "draft": {
+        "title": "Lei crea la bozza",
+        "body": "Descriva la Sua situazione. In pochi minuti episto prepara una lettera nel formato svizzero che Lei può modificare liberamente."
+      },
+      "review": {
+        "title": "Lei verifica la lettera",
+        "body": "Scelga lettera standard o raccomandata. Controlli nell’anteprima il testo, gli indirizzi, gli allegati PDF e la firma digitata o disegnata. Passando al pagamento conferma questa versione. episto la blocca e crea il PDF definitivo, senza una seconda conferma del PDF."
+      },
+      "pay": {
+        "title": "Lei paga",
+        "body": "Confermi il totale, affrancatura inclusa, e paghi con carta, TWINT o un portafoglio digitale compatibile. L’addebito avviene prima della trasmissione a ePost. Riceve la ricevuta di pagamento per e-mail. Se ePost rifiuta la lettera, il rimborso è automatico."
+      },
+      "submit": {
+        "title": "Trasmettiamo la lettera a ePost",
+        "body": "Dopo il pagamento, episto trasmette il PDF tramite l’interfaccia di ePost (KLARA). In questa fase non viene inviata alcuna e-mail; la successiva arriva quando ePost accetta la lettera."
+      },
+      "accepted": {
+        "title": "ePost la stampa e la imposta",
+        "body": "Quando ePost accetta la lettera, riceve un’unica conferma di spedizione per e-mail con il riferimento ePost e un link temporaneo all’attestazione di spedizione con la lettera. Il PDF è anche allegato se è abbastanza leggero. Per le raccomandate, l’e-mail include il numero d’invio con il link se ePost comunica il numero all’accettazione. ePost stampa la lettera in Svizzera, la imbusta e la consegna alla Posta svizzera. Calcoli almeno un giorno. ePost decide il momento della consegna alla Posta. episto non garantisce alcuna data."
+      },
+      "delivery": {
+        "title": "La Posta la recapita",
+        "body": "La Posta svizzera recapita la lettera in Svizzera. episto non riceve alcuna conferma di recapito e non promette né una data di recapito né il rispetto di un termine."
+      }
+    },
+    "evidenceTitle": "Che cosa riceve come giustificativo",
+    "evidence": {
+      "standard": {
+        "title": "Lettera standard (di norma Posta A)",
+        "body": "Un riferimento ePost e l’attestazione di spedizione di episto con la data di trasmissione, dalla conferma di spedizione per e-mail (download a tempo limitato, allegata se abbastanza leggera). Le lettere standard non hanno tracciamento."
+      },
+      "registered": {
+        "title": "Raccomandata",
+        "body": "Per una raccomandata, le ricevute della Posta valgono come prova dell'impostazione e del recapito. Se ePost comunica un numero d’invio all’accettazione della lettera, la conferma di spedizione contiene il numero e il link al tracciamento della Posta."
+      },
+      "delivery": {
+        "title": "Recapito",
+        "body": "Solo la Posta indica se e quando la lettera è stata recapitata, per la raccomandata nel suo tracciamento. L’attestazione di spedizione di episto documenta trasmissione e contenuto, non il recapito."
+      }
+    },
+    "faq": {
+      "paymentTiming": {
+        "question": "Quando viene addebitato davvero il pagamento?",
+        "answer": "L’importo viene addebitato alla conferma del pagamento, prima della trasmissione a ePost. Se ePost rifiuta la lettera, l’intero importo viene rimborsato automaticamente sul mezzo di pagamento utilizzato."
+      },
+      "dispatchTiming": {
+        "question": "Quando la mia lettera viene davvero spedita?",
+        "answer": "Dopo il pagamento, episto trasmette la lettera a ePost. Calcoli almeno un giorno per la stampa e la consegna alla Posta svizzera. È ePost a determinare quando la lettera viene stampata e consegnata alla Posta svizzera; episto non garantisce alcuna data. Il recapito dipende poi dalla Posta e dal tipo di invio. L’accettazione da parte di ePost significa che la lettera è stata presa in carico per stampa e spedizione, non che è stata recapitata."
+      },
+      "tracking": {
+        "question": "Posso tracciare la mia lettera?",
+        "answer": "Solo per la raccomandata. Se ePost comunica un numero d’invio all’accettazione della lettera, lo riceve per e-mail con il link al tracciamento della Posta. Se ePost non comunica alcun numero, la conferma contiene il riferimento ePost e l’attestazione di spedizione, ma nessun numero d’invio. Le lettere standard hanno un riferimento ePost, ma nessun tracciamento. Per una raccomandata, le ricevute della Posta valgono come prova dell'impostazione e del recapito."
+      },
+      "postHandoff": {
+        "question": "Chi stampa, spedisce e recapita la mia lettera?",
+        "answer": "ePost (KLARA) stampa la lettera, la imbusta e la consegna alla Posta svizzera, che la recapita. episto non gestisce né una propria stampa né un proprio recapito. Dopo la consegna, ritardi, rinvii e problemi di recapito sono di competenza della Posta."
+      }
+    }
   }
 }

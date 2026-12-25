@@ -38,7 +38,7 @@ export const templateGuidance: Record<string, TemplateGuidanceEntry> = {
       "Angemessene Frist, Datum und Unterschrift",
     ],
     considerations: [
-      "Anspruch auf ein wahres, wohlwollendes Zeugnis (Art. 330a OR): Sie haben Anspruch auf ein Zeugnis über Art und Dauer des Arbeitsverhältnisses und auf Wunsch über Leistung und Verhalten. Es muss wahr und wohlwollend sein; unklare oder abwertende Codes sind unzulässig.",
+      "Anspruch auf ein wahres, wohlwollendes Zeugnis (Art. 330a OR): Sie können jederzeit ein Zeugnis über Art und Dauer des Arbeitsverhältnisses sowie über Leistung und Verhalten verlangen; auf Ihren Wunsch beschränkt es sich auf Art und Dauer (Art. 330a OR). Nach der Rechtsprechung muss es wahr und wohlwollend formuliert sein; versteckte Abwertungen sind unzulässig.",
       "Nicht zu lange warten: Verlangen Sie die Korrektur zeitnah. Ansprüche aus dem Arbeitsverhältnis können verjähren; zudem wird eine späte Beanstandung schwieriger durchzusetzen.",
     ],
   },
@@ -116,7 +116,7 @@ export const templateGuidance: Record<string, TemplateGuidanceEntry> = {
       "Unterschrift",
     ],
     considerations: [
-      "Frist: 30. November: Die Kündigung der Grundversicherung muss bis am 30. November bei der Krankenkasse eingetroffen sein. Massgebend ist der Eingang, nicht der Poststempel – versenden Sie deshalb rechtzeitig, idealerweise bis Mitte November.",
+      "Frist: 30. November: Die Kasse muss die neue Prämie mindestens zwei Monate vor deren Gültigkeit mitteilen, für den 1. Januar also spätestens Ende Oktober. Nach dieser Mitteilung muss die Kündigung der Grundversicherung bis am 30. November bei der Krankenkasse eingetroffen sein (Art. 7 Abs. 2 KVG). Massgebend ist der Eingang, nicht der Poststempel; versenden Sie deshalb rechtzeitig, idealerweise bis Mitte November. Daneben können Sie mit einer Frist von drei Monaten auf Ende Juni oder Ende Dezember wechseln (Art. 7 Abs. 1 KVG); auf Ende Juni allerdings nur in der ordentlichen Versicherung mit ordentlicher Franchise, also nicht mit Wahlfranchise, nicht in der Bonusversicherung und nicht aus einem Modell mit eingeschränkter Wahl der Leistungserbringer (Art. 94 Abs. 2 KVV, Art. 97 Abs. 2 KVV, Art. 100 Abs. 3 KVV).",
       "Gleichzeitig anmelden – nicht auf Bestätigung warten: Kündigen Sie fristgerecht und melden Sie sich gleichzeitig bei der neuen Kasse an. Warten Sie nicht auf eine Bestätigung, sonst verpassen Sie die Frist. Die alte Versicherung endet, sobald die lückenlose Deckung durch die neue Grundversicherung gemeldet ist.",
     ],
   },
@@ -129,8 +129,8 @@ export const templateGuidance: Record<string, TemplateGuidanceEntry> = {
       "IBAN oder andere eindeutige Zahlungsangaben",
     ],
     considerations: [
-      "Verzug hängt von der Fälligkeit ab: Ob eine Mahnung nötig ist, um die zahlungspflichtige Person in Verzug zu setzen, hängt unter anderem davon ab, ob ein bestimmter Zahlungstermin vereinbart war. Prüfen Sie den Einzelfall.",
-      "Gebühren und Zinsen nicht pauschal erfinden: Mahngebühren sollten vertraglich vereinbart und angemessen sein. Verzugszins und weitere Kosten hängen von Vereinbarung und Rechtslage ab; führen Sie nur nachvollziehbare Beträge auf.",
+      "Verzug hängt von der Fälligkeit ab: Eine fällige Forderung setzt die Schuldnerin oder den Schuldner grundsätzlich erst mit der Mahnung in Verzug. War ein bestimmter Verfalltag vereinbart, tritt der Verzug bereits mit Ablauf dieses Tages ein (Art. 102 OR). Prüfen Sie den Einzelfall.",
+      "Gebühren und Zinsen nicht pauschal erfinden: Mahngebühren müssen vertraglich vereinbart und angemessen sein. Bei Zahlungsverzug beträgt der gesetzliche Verzugszins 5 Prozent pro Jahr, sofern vertraglich nicht mehr vereinbart ist (Art. 104 OR). Führen Sie nur nachvollziehbare Beträge auf. Die übrigen Kosten richten sich nach der Vereinbarung und der Rechtslage.",
     ],
   },
   "mietmangel-melden": {
@@ -156,7 +156,7 @@ export const templateGuidance: Record<string, TemplateGuidanceEntry> = {
     ],
     considerations: [
       "Der Referenzzinssatz ist massgebend: Für laufende Mietverhältnisse zählt der hypothekarische Referenzzinssatz, nicht direkt der Leitzins der Nationalbank. Ausgangspunkt ist meist der Stand bei Vertragsabschluss oder letzter Anpassung.",
-      "Antwort- und Schlichtungsfristen beachten: Die Vermieterschaft muss in der Regel innert 30 Tagen antworten. Bei Ablehnung oder ausbleibender Antwort gelten kurze Fristen für den Gang an die Schlichtungsbehörde; prüfen Sie diese umgehend.",
+      "Antwort- und Schlichtungsfristen beachten: Die Vermieterschaft muss innert 30 Tagen Stellung nehmen. Lehnt sie ganz oder teilweise ab oder antwortet sie nicht fristgemäss, können Sie innert 30 Tagen die Schlichtungsbehörde anrufen (Art. 270a Abs. 2 OR).",
     ],
   },
   "nebenkostenabrechnung-pruefen": {
@@ -168,8 +168,8 @@ export const templateGuidance: Record<string, TemplateGuidanceEntry> = {
       "Bitte um Belegeinsicht, Erklärung und korrigierte Abrechnung",
     ],
     considerations: [
-      "Nur vereinbarte Nebenkosten separat: Nebenkosten müssen im Mietvertrag grundsätzlich konkret vereinbart sein, damit sie zusätzlich zum Nettomietzins verlangt werden können. Allgemeine Sammelbegriffe können Fragen aufwerfen.",
-      "Belegeinsicht schafft Klarheit: Mietende können in der Regel Einsicht in die der Abrechnung zugrunde liegenden Belege verlangen. Stellen Sie die Anfrage zeitnah und nennen Sie die unklaren Positionen.",
+      "Nur vereinbarte Nebenkosten separat: Nebenkosten müssen Sie nur bezahlen, wenn Sie dies mit der Vermieterschaft besonders vereinbart haben (Art. 257a Abs. 2 OR). Allgemeine Sammelbegriffe im Mietvertrag können Fragen aufwerfen.",
+      "Belegeinsicht schafft Klarheit: Die Vermieterschaft muss Ihnen auf Verlangen Einsicht in die Belege gewähren (Art. 257b Abs. 2 OR). Stellen Sie die Anfrage zeitnah und nennen Sie die unklaren Positionen.",
     ],
   },
   "rechtsvorschlag-erheben": {
@@ -194,7 +194,7 @@ export const templateGuidance: Record<string, TemplateGuidanceEntry> = {
       "Bitte um schriftliche Bestätigung",
     ],
     considerations: [
-      "Versicherungsjahr ist nicht immer Kalenderjahr: Das Vertragsende kann von Police zu Police variieren. Prüfen Sie deshalb das konkrete Versicherungsjahr und die Kündigungsfrist statt pauschal vom 31. Dezember auszugehen.",
+      "Versicherungsjahr ist nicht immer Kalenderjahr: Das Vertragsende kann von Police zu Police variieren. Prüfen Sie deshalb das konkrete Versicherungsjahr und die Kündigungsfrist statt pauschal vom 31. Dezember auszugehen. Von Gesetzes wegen ist ein Vertrag in der Regel auf Ende des dritten oder jedes folgenden Jahres mit drei Monaten Frist kündbar; die Police kann eine frühere Kündigung erlauben (Art. 35a VVG).",
       "Zusatz- und Grundversicherung trennen: Für Krankenzusatzversicherungen gelten andere Regeln als für die obligatorische Grundversicherung. Kündigen Sie eine Zusatzversicherung erst, wenn eine gewünschte neue Deckung bestätigt ist.",
     ],
   },
@@ -207,8 +207,9 @@ export const templateGuidance: Record<string, TemplateGuidanceEntry> = {
       "Bitte um schriftliche Bestätigung",
     ],
     considerations: [
-      "Familienwohnung: beide Partner unterschreiben: Bei einer gemeinsam genutzten Familienwohnung müssen beide Ehe- bzw. eingetragenen Partner die Kündigung unterschreiben – auch wenn nur eine Person im Vertrag steht.",
+      "Familienwohnung: Zustimmung des Partners: Dient die Wohnung als Familienwohnung, braucht die Kündigung die ausdrückliche Zustimmung des Ehe- bzw. eingetragenen Partners, auch wenn nur eine Person im Vertrag steht (Art. 266m OR). Am einfachsten unterschreiben beide.",
       "Fristgerechter Zugang zählt: Massgebend ist nicht das Datum des Briefes, sondern wann die Kündigung beim Vermieter eintrifft. Planen Sie den Postweg ein und versenden Sie früh genug.",
+      "Schriftform: eigenhändige Unterschrift: Die Kündigung einer Wohnung muss schriftlich erfolgen (Art. 266l OR), und die Schriftform verlangt grundsätzlich eine eigenhändige Unterschrift (Art. 14 OR). Die getippte oder gezeichnete Unterschrift, die episto auf den Brief druckt, erfüllt diese Form nicht: Eine so versandte Kündigung der Wohnung ist nichtig (Art. 266o OR). Verlassen Sie sich nicht darauf, dass die Vermieterschaft sie trotzdem akzeptiert. Senden Sie die Kündigung deshalb selbst auf Papier, von allen Mietparteien von Hand unterschrieben, idealerweise als Einschreiben.",
     ],
   },
 };

@@ -1,3 +1,9 @@
+import {
+  isLetterJourneyFaqId,
+  letterJourneyFaqKey,
+  type LetterJourneyFaqId,
+} from "@/lib/letter-journey";
+
 export const HELP_FAQ_IDS = [
   "writing",
   "dispatchTiming",
@@ -26,32 +32,45 @@ export interface MarketingFaqItem {
   answer: string;
 }
 
+/** Translator over the ROOT message namespace (keys like "help.faq1q"). */
 export type Translate = (key: string) => string;
 
-const HELP_FAQ_KEYS = {
-  writing: { question: "faq1q", answer: "faq1a" },
-  dispatchTiming: { question: "faq2q", answer: "faq2a" },
-  tracking: { question: "faq3q", answer: "faq3a" },
-  postHandoff: { question: "faq4q", answer: "faq4a" },
-  paymentTiming: { question: "faq5q", answer: "faq5a" },
-  refunds: { question: "faq6q", answer: "faq6a" },
-  priceCoverage: { question: "faq7q", answer: "faq7a" },
-  editingAfterCheckout: { question: "faq8q", answer: "faq8a" },
-  attachments: { question: "faq9q", answer: "faq9a" },
-  guestCheckout: { question: "faq10q", answer: "faq10a" },
-  privacyRetention: { question: "faq11q", answer: "faq11a" },
-  addressOrDeliveryIssues: { question: "faq12q", answer: "faq12a" },
-} as const;
+// Questions about payment, dispatch, tracking and who posts the letter are
+// answered by the shared letter journey (lib/letter-journey.ts), never here.
+type HelpOnlyFaqId = Exclude<(typeof HELP_FAQ_IDS)[number], LetterJourneyFaqId>;
+
+const HELP_FAQ_KEYS: Record<HelpOnlyFaqId, { question: string; answer: string }> = {
+  writing: { question: "help.faq1q", answer: "help.faq1a" },
+  refunds: { question: "help.faq6q", answer: "help.faq6a" },
+  priceCoverage: { question: "help.faq7q", answer: "help.faq7a" },
+  editingAfterCheckout: { question: "help.faq8q", answer: "help.faq8a" },
+  attachments: { question: "help.faq9q", answer: "help.faq9a" },
+  guestCheckout: { question: "help.faq10q", answer: "help.faq10a" },
+  privacyRetention: { question: "help.faq11q", answer: "help.faq11a" },
+  addressOrDeliveryIssues: { question: "help.faq12q", answer: "help.faq12a" },
+};
+
+export function getFaqMessageKeys(id: (typeof HELP_FAQ_IDS)[number]): {
+  question: string;
+  answer: string;
+} {
+  if (isLetterJourneyFaqId(id)) {
+    return {
+      question: letterJourneyFaqKey(id, "question"),
+      answer: letterJourneyFaqKey(id, "answer"),
+    };
+  }
+  return HELP_FAQ_KEYS[id];
+}
 
 function buildFaqs(
   ids: readonly (typeof HELP_FAQ_IDS)[number][],
   t: Translate,
 ): MarketingFaqItem[] {
-  return ids.map((id) => ({
-    id,
-    question: t(HELP_FAQ_KEYS[id].question),
-    answer: t(HELP_FAQ_KEYS[id].answer),
-  }));
+  return ids.map((id) => {
+    const keys = getFaqMessageKeys(id);
+    return { id, question: t(keys.question), answer: t(keys.answer) };
+  });
 }
 
 export function buildHelpFaqs(t: Translate): MarketingFaqItem[] {

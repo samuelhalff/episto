@@ -11,15 +11,12 @@
     "close": "Schliessen",
     "done": "Fertig",
     "hide": "Ausblenden",
-    "hideKeyboard": "Tastatur ausblenden",
     "openMenu": "Menü öffnen",
     "closeMenu": "Menü schliessen",
     "language": "Sprache",
     "theme": "Design",
     "themeLight": "Hell",
     "themeDark": "Dunkel",
-    "switchToLight": "Zu hellem Design wechseln",
-    "switchToDark": "Zu dunklem Design wechseln",
     "startNewLetter": "Neuen Brief verfassen",
     "draftUnavailableTitle": "Dieser Entwurf ist nicht mehr verfügbar",
     "draftUnavailableBody": "Der Link ist möglicherweise abgelaufen oder gehört zu einer anderen Sitzung. Verfassen Sie einen neuen Brief oder kehren Sie zur Startseite zurück.",
@@ -30,69 +27,47 @@
     "cancel": "Abbrechen",
     "showPreview": "Vorschau anzeigen",
     "hidePreview": "Vorschau ausblenden",
-    "refresh": "Aktualisieren",
-    "privacyNoticeBody": "episto verwendet nur ein unbedingt notwendiges Cookie für Ihre Sitzung. Kein Tracking, keine Analysen von Dritten.",
-    "privacyPolicy": "Datenschutz",
-    "dismissPrivacyNotice": "Datenschutzhinweis ausblenden"
+    "refresh": "Aktualisieren"
   },
   "home": {
     "title": "Formelle Briefe senden – ohne Gang zur Poststelle",
     "subtitle": "Verfassen, prüfen und Ihren Brief in der Schweiz für den Versand vorbereiten."
   },
   "marketing": {
-    "heroTitle": "Formelle Briefe senden – ohne Gang zur Poststelle",
-    "heroSubtitle": "Verfassen, prüfen und Ihren Brief in der Schweiz für den Versand vorbereiten.",
-    "heroPanelBadge": "In wenigen Minuten bereit",
-    "heroCta": "Brief verfassen",
-    "faqCta": "FAQ",
-    "howItWorksTitle": "So funktioniert es",
-    "step1Title": "Verfassen",
-    "step1Desc": "Beschreiben Sie Ihr Anliegen. Wir machen daraus einen klaren Brief.",
-    "step2Title": "Prüfen",
-    "step2Desc": "Prüfen Sie Wortlaut und Angaben. Passen Sie alles an, bevor Sie fortfahren.",
-    "step3Title": "Versenden",
-    "step3Desc": "Bezahlen Sie sicher. Wir erstellen das finale PDF und übermitteln Ihren Auftrag für den Versand.",
-    "useCasesTitle": "Für jeden wichtigen Brief",
-    "useCaseCancel": "Abonnement kündigen",
-    "useCaseLease": "Mietvertrag beenden",
-    "useCaseComplaint": "Formelle Beschwerde einreichen",
-    "useCaseAuthority": "An eine Behörde schreiben",
-    "trustTitle": "Warum episto",
-    "trustSwissPost": "Versand über Die Post",
-    "trustSecure": "Sicher und verschlüsselt",
-    "trustNoAccount": "Kein Konto nötig",
-    "pricingTitle": "Einfach und transparent",
     "pricingFrom": "Ab {price} pro Brief",
     "pricingFromFallback": "Transparente Preise pro Brief",
-    "pricingNotes": "Basierend auf einem 1-seitigen Brief. Der genaue Total erscheint vor der Zahlung.",
-    "pricingNotesFallback": "Der genaue Total erscheint vor der Zahlung.",
+    "pricingNotes": "Basierend auf einem 1-seitigen Brief. Der genaue Gesamtpreis erscheint vor der Zahlung.",
+    "pricingNotesFallback": "Der genaue Gesamtpreis erscheint vor der Zahlung.",
     "ctaTitle": "Bereit, Ihren Brief zu verfassen?",
     "ctaButton": "Brief verfassen",
     "nav": {
       "howItWorks": "So funktioniert es",
       "pricing": "Preise",
       "help": "Hilfe",
-      "writeLetter": "Brief verfassen"
+      "writeLetter": "Brief verfassen",
+      "mainLabel": "Hauptnavigation",
+      "mobileMenuLabel": "Navigationsmenü"
     },
     "footer": {
       "privacy": "Datenschutz",
       "terms": "AGB",
       "imprint": "Impressum",
       "help": "Hilfe",
-      "copyright": "© 2025 episto. Alle Rechte vorbehalten.",
-      "madeBy": "Website von"
+      "copyright": "© {year} episto. Alle Rechte vorbehalten.",
+      "madeBy": "Website von",
+      "navLabel": "Fusszeilen-Navigation"
     },
     "appName": "episto",
     "homepage": {
       "hero": {
         "badge": "Für wichtige Briefe gemacht",
         "title": "Formelle Briefe senden – ohne Gang zur Poststelle",
-        "subtitle": "Sie schreiben online – wir übermitteln den Brief der Schweizerischen Post, die ihn druckt und zustellt. Kein Drucker, keine Briefmarken.",
+        "subtitle": "Sie schreiben online – wir übermitteln den Brief an ePost, die ihn druckt und der Schweizerischen Post zur Zustellung übergibt. Kein Drucker, keine Briefmarken.",
         "primaryCta": "Brief verfassen",
         "secondaryCta": "So funktioniert es",
         "proof": {
           "noAccount": "Kein Konto nötig",
-          "exactTotal": "Genauer Total vor der Zahlung",
+          "exactTotal": "Genauer Gesamtpreis vor der Zahlung",
           "privacy": "Ihre Angaben bleiben privat"
         },
         "steps": {
@@ -100,7 +75,8 @@
           "review": "Entwurf prüfen",
           "send": "Versenden, wenn alles stimmt"
         },
-        "priceReassurance": "inkl. Versand, Zahlung erst beim Versand"
+        "priceReassurance": "inkl. Porto, genauer Gesamtpreis vor der Zahlung",
+        "registeredFrom": "Einschreiben ab {price}"
       },
       "trustStrip": {
         "postal": "Ohne Poststelle, Drucker oder Briefmarken",
@@ -123,7 +99,7 @@
           },
           "send": {
             "title": "Versenden, wenn alles stimmt",
-            "body": "Bestätigen Sie den Total, bezahlen Sie sicher und wir übermitteln Ihren Brief der Schweizerischen Post."
+            "body": "Prüfen Sie den Gesamtpreis und bezahlen Sie sicher. Wir übermitteln den Brief an ePost, die ihn druckt und der Post übergibt."
           }
         }
       },
@@ -142,7 +118,7 @@
           },
           "privacy": {
             "title": "Preis und Ablauf bleiben klar",
-            "body": "Sie sehen den Total vor der Zahlung, und wir erklären klar, was nach dem Versand passiert."
+            "body": "Sie sehen den Gesamtpreis vor der Zahlung, und wir erklären klar, was nach dem Versand passiert."
           }
         }
       },
@@ -154,9 +130,9 @@
           "title": "Abonnement kündigen",
           "description": "Beenden Sie eine Mitgliedschaft oder einen Vertrag mit einer sauberen schriftlichen Kündigung."
         },
-        "lease": {
-          "title": "Mietverhältnis beenden",
-          "description": "Verfassen Sie eine formelle Mitteilung an Vermietung oder Verwaltung, ohne bei null beginnen zu müssen."
+        "reminder": {
+          "title": "Zahlung einfordern",
+          "description": "Mahnen Sie eine offene Rechnung klar und mit Frist, damit Ihre Forderung schriftlich festgehalten ist."
         },
         "complaint": {
           "title": "Beschwerde einreichen",
@@ -166,55 +142,15 @@
           "title": "An eine Behörde schreiben",
           "description": "Bereiten Sie ein offizielles Schreiben vor, das von Anfang an geordnet, respektvoll und vollständig wirkt."
         }
-      },
-      "journey": {
-        "eyebrow": "Vom Entwurf bis zum Briefkasten",
-        "title": "Den Versand übernehmen wir",
-        "intro": "Nach Ihrer Freigabe übermitteln wir den Brief der Schweizerischen Post. Sie druckt, kuvertiert und stellt ihn in der Schweiz zu.",
-        "steps": {
-          "draft": {
-            "title": "Sie geben frei",
-            "body": "Prüfen Sie den Entwurf und geben Sie ihn frei."
-          },
-          "printed": {
-            "title": "Gedruckt in der Schweiz",
-            "body": "Die Schweizerische Post druckt und kuvertiert Ihren Brief."
-          },
-          "sent": {
-            "title": "Von der Post aufgegeben",
-            "body": "Als A-Post oder Einschreiben mit Sendungsverfolgung."
-          },
-          "delivered": {
-            "title": "Im Briefkasten",
-            "body": "Zugestellt an den Empfänger – ohne Ihren Gang zur Post."
-          }
-        }
       }
     }
-  },
-  "howItWorks": {
-    "title": "So funktioniert episto",
-    "subtitle": "Drei klare Schritte zu einem professionellen Brief.",
-    "stepLabel": "Schritt {number}",
-    "step1Detail": "Teilen Sie uns mit, welche Art von Brief Sie verfassen möchten. Wir helfen bei der Struktur und bereiten einen formellen Brief im korrekten Schweizer Format vor.",
-    "step2Detail": "Prüfen Sie jeden Abschnitt Ihres Briefs. Bearbeiten Sie Absender, Empfänger, Inhalt und Beilagen. Fügen Sie bei Bedarf Ihre Unterschrift hinzu.",
-    "step3Detail": "Wählen Sie Standard oder eingeschriebenen Versand. Bezahlen Sie sicher mit Karte oder TWINT. Wir erstellen das finale PDF für die Übergabe an Die Post. Für Druck und Übergabe ist frühestens ein Tag nötig.",
-    "faqTitle": "Häufige Fragen",
-    "faq1q": "Wie lange dauert die Zustellung?",
-    "faq1a": "Für Druck und Übergabe an Die Post ist frühestens ein Tag nötig. Danach hängt die Zustellung von Die Post und der gewählten Versandart ab.",
-    "faq2q": "Kann ich meinen Brief verfolgen?",
-    "faq2a": "Eingeschriebene Briefe haben in der Regel eine Sendungsverfolgung von Die Post. Standardbriefe nicht. Wenn eine Sendungsverfolgung verfügbar ist, zeigen wir die Nummer nach der Annahme für den Versand an. Danach verfolgen Sie die Sendung über Die Post.",
-    "faq3q": "Brauche ich ein Konto?",
-    "faq3a": "Nein. Sie können Ihren Brief als Gast verfassen und versenden. Wenn Sie vor der Zahlung unterbrechen, erhalten Sie einen sicheren Link, um den Entwurf fortzusetzen.",
-    "faq4q": "Wann wird meine Zahlung tatsächlich belastet?",
-    "faq4a": "Erst nachdem der Postanbieter Ihren Brief für den Versand angenommen hat. Wird der Brief vorher abgelehnt, wird Ihnen nichts belastet.",
-    "cta": "Brief verfassen"
   },
   "pricing": {
     "title": "Einfach und ehrlich",
     "subtitle": "Preise vorab sichtbar",
     "priceUnavailable": "Preis nicht verfügbar",
     "pricingUnavailableBody": "Preisinformationen sind vorübergehend nicht verfügbar. Bitte versuchen Sie es in Kürze erneut.",
+    "tariffDate": "Tarifstand",
     "summaryCardTitle": "Versand wählen",
     "standardOptionTitle": "Standard",
     "registeredOptionTitle": "Eingeschrieben",
@@ -247,44 +183,19 @@
     "ctaEyebrow": "Ausprobieren",
     "ctaBandTitle": "Probieren Sie es aus. Sie zahlen erst, wenn Sie den Brief versenden möchten.",
     "ctaBandBody": "Verfassen Sie Ihren Brief, prüfen Sie alles und gehen Sie erst zur Zahlung, wenn Sie bereit sind.",
-    "cta": "Brief verfassen",
-    "postageLabels": {
-      "A_POST": "A-Post",
-      "B_POST": "B-Post",
-      "B_POST_LARGEVOLUME": "B-Post Massenversand",
-      "A_PLUS": "A-Post Plus",
-      "REGISTERED": "Eingeschrieben"
-    }
+    "cta": "Brief verfassen"
   },
   "legal": {
     "privacyTitle": "Datenschutzerklärung",
     "privacyLastUpdated": "Letzte Aktualisierung: Januar 2025",
-    "privacyIntro": "Diese Datenschutzerklärung erläutert, wie episto Ihre personenbezogenen Daten erhebt, nutzt und schützt, wenn Sie unseren Dienst verwenden.",
-    "dataCollectionTitle": "Datenerhebung",
-    "dataUsageTitle": "Datenverwendung",
-    "dataStorageTitle": "Datenspeicherung und Sicherheit",
-    "dataRetentionTitle": "Datenaufbewahrung",
-    "yourRightsTitle": "Ihre Rechte",
     "contactTitle": "Kontakt",
     "addressAssistTitle": "Quelle der Adresssuche",
     "addressAssistBody": "Wenn Sie die Adresssuche verwenden, wird Ihr eingegebener Suchtext an geo.admin.ch gesendet, um Schweizer Adressvorschläge zurückzugeben. Quelle: Bundesamt für Landestopografie (swisstopo). Sie können die Suche jederzeit überspringen und die Adresse manuell eingeben.",
-    "legalReviewNote": "Inhalt wird nach rechtlicher Prüfung finalisiert.",
     "termsTitle": "Allgemeine Geschäftsbedingungen",
     "termsLastUpdated": "Letzte Aktualisierung: Januar 2025",
-    "termsIntro": "Diese Allgemeinen Geschäftsbedingungen regeln die Nutzung des Briefversanddienstes von episto.",
-    "serviceDescTitle": "Leistungsbeschreibung",
-    "userObligationsTitle": "Pflichten der Nutzerin / des Nutzers",
-    "paymentTermsTitle": "Zahlungsbedingungen",
-    "liabilityTitle": "Haftung",
-    "applicableLawTitle": "Anwendbares Recht und Gerichtsstand",
-    "amendmentsTitle": "Änderungen",
     "imprintTitle": "Impressum",
-    "operatedBy": "Dieser Dienst wird betrieben von:",
     "companyName": "episto",
     "contactEmail": "E-Mail",
-    "commercialRegister": "Handelsregister",
-    "vatNumber": "Mehrwertsteuernummer",
-    "disputeResolution": "Streitbeilegung",
     "privacy": {
       "pageDescription": "Wie {companyName} Personendaten bearbeitet, wenn Sie {serviceName} verwenden.",
       "referenceNotice": "English reference version. Englisch ist die Referenzsprache. Diese Übersetzung dient nur der Orientierung. Weicht eine Übersetzung ab, geht die englische Fassung vor. The English version prevails.",
@@ -369,38 +280,24 @@
     "title": "Brief verfassen",
     "entryTitle": "Beschreiben Sie den Brief, den Sie versenden möchten",
     "entrySubtitle": "Beschreiben Sie Ihre Situation",
-    "entryStart": "Entwurf beginnen",
-    "entryCommonTypes": "Häufige Einstiege",
-    "entryAttachmentsHint": "Beilagen, Versandangaben und die Empfängeradresse können Sie in den nächsten Schritten ergänzen.",
-    "entrySessionNotice": "Gastentwürfe bleiben mit dieser Browser-Sitzung verknüpft. Wenn Sie später zurückkehren, verwenden Sie Ihren Fortsetzungslink, um denselben Entwurf sicher wieder zu öffnen.",
     "sendMessage": "Senden",
     "messagePlaceholder": "Schreiben oder diktieren Sie Ihre Nachricht…",
     "preview": "Vorschau",
     "saved": "Gespeichert",
     "saving": "Wird gespeichert…",
-    "notSaved": "Nicht gespeichert",
     "stepDraft": "Entwurf",
     "stepReview": "Prüfen",
     "stepPay": "Zahlung",
     "stepDone": "Fertig",
     "phaseProgress": "Phase {current} von {total}",
     "stepMenuLabel": "Schritte öffnen",
-    "stepLocked": "Gesperrt",
     "senderLabel": "Absender",
     "senderPlaceholder": "Absenderadresse…",
     "recipientLabel": "Empfänger",
     "recipientPlaceholder": "Empfängeradresse…",
-    "zone_sender": "Absender",
-    "zone_recipient": "Empfänger",
-    "zone_subject": "Betreff",
-    "zone_body": "Text",
     "subjectPlaceholder": "Betreff…",
     "bodyPlaceholder": "Brieftext…",
     "signatureLabel": "Unterschrift",
-    "signatureTyped": "Getippt",
-    "signatureTypedDesc": "Ihr Name in klassischer Schreibschrift",
-    "signatureDrawn": "Zeichnen",
-    "signatureDrawnDesc": "Unterschreiben Sie direkt auf dem Bildschirm",
     "signatureDrawHint": "Unterschreiben Sie mit Finger oder Stift",
     "signatureClear": "Löschen",
     "signatureUploading": "Unterschrift wird gespeichert…",
@@ -408,13 +305,6 @@
     "signatureRedraw": "Neu zeichnen",
     "startDictation": "Diktat starten",
     "stopDictation": "Diktat stoppen",
-    "voicePrimary": "Brief diktieren",
-    "voicePrimaryHint": "Sprechen Sie einfach natürlich. Wir schreiben mit.",
-    "typePrimary": "Lieber tippen",
-    "typePrimaryHint": "Sie können jederzeit zur Tastatur wechseln.",
-    "switchToKeyboard": "Zur Tastatur wechseln",
-    "switchToVoice": "Zur Spracheingabe wechseln",
-    "inputPrompt": "Teilen Sie uns mit, was Sie brauchen – sprechen oder tippen",
     "dictationError": "Spracheingabe ist nicht verfügbar. Bitte versuchen Sie es erneut oder tippen Sie stattdessen.",
     "dictationUnavailableTooltip": "Diktat ist in diesem Browser nicht verfügbar. Verwenden Sie Chrome, Safari, Edge oder Firefox.",
     "dictationPanelRetry": "Erneut versuchen",
@@ -429,29 +319,17 @@
     "dictationPermissionHelpSafari": "Safari: Safari-Menü → Einstellungen → Websites → Mikrofon → Für diese Website erlauben.",
     "dictationPermissionHelpFirefox": "Firefox: Schloss-Symbol klicken → Berechtigung löschen, dann erneut versuchen und zulassen.",
     "dictationPermissionHelpEdge": "Edge: Schloss-Symbol klicken → Berechtigungen für diese Website → Mikrofon → Zulassen.",
-    "languageDeCH": "Schweizerdeutsch",
-    "languageFrCH": "Französisch",
-    "languageItCH": "Italienisch",
-    "languageEnCH": "Englisch",
-    "workspaceTab": "Verfassen",
     "previewSheetHint": "Das Brieflayout aktualisiert sich mit Ihrem Entwurf.",
-    "previewReadyToast": "Ihr Brief ist für die Vorschau bereit.",
     "closePreview": "Vorschau schliessen",
     "expandPreview": "Vorschau im Vollbild",
-    "welcomeHint": "Beginnen Sie mit ein paar Stichworten und verfeinern Sie den Entwurf danach.",
-    "scrollToBottom": "Nach unten scrollen",
     "showPreview": "Vorschau anzeigen",
     "hidePreview": "Vorschau ausblenden",
     "continueToReview": "Weiter",
-    "continueToReviewHint": "Vervollständigen Sie die Angaben zu Ihrem Brief, um fortzufahren.",
-    "reviewReadyHint": "Ihr Entwurf ist bereit für die abschliessende Prüfung.",
     "previewUnavailableRetry": "Die Vorschau ist im Moment nicht verfügbar. Ihr Inhalt ist gespeichert. Bitte versuchen Sie es erneut.",
-    "estimatedTotal": "Geschätzter Total",
     "priceUnavailable": "Preis nicht verfügbar",
     "intakeTitle": "Allgemeine Beschreibung",
     "intakeSubtitle": "Beschreiben Sie Ihre Situation",
     "intakeComposerPlaceholder": "z. B. Ich möchte mein Internet-Abonnement bei Swisscom kündigen…",
-    "generateDraft": "Entwurf erstellen",
     "manualFlowBadge": "Angaben manuell erfassen",
     "intakeThreadActionTitle": "Bereit für den nächsten Schritt?",
     "intakeThreadActionHint": "Sie können hier weitere Angaben ergänzen oder mit den Angaben zum Absender fortfahren, sobald alles passt.",
@@ -476,7 +354,6 @@
     "zipCode": "PLZ",
     "city": "Ort",
     "cityLabel": "Ort",
-    "letterHeaderPreview": "Vorschau Briefkopf",
     "nextRecipient": "Weiter: Empfänger",
     "recipientDetailsTitle": "Empfänger",
     "recipientDetailsSubtitle": "Postadresse des Empfängers",
@@ -513,21 +390,12 @@
     "backToAttachments": "Zurück",
     "backToSubject": "Zurück",
     "stepSaveFailed": "Dieser Schritt konnte nicht gespeichert werden. Bitte prüfen Sie die Felder und versuchen Sie es erneut.",
-    "senderSaved": "Angaben zum Absender gespeichert",
-    "recipientSaved": "Angaben zum Empfänger gespeichert",
-    "confirmRecipient": "Empfänger bestätigen",
     "continueToContent": "Weiter",
     "bodyContentTitle": "Inhalt",
-    "bodyContentSubtitle": "Bearbeiten Sie hier den Haupttext. Anrede und Schlussformel werden separat gesetzt.",
-    "bodyEditingSubtitle": "Bearbeiten Sie hier den Haupttext direkt. Anrede und Schlussformel bleiben separat.",
     "modeAi": "Assistent",
     "modeManual": "Manuell",
-    "bodyDraftCardLabel": "Aktueller Entwurf",
-    "bodyDraftCardTitle": "Konzentrieren Sie sich auf den Haupttext",
-    "bodyDraftCardHint": "Verwenden Sie die Eingabe unten, um Wortlaut und Ton anzupassen. Anrede und Schlussformel werden im Brieflayout separat ergänzt.",
     "bodyDraftEmptyTitle": "Noch kein Inhalt",
     "bodyDraftEmptyHint": "Wir erstellen den Haupttext aus Ihren bisherigen Angaben.",
-    "bodyManualEditHint": "Bearbeiten Sie hier direkt den Haupttext. Anrede und Schlussformel werden im finalen Layout separat gesetzt.",
     "firstDraftReadyTitle": "Ihr erster Entwurf ist bereit",
     "firstDraftReadyBody": "Prüfen Sie den vorgeschlagenen Entwurf und passen Sie ihn bei Bedarf an – manuell oder mit dem Assistenten.",
     "firstDraftReadyDismiss": "Verstanden",
@@ -536,9 +404,6 @@
     "attachmentsChangedUpdate": "Entwurf aktualisieren",
     "attachmentsChangedKeep": "Text behalten",
     "attachmentsChangedRefineInstruction": "Bitte aktualisiere den Entwurf mit den aktuellen Beilagen.",
-    "bodyCoachmarkTitle": "Hier bearbeiten Sie nur den Haupttext",
-    "bodyCoachmarkBody": "Anrede und Schlussformel werden im Brieflayout separat gesetzt. Konzentrieren Sie sich hier auf die eigentliche Nachricht Ihres Briefs.",
-    "bodyCoachmarkAction": "Verstanden",
     "bodyGenerationLoadingTitle": "Wir erstellen Ihren Entwurf",
     "bodyGenerationLoadingDescription": "Wir erstellen aus Ihren bereits bestätigten Angaben eine erste Fassung Ihres Briefs. Das dauert nur einen Moment.",
     "bodyGenerationLoadingLabel": "Entwurf wird erstellt",
@@ -546,19 +411,12 @@
     "bodyGenerationErrorDescription": "Bitte laden Sie diesen Schritt neu und versuchen Sie es erneut oder schliessen Sie dieses Fenster, um manuell weiterzuschreiben. Wenn das Problem bestehen bleibt, kontaktieren Sie den Support.",
     "bodyGenerationRefreshAction": "Entwurf neu laden",
     "bodyGenerationSupportAction": "Support kontaktieren",
-    "letterBodyLabel": "Brieftext",
-    "doneEditing": "Bearbeitung abschliessen",
     "confirmContent": "Inhalt bestätigen",
     "continueToAttachments": "Weiter",
-    "editBodyManuallyBadge": "Text manuell bearbeiten",
-    "editWithAssistant": "Mit Assistent bearbeiten",
     "openDraftPreview": "Entwurfsvorschau öffnen",
-    "bodyThreadActionTitle": "Möchten Sie diese Version behalten?",
-    "bodyThreadActionHint": "Wenn der Entwurf passt, fahren Sie mit dem Betreff fort.",
     "refinementHistoryToggle": "{count, plural, one {# Überarbeitung} other {# Überarbeitungen}}",
     "refinementHistoryLabel": "Verlauf der Überarbeitungen",
     "refinementAppliedLabel": "Entwurf aktualisiert",
-    "bodyQuickActionsLabel": "Typische Anpassungen",
     "bodyQuickActionsMore": "Mehr",
     "intakeQuickActionsMore": "Mehr",
     "intakeShortcutSheetTitle": "Schneller beginnen",
@@ -569,8 +427,6 @@
     "intakeQuickActionInvoicePrompt": "Ich möchte eine Rechnung beanstanden.",
     "intakeQuickActionComplaint": "Beschwerde einreichen",
     "intakeQuickActionComplaintPrompt": "Ich möchte wegen ungenügender Leistung eine formelle Beschwerde verfassen.",
-    "intakeQuickActionLease": "Mietverhältnis beenden",
-    "intakeQuickActionLeasePrompt": "Ich möchte ein Mietverhältnis beenden.",
     "intakeQuickActionReminder": "Zahlung mahnen",
     "intakeQuickActionReminderPrompt": "Ich möchte an eine unbezahlte Rechnung erinnern.",
     "intakeQuickActionAuthority": "An eine Behörde schreiben",
@@ -599,22 +455,16 @@
     "bodyQuickActionConfirmationPrompt": "Bitten Sie um eine schriftliche Bestätigung, wenn das zum aktuellen Entwurf passt.",
     "bodyQuickActionAttachments": "Beilagen erwähnen",
     "bodyQuickActionAttachmentsPrompt": "Erwähnen Sie die beigelegten Unterlagen als Nachweis, wenn das zum aktuellen Entwurf passt.",
-    "bodyAttachmentsTitle": "Beilagen",
-    "bodyAttachmentsHint": "Fügen Sie vor der Prüfung Quittungen, Verträge oder andere Nachweise hinzu. Sie gehen zusammen mit dem Brief raus, ändern den Entwurf aber nicht automatisch.",
     "refineComposerPlaceholder": "z. B. Den Haupttext formeller formulieren…",
     "professionalPreview": "Professionelle Vorschau",
-    "bodyPreviewSheetHint": "Prüfen Sie den aktuellen Entwurf und entscheiden Sie danach, ob Sie mit dem Assistenten weiter überarbeiten oder manuell bearbeiten möchten.",
-    "backToEditor": "Zurück zum Editor",
     "attachmentsStepTitle": "Beilagen",
     "attachmentsStepSubtitle": "Fügen Sie Unterlagen hinzu",
-    "attachmentsOptionalBadge": "Optional",
     "attachmentsUploadingHint": "Schliessen Sie den laufenden Upload ab, bevor Sie fortfahren.",
     "attachmentsReadingHint": "Warten Sie, bis die angehängten Dokumente gelesen wurden, bevor Sie fortfahren.",
     "continueToSubject": "Weiter",
     "subjectLineTitle": "Betreff",
     "subjectLineSubtitle": "Einen Betreff hinzufügen",
     "subjectLineLabel": "Betreff",
-    "confirmSubject": "Betreff bestätigen",
     "continueToLogistics": "Weiter",
     "subjectSuggestedHint": "Wir haben einen Betreff aus Ihrem Entwurf vorgeschlagen. Passen Sie ihn bei Bedarf an.",
     "subjectInputPlaceholder": "z. B. Kündigung des Internet-Abonnements",
@@ -622,24 +472,17 @@
     "logisticsSubtitle": "Versandart und Unterschrift wählen",
     "deliveryMethodLabel": "Versandart",
     "registeredMail": "Eingeschrieben",
-    "registeredMailDesc": "Mit Zustellnachweis. Empfohlen.",
+    "registeredMailDesc": "Mit Zustellnachweis der Post. Sendungsnummer der Post, falls ePost sie liefert. Empfohlen bei Fristen.",
     "standardMail": "Standardbrief",
     "standardMailDesc": "Versand ohne Sendungsverfolgung.",
     "attachmentsLabel": "Beilagen",
-    "attachmentsHint": "Laden Sie Quittungen, Verträge oder andere Unterlagen hoch, die Ihren Brief stützen.",
     "attachmentsLogisticsHint": "Sie können Beilagen bis zur Prüfung weiterhin hinzufügen oder entfernen.",
-    "attachmentsEmptyState": "Noch keine Beilagen hinzugefügt",
     "streetPlaceholder": "Strasse und Nummer",
     "addAttachment": "Hinzufügen",
     "manageAttachments": "Verwalten",
     "hideAttachmentsManager": "Fertig",
     "remove": "Entfernen",
-    "reviewAndPay": "Prüfen und bezahlen",
     "stepNeedsAttentionTitle": "Bitte vervollständigen Sie zuerst diese Angaben",
-    "reviewMissingSender": "Angaben zum Absender ergänzen, um fortzufahren",
-    "reviewMissingRecipient": "Angaben zum Empfänger ergänzen, um fortzufahren",
-    "reviewMissingBody": "Brieftext ergänzen, um fortzufahren",
-    "reviewMissingSubject": "Betreff ergänzen, um fortzufahren",
     "stepsTitle": "Schritte",
     "stepsProgressOverview": "Fortschritt",
     "stepIntake": "Beschreibung",
@@ -651,7 +494,6 @@
     "stepLogistics": "Versand",
     "zipPlaceholder": "8000",
     "cityPlaceholder": "Zürich",
-    "bodyEmptyHint": "Noch kein Inhalt. Nutzen Sie unten die Eingabe, um einen Entwurf zu erstellen.",
     "signatureImageAlt": "Gezeichnete Unterschrift",
     "signatureFallbackName": "Ihr Name",
     "templateEyebrow": "Vorlage aktiv",
@@ -674,11 +516,9 @@
     "summaryTitle": "Gewählte Angaben",
     "reviewReadOnly": "Dieser Schritt ist schreibgeschützt. Prüfen Sie den Brief und fahren Sie erst zur Zahlung weiter, wenn alles stimmt.",
     "letterPreviewTitle": "Letzte Briefvorschau",
-    "letterPreviewBody": "Dies ist die letzte Leseansicht vor der Zahlung.",
+    "letterPreviewBody": "Mit «Kasse» bestätigen Sie diese Vorschau. Daraus erstellt episto das endgültige Versand-PDF. Sie sehen den Gesamtpreis, bevor Sie bezahlen.",
     "senderDetails": "Angaben zum Absender",
     "recipientDetails": "Angaben zum Empfänger",
-    "letterBody": "Brieftext",
-    "subjectLine": "Betreff",
     "signature": "Unterschrift",
     "attachments": "Beilagen",
     "deliveryTypeLabel": "Versandart",
@@ -695,7 +535,7 @@
     "noAttachments": "Keine Beilagen",
     "attachmentCount": "{count} Beilage(n)",
     "requiredBeforeSending": "Vervollständigen Sie alle Pflichtangaben, bevor Sie zur Zahlung weitergehen.",
-    "pricingPending": "Der finale Preis erscheint, sobald die PDF-Vorschau fertig erstellt ist.",
+    "pricingPending": "Der Gesamtpreis erscheint, sobald das Versand-PDF bereit ist.",
     "pricingLoading": "Der aktuelle Postpreis wird geladen.",
     "calculatingPriceDetail": "Wir berechnen den aktuellen Postpreis für diesen Brief.",
     "signatureMissingHelp": "Ohne Unterschrift sind die meisten Schreiben möglich, für formelle Mitteilungen ist sie jedoch empfohlen.",
@@ -736,8 +576,6 @@
     "verifyPhoneCode": "Code prüfen",
     "phoneVerified": "Verifiziert",
     "phoneVerificationRequired": "Verifizieren Sie Ihre Mobilnummer, bevor Sie zur Zahlung weitergehen.",
-    "paymentMethod": "Zahlungsmethode",
-    "paymentPending": "Zahlungsformular wird geladen…",
     "paymentConfigError": "Das Zahlungssystem ist nicht eingerichtet. Bitte versuchen Sie es später erneut.",
     "consentRequired": "Sie müssen die Nutzungsbedingungen akzeptieren, um fortzufahren.",
     "legalConsent": "Ich habe die <terms>Nutzungsbedingungen</terms> gelesen und stimme ihnen zu. Mir ist bewusst, dass dies keine Rechtsdienstleistung ist und dass ich mich nicht auf einen am selben Tag bestätigten Auftrag verlassen darf, um eine noch am selben Tag ablaufende Frist einzuhalten.",
@@ -757,12 +595,11 @@
     "total": "Total",
     "livePricingTitle": "Aktueller Postpreis",
     "priceUnavailable": "Preis nicht verfügbar",
-    "pricingPending": "Der finale Preis erscheint, sobald die PDF-Vorschau fertig erstellt ist.",
+    "pricingPending": "Der Gesamtpreis erscheint, sobald das Versand-PDF bereit ist.",
     "pricingLoading": "Der aktuelle Postpreis wird geladen.",
     "pricingBlockedBody": "Für diesen Entwurf kann im Moment kein aktueller Postpreis erstellt werden. Die Zahlung bleibt gesperrt, bis der Preis wieder verfügbar ist.",
     "pricingBlockedEnvironmentBody": "Diese Umgebung ist nicht mit einem Live-Postanbieter verbunden. Konfigurieren Sie ePost, bevor Sie die Zahlung hier verwenden.",
     "paymentBlockedEnvironmentBody": "Diese Umgebung ist nicht mit Stripe und echten Schlüsseln verbunden. Konfigurieren Sie Stripe, bevor Sie die Zahlung hier verwenden.",
-    "stripeIntegrationPending": "Stripe-Zahlung noch nicht eingerichtet",
     "paymentConfirming": "Zahlung wird verarbeitet…",
     "paymentError": "Die Zahlung ist fehlgeschlagen. Bitte versuchen Sie es erneut.",
     "paymentSessionExpired": "Ihre frühere Zahlungssitzung ist abgelaufen. Fahren Sie erneut fort, um ein neues Zahlungsformular zu laden.",
@@ -781,11 +618,6 @@
   },
   "attachments": {
     "title": "Beilagen",
-    "uploadLabel": "Beilage hinzufügen",
-    "uploadHint": "PDF, PNG oder JPEG – max. 5 MB pro Datei, bis zu 5 Dateien",
-    "maxReached": "Maximale Anzahl Beilagen erreicht",
-    "tooLarge": "Die Datei überschreitet das Limit von 5 MB",
-    "invalidType": "Es sind nur PDF-, PNG- und JPEG-Dateien erlaubt",
     "uploading": "Wird hochgeladen…",
     "remove": "Entfernen",
     "empty": "Noch keine Beilagen hinzugefügt"
@@ -806,14 +638,10 @@
       "label": "Vorschau im Brief",
       "placeholder": "Ihr Name"
     },
-    "imageAlt": "Bild der Unterschrift",
     "remove": "Entfernen",
     "uploading": "Wird hochgeladen…",
-    "uploadPrompt": "Bild der Unterschrift hochladen",
-    "uploadHint": "PNG oder JPEG · max. 2 MB",
     "error": {
-      "unsupportedType": "Es sind nur PNG- und JPEG-Bilder erlaubt.",
-      "tooLarge": "Das Bild der Unterschrift überschreitet das Limit von 2 MB."
+      "unsupportedType": "Es sind nur PNG- und JPEG-Bilder erlaubt."
     }
   },
   "confirmation": {
@@ -846,7 +674,6 @@
     "stepUpdates": "Weitere Aktualisierungen hängen von der Bestätigung des Anbieters ab",
     "stepUpdatesDetail": "Wenn sich der Status ändert, informieren wir Sie per E-Mail.",
     "downloadReceipt": "Beleg herunterladen",
-    "viewLetter": "Signiertes Bestätigungsdokument ansehen",
     "sendAnother": "Weiteren Brief verfassen",
     "stateQueued": "Ihr Brief wird für den Versand vorbereitet",
     "stateSubmitted": "Für den Versand eingereicht",
@@ -856,7 +683,6 @@
     "emailNoticeEyebrow": "Zahlungsbeleg",
     "emailNotice": "Ein Zahlungsbeleg wurde an Ihre E-Mail-Adresse gesendet",
     "emailNoticeDetail": "Sie erhalten auch eine Versand-E-Mail, wenn sich der Status ändert.",
-    "stickyCtaLabel": "Weiteren Brief verfassen",
     "downloadLetter": "Bestätigung herunterladen",
     "downloadUnavailable": "Das Bestätigungsdokument ist nicht mehr verfügbar."
   },
@@ -867,6 +693,7 @@
     "unfinishedTitle": "Sie haben einen unvollendeten Brief",
     "unfinishedBody": "Fahren Sie dort fort, wo Sie aufgehört haben, oder verfassen Sie einen neuen Brief, ohne den bisherigen Entwurf zu verlieren.",
     "lastUpdated": "Zuletzt aktualisiert {value}",
+    "untitled": "Unbenannter Brief",
     "continueDraft": "Meinen Brief fortsetzen",
     "startFresh": "Neu beginnen",
     "startFreshLink": "oder einen neuen Brief verfassen",
@@ -888,21 +715,10 @@
     "title": "Status Ihres Briefs",
     "orderReference": "Bestellreferenz",
     "dispatchState": "Versandstatus",
-    "estimatedDelivery": "Voraussichtliche Zustellung",
     "sendAnother": "Weiteren Brief verfassen",
     "recipient": "Empfänger",
-    "paymentAmount": "Bezahlter Betrag",
-    "paidAt": "Zahlungsdatum",
     "downloadLetter": "Bestätigung herunterladen",
-    "downloadUnavailable": "Das Bestätigungsdokument ist nicht mehr verfügbar.",
-    "revokeLinks": "Diesen Link sperren und einen neuen zusenden",
-    "revokeLinksConfirmTitle": "Diesen Link sperren?",
-    "revokeLinksConfirmBody": "Alle bestehenden Links zu dieser Bestellung funktionieren sofort nicht mehr, auch der Link, den Sie gerade verwenden. Einen neuen Link senden wir an die E-Mail-Adresse dieser Bestellung. Sie müssen diese Seite anschliessend über diese E-Mail erneut öffnen.",
-    "revokeLinksConfirmCta": "Sperren und neuen Link senden",
-    "revokeLinksDoneTitle": "Dieser Link wurde gesperrt",
-    "revokeLinksDoneBody": "Wir haben einen neuen Link an die E-Mail-Adresse dieser Bestellung gesendet. Diese Seite funktioniert nicht mehr — öffnen Sie Ihren Brief über diese E-Mail.",
-    "revokeLinksRateLimited": "Zu viele Anfragen von dieser Verbindung. Bitte warten Sie eine Stunde und versuchen Sie es erneut.",
-    "revokeLinksError": "Der Link konnte nicht gesperrt werden. Bitte versuchen Sie es erneut."
+    "downloadUnavailable": "Das Bestätigungsdokument ist nicht mehr verfügbar."
   },
   "files": {
     "addMore": "Dateien hinzufügen",
@@ -965,12 +781,10 @@
       "company": "Firma",
       "street": "Strasse und Nummer",
       "postalCode": "PLZ",
-      "city": "Ort",
-      "postalAndCity": "PLZ und Ort"
+      "city": "Ort"
     },
     "validation": {
-      "required": "Pflichtfeld",
-      "nameOrCompanyRequired": "Vorname oder Firma erforderlich"
+      "required": "Pflichtfeld"
     },
     "action": {
       "save": "Speichern",
@@ -1018,11 +832,11 @@
     },
     "pricing": {
       "title": "Preise — Briefe online per Post versenden | episto",
-      "description": "Transparente Preise für Standard- und Einschreiben-Briefe, mit einem Preisrechner und dem genauen Total vor der Zahlung."
+      "description": "Transparente Preise für Standard- und Einschreiben-Briefe, mit einem Preisrechner und dem genauen Gesamtpreis vor der Zahlung."
     },
     "help": {
       "title": "Hilfe & FAQ — Briefe verfassen und versenden | episto",
-      "description": "Antworten zu Verfassen, Zahlung, Versand, Beilagen und Support bei episto."
+      "description": "Hilfe zu Briefentwurf, Zahlung, Beilagen, Versandfristen, Sendungsverfolgung, Rückerstattungen, Konto, Datenaufbewahrung und Support bei episto."
     },
     "privacy": {
       "title": "Datenschutz — episto",
@@ -1080,7 +894,10 @@
       "whenRequired": {
         "title": "Wann Sie vorher klären sollten",
         "intro": "Bei manchen Anliegen ergeben sich Formerfordernisse aus Gesetz, Vertrag oder Vorgaben des Empfängers. episto entscheidet diese Anforderungen nicht für Sie.",
-        "disclaimer": "Klären Sie bei Verträgen, amtlichen Eingaben oder fristkritischen Streitigkeiten vor dem Versand mit dem Empfänger oder einer Fachperson, welche Unterschriftsform verlangt wird."
+        "disclaimer": "Klären Sie bei Verträgen, amtlichen Eingaben oder fristkritischen Streitigkeiten vor dem Versand mit dem Empfänger oder einer Fachperson, welche Unterschriftsform verlangt wird.",
+        "writtenForm": "Verlangt das Gesetz die Schriftform, etwa für die Kündigung einer Wohnung durch die Mieterschaft (Art. 266l OR), muss die Unterschrift grundsätzlich eigenhändig geschrieben sein (Art. 14 OR). Die getippte oder gezeichnete Unterschrift, die episto auf den Brief druckt, erfüllt diese Form nicht: Eine so versandte Kündigung einer Wohnung ist nichtig (Art. 266o OR). Senden Sie solche Briefe auf Papier und unterschreiben Sie sie selbst von Hand. Verlangt nur ein Vertrag die Schriftform, prüfen Sie, was der Vertrag zulässt.",
+        "updated": "Stand der Hinweise",
+        "writtenFormSource": "Art. 14 OR auf Fedlex"
       },
       "contact": {
         "title": "Fragen",
@@ -1149,11 +966,7 @@
       "dispatchStates": "Versandstatus",
       "paymentStates": "Zahlungsstatus (30d)",
       "summary": {
-        "activeSessions": "Aktive Sitzungen",
-        "lettersSent": "Versendete Briefe",
-        "revenue": "Umsatz",
-        "errorRate": "Fehlerquote",
-        "errorRateAlert": "Über Schwellwert"
+        "revenue": "Umsatz"
       },
       "active": {
         "title": "Aktive Sitzungen nach Stufe",
@@ -1166,12 +979,7 @@
       "ai": {
         "title": "AI-Qualität",
         "requests": "Gesamtanfragen",
-        "latency": "Ø Latenz",
-        "latencyAlert": "Hohe Latenz",
-        "regen": "Regenerationsquote",
-        "regenAlert": "Hohe Regenerationsquote",
-        "refusal": "Ablehnungsquote",
-        "refusalAlert": "Hohe Ablehnungsquote"
+        "refusal": "Ablehnungsquote"
       },
       "errors": {
         "priority": "Die prioritären Warteschlangen konnten nicht geladen werden.",
@@ -1230,7 +1038,6 @@
       "signOutFailed": "Die Abmeldung ist fehlgeschlagen. Bitte versuchen Sie es erneut."
     },
     "states": {
-      "browsing": "Einstieg",
       "drafting": "Entwurf",
       "review": "Prüfung",
       "checkout": "Checkout",
@@ -1256,27 +1063,19 @@
     "subtitle": "Antworten und Kontakt",
     "faqTitle": "Häufige Fragen",
     "faq1q": "Wie verfasse ich einen Brief?",
-    "faq1a": "Klicken Sie auf «Brief verfassen», beschreiben Sie Ihre Situation und prüfen Sie den Entwurf Abschnitt für Abschnitt vor der Zahlung. Bis zur Einreichung für den Versand können Sie den Text bearbeiten.",
-    "faq2q": "Wann wird mein Brief tatsächlich versendet?",
-    "faq2a": "Nach der Zahlung erstellen wir das finale PDF und geben den Auftrag in den Ablauf des Anbieters. Für Druck und Übergabe an Die Post ist frühestens ein Tag nötig. Die Annahme für den Versand bedeutet die Übergabe an Die Post, nicht die Zustellung an den Empfänger.",
-    "faq3q": "Kann ich meinen Brief verfolgen?",
-    "faq3a": "Nur wenn Die Post für diese Sendung eine Sendungsverfolgung anbietet, was in der Regel bei eingeschriebenen Briefen der Fall ist. Wenn eine Sendungsverfolgung verfügbar ist, zeigen wir sie nach der Annahme für den Versand an. Danach verlassen Sie sich auf die Sendungsverfolgung von Die Post.",
-    "faq4q": "Wer ist verantwortlich, nachdem Die Post meinen Brief angenommen hat?",
-    "faq4a": "Nachdem Die Post den Brief übernommen hat, ist Die Post für Druck, Transport, Sendungsverfolgung und Zustellung zuständig. Wenn eine Sendungsverfolgung verfügbar ist, verlassen Sie sich auf die Angaben von Die Post. Auf Verzögerungen oder Zustellprobleme nach der Übergabe haben wir keinen Einfluss.",
-    "faq5q": "Wann wird meine Zahlung tatsächlich belastet?",
-    "faq5a": "Wir belasten Ihre Zahlung erst, nachdem der Postanbieter Ihren Brief für den Versand angenommen hat. Wird die Einreichung vorher abgelehnt, wird Ihnen nichts belastet.",
+    "faq1a": "Wählen Sie «Brief verfassen» und beschreiben Sie Ihr Anliegen. Bearbeiten Sie den Text vor der Freigabe in der Vorschau. episto erstellt aus dieser Fassung das endgültige Versand-PDF, sobald Sie zur Zahlung weitergehen.",
     "faq6q": "Kann ich eine Rückerstattung erhalten?",
-    "faq6a": "Ja, wenn das Problem durch unseren Service vor oder während der Einreichung für den Versand verursacht wurde. Sobald Die Post den Brief für den Versand angenommen hat, gibt es keine Rückerstattung wegen Meinungsänderung oder für Probleme nach der Übergabe. Bewilligte Rückerstattungen gehen auf das ursprünglich verwendete Zahlungsmittel zurück.",
+    "faq6a": "Nimmt ePost den Brief nicht an, erstatten wir den Betrag automatisch. Hat unser Service vor der Übergabe ein anderes Problem verursacht, können wir die Leistung erneut erbringen oder den Betrag zurückerstatten. Nach der Annahme durch ePost gibt es keine Rückerstattung wegen Meinungsänderung oder für postalische Probleme nach der Übergabe. Rückerstattungen gehen auf das ursprüngliche Zahlungsmittel zurück.",
     "faq7q": "Was deckt der Preis ab?",
     "faq7a": "Der Preis deckt einen Brief ab: Hilfe beim Verfassen, Erstellung des finalen PDFs, Druck durch den Anbieter und postalische Versandkosten für diesen Auftrag, die Abwicklung der Einreichung für den Versand und die Zahlungsabwicklung. Die Verrechnung erfolgt pro Brief, und jeder Auftrag wird separat belastet.",
     "faq8q": "Kann ich meinen Brief nach der Zahlung noch ändern oder stornieren?",
     "faq8a": "Nein. Nach Abschluss der Zahlung ist der Inhalt für die weitere Verarbeitung gesperrt. Wenn die Annahme für den Versand bereits erfolgt ist, können wir den Auftrag nicht mehr stornieren. Wenn Ihnen vor der Annahme etwas falsch erscheint, kontaktieren Sie den Support sofort. Wir prüfen dann, was noch möglich ist.",
     "faq9q": "Welche Dateien kann ich anhängen?",
-    "faq9a": "Sie können PDF-, PNG- und JPEG-Dateien anhängen. Aktuell gilt ein Limit von 5 MB pro Datei und insgesamt höchstens 5 Beilagen.",
+    "faq9a": "Für den Versand über ePost können Sie ein PDF bis 5 MB beilegen. Fassen Sie mehrere Dokumente oder Bilder (PNG, JPEG) vor dem Hochladen in einem PDF zusammen.",
     "faq10q": "Brauche ich ein Konto?",
-    "faq10a": "Nein. Sie können Ihren Brief als Gast verfassen und versenden. Wenn Sie vor der Zahlung abbrechen, erhalten Sie einen sicheren Link, um den Entwurf fortzusetzen.",
+    "faq10a": "Nein. Öffnen Sie «Brief verfassen» im selben Browser, solange Ihre Sitzung aktiv ist. Sie können einen vorhandenen Entwurf fortsetzen. Nach Ablauf der Sitzung oder dem Löschen der Cookies ist dieser Zugriff nicht mehr möglich. Für die Zahlung benötigen Sie eine E-Mail-Adresse für Quittung und Versandbestätigung.",
     "faq11q": "Wie lange behalten Sie meine Daten und Dateien?",
-    "faq11a": "Wir speichern Sitzungs-, Auftrags- und Dateidaten nur so lange, wie es unsere konfigurierten Aufbewahrungsregeln, Supportfälle und rechtlichen Pflichten erfordern. Uploads bleiben nicht unbegrenzt gespeichert, und aufbewahrte Daten werden gemäss diesen Regeln wieder gelöscht.",
+    "faq11a": "Nach Ablauf der Sitzung werden Dateien unvollendeter Entwürfe zur Löschung vorgemerkt. Nach der Übermittlung an ePost löscht episto den aus Beilagen gelesenen Text im Rahmen der planmässigen Bereinigung. Für Versand-PDF, Beilagen und Unterschrift beginnen die Löschfristen mit der Übermittlung. Ausstehende Versandversuche können die Löschung verzögern. Für Zahlungs- und Buchhaltungsdaten gelten längere gesetzliche Fristen.",
     "faq12q": "Was passiert bei einer falschen Adresse oder bei Zustellproblemen?",
     "faq12a": "Prüfen Sie die Empfängeradresse vor der Zahlung sorgfältig. Wird vor der Annahme für den Versand ein Adressproblem erkannt, müssen Sie den Brief unter Umständen korrigieren und erneut einreichen. Nach der Annahme durch Die Post hängen Zustellprobleme, Retouren und adressbedingte Ausnahmen von der Bearbeitung durch Die Post und von der verwendeten Adresse ab.",
     "ctaEyebrow": "Bereit zum Start?",
@@ -1284,8 +1083,75 @@
     "ctaBody": "Sie können als Gast beginnen, jeden Abschnitt prüfen und erst zur Zahlung gehen, wenn Sie den Brief für den Versand einreichen möchten.",
     "contactTitle": "Brauchen Sie weitere Hilfe?",
     "contactDescription": "Wenn Ihre Frage oben nicht beantwortet wird, kontaktieren Sie uns.",
-    "contactEmailLabel": "E-Mail",
     "contactEmail": "contact@episto.ch",
-    "contactResponseTime": "Wir antworten in der Regel innerhalb eines Werktags."
+    "contactResponseTime": "Wir antworten in der Regel innerhalb eines Werktags.",
+    "signatureTitle": "Unterschrift auf dem Brief",
+    "signatureBody": "episto setzt eine getippte oder gezeichnete Unterschrift auf den gedruckten Brief. Wann das genügt und wann eine eigenhändige Unterschrift verlangt sein kann, erklärt die Seite zu den Unterschriftsoptionen.",
+    "signatureLink": "Unterschriftsoptionen ansehen"
+  },
+  "letterJourney": {
+    "eyebrow": "Vom Entwurf bis zum Briefkasten",
+    "title": "So wird Ihr Brief versendet",
+    "intro": "Sie geben die Vorschau frei. Daraus erstellt episto das Versand-PDF und zeigt den Gesamtpreis. Sie bezahlen vor der Übermittlung an ePost. Planen Sie mindestens einen Tag für Druck und Postaufgabe ein.",
+    "details": "Versand, Belege und Sendungsverfolgung im Detail",
+    "steps": {
+      "draft": {
+        "title": "Sie erstellen den Entwurf",
+        "body": "Beschreiben Sie Ihr Anliegen. episto erstellt in wenigen Minuten einen Brief im Schweizer Format, den Sie frei bearbeiten können."
+      },
+      "review": {
+        "title": "Sie prüfen den Brief",
+        "body": "Wählen Sie Standardbrief oder Einschreiben. Prüfen Sie Text, Adressen, PDF-Beilagen und Ihre getippte oder gezeichnete Unterschrift in der Vorschau. Mit dem Schritt zur Zahlung geben Sie diese Fassung frei. episto hält sie fest und erstellt das endgültige Versand-PDF. Eine separate PDF-Freigabe gibt es nicht."
+      },
+      "pay": {
+        "title": "Sie bezahlen",
+        "body": "An der Kasse bestätigen Sie den Gesamtpreis inklusive Porto und bezahlen mit Karte, TWINT oder einer unterstützten Wallet. Der Betrag wird vor der Übermittlung an ePost abgebucht. Sie erhalten eine Zahlungsquittung per E-Mail. Lehnt ePost den Brief ab, erstatten wir den Betrag automatisch."
+      },
+      "submit": {
+        "title": "Wir übermitteln den Brief an ePost",
+        "body": "Nach der Zahlung übermittelt episto das PDF über die Schnittstelle von ePost (KLARA). In diesem Schritt erhalten Sie keine E-Mail; die nächste folgt, wenn ePost den Brief annimmt."
+      },
+      "accepted": {
+        "title": "ePost druckt und gibt ihn auf",
+        "body": "Bei Annahme durch ePost erhalten Sie eine einzige Versandbestätigung per E-Mail mit der ePost-Referenz und einem befristeten Downloadlink zum Versandnachweis samt Brief. Ist das PDF klein genug für den E-Mail-Versand, liegt es auch bei. Beim Einschreiben finden Sie darin die Sendungsnummer mit Link, falls ePost sie bei der Annahme meldet. ePost druckt den Brief in der Schweiz, kuvertiert ihn und übergibt ihn der Schweizerischen Post. Planen Sie dafür mindestens einen Tag ein. ePost bestimmt den Zeitpunkt. episto garantiert keinen Termin."
+      },
+      "delivery": {
+        "title": "Die Post stellt ihn zu",
+        "body": "Die Schweizerische Post stellt den Brief in der Schweiz zu. episto erhält keine Zustellbestätigung und sagt weder ein Zustelldatum noch die Einhaltung einer Frist zu."
+      }
+    },
+    "evidenceTitle": "Was Sie als Beleg erhalten",
+    "evidence": {
+      "standard": {
+        "title": "Standardbrief (standardmässig A-Post)",
+        "body": "Eine ePost-Referenz und den Versandnachweis von episto mit dem Übermittlungsdatum, aus der Versandbestätigung per E-Mail (befristeter Download, als Anhang, wenn klein genug). Für Standardbriefe gibt es keine Sendungsverfolgung."
+      },
+      "registered": {
+        "title": "Einschreiben",
+        "body": "Beim Einschreiben dient der Nachweis der Post als Beleg für Aufgabe und Zustellung. Wenn ePost bei der Annahme des Briefes eine Sendungsnummer meldet, finden Sie diese und den Link zur Sendungsverfolgung in der Versandbestätigung."
+      },
+      "delivery": {
+        "title": "Zustellung",
+        "body": "Ob und wann der Brief zugestellt wurde, zeigt nur die Post, bei Einschreiben in ihrer Sendungsverfolgung. Der Versandnachweis von episto belegt Übermittlung und Inhalt, nicht die Zustellung."
+      }
+    },
+    "faq": {
+      "paymentTiming": {
+        "question": "Wann wird meine Zahlung tatsächlich belastet?",
+        "answer": "Der Betrag wird abgebucht, sobald Sie die Zahlung an der Kasse bestätigen, noch bevor episto den Brief an ePost übermittelt. Lehnt ePost den Brief ab, erstatten wir den vollen Betrag automatisch auf das verwendete Zahlungsmittel."
+      },
+      "dispatchTiming": {
+        "question": "Wann wird mein Brief tatsächlich versendet?",
+        "answer": "Nach der Zahlung übermittelt episto den Brief an ePost. Planen Sie für Druck und Übergabe an die Schweizerische Post mindestens einen Tag ein. Wann ePost den Brief druckt und der Schweizerischen Post übergibt, bestimmt ePost; episto garantiert keinen Termin. Die Zustellung hängt danach von der Post und der Versandart ab. Die Annahme durch ePost bedeutet, dass der Brief für Druck und Versand übernommen wurde, nicht, dass er zugestellt ist."
+      },
+      "tracking": {
+        "question": "Kann ich meinen Brief verfolgen?",
+        "answer": "Nur bei Einschreiben. Wenn ePost bei der Annahme eine Sendungsnummer meldet, erhalten Sie diese mit dem Link zur Sendungsverfolgung der Post in der Versandbestätigung per E-Mail. Meldet ePost keine Nummer, enthält die Bestätigung die ePost-Referenz und den Versandnachweis, aber keine Sendungsnummer. Standardbriefe haben eine ePost-Referenz, aber keine Sendungsverfolgung. Beim Einschreiben dient der Nachweis der Post als Beleg für Aufgabe und Zustellung."
+      },
+      "postHandoff": {
+        "question": "Wer druckt, versendet und stellt meinen Brief zu?",
+        "answer": "ePost (KLARA) druckt und kuvertiert den Brief und übergibt ihn der Schweizerischen Post, die ihn zustellt. episto betreibt keine eigene Druckerei und keine eigene Zustellung. Nach der Übergabe sind Verzögerungen, Rücksendungen und Zustellprobleme Sache der Post."
+      }
+    }
   }
 }

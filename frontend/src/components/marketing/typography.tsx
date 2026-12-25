@@ -60,7 +60,8 @@ const MARKETING_BODY_TONE_CLASS_NAMES = {
   soft: "text-zinc-600 dark:text-zinc-400",
   strong: "text-zinc-700 dark:text-zinc-200",
   label: "text-zinc-700 dark:text-zinc-300",
-  muted: "text-zinc-500 dark:text-zinc-400",
+  // Secondary-ink token: zinc-500 fell to 3.99:1 on the darker paper bands.
+  muted: "text-[var(--app-muted)]",
   emphasis: "text-zinc-900 dark:text-zinc-100",
   accentMuted: "text-zinc-800/80 dark:text-zinc-300/80",
   contrast: "text-white dark:text-zinc-950",
