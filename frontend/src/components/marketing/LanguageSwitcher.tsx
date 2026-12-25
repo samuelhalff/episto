@@ -94,7 +94,13 @@ function MenuLanguageSwitcher({
       <DropdownMenuTrigger asChild>
         <button
           type="button"
-          aria-label={`${languageLabel}, ${activeLocaleName}`}
+          // The accessible name must contain the visible text (WCAG 2.5.3): the
+          // compact trigger shows only the code, so it leads the name.
+          aria-label={
+            compact
+              ? `${activeLabel}, ${languageLabel}: ${activeLocaleName}`
+              : `${languageLabel}, ${activeLocaleName}`
+          }
           className={cx(getMenuTriggerClassName(compact), className)}
         >
           <Globe className="h-4 w-4 shrink-0" />

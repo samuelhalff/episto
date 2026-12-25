@@ -278,6 +278,8 @@ jobs:
           NEXT_PUBLIC_API_URL: /api
           NEXT_PUBLIC_APP_ENV: production
           NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY: pk_test_dummy
+      - name: Marketing first-load JS guard
+        run: node ci/check-marketing-bundle.mjs frontend/.next
 
   docker-build:
     name: Docker build

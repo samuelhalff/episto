@@ -3,7 +3,8 @@
 import { useCallback, useMemo } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { queryOptions } from "@tanstack/react-query";
-import { apiFetch } from "../lib/api";
+import { apiFetch, isApiErrorWithStatus } from "../lib/api";
+import { clearReturningVisitor, markReturningVisitor } from "../lib/returning-visitor";
 import type { Session } from "@episto/shared";
 import { type Locale, queryKeys } from "@episto/shared";
 
@@ -31,7 +32,16 @@ function currentSessionOptions() {
   return queryOptions({
     queryKey: queryKeys.session("current"),
     queryFn: () =>
-      apiFetch<{ session: Session }>("/v1/sessions/current").then((r) => r.session),
+      apiFetch<{ session: Session }>("/v1/sessions/current").then(
+        (r) => {
+          markReturningVisitor();
+          return r.session;
+        },
+        (error: unknown) => {
+          if (isApiErrorWithStatus(error, 401)) clearReturningVisitor();
+          throw error;
+        },
+      ),
     staleTime: 30_000,
     refetchOnWindowFocus: true,
   });
@@ -87,6 +97,7 @@ export function useSession(): UseSessionReturn {
         body: JSON.stringify({ locale }),
       }).then((r) => r.session),
     onSuccess: (data) => {
+      markReturningVisitor();
       queryClient.setQueryData(currentSessionOptions().queryKey, data);
     },
   });
@@ -98,6 +109,7 @@ export function useSession(): UseSessionReturn {
         body: JSON.stringify({ token }),
       }).then((r) => r.session),
     onSuccess: (data) => {
+      markReturningVisitor();
       queryClient.setQueryData(currentSessionOptions().queryKey, data);
     },
   });

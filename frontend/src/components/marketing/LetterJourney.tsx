@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { buildLetterJourney, LETTER_JOURNEY_NAMESPACE } from "@/lib/letter-journey";
 import { EditorialHeader, MarketingSection } from "./primitives";
@@ -8,7 +9,14 @@ import { MarketingBody, MarketingHeading } from "./typography";
  * guide render this component, so the order of steps, who prints and posts,
  * and what record the customer receives read the same everywhere.
  */
-export function LetterJourney({ muted = false }: { muted?: boolean }) {
+export function LetterJourney({
+  muted = false,
+  action,
+}: {
+  muted?: boolean;
+  /** Optional call to action rendered right after the journey (home page). */
+  action?: ReactNode;
+}) {
   const t = useTranslations(LETTER_JOURNEY_NAMESPACE);
   const journey = buildLetterJourney((key) => t(key));
 
@@ -61,6 +69,7 @@ export function LetterJourney({ muted = false }: { muted?: boolean }) {
             </div>
           ))}
         </dl>
+        {action ? <div className="mt-12">{action}</div> : null}
       </div>
     </MarketingSection>
   );

@@ -3,7 +3,7 @@
 import { useMemo } from "react";
 import type { PublicPricingResponse } from "@episto/shared";
 import { useTranslations } from "next-intl";
-import { usePricing } from "@/hooks/use-pricing";
+import { usePublicPricing } from "@/hooks/use-public-pricing";
 import { buildPricingFaqs } from "./faq-content";
 import { PricingCtaSection } from "./PricingCta";
 import { PricingFaqSection } from "./PricingFaq";
@@ -16,9 +16,11 @@ export function PricingBreakdownSection({
   initialPricing?: PublicPricingResponse | null | undefined;
 }) {
   const t = useTranslations("pricing");
-  // Root translator: journey FAQs live in the shared `letterJourney` namespace.
-  const faqT = useTranslations();
-  const pricing = usePricing({ initialData: initialPricing });
+  // FAQ keys are root keys ("help.…" or "letterJourney.…"); only the scoped
+  // namespaces sent to the browser are read, never the whole dictionary.
+  const helpT = useTranslations("help");
+  const journeyT = useTranslations("letterJourney");
+  const pricing = usePublicPricing({ initialData: initialPricing });
   const standard = pricing.data?.standard ?? null;
   const registered = pricing.data?.registered ?? null;
   const provider = pricing.data?.providerBreakdown ?? null;
@@ -26,7 +28,15 @@ export function PricingBreakdownSection({
   const showPriceSections = pricing.isLoading || hasPricingData;
   const showMissingPricingNotice =
     pricing.isError && !pricing.isLoading && !hasPricingData;
-  const pricingFaqs = useMemo(() => buildPricingFaqs((key) => faqT(key)), [faqT]);
+  const pricingFaqs = useMemo(
+    () =>
+      buildPricingFaqs((key) =>
+        key.startsWith("letterJourney.")
+          ? journeyT(key.slice("letterJourney.".length))
+          : helpT(key.slice("help.".length)),
+      ),
+    [helpT, journeyT],
+  );
 
   return (
     <>

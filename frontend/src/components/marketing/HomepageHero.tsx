@@ -1,6 +1,7 @@
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import type { Locale } from "../../i18n/routing";
+import { getDraftingHref } from "../../lib/drafting-url";
 import { HeroPrice } from "./HeroPrice";
 import { LetterSpecimen } from "./LetterSpecimen";
 import { MarketingActionLink } from "./primitives";
@@ -30,7 +31,7 @@ export function HomepageHero({ initialPrice }: { initialPrice?: string | undefin
           </MarketingBody>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
             <MarketingActionLink
-              href="/draft/new"
+              href={getDraftingHref()}
               className="w-full sm:w-auto sm:px-7 sm:py-4 sm:text-base"
             >
               {t("homepage.hero.primaryCta")}
@@ -45,20 +46,6 @@ export function HomepageHero({ initialPrice }: { initialPrice?: string | undefin
             </MarketingActionLink>
           </div>
           <HeroPrice initialPrice={initialPrice} />
-          <ul className="hairline mt-9 flex flex-col gap-2.5 border-t pt-5 sm:flex-row sm:flex-wrap sm:gap-x-5">
-            {(["noAccount", "exactTotal", "privacy"] as const).map((key) => (
-              <li key={key} className="flex items-center gap-2">
-                <Check
-                  aria-hidden="true"
-                  className="h-4 w-4 shrink-0 text-[var(--action-primary-bg)]"
-                  strokeWidth={2.5}
-                />
-                <MarketingBody className="text-sm">
-                  {t(`homepage.hero.proof.${key}`)}
-                </MarketingBody>
-              </li>
-            ))}
-          </ul>
         </div>
 
         <div className="relative">

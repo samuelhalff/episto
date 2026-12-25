@@ -49,6 +49,7 @@ import {
   GUIDE_REFERENCE_UI,
   mentionsSignature,
 } from "@/lib/landing/legal-sources";
+import { getDraftingHref } from "@/lib/drafting-url";
 
 // Only the pre-generated locale/slug pairs are valid pages. Unknown slugs get a
 // genuine 404 from the middleware guard in proxy.ts (which rewrites them before
@@ -97,7 +98,7 @@ export default async function LandingPageRoute({
   // Drafting templates carry their slug into the draft so it starts seeded with
   // the topic; service guides just open a blank draft (nothing to seed).
   const isServiceGuide = isServiceGuideSlug(slug);
-  const draftHref = isServiceGuide ? "/draft/new" : `/draft/new?template=${slug}`;
+  const draftHref = getDraftingHref(slug);
   // One tariff snapshot feeds the visible price block, the cost-FAQ answers
   // (visible and FAQPage JSON-LD) and the Service offers.
   const pricing = await getPricingFacts();
@@ -180,9 +181,7 @@ function LandingHero({
   pricing: PricingFacts | null;
   breadcrumbs: LandingBreadcrumb[];
 }) {
-  const draftHref = isServiceGuideSlug(page.slug)
-    ? "/draft/new"
-    : `/draft/new?template=${page.slug}`;
+  const draftHref = getDraftingHref(page.slug);
   return (
     <MarketingSection spacing="compact">
       <nav aria-label="Breadcrumb">

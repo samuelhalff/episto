@@ -68,6 +68,12 @@ vi.mock("../src/components/marketing/MarketingLayout", async () => {
   };
 });
 
+// The shared letter journey (client translations) is not part of the crawler
+// checks; its own guard is letter-journey-guard.test.ts.
+vi.mock("../src/components/marketing/LetterJourney", () => ({
+  LetterJourney: () => null,
+}));
+
 vi.mock("../src/components/marketing/JsonLd", async () => {
   const React = await import("react");
   return {

@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { Link } from "../../i18n/navigation";
-import { isLandingLocale, LANDING_UI } from "../../lib/landing-content";
+import { Link, usePathname } from "../../i18n/navigation";
+import { getDraftingHrefForPathname } from "../../lib/drafting-url";
+import { isLandingLocale, LANDING_UI } from "../../lib/landing-ui";
 import { Logo } from "../branding/Logo";
 import { MenuTriggerButton } from "../layout/MenuTriggerButton";
 import { HeaderLanguageMenu } from "../layout/HeaderLanguageMenu";
@@ -23,6 +24,8 @@ export function Header() {
   const t = useTranslations("marketing");
   const tc = useTranslations("common");
   const locale = useLocale();
+  // On a template guide the CTA opens a draft seeded with that template.
+  const draftHref = getDraftingHrefForPathname(usePathname());
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
@@ -71,7 +74,7 @@ export function Header() {
           <div className="hidden md:block">
             <HeaderLanguageMenu />
           </div>
-          <Link href="/draft/new" className="btn-primary hidden px-4 py-2 md:inline-flex">
+          <Link href={draftHref} className="btn-primary hidden px-4 py-2 md:inline-flex">
             {t("nav.writeLetter")}
           </Link>
 

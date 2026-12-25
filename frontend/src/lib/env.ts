@@ -1,45 +1,80 @@
-import { z } from "zod";
+/**
+ * Public (NEXT_PUBLIC_*) frontend configuration, validated at module load.
+ *
+ * This module is imported by client code (API client, Sentry bootstrap), so it
+ * is deliberately written without a schema library: every byte here ships to
+ * every page. The checks mirror the former zod schema; `env-config.test.ts`
+ * covers them, and the root layout imports `env` on the server, so a bad value
+ * still fails the build and the boot.
+ */
 
-const OPTIONAL_URL_SCHEMA = z.preprocess(
-  (value) => (value === "" ? undefined : value),
-  z.string().url().optional(),
-);
+const APP_ENVS = ["development", "test", "staging", "production"] as const;
+export type AppEnv = (typeof APP_ENVS)[number];
 
-function isAbsoluteUrl(value: string): boolean {
-  return z.string().url().safeParse(value).success;
+export interface FrontendEnv {
+  NEXT_PUBLIC_SITE_URL: string;
+  NEXT_PUBLIC_API_URL: string;
+  NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY: string;
+  NEXT_PUBLIC_SENTRY_DSN?: string | undefined;
+  NEXT_PUBLIC_APP_ENV: AppEnv;
 }
 
-export const FrontendEnvSchema = z.object({
-  NEXT_PUBLIC_SITE_URL: z
-    .string()
-    .url()
-    .transform((value) => value.replace(/\/+$/, "")),
-  NEXT_PUBLIC_API_URL: z
-    .string()
-    .min(1)
-    .refine((value) => value.startsWith("/") || isAbsoluteUrl(value), {
-      message: "NEXT_PUBLIC_API_URL must be an absolute URL or a root-relative path",
-    }),
-  NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY: z
-    .string()
-    .regex(/^pk_(test|live)_/, {
-      message: "NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY must be a Stripe publishable key",
-    })
-    .refine((value) => !/replace_me|placeholder/i.test(value), {
-      message: "NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY must not use a placeholder value",
-    }),
-  NEXT_PUBLIC_SENTRY_DSN: OPTIONAL_URL_SCHEMA,
-  NEXT_PUBLIC_APP_ENV: z
-    .enum(["development", "test", "staging", "production"])
-    .default("development"),
-});
+function isAbsoluteUrl(value: string): boolean {
+  try {
+    new URL(value);
+    return true;
+  } catch {
+    return false;
+  }
+}
 
-export type FrontendEnv = z.infer<typeof FrontendEnvSchema>;
+function isAppEnv(value: string): value is AppEnv {
+  return (APP_ENVS as readonly string[]).includes(value);
+}
 
 export function parseFrontendEnv(
   source: Record<string, string | undefined>,
 ): FrontendEnv {
-  return FrontendEnvSchema.parse(source);
+  const issues: string[] = [];
+
+  const siteUrl = source.NEXT_PUBLIC_SITE_URL ?? "";
+  if (!isAbsoluteUrl(siteUrl)) {
+    issues.push("NEXT_PUBLIC_SITE_URL must be an absolute URL");
+  }
+
+  const apiUrl = source.NEXT_PUBLIC_API_URL ?? "";
+  if (apiUrl.length === 0 || !(apiUrl.startsWith("/") || isAbsoluteUrl(apiUrl))) {
+    issues.push("NEXT_PUBLIC_API_URL must be an absolute URL or a root-relative path");
+  }
+
+  const stripeKey = source.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY ?? "";
+  if (!/^pk_(test|live)_/.test(stripeKey)) {
+    issues.push("NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY must be a Stripe publishable key");
+  } else if (/replace_me|placeholder/i.test(stripeKey)) {
+    issues.push("NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY must not use a placeholder value");
+  }
+
+  const sentryDsn = source.NEXT_PUBLIC_SENTRY_DSN || undefined;
+  if (sentryDsn !== undefined && !isAbsoluteUrl(sentryDsn)) {
+    issues.push("NEXT_PUBLIC_SENTRY_DSN must be a URL when set");
+  }
+
+  const appEnv = source.NEXT_PUBLIC_APP_ENV ?? "development";
+  if (!isAppEnv(appEnv)) {
+    issues.push(`NEXT_PUBLIC_APP_ENV must be one of ${APP_ENVS.join(", ")}`);
+  }
+
+  if (issues.length > 0 || !isAppEnv(appEnv)) {
+    throw new Error(`Invalid frontend environment: ${issues.join("; ")}`);
+  }
+
+  return {
+    NEXT_PUBLIC_SITE_URL: siteUrl.replace(/\/+$/, ""),
+    NEXT_PUBLIC_API_URL: apiUrl,
+    NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY: stripeKey,
+    NEXT_PUBLIC_SENTRY_DSN: sentryDsn,
+    NEXT_PUBLIC_APP_ENV: appEnv,
+  };
 }
 
 const rawFrontendEnv = {

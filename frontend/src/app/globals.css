@@ -707,6 +707,27 @@
   .menu-trigger-line-bottom {
     top: 13px;
   }
+
+  /* Open state is pure CSS (no animation library on marketing pages): the
+     button carries data-state, the three lines morph into a cross. */
+  .menu-trigger-button[data-state="open"] .menu-trigger-line-top {
+    transform: translateY(6px) rotate(45deg);
+  }
+
+  .menu-trigger-button[data-state="open"] .menu-trigger-line-middle {
+    opacity: 0;
+    transform: scaleX(0.6);
+  }
+
+  .menu-trigger-button[data-state="open"] .menu-trigger-line-bottom {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .menu-trigger-line {
+      transition: none;
+    }
+  }
 }
 
 @keyframes rise-in {

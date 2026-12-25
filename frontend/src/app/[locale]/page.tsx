@@ -18,6 +18,7 @@ import {
   buildWebsiteJsonLd,
 } from "../../lib/marketing-seo";
 import { getPricingFacts, getServicePriceBand } from "../../lib/server-pricing";
+import { getDraftingHref } from "../../lib/drafting-url";
 import { MarketingSection } from "../../components/marketing/primitives";
 
 export async function generateMetadata({
@@ -79,10 +80,10 @@ export default async function HomePage({
               <PricingFromText
                 initialPrice={initialStandardPrice}
                 titleClassName="text-4xl font-semibold tracking-[-0.05em] sm:text-5xl md:text-6xl"
-                noteClassName="mx-auto mt-3 max-w-lg text-sm leading-relaxed sm:mt-4 sm:text-base"
+                noteClassName="mt-3 max-w-lg text-sm leading-relaxed sm:mt-4 sm:text-base"
               />
             }
-            primaryAction={{ href: "/draft/new", label: t("ctaButton") }}
+            primaryAction={{ href: getDraftingHref(), label: t("ctaButton") }}
           />
         </MarketingSection>
       </MarketingLayout>
