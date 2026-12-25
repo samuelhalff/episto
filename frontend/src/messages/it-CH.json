@@ -110,7 +110,7 @@
         "cards": {
           "structured": {
             "title": "Una lettera vera e ben impostata",
-            "body": "I Suoi punti diventano una struttura chiara e formale, non un messaggio scritto in fretta."
+            "body": "Dai Suoi appunti nasce una lettera formale. In un sollecito, per esempio, il testo indica il numero della fattura, l’importo dovuto e il termine di pagamento."
           },
           "review": {
             "title": "Può controllare ogni dettaglio",
@@ -146,7 +146,7 @@
     }
   },
   "pricing": {
-    "title": "Prezzi semplici e trasparenti",
+    "title": "Quanto costa spedire una lettera in Svizzera?",
     "subtitle": "Prezzo prima del pagamento",
     "priceUnavailable": "Prezzo non disponibile",
     "pricingUnavailableBody": "Le informazioni sui prezzi non sono al momento disponibili. Riprovi tra poco.",
@@ -155,6 +155,8 @@
     "standardOptionTitle": "Standard",
     "registeredOptionTitle": "Raccomandata",
     "priceCaption": "Lettera di 1 pagina",
+    "standardEvidence": "Riferimento ePost e attestazione di spedizione, senza tracciamento.",
+    "registeredEvidence": "La Posta attesta l’impostazione e la consegna. Riceve il link di tracciamento se ePost comunica il numero d’invio quando accetta la lettera.",
     "standardAdditionalPageLabel": "Ogni pagina aggiuntiva",
     "registeredAdditionalPageLabel": "Ogni pagina aggiuntiva",
     "simulatorTitle": "Simulatore di prezzo",
@@ -828,7 +830,7 @@
   "seo": {
     "home": {
       "title": "episto — Preparare e spedire online lettere importanti",
-      "description": "Rediga una lettera formale, verifichi ogni dettaglio e organizzi la spedizione postale in Svizzera senza aprire un account."
+      "description": "Scriva e controlli online la Sua lettera per un indirizzo in Svizzera. ePost la stampa e la affida alla Posta, su richiesta come raccomandata."
     },
     "pricing": {
       "title": "Prezzi — Spedire lettere per posta | episto",
@@ -852,7 +854,7 @@
     },
     "signatureRequirements": {
       "title": "Requisiti di firma — episto",
-      "description": "Quando usare una firma con font o disegnata per le lettere svizzere inviate con episto."
+      "description": "episto stampa sia la firma digitata sia quella disegnata. Se è richiesta una firma autografa, la firma stampata non basta."
     }
   },
   "signatureTiers": {
@@ -873,7 +875,7 @@
   },
   "signatureRequirements": {
     "pageTitle": "Scelte di firma",
-    "pageIntro": "Una guida semplice alle firme con font e disegnate disponibili in {service}.",
+    "pageIntro": "{service} stampa sia la firma digitata sia quella disegnata. Se è richiesta una firma autografa, la firma stampata non basta.",
     "informationalEyebrow": "Informativo — non consulenza legale",
     "translationNotice": "Traduzione italiana. In caso di differenze prevale la versione inglese di riferimento.",
     "readThisFirst": "Da leggere prima",
@@ -1067,15 +1069,15 @@
     "faq6q": "Posso ottenere un rimborso?",
     "faq6a": "Se ePost non accetta la lettera, l’importo viene rimborsato automaticamente. Se il nostro servizio ha causato un altro problema prima della consegna, possiamo fornire nuovamente la prestazione o rimborsare l’importo. Una volta che ePost ha accettato la lettera, non è previsto alcun rimborso per un cambio di idea o per problemi postali dopo la consegna. I rimborsi vengono restituiti sul mezzo di pagamento originale.",
     "faq7q": "Che cosa copre il prezzo?",
-    "faq7a": "Il prezzo copre una lettera: supporto alla redazione, creazione del PDF finale, costi di stampa lato fornitore e costi di spedizione postale per quell'ordine, gestione dell'inoltro per la spedizione e pagamento. Il prezzo è per lettera e ogni ordine viene addebitato separatamente.",
+    "faq7a": "Paga per ogni lettera. Il prezzo comprende l’assistenza alla redazione, il PDF definitivo, la stampa, l’affrancatura e la gestione della spedizione e del pagamento.",
     "faq8q": "Posso modificare o annullare dopo il pagamento?",
     "faq8a": "No. Una volta completato il pagamento, il contenuto viene bloccato per l'elaborazione della spedizione. Se l'accettazione per la spedizione è già avvenuta, non possiamo più annullare l'ordine. Se nota qualcosa di errato prima di quel momento, contatti subito il supporto e verificheremo che cosa è ancora possibile.",
     "faq9q": "Quali file posso allegare?",
     "faq9a": "Per la spedizione tramite ePost può allegare un solo PDF di massimo 5 MB. Riunisca documenti o immagini (PNG, JPEG) in un unico PDF prima di caricarlo.",
     "faq10q": "Ho bisogno di un account?",
     "faq10a": "No. Per riprendere una bozza, apra una lettera nello stesso browser durante la sessione attiva. Se la sessione scade o cancella i cookie, perde questo accesso. Al pagamento è necessario un indirizzo e-mail per la ricevuta e la conferma di spedizione.",
-    "faq11q": "Per quanto tempo conservate i miei dati e i miei file?",
-    "faq11a": "Alla scadenza della sessione i file delle bozze incomplete vengono messi in coda per la cancellazione. Dopo la trasmissione a ePost, il testo estratto dagli allegati viene eliminato durante la pulizia programmata. I termini di cancellazione del PDF, degli allegati e della firma decorrono dalla trasmissione. Un nuovo tentativo di invio in sospeso può ritardare la cancellazione. Gli obblighi contabili possono richiedere di conservare più a lungo i dati di pagamento.",
+    "faq11q": "Come proteggete i miei dati e per quanto tempo li conservate?",
+    "faq11a": "episto conserva le bozze in forma cifrata. Il link alla bozza funziona solo nella sessione in cui l’ha creata. Alla scadenza della sessione i file delle bozze incomplete vengono messi in coda per la cancellazione. Dopo la trasmissione a ePost, il testo estratto dagli allegati viene eliminato durante la pulizia programmata. I termini di cancellazione del PDF, degli allegati e della firma decorrono dalla trasmissione. Un nuovo tentativo di invio in sospeso può ritardare la cancellazione. Gli obblighi contabili possono richiedere di conservare più a lungo i dati di pagamento.",
     "faq12q": "Che cosa succede se l'indirizzo è sbagliato o se ci sono problemi di recapito?",
     "faq12a": "Controlli con attenzione l'indirizzo del destinatario prima del pagamento. Se un problema di indirizzo viene rilevato prima dell'accettazione per la spedizione, potrebbe essere necessario correggere la lettera e inviarla di nuovo. Dopo l'accettazione da parte di La Posta, problemi di recapito, resi ed eccezioni legate all'indirizzo dipendono dalla gestione di La Posta e dall'indirizzo fornito.",
     "ctaEyebrow": "Pronto a iniziare?",
@@ -1092,7 +1094,7 @@
   "letterJourney": {
     "eyebrow": "Dalla bozza alla cassetta",
     "title": "Come viene spedita la Sua lettera",
-    "intro": "Confermi l’anteprima. episto crea il PDF per la spedizione e mostra il prezzo totale. Il pagamento precede la trasmissione a ePost. Calcoli almeno un giorno per la stampa e la consegna alla Posta.",
+    "intro": "Controlli e confermi la lettera nell’anteprima. episto genera il PDF per la spedizione e mostra il totale. Il pagamento precede la trasmissione a ePost. Se ePost rifiuta la lettera, riceve automaticamente un rimborso. Calcoli almeno un giorno per la stampa e la consegna alla Posta.",
     "details": "Spedizione, ricevute e tracciamento in dettaglio",
     "steps": {
       "draft": {
@@ -1101,7 +1103,7 @@
       },
       "review": {
         "title": "Lei verifica la lettera",
-        "body": "Scelga lettera standard o raccomandata. Controlli nell’anteprima il testo, gli indirizzi, gli allegati PDF e la firma digitata o disegnata. Passando al pagamento conferma questa versione. episto la blocca e crea il PDF definitivo, senza una seconda conferma del PDF."
+        "body": "Scelga la spedizione standard o raccomandata. Verifichi il testo, gli indirizzi, l’allegato PDF e la firma. Passando al pagamento approva nell’anteprima il contenuto del PDF definitivo. episto salva questa versione e genera il PDF per la spedizione senza ulteriori conferme."
       },
       "pay": {
         "title": "Lei paga",

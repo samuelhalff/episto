@@ -170,7 +170,8 @@ export function LanguageSwitcher({
     }
 
     const target = languageSwitchTarget(pathname, nextLocale);
-    const route = target === "/" ? "/" : buildLocalizedRoute(target, searchParams);
+    const route =
+      target === pathname ? buildLocalizedRoute(target, searchParams) : target;
 
     router.replace(route, { locale: nextLocale });
   }

@@ -1,5 +1,3 @@
-"use client";
-
 import { Check, ChevronDown, Minus } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { MarketingFaqItem } from "./faq-content";

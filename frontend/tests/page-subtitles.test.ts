@@ -123,7 +123,10 @@ describe("main page subtitle wiring", () => {
   it("uses the dedicated short subtitle keys on the main product pages", () => {
     expect(homePageSource).toContain("<HomepageHero");
     expect(homepageHeroSource).toContain('{t("homepage.hero.subtitle")}');
-    expect(pricingPageSource).toContain('subtitle={t("subtitle")}');
+    // The short subtitle is the fallback when the server has no verified prices.
+    expect(pricingPageSource).toMatch(
+      /subtitle=\{\s*facts\s*\?[\s\S]*?<PriceFactsBlock[\s\S]*?:\s*\(?\s*t\("subtitle"\)/,
+    );
     expect(helpPageSource).toContain('{t("subtitle")}');
     expect(newDraftPageSource).toContain('{td("entrySubtitle")}');
     expect(intakeStepSource).toContain('subtitle={t("intakeSubtitle")}');

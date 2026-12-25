@@ -77,6 +77,15 @@ const ON_DEMAND_IMPORTS: Record<string, string> = {
 const graph = collectClientGraph(MARKETING_ENTRIES);
 
 describe("marketing client bundle (static import graph)", () => {
+  it("keeps the loading skeleton and static pricing copy off the marketing client", () => {
+    expect(MARKETING_ENTRIES).not.toContain("app/[locale]/loading.tsx");
+    expect(graph.modules).toContain("components/marketing/PricingSimulator.tsx");
+    expect(graph.modules).not.toContain("components/marketing/PricingTiers.tsx");
+    expect(graph.modules).not.toContain("components/marketing/PricingFaq.tsx");
+    expect(MARKETING_CLIENT_NAMESPACES).not.toContain("letterJourney");
+    expect(MARKETING_CLIENT_NAMESPACES).not.toContain("help");
+  });
+
   it("sees the marketing client islands (walker sanity check)", () => {
     expect(graph.modules).toContain("components/marketing/Header.tsx");
     expect(graph.modules).toContain("components/marketing/LanguageMenuButton.tsx");

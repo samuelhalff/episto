@@ -1,6 +1,8 @@
 "use client";
 
 import * as React from "react";
+import { useTranslations } from "next-intl";
+import { NEW_DRAFT_PATH } from "@/lib/drafting-url";
 import { CheckCircle2, Minus, Plus } from "lucide-react";
 
 import {
@@ -8,7 +10,7 @@ import {
   getPageBounds,
   getPerPageIncrementDisplayPrice,
 } from "./pricing-calculations";
-import { MarketingNotice } from "./primitives";
+import { MarketingActionLink, MarketingNotice } from "./primitives";
 import { PriceAmount, PricingValueRow } from "./pricing-shared";
 import type { PricingProvider } from "./pricing-types";
 import {
@@ -88,6 +90,20 @@ function DeliveryTypeSelector({
             type="button"
             role="radio"
             aria-checked={selected}
+            tabIndex={selected ? 0 : -1}
+            onKeyDown={(event) => {
+              if (
+                !["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(event.key)
+              )
+                return;
+              event.preventDefault();
+              const button = event.currentTarget;
+              const other = button.nextElementSibling ?? button.previousElementSibling;
+              if (other instanceof HTMLButtonElement) {
+                other.click();
+                other.focus();
+              }
+            }}
             aria-label={option.label}
             disabled={disabled}
             onClick={() => setSelectedType(option.value)}
@@ -136,12 +152,11 @@ function DeliveryTypeSelector({
 export function PricingSimulator({
   loading,
   provider,
-  t,
 }: {
   loading: boolean;
   provider: PricingProvider;
-  t: (key: string, values?: TranslationValues) => string;
 }) {
+  const t = useTranslations("pricing");
   const [deliveryType, setDeliveryType] = React.useState<"standard" | "registered">(
     "standard",
   );
@@ -173,12 +188,15 @@ export function PricingSimulator({
   const controlsDisabled = loading || !bounds;
 
   return (
-    <div className="hairline rounded-[1.5rem] border bg-[var(--app-surface-muted)]/50 p-6 sm:p-8">
-      <MarketingHeading as="h3" className="text-2xl font-semibold tracking-[-0.03em]">
+    <div
+      id="calculator"
+      className="hairline min-w-0 scroll-mt-24 rounded-[1.5rem] border bg-[var(--app-surface-muted)]/50 p-4 sm:p-6"
+    >
+      <MarketingHeading as="h2" className="text-2xl font-semibold tracking-[-0.03em]">
         {t("simulatorTitle")}
       </MarketingHeading>
 
-      <div className="mt-6 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+      <div className="mt-6 flex flex-col gap-5">
         <div className="min-w-0">
           <MarketingBody as="p" tone="label" className="text-sm font-medium">
             {t("letterTypeLabel")}
@@ -228,33 +246,50 @@ export function PricingSimulator({
       </div>
 
       {bounds ? (
-        <div className="mt-6 rounded-3xl border border-zinc-200/80 bg-white px-5 py-4 dark:border-zinc-800 dark:bg-zinc-950/30">
-          <PricingValueRow
-            label={summary}
-            labelClassName="font-medium"
-            valueClassName="numeral text-xl tracking-[-0.03em]"
-            value={
-              <PriceAmount
-                loading={loading}
-                value={selectedExample?.displayPrice}
-                fallback={t("priceUnavailable")}
-              />
-            }
-          />
-
-          {loading || perPageIncrement ? (
-            <MarketingBody className="mt-2 text-sm leading-6">
-              {additionalPageLabel}{" "}
-              <MarketingBody as="span" tone="emphasis" className="font-medium">
+        <>
+          <div
+            role="status"
+            aria-atomic="true"
+            className="mt-6 rounded-3xl border border-zinc-200/80 bg-white px-5 py-4 dark:border-zinc-800 dark:bg-zinc-950/30"
+          >
+            <PricingValueRow
+              label={summary}
+              labelClassName="font-medium"
+              valueClassName="numeral text-xl tracking-[-0.03em]"
+              value={
                 <PriceAmount
                   loading={loading}
-                  value={perPageIncrement}
+                  value={selectedExample?.displayPrice}
                   fallback={t("priceUnavailable")}
                 />
+              }
+            />
+
+            {loading || perPageIncrement ? (
+              <MarketingBody className="mt-2 text-sm leading-6">
+                {additionalPageLabel}{" "}
+                <MarketingBody as="span" tone="emphasis" className="font-medium">
+                  <PriceAmount
+                    loading={loading}
+                    value={perPageIncrement}
+                    fallback={t("priceUnavailable")}
+                  />
+                </MarketingBody>
               </MarketingBody>
-            </MarketingBody>
+            ) : null}
+          </div>
+          {!loading && selectedExample ? (
+            <MarketingActionLink
+              href={`${NEW_DRAFT_PATH}?delivery=${deliveryType}`}
+              className="mt-4 w-full"
+            >
+              {t("cta")} ·{" "}
+              {deliveryType === "registered"
+                ? t("registeredOptionTitle")
+                : t("standardOptionTitle")}
+            </MarketingActionLink>
           ) : null}
-        </div>
+        </>
       ) : (
         <MarketingNotice className="mt-6">
           <MarketingBody>{t("priceUnavailable")}</MarketingBody>

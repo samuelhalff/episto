@@ -17,7 +17,7 @@ const guideRevisions = {
     "it-CH": "2026-07-27",
   },
   "fitnessabo-kuendigen": "2026-12-25",
-  "beschwerde-schreiben": "2026-07-25",
+  "beschwerde-schreiben": "2026-12-25",
   "mahnung-schreiben": "2026-12-25",
   "einsprache-erheben": "2026-12-25",
   "mietzins-senken": "2026-12-25",
@@ -39,6 +39,11 @@ const guideRevisions = {
 const revisions: Partial<Record<string, string | Partial<Record<Locale, string>>>> = {
   "": "2026-12-25", // both delivery prices and dispatch summary
   "/pricing": "2026-12-25", // tariff date and payment sequence
+  // Publication of the localized page copy (42d3949, aa2977d), independent
+  // of the effective dates of the underlying legal documents.
+  "/privacy": "2026-07-23",
+  "/terms": "2026-07-23",
+  "/imprint": "2026-07-23",
   "/help": "2026-12-25", // file limits, recovery and retention
   "/signature-requirements": "2026-12-25", // printed signatures and lease termination
   "/vorlagen": "2026-12-25", // prices and timing at first action

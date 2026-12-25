@@ -151,9 +151,8 @@ describe("sitemap crawl", () => {
     expect(revision("/de-CH/vorlagen/handyabo-kuendigen")).toBe("2026-07-25");
     expect(revision("/fr-CH/vorlagen/handyabo-kuendigen")).toBe("2026-07-27");
     expect(revision("/it-CH/vorlagen/abo-kuendigen")).toBe("2026-12-25");
-    expect(revision("/en-CH/terms")).toBeUndefined();
+    expect(revision("/en-CH/terms")).toBe("2026-07-23");
     for (const { lastModified } of entries) {
-      if (lastModified === undefined) continue;
       expect(lastModified).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       expect(Date.parse(String(lastModified))).toBeLessThanOrEqual(Date.now());
     }
@@ -293,6 +292,21 @@ describe("first drafting action", () => {
     expect(actions).toHaveLength(4);
     expect(actions[0]).toContain('href="/signature-requirements"');
     expect(actions[0]).toContain('data-price-facts="available"');
+    const { dispatchNotice, getLandingPage, guideAction, LANDING_UI } = await import("../src/lib/landing-content");
+    expect(hubHtml).toMatch(new RegExp(`<h2[^>]*>${LANDING_UI[locale].hubGuidesTitle}</h2>`));
+    for (const slug of ["einsprache-erheben", "beschwerde-schreiben", "einschreiben-online", "abo-kuendigen"]) {
+      const html = await renderGuide(slug);
+      const intro = (html.split("</h1>")[1] ?? "").split('href="/draft/new')[0] ?? "";
+      const answer = must(getLandingPage(locale, slug)).quickAnswer;
+      const decoded = intro.replace(/&#x27;/g, "'").replace(/&amp;/g, "&").replace(/&quot;/g, '"');
+      expect(decoded).toContain(answer);
+      expect(decoded.indexOf(answer)).toBeLessThan(decoded.indexOf("data-price-facts"));
+      expect(decoded).toContain(dispatchNotice[locale]);
+      expect(html).toContain(must(guideAction(locale, slug)));
+      if (slug === "einsprache-erheben" || slug === "beschwerde-schreiben") {
+        expect(html).toMatch(/PDF[^<]*5 M[Bo]/);
+      }
+    }
     const registered = await renderGuide("einschreiben-online");
     expect(registered.match(/href="\/draft\/new\?delivery=registered"/g)).toHaveLength(3);
   });

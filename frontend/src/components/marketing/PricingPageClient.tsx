@@ -1,6 +1,3 @@
-"use client";
-
-import { useMemo } from "react";
 import type { PublicPricingResponse } from "@episto/shared";
 import { useTranslations } from "next-intl";
 import { buildPricingFaqs } from "./faq-content";
@@ -21,22 +18,17 @@ export function PricingBreakdownSection({
   pricing: PublicPricingResponse | null;
 }) {
   const t = useTranslations("pricing");
-  // FAQ keys are root keys ("help.…" or "letterJourney.…"); only the scoped
-  // namespaces sent to the browser are read, never the whole dictionary.
+  // Render static sections here so only the simulator needs client messages.
   const helpT = useTranslations("help");
   const journeyT = useTranslations("letterJourney");
   const standard = pricing?.standard ?? null;
   const registered = pricing?.registered ?? null;
   const provider = pricing?.providerBreakdown ?? null;
   const hasPricingData = Boolean(pricing);
-  const pricingFaqs = useMemo(
-    () =>
-      buildPricingFaqs((key) =>
-        key.startsWith("letterJourney.")
-          ? journeyT(key.slice("letterJourney.".length))
-          : helpT(key.slice("help.".length)),
-      ),
-    [helpT, journeyT],
+  const pricingFaqs = buildPricingFaqs((key) =>
+    key.startsWith("letterJourney.")
+      ? journeyT(key.slice("letterJourney.".length))
+      : helpT(key.slice("help.".length)),
   );
 
   return (

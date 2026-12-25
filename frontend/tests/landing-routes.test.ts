@@ -8,7 +8,7 @@ import {
   isDraftTemplateSlug,
 } from "../src/lib/landing-routes";
 import { getLandingPages } from "../src/lib/landing-content";
-import { DRAFT_STARTERS } from "../src/lib/landing-starters";
+import { DRAFT_STARTERS, getDraftStarter } from "../src/lib/landing-starters";
 import { DRAFT_TEMPLATE_SLUGS } from "@episto/shared";
 
 // The lightweight landing-routes registry is imported by the edge middleware
@@ -67,6 +67,9 @@ describe("landing-routes registry stays in sync with landing content", () => {
     const draftSlugs = LANDING_SLUGS.filter((slug) => isDraftTemplateSlug(slug));
     for (const slug of draftSlugs) {
       const starter = DRAFT_STARTERS[slug];
+      if (slug !== "wohnung-kuendigen") {
+        expect(getDraftStarter(slug, "en-CH")).toMatch(/^I want to /);
+      }
       expect(starter, `missing starter for ${slug}`).toBeDefined();
       for (const locale of LANDING_LOCALES) {
         expect(starter?.[locale]?.length ?? 0).toBeGreaterThan(0);

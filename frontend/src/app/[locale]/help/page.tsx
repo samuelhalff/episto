@@ -68,7 +68,8 @@ export default async function HelpPage({
               {faqs.map((faq) => (
                 <details
                   key={faq.id}
-                  className="hairline group border-t py-4 first:border-t-0 first:pt-0"
+                  id={faq.id}
+                  className="hairline group scroll-mt-24 border-t py-4 first:border-t-0 first:pt-0"
                 >
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/60">
                     <MarketingBody

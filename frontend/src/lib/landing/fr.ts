@@ -147,7 +147,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
     category: "Résiliation",
     metaTitle: "Résilier sa caisse-maladie – lettre et délai",
     metaDescription:
-      "Résilier l’assurance de base avant le 30 novembre et changer de caisse. episto rédige et envoie votre résiliation – en recommandé si vous le souhaitez.",
+      "Pour changer de caisse en fin d’année, la résiliation doit lui parvenir au plus tard le 30 novembre. episto la rédige et l’envoie, aussi en recommandé.",
     h1: "Résilier et changer de caisse-maladie – dans les délais pour la fin d’année",
     quickAnswer:
       "La caisse doit vous communiquer la nouvelle prime approuvée par l’OFSP au moins deux mois avant son entrée en vigueur, soit fin octobre au plus tard pour le 1er janvier. Après cette communication, vous pouvez changer d’assurance de base moyennant un préavis d’un mois : votre résiliation écrite doit parvenir à la caisse-maladie au plus tard le 30 novembre, l’assurance prend alors fin le 31 décembre (art. 7, al. 2, LAMal). Inscrivez-vous simultanément auprès d’une nouvelle assurance de base ; elle est tenue de vous accepter. Avec un recommandé envoyé par episto, vous recevez le numéro de suivi de la Poste si ePost le fournit. Le justificatif de la Poste vaut preuve de distribution.",
@@ -564,7 +564,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
     metaTitle: "Rédiger une réclamation – modèle pour la Suisse",
     metaDescription:
       "Rédiger une réclamation objective, formuler clairement sa demande et joindre les preuves. episto formule et envoie votre lettre de réclamation – en recommandé.",
-    h1: "Rédiger une réclamation : objectif, clair et convaincant",
+    h1: "Rédiger une réclamation claire, objective et convaincante",
     quickAnswer:
       "Pour rédiger une réclamation, décrivez les faits de manière chronologique, mentionnez le contrat, la commande ou la facture et formulez une solution concrète. Appuyez votre exposé sur des documents pertinents et fixez, si nécessaire, un délai de réponse raisonnable. episto en fait une lettre de réclamation professionnelle et l’envoie pour vous.",
     steps: [
@@ -590,7 +590,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
       "Objet clair avec numéro de client, de commande ou de facture",
       "Exposé chronologique et objectif",
       "Solution concrète souhaitée et délai de réponse",
-      "Preuves pertinentes en copie ou au format PDF",
+      "Pour un envoi avec episto, regrouper les justificatifs et photos dans un seul PDF de 5 Mo maximum",
     ],
     notes: [
       {
@@ -632,7 +632,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
     metaTitle: "Rappel de paiement – exiger le règlement dû",
     metaDescription:
       "Rédiger un rappel clair avec référence de facture, montant dû et nouveau délai de paiement. episto formule et envoie votre courrier – également en recommandé.",
-    h1: "Rédiger un rappel de paiement : exiger un paiement ouvert de manière professionnelle",
+    h1: "Rédiger un rappel de paiement pour une facture impayée",
     quickAnswer:
       "Pour rédiger un rappel de paiement, mentionnez la facture, le montant impayé, l’échéance initiale et un nouveau délai de paiement raisonnable. Restez factuel, indiquez les coordonnées de paiement et n’annoncez d’autres démarches que si vous comptez les examiner et les mettre en œuvre. episto rédige votre rappel et l’envoie, en recommandé si vous le souhaitez. Le justificatif de la Poste vaut preuve de distribution.",
     steps: [
@@ -726,6 +726,7 @@ export const FR_LANDING_PAGES: LandingPage[] = [
       "Date, numéro de référence et désignation de la décision",
       "Demande claire : que faut-il modifier ?",
       "Motivation compréhensible avec preuves",
+      "Pour un envoi avec episto, regrouper les justificatifs et photos dans un seul PDF de 5 Mo maximum",
       "Date, signature et preuve d’envoi dans les délais",
     ],
     notes: [

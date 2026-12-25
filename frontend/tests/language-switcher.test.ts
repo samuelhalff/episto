@@ -111,9 +111,12 @@ describe("language switcher", () => {
     ]) {
       expect(html).toContain(`href="${href}"`);
     }
-    expect(languageOptionLabel("/vorlagen/abo-kuendigen", "en-CH")).toContain("homepage");
+    expect(languageOptionLabel("/vorlagen/abo-kuendigen", "en-CH")).toContain("start draft");
     expect(languageOptionLabel("/pricing", "en-CH")).toBe("English");
-    expect(languageSwitchHref("/vorlagen/abo-kuendigen", "en-CH")).toBe("/en-CH");
+    expect(languageSwitchHref("/vorlagen", "en-CH")).toBe("/en-CH");
+    expect(languageSwitchHref("/vorlagen/abo-kuendigen", "en-CH")).toBe("/en-CH/draft/new?template=abo-kuendigen");
+    expect(languageSwitchHref("/vorlagen/einschreiben-online", "en-CH")).toBe("/en-CH/draft/new?delivery=registered");
+    expect(languageSwitchHref("/vorlagen/wohnung-kuendigen", "en-CH")).toBe("/en-CH/signature-requirements");
     expect(languageSwitchHref("/vorlagen/abo-kuendigen", "fr-CH")).toBe(
       "/fr-CH/vorlagen/abo-kuendigen",
     );

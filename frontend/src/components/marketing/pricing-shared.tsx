@@ -1,5 +1,3 @@
-"use client";
-
 import type { ReactNode } from "react";
 import { Check, X } from "lucide-react";
 import { cx } from "./primitives";

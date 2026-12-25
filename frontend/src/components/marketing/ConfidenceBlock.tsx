@@ -8,8 +8,8 @@ export function ConfidenceBlock() {
   const t = useTranslations("marketing");
 
   return (
-    <MarketingSection muted contentClassName="max-w-6xl">
-      <div className="grid gap-10 lg:grid-cols-[minmax(0,22rem)_1fr] lg:gap-16">
+    <MarketingSection muted contentClassName="max-w-6xl" spacing="tight">
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,22rem)_1fr] lg:gap-16">
         <EditorialHeader
           eyebrow={t("homepage.confidence.eyebrow")}
           title={t("homepage.confidence.title")}
@@ -19,7 +19,7 @@ export function ConfidenceBlock() {
 
         <dl>
           {cardKeys.map((key) => (
-            <div key={key} className="hairline border-t py-6 first:border-t-0 first:pt-0">
+            <div key={key} className="hairline border-t py-4 first:border-t-0 first:pt-0">
               <MarketingHeading
                 as="dt"
                 className="text-lg font-semibold tracking-[-0.02em] sm:text-xl"

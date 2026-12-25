@@ -147,7 +147,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
     category: "Kündigung",
     metaTitle: "Krankenkasse kündigen & wechseln – Brief & Frist",
     metaDescription:
-      "Grundversicherung bis 30. November kündigen und die Kasse wechseln. episto schreibt und versendet Ihre Kündigung – auf Wunsch als Einschreiben.",
+      "Zum Jahreswechsel muss die Kündigung bis 30. November bei der Kasse eintreffen. episto verfasst und versendet sie, auch als Einschreiben.",
     h1: "Krankenkasse kündigen und wechseln – fristgerecht zum Jahresende",
     quickAnswer:
       "Die Krankenkasse muss Ihnen die neue, vom BAG genehmigte Prämie mindestens zwei Monate vor deren Gültigkeit mitteilen, für den 1. Januar also spätestens Ende Oktober. Nach dieser Mitteilung können Sie die Grundversicherung mit einer Frist von einem Monat wechseln: Ihre schriftliche Kündigung muss bis am 30. November bei der Krankenkasse eintreffen, die Versicherung endet dann per 31. Dezember (Art. 7 Abs. 2 KVG). Melden Sie sich gleichzeitig bei einer neuen Grundversicherung an; sie muss Sie aufnehmen. Bei einem Einschreiben über episto erhalten Sie die Sendungsnummer der Post, falls ePost sie liefert. Ein Einschreiben der Post belegt die Zustellung.",
@@ -582,7 +582,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
       "Klarer Betreff mit Kunden-, Bestell- oder Rechnungsnummer",
       "Chronologische und sachliche Schilderung",
       "Konkrete gewünschte Lösung und Antwortfrist",
-      "Relevante Belege als Kopie oder PDF",
+      "Für den Versand mit episto alle Belege und Fotos in einem einzigen PDF bis 5 MB zusammenfassen",
     ],
     notes: [
       {
@@ -718,6 +718,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
       "Datum, Aktenzeichen und Bezeichnung des Entscheids",
       "Klarer Antrag: was soll geändert werden?",
       "Nachvollziehbare Begründung mit Belegen",
+      "Für den Versand mit episto alle Belege und Fotos in einem einzigen PDF bis 5 MB zusammenfassen",
       "Datum, Unterschrift und fristgerechter Versandnachweis",
     ],
     notes: [

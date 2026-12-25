@@ -17,7 +17,8 @@ export const MARKETING_ENTRIES = [
   "app/not-found.tsx",
   "app/[locale]/layout.tsx",
   "app/[locale]/error.tsx",
-  "app/[locale]/loading.tsx",
+  // A shared loading boundary would stream the public page into a hidden div.
+  ...(existsSync(path.join(srcRoot, "app/[locale]/loading.tsx")) ? ["app/[locale]/loading.tsx"] : []),
   "app/[locale]/not-found.tsx",
   "app/[locale]/page.tsx",
   "app/[locale]/pricing/page.tsx",

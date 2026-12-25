@@ -110,7 +110,7 @@
         "cards": {
           "structured": {
             "title": "Ihr Brief klingt wie ein richtiger Brief",
-            "body": "Aus Ihren Punkten wird ein klar aufgebautes, formelles Schreiben statt einer hastig formulierten Nachricht."
+            "body": "Aus Ihren Stichpunkten entsteht ein formeller Brief. Bei einer Mahnung etwa stehen Rechnungsnummer, offener Betrag und Zahlungsfrist klar im Text."
           },
           "review": {
             "title": "Sie prüfen jedes Detail",
@@ -146,7 +146,7 @@
     }
   },
   "pricing": {
-    "title": "Einfach und ehrlich",
+    "title": "Was kostet ein Brief in der Schweiz?",
     "subtitle": "Preise vorab sichtbar",
     "priceUnavailable": "Preis nicht verfügbar",
     "pricingUnavailableBody": "Preisinformationen sind vorübergehend nicht verfügbar. Bitte versuchen Sie es in Kürze erneut.",
@@ -155,6 +155,8 @@
     "standardOptionTitle": "Standard",
     "registeredOptionTitle": "Eingeschrieben",
     "priceCaption": "Brief mit 1 Seite",
+    "standardEvidence": "Mit ePost-Referenz und Versandnachweis, ohne Sendungsverfolgung.",
+    "registeredEvidence": "Die Post belegt Aufgabe und Zustellung. Sie erhalten den Tracking-Link, falls ePost bei der Annahme eine Sendungsnummer meldet.",
     "standardAdditionalPageLabel": "Jede weitere Seite",
     "registeredAdditionalPageLabel": "Jede weitere Seite",
     "simulatorTitle": "Preissimulator",
@@ -828,7 +830,7 @@
   "seo": {
     "home": {
       "title": "episto — Wichtige Briefe online verfassen und versenden",
-      "description": "Verfassen Sie formelle Briefe, prüfen Sie jedes Detail und bereiten Sie den Versand in der Schweiz vor – ohne Konto."
+      "description": "Formelle Briefe online verfassen, prüfen und an Schweizer Adressen senden. ePost druckt den Brief und übergibt ihn der Post, auf Wunsch als Einschreiben."
     },
     "pricing": {
       "title": "Preise — Briefe online per Post versenden | episto",
@@ -852,7 +854,7 @@
     },
     "signatureRequirements": {
       "title": "Unterschriftenanforderungen — episto",
-      "description": "Wann Sie bei mit episto versendeten Schweizer Briefen eine Schrift- oder gezeichnete Unterschrift verwenden."
+      "description": "episto druckt sowohl getippte als auch gezeichnete Unterschriften. Ist eine eigenhändige Unterschrift nötig, genügt dieser Ausdruck nicht."
     }
   },
   "signatureTiers": {
@@ -873,7 +875,7 @@
   },
   "signatureRequirements": {
     "pageTitle": "Unterschriftsoptionen",
-    "pageIntro": "Eine verständliche Übersicht über die Schrift- und gezeichneten Unterschriften, die in {service} verfügbar sind.",
+    "pageIntro": "{service} druckt sowohl getippte als auch gezeichnete Unterschriften. Ist eine eigenhändige Unterschrift nötig, genügt dieser Ausdruck nicht.",
     "informationalEyebrow": "Informativ — keine Rechtsberatung",
     "translationNotice": "Deutsche Fassung. Bei Abweichungen gilt die englische Referenzfassung.",
     "readThisFirst": "Zuerst lesen",
@@ -1067,15 +1069,15 @@
     "faq6q": "Kann ich eine Rückerstattung erhalten?",
     "faq6a": "Nimmt ePost den Brief nicht an, erstatten wir den Betrag automatisch. Hat unser Service vor der Übergabe ein anderes Problem verursacht, können wir die Leistung erneut erbringen oder den Betrag zurückerstatten. Nach der Annahme durch ePost gibt es keine Rückerstattung wegen Meinungsänderung oder für postalische Probleme nach der Übergabe. Rückerstattungen gehen auf das ursprüngliche Zahlungsmittel zurück.",
     "faq7q": "Was deckt der Preis ab?",
-    "faq7a": "Der Preis deckt einen Brief ab: Hilfe beim Verfassen, Erstellung des finalen PDFs, Druck durch den Anbieter und postalische Versandkosten für diesen Auftrag, die Abwicklung der Einreichung für den Versand und die Zahlungsabwicklung. Die Verrechnung erfolgt pro Brief, und jeder Auftrag wird separat belastet.",
+    "faq7a": "Sie zahlen pro Brief. Der Preis umfasst die Hilfe beim Verfassen, das endgültige PDF, Druck, Porto sowie die Abwicklung von Versand und Zahlung.",
     "faq8q": "Kann ich meinen Brief nach der Zahlung noch ändern oder stornieren?",
     "faq8a": "Nein. Nach Abschluss der Zahlung ist der Inhalt für die weitere Verarbeitung gesperrt. Wenn die Annahme für den Versand bereits erfolgt ist, können wir den Auftrag nicht mehr stornieren. Wenn Ihnen vor der Annahme etwas falsch erscheint, kontaktieren Sie den Support sofort. Wir prüfen dann, was noch möglich ist.",
     "faq9q": "Welche Dateien kann ich anhängen?",
     "faq9a": "Für den Versand über ePost können Sie ein PDF bis 5 MB beilegen. Fassen Sie mehrere Dokumente oder Bilder (PNG, JPEG) vor dem Hochladen in einem PDF zusammen.",
     "faq10q": "Brauche ich ein Konto?",
     "faq10a": "Nein. Öffnen Sie «Brief verfassen» im selben Browser, solange Ihre Sitzung aktiv ist. Sie können einen vorhandenen Entwurf fortsetzen. Nach Ablauf der Sitzung oder dem Löschen der Cookies ist dieser Zugriff nicht mehr möglich. Für die Zahlung benötigen Sie eine E-Mail-Adresse für Quittung und Versandbestätigung.",
-    "faq11q": "Wie lange behalten Sie meine Daten und Dateien?",
-    "faq11a": "Nach Ablauf der Sitzung werden Dateien unvollendeter Entwürfe zur Löschung vorgemerkt. Nach der Übermittlung an ePost löscht episto den aus Beilagen gelesenen Text im Rahmen der planmässigen Bereinigung. Für Versand-PDF, Beilagen und Unterschrift beginnen die Löschfristen mit der Übermittlung. Ausstehende Versandversuche können die Löschung verzögern. Für Zahlungs- und Buchhaltungsdaten gelten längere gesetzliche Fristen.",
+    "faq11q": "Wie schützen Sie meine Daten und wie lange speichern Sie sie?",
+    "faq11a": "episto speichert Entwürfe verschlüsselt. Ein Link zum Entwurf funktioniert nur in der Sitzung, in der Sie ihn erstellt haben. Nach Ablauf der Sitzung werden Dateien unvollendeter Entwürfe zur Löschung vorgemerkt. Nach der Übermittlung an ePost löscht episto den aus Beilagen gelesenen Text im Rahmen der planmässigen Bereinigung. Für Versand-PDF, Beilagen und Unterschrift beginnen die Löschfristen mit der Übermittlung. Ausstehende Versandversuche können die Löschung verzögern. Für Zahlungs- und Buchhaltungsdaten gelten längere gesetzliche Fristen.",
     "faq12q": "Was passiert bei einer falschen Adresse oder bei Zustellproblemen?",
     "faq12a": "Prüfen Sie die Empfängeradresse vor der Zahlung sorgfältig. Wird vor der Annahme für den Versand ein Adressproblem erkannt, müssen Sie den Brief unter Umständen korrigieren und erneut einreichen. Nach der Annahme durch Die Post hängen Zustellprobleme, Retouren und adressbedingte Ausnahmen von der Bearbeitung durch Die Post und von der verwendeten Adresse ab.",
     "ctaEyebrow": "Bereit zum Start?",
@@ -1092,7 +1094,7 @@
   "letterJourney": {
     "eyebrow": "Vom Entwurf bis zum Briefkasten",
     "title": "So wird Ihr Brief versendet",
-    "intro": "Sie geben die Vorschau frei. Daraus erstellt episto das Versand-PDF und zeigt den Gesamtpreis. Sie bezahlen vor der Übermittlung an ePost. Planen Sie mindestens einen Tag für Druck und Postaufgabe ein.",
+    "intro": "Sie prüfen und bestätigen den Brief in der Vorschau. episto erstellt daraus das Versand-PDF und zeigt den Gesamtpreis. Sie bezahlen vor der Übermittlung an ePost. Lehnt ePost den Brief ab, erhalten Sie automatisch Ihr Geld zurück. Planen Sie mindestens einen Tag für Druck und Postaufgabe ein.",
     "details": "Versand, Belege und Sendungsverfolgung im Detail",
     "steps": {
       "draft": {
@@ -1101,7 +1103,7 @@
       },
       "review": {
         "title": "Sie prüfen den Brief",
-        "body": "Wählen Sie Standardbrief oder Einschreiben. Prüfen Sie Text, Adressen, PDF-Beilagen und Ihre getippte oder gezeichnete Unterschrift in der Vorschau. Mit dem Schritt zur Zahlung geben Sie diese Fassung frei. episto hält sie fest und erstellt das endgültige Versand-PDF. Eine separate PDF-Freigabe gibt es nicht."
+        "body": "Wählen Sie Standardbrief oder Einschreiben. Prüfen Sie Text, Adressen, PDF-Beilage und Unterschrift. Wenn Sie zur Zahlung weitergehen, geben Sie in der Vorschau den Inhalt des endgültigen Versand-PDFs frei. episto speichert diese Fassung und erstellt daraus das PDF ohne weitere Freigabe."
       },
       "pay": {
         "title": "Sie bezahlen",

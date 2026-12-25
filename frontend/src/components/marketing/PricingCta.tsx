@@ -1,5 +1,3 @@
-"use client";
-
 import { useTranslations } from "next-intl";
 import { FinalCTABand } from "./FinalCTABand";
 import { MarketingSection } from "./primitives";

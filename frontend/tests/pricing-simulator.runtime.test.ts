@@ -23,8 +23,11 @@ import type { PricingProvider } from "../src/components/marketing/pricing-types"
 
 globalThis.React = React;
 
+vi.mock("next-intl", () => ({ useTranslations: () => t }));
+
 const t = (key: string, values?: Record<string, string | number | Date>) => {
   const messages: Record<string, string> = {
+    cta: "Write your letter",
     simulatorTitle: "Pricing simulator",
     letterTypeLabel: "Letter type",
     pagesLabel: "Pages",
@@ -125,7 +128,6 @@ describe("pricing simulator runtime", () => {
       React.createElement(PricingSimulator, {
         loading: false,
         provider: mockProviderBreakdown,
-        t,
       }),
     );
 
@@ -143,7 +145,6 @@ describe("pricing simulator runtime", () => {
     const props: React.ComponentProps<typeof PricingSimulator> = {
       loading: false,
       provider: mockProviderBreakdown,
-      t,
     };
 
     render(React.createElement(PricingSimulator, props));
@@ -162,6 +163,28 @@ describe("pricing simulator runtime", () => {
     expect(screen.getByText("CHF 9.33")).toBeTruthy();
   });
 
+  it("announces totals and carries the keyboard selection into a new draft", async () => {
+    const user = userEvent.setup();
+    render(
+      React.createElement(PricingSimulator, {
+        loading: false,
+        provider: mockProviderBreakdown,
+      }),
+    );
+    const link = () => screen.getByRole("link", { name: /Write your letter/ });
+    expect(link().getAttribute("href")).toBe("/draft/new?delivery=standard");
+    screen.getByRole("radio", { name: "Standard" }).focus();
+    await user.keyboard("{ArrowRight}");
+    expect(document.activeElement).toBe(
+      screen.getByRole("radio", { name: "Registered", checked: true }),
+    );
+    expect(screen.getByRole("status").textContent).toContain("CHF 9.18");
+    expect(link().getAttribute("href")).toBe("/draft/new?delivery=registered");
+    expect(link().textContent).toContain("Registered");
+    await user.keyboard("{ArrowLeft}");
+    expect(link().getAttribute("href")).toBe("/draft/new?delivery=standard");
+  });
+
   it("caps the simulator at the highest available page example", async () => {
     const user = userEvent.setup();
 
@@ -169,7 +192,6 @@ describe("pricing simulator runtime", () => {
       React.createElement(PricingSimulator, {
         loading: false,
         provider: mockProviderBreakdown,
-        t,
       }),
     );
 

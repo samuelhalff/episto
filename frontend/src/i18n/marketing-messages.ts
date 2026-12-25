@@ -12,10 +12,7 @@ export const MARKETING_CLIENT_NAMESPACES = [
   "common",
   "marketing",
   "pricing",
-  "help",
   "resumePrompt",
-  // Shared letter-journey copy (rendered by marketing client islands).
-  "letterJourney",
 ] as const;
 
 export function pickMarketingMessages(
