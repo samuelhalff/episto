@@ -12,7 +12,17 @@
  *     library, zod, session/draft API calls, the resume prompt),
  *   - guide content reaches them (any guide title of any locale: guides are
  *     rendered on the server, the browser never needs the registry),
- *   - the compressed first-load size of a route exceeds the budget.
+ *   - the compressed first-load size of a route exceeds the budget,
+ *   - pricing is fetched in the browser: pages render the server-checked
+ *     snapshot, so "/v1/pricing" must not appear in the first-load chunks nor
+ *     in any chunk they can load after hydration.
+ *
+ * Chunks a route can load after hydration (dynamic import(), found by their
+ * paths in the first-load chunks) are listed with their size. None of them
+ * may load for a first-time visitor who does nothing: the static guard
+ * (frontend/tests/marketing-bundle.test.ts, ON_DEMAND_IMPORTS) only admits
+ * declared on-demand imports (returning visitors, clicks, 404, Sentry with a
+ * DSN), so the budget below covers everything a first visit downloads.
  *
  * The static companion is frontend/tests/marketing-bundle.test.ts.
  */
@@ -43,11 +53,15 @@ const MARKETING_PAGES = [
  * (the proxy serves brotli, which is smaller still). React DOM plus the Next
  * router alone are about 120 KB of it. Before the marketing/application split
  * the routes loaded 366-383 KB (Turbopack); after it 228.3-234.6 KB (Turbopack
- * production build after merging passe-1 a/b/c, 25.12.2026; the pricing page is
- * the largest). Budget = that maximum plus about 10 KB; never raise it to let a
+ * production build after merging passe-1 a/b/c, 25.12.2026), and 228.3-233.3 KB
+ * once pricing moved to the server (same day; the pricing page is the
+ * largest). Budget = that maximum plus about 10 KB; never raise it to let a
  * regression through.
  */
 export const FIRST_LOAD_GZIP_BUDGET_KB = 245;
+
+/** Present in any chunk that fetches pricing in the browser. */
+const CLIENT_PRICING_MARKER = "/v1/pricing";
 
 /** Strings that only exist in application modules (minification keeps them). */
 const FORBIDDEN_MARKERS = [
@@ -141,9 +155,32 @@ function main() {
         }
       }
     }
+    // Chunks the route can load after hydration, referenced by path from its
+    // own entry chunks (the framework's root chunks are shared by every page).
+    const lazy = new Set();
+    const queue = [...files].filter((file) => !buildManifest.rootMainFiles.includes(file));
+    while (queue.length > 0) {
+      const file = queue.pop();
+      for (const match of readChunk(file).text.matchAll(/static\/chunks\/[A-Za-z0-9_.~-]+\.js/g)) {
+        const ref = match[0];
+        if (files.has(ref) || lazy.has(ref) || !existsSync(path.join(nextDir, ref))) continue;
+        lazy.add(ref);
+        queue.push(ref);
+      }
+    }
+    let lazyGzip = 0;
+    for (const file of [...files, ...lazy]) {
+      const chunk = readChunk(file);
+      if (lazy.has(file)) lazyGzip += chunk.gzip;
+      if (chunk.text.includes(CLIENT_PRICING_MARKER)) {
+        failures.push(
+          `${pageKey}: browser-side pricing fetch ("${CLIENT_PRICING_MARKER}") in ${file}${lazy.has(file) ? " (loaded after hydration)" : ""}`,
+        );
+      }
+    }
     const gzipKb = gzip / 1024;
     rows.push(
-      `${pageKey}\t${files.size} chunks\t${(raw / 1024).toFixed(1)} KB raw\t${gzipKb.toFixed(1)} KB gzip`,
+      `${pageKey}\t${files.size} chunks\t${(raw / 1024).toFixed(1)} KB raw\t${gzipKb.toFixed(1)} KB gzip\t(+${lazy.size} on-demand chunks, ${(lazyGzip / 1024).toFixed(1)} KB gzip)`,
     );
     if (gzipKb > FIRST_LOAD_GZIP_BUDGET_KB) {
       failures.push(
@@ -159,7 +196,9 @@ function main() {
     for (const failure of [...new Set(failures)]) console.error(`  - ${failure}`);
     process.exit(1);
   }
-  console.log("OK: no application code or guide content, within budget.");
+  console.log(
+    "OK: no application code, guide content or browser pricing fetch; first load within budget.",
+  );
 }
 
 main();
