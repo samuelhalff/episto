@@ -1,4 +1,5 @@
 import { useLocale, useTranslations } from "next-intl";
+import { Link } from "../../i18n/navigation";
 import type { PublicPricingResponse } from "@episto/shared";
 import { getPricingCopy, type SiteLocale } from "../../lib/pricing-copy";
 import { derivePricingFacts, formatChf } from "../../lib/pricing-facts";
@@ -10,22 +11,23 @@ import { MarketingBody } from "./typography";
 // snapshot the line states no amount.
 export function HeroPrice({ pricing }: { pricing: PublicPricingResponse | null }) {
   const t = useTranslations("marketing");
+  const prices = useTranslations("pricing");
   const copy = getPricingCopy(useLocale() as SiteLocale);
   const facts = derivePricingFacts(pricing);
-  const label = pricing
-    ? t("pricingFrom", { price: formatChf(pricing.standard.totalCents) })
+  const label = facts
+    ? t("pricingFrom", { price: formatChf(facts.standard.firstPageCents) })
     : t("pricingFromFallback");
 
   return (
     <MarketingBody as="p" className="mt-5 text-sm leading-5">
       <span className="font-semibold text-[var(--app-fg)]">
         {label}
-        {pricing ? (
+        {facts ? (
           <>
             {" "}
             ·{" "}
             {t("homepage.hero.registeredFrom", {
-              price: formatChf(pricing.registered.totalCents),
+              price: formatChf(facts.registered.firstPageCents),
             })}
           </>
         ) : null}
@@ -40,6 +42,12 @@ export function HeroPrice({ pricing }: { pricing: PublicPricingResponse | null }
       <span className="block text-[var(--app-muted)]">
         {t("homepage.hero.priceReassurance")}
       </span>
+      <Link
+        href={facts ? "/pricing#calculator" : "/pricing"}
+        className="inline-flex min-h-11 items-center rounded-sm font-semibold text-[var(--app-fg)] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2"
+      >
+        {facts ? prices("simulatorTitle") : t("nav.pricing")}
+      </Link>
     </MarketingBody>
   );
 }

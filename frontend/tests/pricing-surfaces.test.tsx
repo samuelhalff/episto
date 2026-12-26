@@ -180,8 +180,11 @@ describe.each(Object.entries(UNTRUSTED))("%s snapshot", (_name, pricing) => {
       const markup = await renderRoute(route, locale);
       expect(markup, route).not.toMatch(AMOUNT);
       const text = textOf(markup);
-      if (route === "home") expect(text).toContain(messages.marketing.pricingFromFallback);
-      else expect(text).toContain(messages.pricing.pricingUnavailableBody);
+      if (route === "home") {
+        expect(text).toContain(messages.marketing.pricingFromFallback);
+        expect(markup).not.toContain('href="/pricing#calculator"');
+        expect(markup.split("</section>")[0]).toContain('href="/pricing"');
+      } else expect(text).toContain(messages.pricing.pricingUnavailableBody);
     }
   });
 });
@@ -214,6 +217,7 @@ describe("live snapshot", () => {
         const markup = await renderRoute(route, locale);
         const text = textOf(markup);
         if (route === "home") {
+          expect(markup.split("</section>")[0]).toContain('href="/pricing#calculator"');
           const hero = textOf(markup.split("</section>")[0]?.split("</h1>")[1] ?? "");
           expect(hero).toContain(formatChf(facts.registered.firstPageCents));
           const increment = facts.standard.perPageCents;
