@@ -3,6 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { describe, expect, it } from "vitest";
+import { canonicalLocalePath } from "../src/i18n/routing";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 
@@ -16,4 +17,21 @@ describe("next proxy entrypoint", () => {
     expect(proxySource).toContain("Content-Security-Policy");
     expect(proxySource).toContain("createMiddleware");
   });
+});
+
+
+describe("short locale URLs", () => {
+  it.each([
+    ["/fr", "/fr-CH"],
+    ["/en/", "/en-CH/"],
+    ["/de/pricing", "/de-CH/pricing"],
+    ["/IT/vorlagen", "/it-CH/vorlagen"],
+  ])("canonicalizes %s to %s", (source, target) => {
+    expect(canonicalLocalePath(source)).toBe(target);
+  });
+
+  it.each(["/", "/fr-CH", "/en-CH/pricing", "/frontend", "/api/fr", "/french"])(
+    "does not alter %s",
+    (pathname) => expect(canonicalLocalePath(pathname)).toBeNull(),
+  );
 });

@@ -1,7 +1,7 @@
 import createMiddleware from "next-intl/middleware";
 import { NextRequest, NextResponse } from "next/server";
 import { buildContentSecurityPolicy } from "./lib/csp";
-import { routing } from "./i18n/routing";
+import { canonicalLocalePath, routing } from "./i18n/routing";
 import { LANDING_LOCALES, LANDING_SLUGS } from "./lib/landing-routes";
 
 const handleI18nRouting = createMiddleware(routing);
@@ -40,6 +40,15 @@ export default function proxy(request: NextRequest) {
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set("x-nonce", nonce);
   requestHeaders.set("content-security-policy", csp);
+
+  const canonicalPath = canonicalLocalePath(request.nextUrl.pathname);
+  if (canonicalPath && (request.method === "GET" || request.method === "HEAD")) {
+    const url = request.nextUrl.clone();
+    url.pathname = canonicalPath;
+    const redirect = NextResponse.redirect(url, 308);
+    redirect.headers.set("Content-Security-Policy", csp);
+    return redirect;
+  }
 
   if (isUnknownVorlagenPath(request.nextUrl.pathname)) {
     const locale = request.nextUrl.pathname.split("/")[1];
