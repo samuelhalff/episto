@@ -29,9 +29,16 @@ export function ConfidenceBlock() {
               >
                 {t(`homepage.confidence.cards.${key}.title`)}
               </MarketingHeading>
-              <MarketingBody as="dd" className="mt-1 max-w-2xl text-sm leading-6">
-                {t(`homepage.confidence.cards.${key}.body`)}
-              </MarketingBody>
+              {key === "structured" ? (
+                // The before/after example, set as an excerpt of the printed letter.
+                <dd className="mt-2 max-w-2xl rounded-sm border border-[var(--app-border)] bg-white p-4 font-serif text-[15px] leading-7 text-zinc-800 shadow-[0_10px_30px_rgba(22,22,22,0.10)] sm:p-6">
+                  {t(`homepage.confidence.cards.${key}.body`)}
+                </dd>
+              ) : (
+                <MarketingBody as="dd" className="mt-1 max-w-2xl text-sm leading-6">
+                  {t(`homepage.confidence.cards.${key}.body`)}
+                </MarketingBody>
+              )}
             </div>
           ))}
         </dl>

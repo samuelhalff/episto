@@ -829,6 +829,10 @@
     "lastChecked": "Last updated: {time}"
   },
   "seo": {
+    "draft": {
+      "title": "Write a letter — episto",
+      "description": "Describe your request. episto drafts a letter in Swiss format that you can edit freely."
+    },
     "home": {
       "title": "episto — Prepare and send serious letters online",
       "description": "Describe your situation and review the letter episto drafts. ePost prints it and hands it to Swiss Post for standard or registered delivery. No account needed."

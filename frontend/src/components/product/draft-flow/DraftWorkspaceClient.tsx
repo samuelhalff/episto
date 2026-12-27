@@ -375,7 +375,7 @@ export function DraftWorkspaceClient({ draftId, stepSlug }: DraftWorkspaceClient
               ? "fixed inset-0 flex-col overscroll-none"
               : "relative flex-col"
           }`}
-          style={{ height: workspaceHeight }}
+          style={{ height: `calc(${workspaceHeight} - var(--consent-height, 0px))` }}
         >
           <div className="flex min-h-0 min-w-0 flex-1 overflow-hidden">
             <div

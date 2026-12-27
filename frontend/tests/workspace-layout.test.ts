@@ -129,8 +129,13 @@ describe("workspace layout regressions", () => {
   });
 
   it("anchors the early intake thread toward the composer instead of leaving a dead zone", () => {
+    // A conversation stays anchored above the composer; before the first
+    // message the tips follow the heading (no empty band under it).
     expect(intakeStepSource).toContain(
-      "flex flex-1 h-full min-h-full flex-col justify-end gap-8 pb-2",
+      "flex flex-1 h-full min-h-full flex-col gap-8 pb-2",
+    );
+    expect(intakeStepSource).toContain(
+      'hasConversationActivity ? "justify-end" : "justify-start"',
     );
     expect(intakeStepSource).toContain('className="mt-auto space-y-3 px-2"');
     expect(draftShellSource).toContain('? "flex min-h-full flex-1 flex-col pb-10 pt-5"');

@@ -103,9 +103,9 @@ export function DraftShell({
         {isCompactViewport ? (
           <div className="flex items-start justify-between gap-4">
             <div className="min-w-0 flex-1">
-              <h2 className="text-[26px] font-bold leading-[1.1] tracking-tight text-zinc-950 dark:text-zinc-50">
+              <h1 className="text-[26px] font-bold leading-[1.1] tracking-tight text-zinc-950 dark:text-zinc-50">
                 {title}
-              </h2>
+              </h1>
               {subtitle ? (
                 <p className="mt-1 text-[13px] leading-relaxed text-zinc-500 dark:text-zinc-400">
                   {subtitle}
@@ -259,9 +259,9 @@ export function DraftShell({
           {!isCompactViewport ? (
             <div className="px-6 pb-4 pt-6 sm:px-8 lg:px-10 lg:pb-6 lg:pt-8">
               <div className={`mx-auto w-full ${desktopContentMaxWidthClassName}`}>
-                <h2 className="text-[32px] font-bold leading-[1.1] tracking-tight text-zinc-950 lg:text-[40px] dark:text-zinc-50">
+                <h1 className="text-[32px] font-bold leading-[1.1] tracking-tight text-zinc-950 lg:text-[40px] dark:text-zinc-50">
                   {title}
-                </h2>
+                </h1>
                 {subtitle ? (
                   <p className="mt-2 text-[15px] leading-relaxed text-zinc-500 lg:max-w-[58ch] lg:text-base dark:text-zinc-400">
                     {subtitle}

@@ -26,6 +26,13 @@ export const PRICING_FAQ_IDS = [
   "editingAfterCheckout",
 ] as const;
 
+export const HOME_FAQ_IDS = [
+  "paymentTiming",
+  "dispatchTiming",
+  "tracking",
+  "priceCoverage",
+] as const;
+
 export interface MarketingFaqItem {
   id: (typeof HELP_FAQ_IDS)[number];
   question: string;
@@ -75,6 +82,10 @@ function buildFaqs(
 
 export function buildHelpFaqs(t: Translate): MarketingFaqItem[] {
   return buildFaqs(HELP_FAQ_IDS, t);
+}
+
+export function buildHomeFaqs(t: Translate): MarketingFaqItem[] {
+  return buildFaqs(HOME_FAQ_IDS, t);
 }
 
 export function buildPricingFaqs(t: Translate): MarketingFaqItem[] {

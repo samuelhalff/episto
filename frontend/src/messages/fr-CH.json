@@ -829,6 +829,10 @@
     "lastChecked": "Dernière mise à jour : {time}"
   },
   "seo": {
+    "draft": {
+      "title": "Rédiger un courrier — episto",
+      "description": "Décrivez votre demande. episto rédige un courrier au format suisse, que vous pouvez modifier librement."
+    },
     "home": {
       "title": "episto — Préparer et envoyer des courriers importants en ligne",
       "description": "Décrivez votre demande. episto rédige la lettre, vous la relisez. ePost l’imprime et la remet à la Poste suisse, en recommandé si vous le souhaitez."

@@ -227,7 +227,9 @@ describe("marketing seo plumbing", () => {
       const source = readRepoFile(file);
 
       expect(source).toContain("NO_INDEX_METADATA");
-      expect(source).toContain("export const metadata = NO_INDEX_METADATA");
+      expect(source).toMatch(
+        /export const metadata = NO_INDEX_METADATA|\.\.\.NO_INDEX_METADATA/,
+      );
     }
   });
 
@@ -332,6 +334,7 @@ describe("marketing seo plumbing", () => {
         description: getNestedValue(localeMessages["en-CH"], "seo.home.description"),
         url: "https://example.test/en-CH",
       },
+      { "@type": "FAQPage" },
     ]);
 
     expect(pricingJsonLd?.props.data).toMatchObject({

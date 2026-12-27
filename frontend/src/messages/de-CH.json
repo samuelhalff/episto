@@ -829,6 +829,10 @@
     "lastChecked": "Zuletzt aktualisiert: {time}"
   },
   "seo": {
+    "draft": {
+      "title": "Brief verfassen — episto",
+      "description": "Beschreiben Sie Ihr Anliegen. episto erstellt einen Brief im Schweizer Format, den Sie frei bearbeiten können."
+    },
     "home": {
       "title": "episto — Wichtige Briefe online verfassen und versenden",
       "description": "Sie schildern Ihr Anliegen, episto verfasst den Brief. Sie prüfen ihn, ePost druckt ihn und übergibt ihn der Schweizerischen Post, auch als Einschreiben."
