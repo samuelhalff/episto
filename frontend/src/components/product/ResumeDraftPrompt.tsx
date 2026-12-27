@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import type { DraftLetter } from "@episto/shared";
 import { useDrafts, useSession } from "../../hooks/use-api";
 import { getCustomerFlowPath } from "../../lib/customer-flow";
@@ -40,6 +40,7 @@ function getResumePath(draft: DraftLetter): string {
 
 export function ResumeDraftPrompt() {
   const t = useTranslations("resumePrompt");
+  const locale = useLocale();
   const session = useSession();
   const drafts = useDrafts(!session.isLoading && Boolean(session.session));
   const [dismissed, setDismissed] = useState(false);
@@ -118,7 +119,7 @@ export function ResumeDraftPrompt() {
                 </p>
                 <p className="mt-1 text-xs text-[var(--app-muted)]">
                   {t("lastUpdated", {
-                    value: new Intl.DateTimeFormat(undefined, {
+                    value: new Intl.DateTimeFormat(locale, {
                       dateStyle: "medium",
                       timeStyle: "short",
                     }).format(new Date(draft.updatedAt)),
