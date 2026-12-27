@@ -353,7 +353,13 @@ export function IntakeStep({
       hideDockStepTrigger
       composer={intakeComposer}
     >
-      <div className="flex flex-1 h-full min-h-full flex-col justify-end gap-8 pb-2">
+      {/* Before the first message the tips follow the heading; a conversation
+          stays anchored above the composer. */}
+      <div
+        className={`flex flex-1 h-full min-h-full flex-col gap-8 pb-2 ${
+          hasConversationActivity ? "justify-end" : "justify-start"
+        }`}
+      >
         {hasConversationActivity ? (
           <TemplateGuidanceChip slug={templateSlug} guidance={templateGuidance} />
         ) : null}

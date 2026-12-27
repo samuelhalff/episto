@@ -829,6 +829,10 @@
     "lastChecked": "Ultimo aggiornamento: {time}"
   },
   "seo": {
+    "draft": {
+      "title": "Scrivere una lettera — episto",
+      "description": "Descriva la Sua richiesta. episto redige una lettera in formato svizzero, che può modificare liberamente."
+    },
     "home": {
       "title": "episto — Preparare e spedire online lettere importanti",
       "description": "Descriva la richiesta. episto redige la lettera e Lei la verifica. ePost la stampa e la consegna alla Posta svizzera, anche come raccomandata."

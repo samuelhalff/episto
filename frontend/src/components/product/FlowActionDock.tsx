@@ -24,7 +24,7 @@ export function FlowActionDock({
   return (
     <div
       className={[
-        "app-sticky-bar fixed inset-x-0 bottom-0 z-30 px-4 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-4",
+        "app-sticky-bar fixed inset-x-0 bottom-[var(--consent-height,0px)] z-30 px-4 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-4",
         desktopSticky
           ? "lg:sticky lg:bottom-0 lg:inset-x-auto lg:z-30 lg:mt-8 lg:pb-4"
           : "lg:static lg:mt-8 lg:bg-transparent lg:px-0 lg:pb-0 lg:pt-0 lg:shadow-none lg:outline-none lg:backdrop-blur-none",

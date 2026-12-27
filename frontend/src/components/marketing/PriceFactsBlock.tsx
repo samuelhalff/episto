@@ -45,20 +45,22 @@ export function PriceFactsBlock({
       <MarketingBody as="p" tone="emphasis" className="text-sm font-semibold">
         {copy.blockTitle} · {copy.included(facts.vatIncluded)}
       </MarketingBody>
-      <dl className="mt-1 text-sm leading-5">
-        {kinds.map((kind) => (
-          <div key={kind} className="flex flex-wrap justify-between gap-x-2">
-            <MarketingBody as="dt" tone="emphasis" className="font-medium">
-              {copy.deliveryLabel[kind]}:
-            </MarketingBody>
-            <MarketingBody as="dd" className="numeral">
-              {sharedIncrement === null
-                ? describeDeliveryPrice(locale, facts[kind])
-                : copy.firstPage(formatChf(facts[kind].firstPageCents))}
-            </MarketingBody>
-          </div>
-        ))}
-      </dl>
+      {kinds.length > 0 ? (
+        <dl className="mt-1 text-sm leading-5">
+          {kinds.map((kind) => (
+            <div key={kind} className="flex flex-wrap justify-between gap-x-2">
+              <MarketingBody as="dt" tone="emphasis" className="font-medium">
+                {copy.deliveryLabel[kind]}:
+              </MarketingBody>
+              <MarketingBody as="dd" className="numeral">
+                {sharedIncrement === null
+                  ? describeDeliveryPrice(locale, facts[kind])
+                  : copy.firstPage(formatChf(facts[kind].firstPageCents))}
+              </MarketingBody>
+            </div>
+          ))}
+        </dl>
+      ) : null}
       {sharedIncrement !== null ? (
         <MarketingBody className="mt-1 text-sm leading-5">
           {copy.perPage(formatChf(sharedIncrement), facts.standard.maxPages)}

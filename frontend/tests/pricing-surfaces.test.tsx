@@ -143,7 +143,9 @@ async function renderRoute(route: "home" | "pricing", locale: string) {
     route === "home"
       ? await import("../src/app/[locale]/page")
       : await import("../src/app/[locale]/pricing/page");
-  const element = await module.default({ params: Promise.resolve({ locale: locale as never }) });
+  const element = await module.default({
+    params: Promise.resolve({ locale: locale as never }),
+  });
   return renderToStaticMarkup(
     <NextIntlClientProvider
       locale={locale}
@@ -173,20 +175,23 @@ describe.each(Object.entries(UNTRUSTED))("%s snapshot", (_name, pricing) => {
     expect(derivePricingFacts(pricing)).toBeNull();
   });
 
-  it.each([...routing.locales])("%s: home and pricing page state no amount", async (locale) => {
-    const messages = messagesFor(locale);
-    for (const route of ["home", "pricing"] as const) {
-      stubBackend(pricing);
-      const markup = await renderRoute(route, locale);
-      expect(markup, route).not.toMatch(AMOUNT);
-      const text = textOf(markup);
-      if (route === "home") {
-        expect(text).toContain(messages.marketing.pricingFromFallback);
-        expect(markup).not.toContain('href="/pricing#calculator"');
-        expect(markup.split("</section>")[0]).toContain('href="/pricing"');
-      } else expect(text).toContain(messages.pricing.pricingUnavailableBody);
-    }
-  });
+  it.each([...routing.locales])(
+    "%s: home and pricing page state no amount",
+    async (locale) => {
+      const messages = messagesFor(locale);
+      for (const route of ["home", "pricing"] as const) {
+        stubBackend(pricing);
+        const markup = await renderRoute(route, locale);
+        expect(markup, route).not.toMatch(AMOUNT);
+        const text = textOf(markup);
+        if (route === "home") {
+          expect(text).toContain(messages.marketing.pricingFromFallback);
+          expect(markup).not.toContain('href="/pricing#calculator"');
+          expect(markup.split("</section>")[0]).toContain('href="/pricing"');
+        } else expect(text).toContain(messages.pricing.pricingUnavailableBody);
+      }
+    },
+  );
 });
 
 describe("live snapshot", () => {
@@ -222,21 +227,33 @@ describe("live snapshot", () => {
           expect(hero).toContain(formatChf(facts.registered.firstPageCents));
           const increment = facts.standard.perPageCents;
           if (increment === null) throw new Error("Expected a linear fixture");
-          expect(hero).toContain(getPricingCopy(locale).perPage(formatChf(increment), facts.standard.maxPages));
+          expect(hero).toContain(
+            getPricingCopy(locale).perPage(formatChf(increment), facts.standard.maxPages),
+          );
           expect(markup).toContain('href="/vorlagen/brief-an-behoerde"');
           expect(markup).toContain("#art_7");
         }
         if (route === "pricing") {
-          const opening = textOf((markup.split("</h1>")[1] ?? "").split('href="/draft/new"')[0] ?? "");
-          expect(opening).toContain(formatChf(facts.standard.firstPageCents));
-          expect(opening).toContain(formatChf(facts.registered.firstPageCents));
+          const opening = textOf(
+            (markup.split("</h1>")[1] ?? "").split('href="/draft/new"')[0] ?? "",
+          );
           expect(opening).toMatch(/MWST|TVA|IVA|VAT/);
+          // The amounts are stated once: in the tariff rows, ahead of the simulator.
+          expect(opening).not.toMatch(AMOUNT);
+          const tariff = textOf(
+            (markup.split("</h1>")[1] ?? "").split('id="calculator"')[0] ?? "",
+          );
+          for (const kind of ["standard", "registered"] as const) {
+            const amount = formatChf(facts[kind].firstPageCents);
+            expect(tariff.split(amount).length - 1, amount).toBe(1);
+          }
           expect(markup).toContain('id="calculator"');
           expect(markup).toContain('href="/draft/new?delivery=standard"');
         }
         expect(text, route).toContain(formatChf(facts.standard.firstPageCents));
         const stated = [...text.matchAll(/CHF\s?\d+\.\d{2}/g)].map((match) => match[0]);
-        for (const amount of stated) expect(allowed, `${route}: ${amount}`).toContain(amount);
+        for (const amount of stated)
+          expect(allowed, `${route}: ${amount}`).toContain(amount);
       }
     },
   );

@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useCallback, useSyncExternalStore } from "react";
 import { useLocale } from "next-intl";
 import {
   getAnalyticsConsent,
@@ -57,39 +57,56 @@ export function PrivacyNoticeStrip() {
     () => false,
   );
 
+  // Publish the bar's height so pages and the editor reserve room for it and
+  // nothing stays hidden behind it.
+  const measure = useCallback((bar: HTMLDivElement | null) => {
+    if (!bar || typeof ResizeObserver === "undefined") return;
+    const root = document.documentElement;
+    const observer = new ResizeObserver(() => {
+      root.style.setProperty("--consent-height", `${bar.offsetHeight}px`);
+    });
+    observer.observe(bar);
+    return () => {
+      observer.disconnect();
+      root.style.removeProperty("--consent-height");
+    };
+  }, []);
+
   if (!undecided) return null;
 
   return (
-    <div data-consent-banner className="fixed inset-x-4 bottom-4 z-50 sm:left-1/2 sm:right-auto sm:w-[min(42rem,calc(100vw-2rem))] sm:-translate-x-1/2">
-      <div className="app-sticky-bar rounded-2xl px-4 py-3">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <p
-            className="min-w-0 flex-1 text-xs leading-relaxed"
-            style={{ color: "var(--app-muted)" }}
+    <div
+      ref={measure}
+      data-consent-banner
+      className="app-sticky-bar fixed inset-x-0 bottom-0 z-50 px-4 pb-[calc(0.5rem+env(safe-area-inset-bottom,0px))] pt-2"
+    >
+      <div className="mx-auto flex max-w-5xl flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+        <p
+          className="min-w-0 flex-1 text-xs leading-relaxed"
+          style={{ color: "var(--app-muted)" }}
+        >
+          {copy.body}{" "}
+          <a
+            href="/privacy"
+            className="underline underline-offset-2"
+            style={{ color: "var(--app-fg)" }}
           >
-            {copy.body}{" "}
-            <a
-              href="/privacy"
-              className="underline underline-offset-2"
-              style={{ color: "var(--app-fg)" }}
-            >
-              {copy.policy}
-            </a>
-          </p>
-          <div className="flex shrink-0 items-center gap-2">
-            <button
-              onClick={() => setAnalyticsConsent("denied")}
-              className="app-choice-pill min-h-9 px-3 text-xs font-medium text-[var(--app-muted)] hover:text-[var(--app-fg)]"
-            >
-              {copy.decline}
-            </button>
-            <button
-              onClick={() => setAnalyticsConsent("granted")}
-              className="btn-primary min-h-9 px-4 text-xs"
-            >
-              {copy.accept}
-            </button>
-          </div>
+            {copy.policy}
+          </a>
+        </p>
+        <div className="flex shrink-0 items-center gap-2 *:flex-1 sm:*:flex-none">
+          <button
+            onClick={() => setAnalyticsConsent("denied")}
+            className="app-choice-pill min-h-11 px-3 text-xs sm:min-h-9 font-medium text-[var(--app-muted)] hover:text-[var(--app-fg)]"
+          >
+            {copy.decline}
+          </button>
+          <button
+            onClick={() => setAnalyticsConsent("granted")}
+            className="btn-primary min-h-11 px-4 text-xs sm:min-h-9"
+          >
+            {copy.accept}
+          </button>
         </div>
       </div>
     </div>

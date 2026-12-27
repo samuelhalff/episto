@@ -113,8 +113,8 @@ describe("theme surface regressions", () => {
     expect(appToggleGroupSource).toContain("app-list-item");
     expect(themeToggleSource).not.toContain("bg-white/90");
     expect(privacyNoticeSource).toContain("app-sticky-bar");
-    expect(privacyNoticeSource).toContain("inset-x-4");
-    expect(privacyNoticeSource).toContain("bottom-4");
+    expect(privacyNoticeSource).toContain("inset-x-0");
+    expect(privacyNoticeSource).toContain("bottom-0");
     // Consent banner: localized + wired to the analytics consent choice.
     expect(privacyNoticeSource).toContain("useLocale");
     expect(privacyNoticeSource).toContain("setAnalyticsConsent");
