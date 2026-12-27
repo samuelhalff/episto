@@ -24,6 +24,7 @@ const messages = {
 } as const;
 
 vi.mock("next-intl", () => ({
+  useLocale: () => "fr-CH",
   useTranslations:
     (namespace?: string) => (key: string, values?: Record<string, string>) => {
       const scopedKey = namespace ? `${namespace}.${key}` : key;
@@ -64,5 +65,7 @@ describe("DispatchConfirmation", () => {
     expect(screen.getByText(messages["dispatch.reference.mockBody"])).toBeTruthy();
     expect(screen.getByText("EPR-T-R-0D2D6C40F706")).toBeTruthy();
     expect(screen.queryByText(/mock/i)).toBeNull();
+    expect(screen.getByText(new Date("2026-04-08T12:00:00.000Z").toLocaleString("fr-CH"))).toBeTruthy();
+    expect(screen.getByText(`Last updated: ${new Date("2026-04-08T12:00:05.000Z").toLocaleString("fr-CH")}`)).toBeTruthy();
   });
 });
