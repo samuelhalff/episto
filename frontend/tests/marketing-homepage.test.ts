@@ -557,6 +557,7 @@ describe("marketing homepage shared visual primitives", () => {
   it("keeps the homepage hero to one supporting paragraph under the title", () => {
     const heroMessages = {
       marketing: {
+        nav: { pricing: "Pricing" },
         pricingFromFallback: "Transparent per-letter pricing",
         homepage: {
           hero: {
