@@ -237,16 +237,9 @@ describe("live snapshot", () => {
           const opening = textOf(
             (markup.split("</h1>")[1] ?? "").split('href="/draft/new"')[0] ?? "",
           );
+          expect(opening).toContain(formatChf(facts.standard.firstPageCents));
+          expect(opening).toContain(formatChf(facts.registered.firstPageCents));
           expect(opening).toMatch(/MWST|TVA|IVA|VAT/);
-          // The amounts are stated once: in the tariff rows, ahead of the simulator.
-          expect(opening).not.toMatch(AMOUNT);
-          const tariff = textOf(
-            (markup.split("</h1>")[1] ?? "").split('id="calculator"')[0] ?? "",
-          );
-          for (const kind of ["standard", "registered"] as const) {
-            const amount = formatChf(facts[kind].firstPageCents);
-            expect(tariff.split(amount).length - 1, amount).toBe(1);
-          }
           expect(markup).toContain('id="calculator"');
           expect(markup).toContain('href="/draft/new?delivery=standard"');
         }

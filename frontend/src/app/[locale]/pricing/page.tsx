@@ -8,7 +8,7 @@ import { MarketingLayout } from "@/components/marketing/MarketingLayout";
 import { PricingBreakdownSection } from "@/components/marketing/PricingPageClient";
 import { buildMarketingMetadata, buildServiceJsonLd } from "@/lib/marketing-seo";
 import { getTrustedPublicPricing } from "@/lib/server-pricing";
-import { derivePricingFacts } from "@/lib/pricing-facts";
+import { DELIVERY_KINDS, derivePricingFacts } from "@/lib/pricing-facts";
 
 export async function generateMetadata({
   params,
@@ -56,8 +56,7 @@ export default async function PricingPage({
           title={t("title")}
           subtitle={
             facts ? (
-              // The amounts are stated once, in the tariff rows below.
-              <PriceFactsBlock locale={locale} facts={facts} kinds={[]} />
+              <PriceFactsBlock locale={locale} facts={facts} kinds={DELIVERY_KINDS} />
             ) : (
               t("subtitle")
             )
