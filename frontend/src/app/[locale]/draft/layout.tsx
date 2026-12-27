@@ -4,6 +4,9 @@ import { ApplicationShell } from "@/components/layout/ApplicationShell";
 
 export const metadata = NO_INDEX_METADATA;
 
-export default function DraftLayout({ children }: { children: ReactNode }) {
-  return <ApplicationShell>{children}</ApplicationShell>;
+export default function DraftLayout({ children, params }: {
+  children: ReactNode;
+  params: Promise<{ locale: string }>;
+}) {
+  return <ApplicationShell params={params}>{children}</ApplicationShell>;
 }
