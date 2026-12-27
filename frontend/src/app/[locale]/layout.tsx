@@ -26,8 +26,8 @@ export default async function LocaleLayout({
 
   // Only the namespaces client components on marketing pages read; the
   // application layouts re-provide the full dictionary (ApplicationShell).
-  const messages = pickMarketingMessages(await getMessages());
-  const t = await getTranslations("common");
+  const messages = pickMarketingMessages(await getMessages({ locale }));
+  const t = await getTranslations({ locale, namespace: "common" });
 
   return (
     <NextIntlClientProvider locale={locale} messages={messages}>
