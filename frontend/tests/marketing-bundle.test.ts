@@ -166,7 +166,7 @@ describe("marketing client bundle (static import graph)", () => {
         path.join(srcRoot, `app/[locale]/${group}/layout.tsx`),
         "utf8",
       );
-      expect(layout, group).toContain("<ApplicationShell>");
+      expect(layout, group).toContain("<ApplicationShell params={params}>");
     }
   });
 });

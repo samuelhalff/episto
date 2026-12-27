@@ -5,9 +5,12 @@ import AdminLayoutClient from "./AdminLayoutClient";
 
 export const metadata = NO_INDEX_METADATA;
 
-export default function AdminLayout({ children }: { children: ReactNode }) {
+export default function AdminLayout({ children, params }: {
+  children: ReactNode;
+  params: Promise<{ locale: string }>;
+}) {
   return (
-    <ApplicationShell>
+    <ApplicationShell params={params}>
       <AdminLayoutClient>{children}</AdminLayoutClient>
     </ApplicationShell>
   );
