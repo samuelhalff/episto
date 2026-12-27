@@ -22,6 +22,12 @@ describe("returning draft prompt", () => {
     expect(componentSource).toContain("updatedAt");
   });
 
+  it("formats update timestamps using the selected page locale", () => {
+    expect(componentSource).toContain("const locale = useLocale()");
+    expect(componentSource).toContain("new Intl.DateTimeFormat(locale,");
+    expect(componentSource).not.toContain("new Intl.DateTimeFormat(undefined,");
+  });
+
   it("is mounted by the shared marketing layout", () => {
     expect(layoutSource).toContain("ResumeDraftPrompt");
   });

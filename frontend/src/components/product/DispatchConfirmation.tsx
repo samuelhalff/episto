@@ -8,7 +8,7 @@ import {
   HelpCircle,
   Send,
 } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import type { DispatchState } from "@episto/shared";
 
 // ---------------------------------------------------------------------------
@@ -79,6 +79,7 @@ export function DispatchConfirmation({
   lastCheckedAt,
 }: DispatchConfirmationProps) {
   const t = useTranslations("dispatch");
+  const locale = useLocale();
 
   const state = dispatchState ?? "queued";
   const statusCopy = {
@@ -209,7 +210,7 @@ export function DispatchConfirmation({
                   </p>
                   {step.key === "submitted" && submittedAt && (
                     <p className="text-xs text-muted-foreground">
-                      {new Date(submittedAt).toLocaleString()}
+                      {new Date(submittedAt).toLocaleString(locale)}
                     </p>
                   )}
                   {status === "active" && step.key !== "submitted" && (
@@ -227,7 +228,7 @@ export function DispatchConfirmation({
       {/* Last checked */}
       {lastCheckedAt && (
         <p className="text-xs text-muted-foreground">
-          {t("lastChecked", { time: new Date(lastCheckedAt).toLocaleString() })}
+          {t("lastChecked", { time: new Date(lastCheckedAt).toLocaleString(locale) })}
         </p>
       )}
     </div>
