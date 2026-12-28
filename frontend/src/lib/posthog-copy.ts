@@ -1,5 +1,6 @@
 // Localised provider notice, kept separate from browser-side capture.
-const copy: Record<string, [string, string, string]> = {
+type Copy = [string, string, string];
+const copy: Record<string, Copy> & { en: Copy } = {
   "fr": [
     "PostHog (hébergement UE) mesure les visites après votre accord.",
     "Avec votre accord, PostHog mesure la fréquentation des pages publiques et les interactions autorisées sur des serveurs européens. Un identifiant aléatoire de session est conservé dans le navigateur (30 minutes d’inactivité). Aucun contenu de formulaire, paramètre d’URL ou enregistrement de session n’est envoyé. Vous pouvez retirer votre accord dans les paramètres analytiques.",
@@ -22,6 +23,6 @@ const copy: Record<string, [string, string, string]> = {
   ]
 };
 export function posthogCopy(locale: string) {
-  const [banner, policy, settings] = copy[locale.split("-")[0]] ?? copy.en;
+  const [banner, policy, settings] = copy[locale.split("-")[0] ?? "en"] ?? copy.en;
   return { banner, policy, settings };
 }

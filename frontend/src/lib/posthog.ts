@@ -73,8 +73,8 @@ function newSessionId(now: number): string {
     bytes[i] = now % 256;
     now = Math.floor(now / 256);
   }
-  bytes[6] = (bytes[6] & 15) | 112;
-  bytes[8] = (bytes[8] & 63) | 128;
+  bytes[6] = ((bytes[6] ?? 0) & 15) | 112;
+  bytes[8] = ((bytes[8] ?? 0) & 63) | 128;
   const s = Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
   return s.slice(0,8)+"-"+s.slice(8,12)+"-"+s.slice(12,16)+"-"+s.slice(16,20)+"-"+s.slice(20);
 }
