@@ -61,6 +61,7 @@ export function buildContentSecurityPolicy(
     "connect-src 'self' https://api.stripe.com ws: wss:",
     getApiConnectOrigin(),
     getSentryConnectOrigin(),
+    ...(process.env.NEXT_PUBLIC_POSTHOG_KEY ? ["https://eu.i.posthog.com"] : []),
     ...(gaEnabled
       ? [
           "https://www.googletagmanager.com",

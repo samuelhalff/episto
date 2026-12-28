@@ -384,10 +384,14 @@ jobs:
       - name: Write production env file
         env:
           PRODUCTION_ENV_FILE: ${{ secrets.PRODUCTION_ENV_FILE }}
+          NEXT_PUBLIC_POSTHOG_KEY: ${{ vars.NEXT_PUBLIC_POSTHOG_KEY }}
+          NEXT_PUBLIC_POSTHOG_HOST: https://eu.i.posthog.com
         run: |
           set -Eeuo pipefail
           test -n "$PRODUCTION_ENV_FILE"
           printf '%s\n' "$PRODUCTION_ENV_FILE" > .env.production
+          sed -i -E '/^NEXT_PUBLIC_POSTHOG_(KEY|HOST)=/d' .env.production
+          printf '\nNEXT_PUBLIC_POSTHOG_KEY=%s\nNEXT_PUBLIC_POSTHOG_HOST=%s\n' "$NEXT_PUBLIC_POSTHOG_KEY" "$NEXT_PUBLIC_POSTHOG_HOST" >> .env.production
           chmod 600 .env.production
       - name: Write analytics service-account file
         env:

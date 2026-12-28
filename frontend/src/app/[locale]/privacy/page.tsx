@@ -1,3 +1,6 @@
+import { POSTHOG_ENABLED } from "@/lib/posthog";
+import { posthogCopy } from "@/lib/posthog-copy";
+import { AnalyticsSettingsButton } from "@/components/product/PrivacyNoticeStrip";
 import type { ReactNode } from "react";
 import { getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
@@ -110,6 +113,8 @@ export default async function PrivacyPage({
 
         <LegalSection title={t("privacy.analyticsTitle")}>
           <LegalParagraph>{t("privacy.analyticsBody1")}</LegalParagraph>
+          {POSTHOG_ENABLED && <LegalParagraph>{posthogCopy(locale).policy}</LegalParagraph>}
+          <AnalyticsSettingsButton label={posthogCopy(locale).settings} />
           <LegalParagraph>
             {renderRichText(t, "privacy.analyticsBody2", {
               googlePrivacyLink: (chunks: ReactNode) => (
