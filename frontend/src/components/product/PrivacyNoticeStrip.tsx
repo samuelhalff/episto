@@ -1,6 +1,9 @@
 "use client";
 
-import { useCallback, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
+import { usePathname } from "next/navigation";
+import { capturePosthogPageview, posthogNeedsChoice, setPosthogConsent, POSTHOG_ENABLED } from "../../lib/posthog";
+import { posthogCopy } from "../../lib/posthog-copy";
 import { useLocale } from "next-intl";
 import {
   getAnalyticsConsent,
@@ -46,14 +49,36 @@ const COPY: Record<string, ConsentCopy> = {
   },
 };
 
+export function AnalyticsSettingsButton({ label }: { label: string }) {
+  return <button type="button" className="underline underline-offset-2" onClick={() => window.dispatchEvent(new Event("episto:open-analytics-settings"))}>{label}</button>;
+}
+
 export function PrivacyNoticeStrip() {
   const locale = useLocale();
   const copy = COPY[locale] ?? DE_CONSENT_COPY;
+  const pathname = usePathname();
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  useEffect(() => { capturePosthogPageview(); }, [pathname]);
+  useEffect(() => {
+    const open = () => setSettingsOpen(true);
+    window.addEventListener("episto:open-analytics-settings", open);
+    window.addEventListener("storage", capturePosthogPageview);
+    return () => {
+      window.removeEventListener("episto:open-analytics-settings", open);
+      window.removeEventListener("storage", capturePosthogPageview);
+    };
+  }, []);
+  const choose = (value: "granted" | "denied") => {
+    setPosthogConsent(value === "granted");
+    setAnalyticsConsent(value);
+    capturePosthogPageview();
+    setSettingsOpen(false);
+  };
 
   // Visible until the visitor has made an analytics decision.
   const undecided = useSyncExternalStore(
     subscribeConsent,
-    () => getAnalyticsConsent() === null,
+    () => getAnalyticsConsent() === null || posthogNeedsChoice(getAnalyticsConsent() === "granted"),
     () => false,
   );
 
@@ -72,7 +97,7 @@ export function PrivacyNoticeStrip() {
     };
   }, []);
 
-  if (!undecided) return null;
+  if (!undecided && !settingsOpen) return null;
 
   return (
     <div
@@ -85,9 +110,9 @@ export function PrivacyNoticeStrip() {
           className="min-w-0 flex-1 text-xs leading-relaxed"
           style={{ color: "var(--app-muted)" }}
         >
-          {copy.body}{" "}
+          {copy.body}{" "}{POSTHOG_ENABLED && posthogCopy(locale).banner}{" "}
           <a
-            href="/privacy"
+            href={`/${locale}/privacy`}
             className="underline underline-offset-2"
             style={{ color: "var(--app-fg)" }}
           >
@@ -96,13 +121,13 @@ export function PrivacyNoticeStrip() {
         </p>
         <div className="flex shrink-0 items-center gap-2 *:flex-1 sm:*:flex-none">
           <button
-            onClick={() => setAnalyticsConsent("denied")}
+            onClick={() => choose("denied")}
             className="app-choice-pill min-h-11 px-3 text-xs sm:min-h-9 font-medium text-[var(--app-muted)] hover:text-[var(--app-fg)]"
           >
             {copy.decline}
           </button>
           <button
-            onClick={() => setAnalyticsConsent("granted")}
+            onClick={() => choose("granted")}
             className="btn-primary min-h-11 px-4 text-xs sm:min-h-9"
           >
             {copy.accept}

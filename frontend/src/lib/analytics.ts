@@ -13,6 +13,7 @@
  * fall back to structured console output only.
  */
 
+import { capturePosthog } from "./posthog";
 import { hasAnalyticsConsent } from "./consent";
 
 declare global {
@@ -101,6 +102,7 @@ const consoleSink: FrontendAnalyticsSink = {
       console.info(`[analytics] ${name}`, fields);
     }
     forwardToGoogleAnalytics(event);
+    capturePosthog(event.event);
   },
 };
 
