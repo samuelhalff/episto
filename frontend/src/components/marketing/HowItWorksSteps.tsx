@@ -20,18 +20,12 @@ export function HowItWorksSteps() {
           className="lg:sticky lg:top-28 lg:self-start"
         />
 
-        <ol className="relative">
-          {stepKeys.map((key, index) => (
+        <ol className="relative list-none">
+          {stepKeys.map((key) => (
             <li
               key={key}
-              className="grid grid-cols-[auto_1fr] items-start gap-x-5 border-t-2 border-[var(--app-fg)] py-4 sm:gap-x-7"
+              className="hairline border-t py-4"
             >
-              <span
-                aria-hidden="true"
-                className="numeral -mt-1 font-serif text-5xl font-normal leading-none text-[var(--app-fg)] sm:text-6xl"
-              >
-                {index + 1}
-              </span>
               <div>
                 <MarketingHeading
                   as="h3"
