@@ -8,7 +8,7 @@ import { describe, expect, it } from "vitest";
  * Source guards for the "Swiss correspondence" homepage system (2026-07 redesign).
  * The marketing surface intentionally moved away from stacked centered card grids
  * to a left-aligned editorial layout: a realistic letter specimen in the hero, a
- * numbered "route" for the steps, and hairline-ruled ledgers for the remaining
+ * semantically ordered, visually unnumbered route for the steps, and hairline-ruled ledgers for the remaining
  * sections. These tests pin that intent rather than the previous card visuals.
  */
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -54,11 +54,12 @@ describe("marketing homepage visual source coverage (letter system)", () => {
     expect(specimenSource).not.toContain("letter-sheet");
   });
 
-  it("presents the steps as numbered rows on a black rule (no yellow rail)", () => {
-    expect(howItWorksSource).toContain("{index + 1}");
-    expect(howItWorksSource).toContain("numeral");
+  it("presents ordered steps as restrained hairline rows without decorative numerals", () => {
+    expect(howItWorksSource).toContain('<ol className="relative list-none">');
+    expect(howItWorksSource).not.toContain("{index + 1}");
+    expect(howItWorksSource).not.toContain("numeral");
     expect(howItWorksSource).not.toContain('padStart(2, "0")');
-    expect(howItWorksSource).toContain("border-t-2 border-[var(--app-fg)]");
+    expect(howItWorksSource).toContain("hairline border-t py-4");
     expect(howItWorksSource).not.toContain("route-rail");
     expect(howItWorksSource).not.toContain("MarketingFeatureSection");
   });
