@@ -381,8 +381,10 @@ describe("marketing homepage shared visual primitives", () => {
     const routeTitles = ["describe", "review", "send"].map((key) =>
       String(getNestedValue(messages, `marketing.homepage.howItWorks.steps.${key}.title`)),
     );
-    expect(routeTitles.every((title, index) => index === 0 ||
-      howItWorksMarkup.indexOf(title) > howItWorksMarkup.indexOf(routeTitles[index - 1]!))).toBe(true);
+    const positions = routeTitles.map((title) => howItWorksMarkup.indexOf(title));
+    expect(positions.every((position) => position >= 0)).toBe(true);
+    expect(new Set(positions).size).toBe(routeTitles.length);
+    expect(positions).toEqual([...positions].sort((a, b) => a - b));
     expect(howItWorksMarkup).not.toContain("route-rail");
     expect(confidenceMarkup).toContain("hairline");
     expect(useCasesMarkup).toContain("hairline");
