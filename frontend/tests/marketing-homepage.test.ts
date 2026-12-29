@@ -386,6 +386,9 @@ describe("marketing homepage shared visual primitives", () => {
     expect(howItWorksMarkup).not.toContain("route-rail");
     expect(confidenceMarkup).toContain("hairline");
     expect(useCasesMarkup).toContain("hairline");
+    expect(useCasesMarkup.match(/<a\b/g)).toHaveLength(4);
+    expect(useCasesMarkup).not.toContain("→");
+    expect(useCasesMarkup).toContain("focus-visible:outline");
     // The old coloured icon tiles are gone from the mid-page sections.
     expect(howItWorksMarkup).not.toContain("bg-sky-50");
     expect(confidenceMarkup).not.toContain("bg-emerald-50");
