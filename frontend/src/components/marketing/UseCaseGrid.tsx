@@ -32,10 +32,9 @@ export function UseCaseGrid() {
             >
               <Link
                 href={`/vorlagen/${guideSlugs[key]}`}
-                className="inline-flex items-center gap-2 underline underline-offset-4 hover:no-underline"
+                className="underline underline-offset-4 hover:no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
               >
                 {t(`homepage.useCases.${key}.title`)}
-                <span aria-hidden="true">→</span>
               </Link>
             </MarketingHeading>
             <MarketingBody
