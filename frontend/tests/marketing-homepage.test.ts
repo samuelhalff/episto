@@ -325,12 +325,13 @@ describe("marketing homepage shared visual primitives", () => {
     expect(heroSource).not.toContain("paper-noise");
   });
 
-  it("numbers the how-it-works route while keeping the hero specimen number-free", () => {
+  it("keeps the how-it-works route ordered but visually number-free", () => {
     const heroSource = readFileSync(homepageComponentPaths.hero, "utf8");
     const howItWorksSource = readFileSync(homepageComponentPaths.howItWorks, "utf8");
 
-    expect(howItWorksSource).toContain("{index + 1}");
-    expect(howItWorksSource).toContain("numeral");
+    expect(howItWorksSource).toContain('<ol className="relative list-none">');
+    expect(howItWorksSource).not.toContain("{index + 1}");
+    expect(howItWorksSource).not.toContain("numeral");
     expect(howItWorksSource).not.toContain('padStart(2, "0")');
     expect(heroSource).not.toContain('padStart(2, "0")');
   });
@@ -367,13 +368,21 @@ describe("marketing homepage shared visual primitives", () => {
     expect(primitivesSource).toContain("export function EditorialHeader");
   });
 
-  it("renders the mid-page sections as hairline ledgers with a numbered route", () => {
+  it("renders the mid-page sections as hairline ledgers with an unnumbered visual route", () => {
     const messages = readLocaleMessages("en-CH");
     const howItWorksMarkup = renderWithMessages(HowItWorksSteps, messages);
     const confidenceMarkup = renderWithMessages(ConfidenceBlock, messages);
     const useCasesMarkup = renderWithMessages(UseCaseGrid, messages);
 
-    expect(howItWorksMarkup).toContain(">1<");
+    expect(howItWorksMarkup).toContain('<ol class="relative list-none">');
+    expect(howItWorksMarkup.match(/<li\b/g)).toHaveLength(3);
+    expect(howItWorksMarkup).toContain("hairline");
+    expect(howItWorksMarkup).not.toMatch(/>[123]</);
+    const routeTitles = ["describe", "review", "send"].map((key) =>
+      String(getNestedValue(messages, `marketing.homepage.howItWorks.steps.${key}.title`)),
+    );
+    expect(routeTitles.every((title, index) => index === 0 ||
+      howItWorksMarkup.indexOf(title) > howItWorksMarkup.indexOf(routeTitles[index - 1]!))).toBe(true);
     expect(howItWorksMarkup).not.toContain("route-rail");
     expect(confidenceMarkup).toContain("hairline");
     expect(useCasesMarkup).toContain("hairline");
