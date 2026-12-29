@@ -47,21 +47,15 @@ export function LetterJourney({
               className="h-4 w-4 shrink-0 text-[var(--app-muted)] transition-transform duration-200 group-open:rotate-180"
             />
           </summary>
-          <ol className="mt-4 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
-            {journey.steps.map((step, index) => (
+          <ol className="mt-4 grid list-none gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+            {journey.steps.map((step) => (
               <li
                 key={step.id}
                 className="hairline border-t-2 border-[var(--app-fg)] pt-4"
               >
-                <span
-                  aria-hidden="true"
-                  className="numeral font-serif text-3xl font-normal leading-none text-[var(--app-fg)] sm:text-4xl"
-                >
-                  {index + 1}
-                </span>
                 <MarketingHeading
                   as="h3"
-                  className="mt-3 text-base font-semibold tracking-[-0.01em] sm:text-lg"
+                  className="text-base font-semibold tracking-[-0.01em] sm:text-lg"
                 >
                   {step.title}
                 </MarketingHeading>
